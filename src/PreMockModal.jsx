@@ -1,4 +1,4 @@
-pre_mock_code = r'''import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import {
   Sparkles, X, CheckCircle2, XCircle, ChevronRight,
   ChevronLeft, RotateCcw, Award, Target, ArrowRight,
@@ -167,7 +167,7 @@ export default function PreMockModal({ isOpen, onClose, catalog, onSelectCert })
               </h2>
               <p className="text-[11px] text-emerald-200">
                 {chosenCert
-                  ? `${chosenCert.title} • Domain-weighted baseline check`
+                  ? `${chosenCert.title} â€¢ Domain-weighted baseline check`
                   : 'Choose your target certification to test your current exam readiness'}
               </p>
             </div>
@@ -222,7 +222,7 @@ export default function PreMockModal({ isOpen, onClose, catalog, onSelectCert })
                             cert.provider
                           )}`}
                         >
-                          {cert.provider} • {cert.code}
+                          {cert.provider} â€¢ {cert.code}
                         </span>
                       </div>
                       <p className="text-xs font-bold text-slate-900 group-hover:text-emerald-950 leading-snug">
