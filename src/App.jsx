@@ -1,13 +1,13 @@
-import React, { useState, useEffect, useRef } from 'react';
+app_jsx_code = r'''import React, { useState, useEffect, useRef } from 'react';
 import {
   BookOpen, Clock, Award, CheckCircle2, XCircle,
-  ChevronRight, ChevronLeft, Flag, Hash, Layers,
+  ChevronRight, ChevronLeft, ChevronDown, Flag, Hash, Layers,
   ArrowLeft, RotateCcw, AlertCircle, Grid,
   Bookmark, Target, Sparkles, LogIn, LogOut,
   BookOpenCheck, CheckSquare, User, Search,
   ShieldCheck, ExternalLink, Flame, Calendar,
   Share2, Check, Keyboard, Scale, PlayCircle,
-  Compass
+  Compass, Sun, Moon, Globe2, MessageSquareQuote
 } from 'lucide-react';
 import { supabase } from './supabaseClient';
 import AuthGate from './AuthGate';
@@ -15,9 +15,10 @@ import ForumTab from './ForumTab';
 import StudyGuidesTab from './StudyGuidesTab';
 import CompareTab from './CompareTab';
 import ProfileTab from './ProfileTab';
-import FooterPolicies from './FooterPolicies';
+import TestimonialsTab from './TestimonialsTab';
+import AddTestimonialBox from './AddTestimonialBox';
 import PreMockModal from './PreMockModal';
-import TestimonialsSection from './TestimonialsSection';
+import FooterPolicies from './FooterPolicies';
 import { useStudyProgress, getQuestionKey } from './useStudyProgress';
 
 const VENDOR_MENUS = [
@@ -25,7 +26,7 @@ const VENDOR_MENUS = [
     key: 'All',
     label: 'All Certs',
     shortDesc: 'Full 9-exam Cloud, AI & Security catalog',
-    activePill: 'bg-emerald-900 text-white border-emerald-900 shadow-xs',
+    activePill: 'bg-emerald-800 text-white border-emerald-700 shadow-xs',
     dotColor: 'bg-emerald-500',
   },
   {
@@ -59,9 +60,9 @@ const VENDOR_MENUS = [
   {
     key: 'GitHub',
     label: 'GitHub Certs',
-    shortDesc: 'GitHub Copilot (GH-300) prompt engineering, custom instructions & enterprise governance',
-    activePill: 'bg-slate-800 text-white border-slate-800 shadow-xs',
-    dotColor: 'bg-slate-700',
+    shortDesc: 'GitHub Copilot (GH-300) prompt engineering, custom instructions & governance',
+    activePill: 'bg-slate-800 text-white border-slate-700 shadow-xs',
+    dotColor: 'bg-slate-600',
   },
   {
     key: 'CompTIA',
@@ -134,7 +135,7 @@ function getVendorCardTheme(provider) {
 }
 
 function CertPrepWorkspace({ user, requireAuth, signOut }) {
-  const [activeTab, setActiveTab] = useState('certs'); // 'certs' | 'guides' | 'compare' | 'forum' | 'profile'
+  const [activeTab, setActiveTab] = useState('certs'); // 'certs' | 'guides' | 'compare' | 'testimonials' | 'forum' | 'profile'
   const [catalog, setCatalog] = useState([]);
   const [selectedVendor, setSelectedVendor] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -144,7 +145,37 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
   const [practiceFilter, setPracticeFilter] = useState('All'); // 'All' | 'WEAK' | 'MISSED' | 'BOOKMARKED' | domainName
   const [practiceCount, setPracticeCount] = useState('10'); // '10' | '20' | '30' | '50' | 'ALL'
   const [loadingQs, setLoadingQs] = useState(false);
+
+  // Header "Pick Cert" Dropdown & Pre-Mock Modal & Theme State
+  const [pickCertOpen, setPickCertOpen] = useState(false);
   const [preMockOpen, setPreMockOpen] = useState(false);
+  const [darkSurface, setDarkSurface] = useState(() => {
+    try {
+      return localStorage.getItem('certprep_surface_theme') === 'dark';
+    } catch {
+      return false;
+    }
+  });
+
+  const pickCertRef = useRef(null);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('certprep_surface_theme', darkSurface ? 'dark' : 'light');
+    } catch {
+      // Ignore storage errors
+    }
+  }, [darkSurface]);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (pickCertRef.current && !pickCertRef.current.contains(e.target)) {
+        setPickCertOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   // Goal Editor State (Logged-in sidebar)
   const [editingGoal, setEditingGoal] = useState(false);
@@ -198,6 +229,18 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
       .then((data) => setCatalog(data))
       .catch((err) => console.error('Failed to load catalog:', err));
   }, []);
+
+  useEffect(() => {
+  if (catalog.length === 0) return;
+  const params = new URLSearchParams(window.location.search);
+  const certParam = params.get('cert');
+  if (certParam) {
+    const matched = catalog.find((c) => c.id === certParam);
+    if (matched) openBlueprint(matched);
+  } else if (params.get('premock') === '1') {
+    setPreMockOpen(true);
+  }
+}, [catalog]);
 
   const completeSessionAndSave = (qs, ansMap, cert) => {
     if (!cert) return;
@@ -289,6 +332,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
   }, [mode, confirmFinish, sessionQuestions, currentIndex, selectedCert, revealed]);
 
   const openBlueprint = async (cert) => {
+    setPickCertOpen(false);
     setActiveTab('certs');
     setSelectedCert(cert);
     setMode(null);
@@ -532,16 +576,21 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
   const navTabClass = (tabKey) =>
     `px-2.5 py-1.5 rounded-lg flex items-center gap-1.5 whitespace-nowrap transition cursor-pointer focus:outline-none ${
       activeTab === tabKey
-        ? 'bg-white text-emerald-950 font-bold shadow-xs'
-        : 'text-emerald-100 hover:bg-emerald-800/80 hover:text-white'
+        ? 'bg-emerald-400 text-emerald-950 font-extrabold shadow-xs'
+        : 'text-emerald-100/90 hover:bg-emerald-900/90 hover:text-white'
     }`;
 
   return (
-    <div className="min-h-screen bg-[#F5F7F6] text-slate-900 font-sans flex flex-col overflow-x-hidden">
-      {/* Deep Forest Emerald Top Navigation Bar */}
-      <header className="sticky top-0 z-20 bg-emerald-950 text-white border-b border-emerald-900 px-4 sm:px-6 py-2.5 shadow-sm">
+    <div
+      className={`min-h-screen font-sans flex flex-col overflow-x-hidden transition-colors duration-200 ${
+        darkSurface ? 'bg-[#071510] text-slate-900' : 'bg-[#F4F7F5] text-slate-900'
+      }`}
+    >
+      {/* Architectural Deep Forest Navigation Bar (CPH Monogram + Pick Cert Dropdown + Links + Pre-Mock CTA) */}
+      <header className="sticky top-0 z-30 bg-[#05120D]/95 backdrop-blur-md text-white border-b border-emerald-900/80 px-4 sm:px-6 py-2.5 shadow-sm">
         <div className="max-w-7xl mx-auto flex flex-wrap lg:flex-nowrap items-center justify-between gap-2.5">
-          <div className="flex items-center gap-3.5 min-w-0">
+          {/* Left: CPH Monogram + Brand + Quick Pick Cert Dropdown */}
+          <div className="flex items-center gap-3 min-w-0">
             <div
               onClick={() => {
                 setSelectedCert(null);
@@ -551,42 +600,56 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
               }}
               className="flex items-center gap-2.5 cursor-pointer shrink-0"
             >
-              <div className="bg-emerald-400 text-emerald-950 p-1.5 rounded-xl shadow-xs">
-                <Award className="w-5 h-5" />
+              <div className="bg-emerald-400 text-emerald-950 px-2 py-1 rounded-lg font-mono font-black text-xs tracking-tighter shadow-xs">
+                CPH
               </div>
-              <div>
-                <span className="font-extrabold text-base leading-tight text-white block tracking-tight">
-                  CertPrep Hub
-                </span>
-                <span className="text-[11px] text-emerald-300/90 block">
-                  Cloud, AI & Security Exam Portal
-                </span>
-              </div>
+              <span className="font-extrabold text-sm sm:text-base text-white tracking-tight">
+                CertPrep Hub
+              </span>
             </div>
 
-            {/* Compact Desktop Header Search */}
-            <div className="hidden md:flex items-center relative w-44 xl:w-56">
-              <Search className="w-3.5 h-3.5 text-emerald-300/80 absolute left-3" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => {
-                  setSearchQuery(e.target.value);
-                  if (activeTab !== 'certs' || selectedCert) {
-                    setActiveTab('certs');
-                    setSelectedCert(null);
-                    setMode(null);
-                  }
-                }}
-                placeholder="Search exams..."
-                className="w-full pl-8 pr-3 py-1.5 text-xs bg-emerald-900/90 border border-emerald-800 text-white placeholder-emerald-300/70 rounded-lg focus:bg-emerald-900 focus:outline-none focus:ring-2 focus:ring-emerald-400"
-              />
+            {/* Pick Cert Quick-Jump Dropdown */}
+            <div ref={pickCertRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setPickCertOpen((o) => !o)}
+                className="px-2.5 py-1.5 rounded-lg bg-emerald-950 border border-emerald-800/90 hover:border-emerald-500 text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-200 hover:text-white inline-flex items-center gap-1 transition cursor-pointer"
+              >
+                <span>Pick Cert</span>
+                <ChevronDown className="w-3.5 h-3.5 text-emerald-400" />
+              </button>
+
+              {pickCertOpen && (
+                <div className="absolute left-0 mt-2 w-72 sm:w-80 bg-[#071912] border border-emerald-800 rounded-2xl shadow-2xl p-2 z-50 text-xs">
+                  <div className="px-2.5 py-1.5 text-[10px] font-mono uppercase tracking-wider text-emerald-400 border-b border-emerald-900/80 mb-1">
+                    Jump Directly to Exam Blueprint
+                  </div>
+                  <div className="max-h-72 overflow-y-auto space-y-0.5">
+                    {catalog.map((c) => (
+                      <button
+                        key={c.id}
+                        type="button"
+                        onClick={() => openBlueprint(c)}
+                        className="w-full text-left px-2.5 py-2 rounded-xl hover:bg-emerald-900/80 flex items-center justify-between gap-2 transition cursor-pointer"
+                      >
+                        <div className="min-w-0">
+                          <p className="font-bold text-white truncate">{c.title}</p>
+                          <p className="text-[10px] text-emerald-300/80">{c.provider}</p>
+                        </div>
+                        <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-950 text-amber-300 border border-emerald-800 shrink-0">
+                          {c.code}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
+          {/* Center & Right Navigation */}
           <div className="flex items-center gap-2 max-w-full min-w-0">
-            {/* Unified Single-Row Menu Bar */}
-            <nav className="flex max-w-full overflow-x-auto min-w-0 bg-emerald-900/90 border border-emerald-800/90 p-1 rounded-xl text-xs font-medium">
+            <nav className="flex max-w-full overflow-x-auto min-w-0 bg-emerald-950/90 border border-emerald-900 p-1 rounded-xl text-xs font-medium">
               <button
                 onClick={() => {
                   setActiveTab('certs');
@@ -626,6 +689,18 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
 
               <button
                 onClick={() => {
+                  setActiveTab('testimonials');
+                  setSelectedCert(null);
+                  setMode(null);
+                }}
+                className={navTabClass('testimonials')}
+              >
+                <MessageSquareQuote className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Testimonials</span>
+              </button>
+
+              <button
+                onClick={() => {
                   setActiveTab('forum');
                   setSelectedCert(null);
                   setMode(null);
@@ -637,7 +712,6 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                 <span className="sm:hidden">Forum</span>
               </button>
 
-              {/* My Profile Tab: Shown ONLY when logged in */}
               {user && (
                 <button
                   onClick={() => {
@@ -653,8 +727,8 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                     <span
                       className={`ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
                         activeTab === 'profile'
-                          ? 'bg-emerald-700 text-white'
-                          : 'bg-emerald-700/80 text-emerald-100'
+                          ? 'bg-emerald-950 text-emerald-300'
+                          : 'bg-emerald-800 text-emerald-100'
                       }`}
                     >
                       {completedCerts.length}
@@ -664,6 +738,26 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
               )}
             </nav>
 
+            {/* Primary Pre-Mock CTA Pill in Header */}
+            <button
+              onClick={() => setPreMockOpen(true)}
+              className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-extrabold whitespace-nowrap transition shadow-2xs shrink-0 cursor-pointer"
+            >
+              <PlayCircle className="w-3.5 h-3.5" />
+              <span>Pre-Mock Test</span>
+            </button>
+
+            {/* Dark / Light Forest Canvas Switcher */}
+            <button
+              type="button"
+              onClick={() => setDarkSurface((d) => !d)}
+              aria-label="Toggle dark or light canvas"
+              title={darkSurface ? 'Switch to Crisp Daylight Canvas' : 'Switch to Midnight Forest Canvas'}
+              className="p-1.5 rounded-lg bg-emerald-950 border border-emerald-800 text-emerald-200 hover:text-amber-300 hover:border-emerald-600 transition shrink-0 cursor-pointer"
+            >
+              {darkSurface ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+            </button>
+
             {user ? (
               <div className="flex items-center gap-2 pl-2 border-l border-emerald-800 text-xs shrink-0">
                 <button
@@ -672,14 +766,14 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                     setSelectedCert(null);
                     setMode(null);
                   }}
-                  className="hidden xl:inline font-medium text-emerald-100 hover:text-white max-w-[110px] truncate focus:outline-none"
+                  className="hidden 2xl:inline font-medium text-emerald-100 hover:text-white max-w-[100px] truncate focus:outline-none"
                   title={displayName}
                 >
                   {displayName}
                 </button>
                 <button
                   onClick={signOut}
-                  className="px-2.5 py-1.5 rounded-lg bg-emerald-900/90 border border-emerald-800 text-emerald-100 hover:bg-emerald-800 hover:text-white flex items-center gap-1 font-medium whitespace-nowrap transition focus:outline-none"
+                  className="px-2.5 py-1.5 rounded-lg bg-emerald-950 border border-emerald-800 text-emerald-100 hover:bg-emerald-900 hover:text-white flex items-center gap-1 font-medium whitespace-nowrap transition focus:outline-none"
                   title="Sign out"
                 >
                   <LogOut className="w-3.5 h-3.5" />
@@ -689,7 +783,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
             ) : (
               <button
                 onClick={() => requireAuth()}
-                className="px-3.5 py-1.5 rounded-lg bg-emerald-400 hover:bg-emerald-300 text-emerald-950 text-xs font-bold flex items-center gap-1.5 whitespace-nowrap transition shadow-xs shrink-0 focus:outline-none"
+                className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold flex items-center gap-1.5 whitespace-nowrap transition shrink-0 focus:outline-none cursor-pointer"
               >
                 <LogIn className="w-3.5 h-3.5" />
                 <span>Sign In</span>
@@ -703,32 +797,56 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
         {/* FULL-WIDTH WEBSITE CATALOG PORTAL */}
         {activeTab === 'certs' && !selectedCert && (
           <div className="space-y-6">
-            {/* Upgraded Editorial Emerald-Slate Hero Banner */}
-            <section className="relative overflow-hidden bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-950 text-white rounded-3xl p-6 sm:p-8 shadow-lg border border-emerald-800/80">
-              {/* Subtle Decorative Accent Glow */}
-              <div className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-emerald-400/15 blur-3xl" />
-              <div className="pointer-events-none absolute -bottom-24 left-1/3 w-72 h-72 rounded-full bg-amber-400/10 blur-3xl" />
+            {/* Editorial Midnight-Forest Hero Banner with Angled Study Deck Backdrop & Global Radar */}
+            <section className="relative overflow-hidden bg-gradient-to-br from-[#05140E] via-[#09241A] to-[#061B15] text-white rounded-3xl p-6 sm:p-9 shadow-xl border border-emerald-800/80">
+              {/* Subtle Angled Background Study Preview Cards (Depth Texture) */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none hidden lg:grid grid-cols-3 gap-4 absolute inset-0 px-12 py-6 opacity-[0.07] -rotate-3 scale-105 select-none"
+              >
+                <div className="border border-emerald-300 rounded-2xl p-4 space-y-2 bg-emerald-950">
+                  <div className="text-[10px] font-mono text-amber-300">CCDV-F • PROMPT CACHING</div>
+                  <div className="text-xs font-bold">Static Tools → System → Documents → History</div>
+                  <div className="text-[11px]">Minimum 1,024 tokens for Sonnet/Opus cache breakpoints.</div>
+                </div>
+                <div className="border border-emerald-300 rounded-2xl p-4 space-y-2 bg-emerald-950 translate-y-6">
+                  <div className="text-[10px] font-mono text-amber-300">SAA-C03 • VPC ENDPOINTS</div>
+                  <div className="text-xs font-bold">Gateway Endpoint for S3 & DynamoDB</div>
+                  <div className="text-[11px]">Eliminates NAT Gateway per-GB charges for private subnets.</div>
+                </div>
+                <div className="border border-emerald-300 rounded-2xl p-4 space-y-2 bg-emerald-950">
+                  <div className="text-[10px] font-mono text-amber-300">SY0-701 • ZERO TRUST</div>
+                  <div className="text-xs font-bold">Control Plane (PE/PA) vs Data Plane (PEP)</div>
+                  <div className="text-[11px]">Verify identity, device posture, and least privilege per session.</div>
+                </div>
+              </div>
 
-              <div className="relative grid lg:grid-cols-12 gap-6 items-center">
-                <div className="lg:col-span-7 min-w-0 space-y-3.5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-0.5 rounded-full bg-emerald-900/90 text-amber-300 border border-emerald-700">
-                      2026 Blueprint-Weighted Exam Platform
-                    </span>
-                    <span className="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/10 text-emerald-200">
-                      Claude • AWS • Google • Azure • Security
-                    </span>
+              {/* Ambient Emerald & Amber Glows */}
+              <div className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-emerald-400/15 blur-3xl" />
+              <div className="pointer-events-none absolute -bottom-28 right-1/4 w-80 h-80 rounded-full bg-amber-400/10 blur-3xl" />
+
+              <div className="relative grid lg:grid-cols-12 gap-7 items-center">
+                {/* Left Editorial Typography & Actions (7 cols) */}
+                <div className="lg:col-span-7 min-w-0 space-y-4">
+                  <div className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-widest px-3 py-1 rounded-md bg-emerald-950/90 text-emerald-300 border border-emerald-800">
+                    <span>SCENARIO EXAM SIMULATOR • STUDY POSTCARDS • 9 TRACKS</span>
                   </div>
 
-                  <h1 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold text-white tracking-tight leading-tight">
-                    Master Cloud, AI & Security Certifications with Scenario Practice
-                  </h1>
+                  <div className="space-y-1.5">
+                    <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-[1.05]">
+                      Practise until{' '}
+                      <span className="text-emerald-400">you pass.</span>
+                    </h1>
+                    <p className="text-sm sm:text-base font-bold text-emerald-100/95">
+                      Master Cloud, AI & Security Certifications with Scenario Practice
+                    </p>
+                  </div>
 
-                  <p className="text-xs sm:text-sm text-emerald-100/90 leading-relaxed max-w-2xl">
-                    Train with original blueprint-weighted scenarios, timed exam simulations, interactive study postcards, and verified candidate debriefs.
+                  <p className="text-xs sm:text-sm text-emerald-200/80 leading-relaxed max-w-xl">
+                    Sit blueprint-weighted timed exams, flip 80+ interactive concept postcards, and benchmark your baseline in 10 questions before booking your exam.
                   </p>
 
-                  {/* Primary Hero Actions: Search + Instant Pre-Mock Knowledge Check */}
+                  {/* Search + 10-Question Pre-Mock CTA Row */}
                   <div className="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
                     <div className="relative flex-1 max-w-md">
                       <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
@@ -736,7 +854,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                         type="text"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        placeholder="Search exam (e.g., Claude, CCDV-F, SAA-C03, GCP)..."
+                        placeholder="Search exam code or title (e.g., CCDV-F, SAA-C03)..."
                         className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm bg-white text-slate-900 placeholder-slate-400 border border-emerald-700 rounded-xl shadow-xs focus:outline-none focus:ring-2 focus:ring-amber-300"
                       />
                     </div>
@@ -746,16 +864,32 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                       className="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2 shadow-sm transition shrink-0 cursor-pointer"
                     >
                       <PlayCircle className="w-4 h-4 text-emerald-950" />
-                      <span>Pre-Mock Test (12 Qs)</span>
+                      <span>Pre-Mock Test (10 Qs)</span>
                     </button>
+                  </div>
+
+                  {/* Monospace Exam Code Pill Bar */}
+                  <div className="pt-1 inline-flex flex-wrap items-center gap-3 bg-emerald-950/90 border border-emerald-800/90 rounded-2xl px-4 py-2.5 text-xs">
+                    <div className="pr-3 border-r border-emerald-800">
+                      <span className="font-extrabold text-sm text-white block leading-none">
+                        9 Tracks
+                      </span>
+                      <span className="text-[9px] font-mono uppercase tracking-wider text-emerald-400">
+                        Blueprint Ready
+                      </span>
+                    </div>
+                    <div className="font-mono text-[11px] text-emerald-200/90 tracking-wide">
+                      CCDV-F • CCA-F • SAA-C03 • DVA-C03 • AZ-900 • GCP-ACE • AIF-C01 • GH-300 • SY0-701
+                    </div>
                   </div>
                 </div>
 
-                {/* Right Translucent Glass Snapshot Card */}
-                <div className="lg:col-span-5 min-w-0 bg-white/10 backdrop-blur-xs border border-white/15 rounded-2xl p-4 sm:p-5 space-y-3">
+                {/* Right Global Readiness & Track Radar Card (5 cols) */}
+                <div className="lg:col-span-5 min-w-0 bg-emerald-950/75 backdrop-blur-md border border-emerald-800/90 rounded-2xl p-5 space-y-4 shadow-inner">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-white truncate">
-                      {user ? `${displayName}'s Readiness Overview` : 'Platform Highlights'}
+                    <span className="text-xs font-bold text-white flex items-center gap-1.5">
+                      <Globe2 className="w-4 h-4 text-emerald-400" />
+                      {user ? `${displayName}'s Readiness Radar` : 'Global Candidate Tracks'}
                     </span>
                     {user && dailyMetrics ? (
                       <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-950 bg-amber-300 px-2.5 py-0.5 rounded-full shrink-0">
@@ -763,62 +897,106 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                         {dailyMetrics.streak}d Streak
                       </span>
                     ) : (
-                      <span className="text-[11px] font-semibold text-emerald-200 shrink-0">
-                        6 Cloud & AI Vendors
+                      <span className="inline-flex items-center gap-1.5 text-[10px] font-mono text-emerald-300">
+                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                        LIVE PORTAL
                       </span>
                     )}
                   </div>
 
+                  {/* Dot-Matrix Styled Track Nodes */}
+                  <div className="relative rounded-xl bg-[#040E0A] border border-emerald-900/90 p-3.5 overflow-hidden">
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 opacity-25"
+                      style={{
+                        backgroundImage:
+                          'radial-gradient(#34d399 1px, transparent 1px)',
+                        backgroundSize: '12px 12px',
+                      }}
+                    />
+                    <div className="relative grid grid-cols-2 gap-2 text-[11px] font-mono">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedVendor('Anthropic')}
+                        className="text-left px-2.5 py-1.5 rounded-lg bg-emerald-950/90 border border-emerald-800 hover:border-orange-400 flex items-center justify-between transition cursor-pointer"
+                      >
+                        <span className="text-orange-300 font-bold">Claude AI</span>
+                        <span className="text-white font-extrabold">2 Certs</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedVendor('AWS')}
+                        className="text-left px-2.5 py-1.5 rounded-lg bg-emerald-950/90 border border-emerald-800 hover:border-amber-400 flex items-center justify-between transition cursor-pointer"
+                      >
+                        <span className="text-amber-300 font-bold">AWS Cloud</span>
+                        <span className="text-white font-extrabold">3 Certs</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedVendor('Google Cloud')}
+                        className="text-left px-2.5 py-1.5 rounded-lg bg-emerald-950/90 border border-emerald-800 hover:border-sky-400 flex items-center justify-between transition cursor-pointer"
+                      >
+                        <span className="text-sky-300 font-bold">Google GCP</span>
+                        <span className="text-white font-extrabold">1 Cert</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedVendor('CompTIA')}
+                        className="text-left px-2.5 py-1.5 rounded-lg bg-emerald-950/90 border border-emerald-800 hover:border-rose-400 flex items-center justify-between transition cursor-pointer"
+                      >
+                        <span className="text-rose-300 font-bold">Security+</span>
+                        <span className="text-white font-extrabold">1 Cert</span>
+                      </button>
+                    </div>
+                  </div>
+
                   {user ? (
-                    <div className="grid grid-cols-3 gap-2.5">
-                      <div className="bg-emerald-950/65 border border-white/10 rounded-xl p-3 text-center">
-                        <p className="text-lg sm:text-xl font-extrabold text-emerald-300">
+                    <div className="grid grid-cols-3 gap-2">
+                      <div className="bg-emerald-900/50 border border-emerald-800 rounded-xl p-2.5 text-center">
+                        <p className="text-base sm:text-lg font-extrabold text-emerald-300">
                           {aggregateStats.attempted > 0 ? `${overallAccuracy}%` : '—'}
                         </p>
-                        <p className="text-[11px] text-emerald-100/80">Avg Accuracy</p>
+                        <p className="text-[10px] text-emerald-100/80">Accuracy</p>
                       </div>
-                      <div className="bg-emerald-950/65 border border-white/10 rounded-xl p-3 text-center">
-                        <p className="text-lg sm:text-xl font-extrabold text-white">
+                      <div className="bg-emerald-900/50 border border-emerald-800 rounded-xl p-2.5 text-center">
+                        <p className="text-base sm:text-lg font-extrabold text-white">
                           {dailyMetrics?.todayCount || 0}/{dailyMetrics?.dailyTarget || 15}
                         </p>
-                        <p className="text-[11px] text-emerald-100/80">Today's Goal</p>
+                        <p className="text-[10px] text-emerald-100/80">Today's Goal</p>
                       </div>
-                      <div className="bg-emerald-950/65 border border-white/10 rounded-xl p-3 text-center">
-                        <p className="text-lg sm:text-xl font-extrabold text-amber-300">
+                      <div className="bg-emerald-900/50 border border-emerald-800 rounded-xl p-2.5 text-center">
+                        <p className="text-base sm:text-lg font-extrabold text-amber-300">
                           {completedCerts.length}
                         </p>
-                        <p className="text-[11px] text-emerald-100/80">Earned Certs</p>
+                        <p className="text-[10px] text-emerald-100/80">Completed</p>
                       </div>
                     </div>
                   ) : (
-                    <div className="grid grid-cols-3 gap-2.5">
-                      <div className="bg-emerald-950/65 border border-white/10 rounded-xl p-3 text-center">
-                        <p className="text-lg sm:text-xl font-extrabold text-emerald-300">9</p>
-                        <p className="text-[11px] text-emerald-100/80">Exam Tracks</p>
-                      </div>
-                      <div className="bg-emerald-950/65 border border-white/10 rounded-xl p-3 text-center">
-                        <p className="text-lg sm:text-xl font-extrabold text-white">12 Qs</p>
-                        <p className="text-[11px] text-emerald-100/80">Pre-Mock Check</p>
-                      </div>
-                      <div className="bg-emerald-950/65 border border-white/10 rounded-xl p-3 text-center">
-                        <p className="text-lg sm:text-xl font-extrabold text-amber-300">100%</p>
-                        <p className="text-[11px] text-emerald-100/80">Free Access</p>
-                      </div>
+                    <div className="flex items-center justify-between text-[11px] text-emerald-200/90 pt-0.5">
+                      <span>Free scenario drills • No paywall</span>
+                      <button
+                        type="button"
+                        onClick={() => setActiveTab('testimonials')}
+                        className="font-bold text-amber-300 hover:underline cursor-pointer"
+                      >
+                        View Testimonials →
+                      </button>
                     </div>
                   )}
                 </div>
               </div>
             </section>
 
-            {/* Interactive Vendor Certification Menu Strip (Claude Certs, AWS Certs, Google Certs, etc.) */}
+            {/* Interactive Homepage Provider Menu Bar (Claude Certs, AWS Certs, Google Certs, etc.) */}
             <section className="bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 shadow-xs space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-xs font-bold text-slate-800">
                   <Compass className="w-4 h-4 text-emerald-700" />
-                  <span>Browse Certifications by Provider</span>
+                  <span>Choose Your Certification Track</span>
                 </div>
                 <span className="text-[11px] text-slate-500">
-                  Select a provider menu to filter exam tracks
+                  Click any provider menu to view its certifications
                 </span>
               </div>
 
@@ -872,20 +1050,20 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                       <Sparkles className="w-3.5 h-3.5 text-amber-600" /> Knowledge Check
                     </span>
                     <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-950">
-                      3 Mins
+                      10 Questions
                     </span>
                   </div>
                   <h3 className="font-extrabold text-sm text-slate-900 leading-snug">
-                    Pre-Mock Diagnostic Quiz
+                    Certificate Pre-Mock Test
                   </h3>
                   <p className="text-xs text-slate-700 leading-relaxed">
-                    Answer <strong>3 questions from each category</strong> (12 total) to benchmark your baseline across Claude, AWS, Google & Security.
+                    Pick any certificate name and answer <strong>10 domain-weighted questions</strong> to gauge your current readiness.
                   </p>
                   <button
                     onClick={() => setPreMockOpen(true)}
                     className="w-full py-2 rounded-xl bg-emerald-900 hover:bg-emerald-950 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition shadow-2xs cursor-pointer"
                   >
-                    <PlayCircle className="w-3.5 h-3.5 text-amber-300" /> Start Pre-Mock Test
+                    <PlayCircle className="w-3.5 h-3.5 text-amber-300" /> Choose Cert & Start
                   </button>
                 </div>
 
@@ -1103,8 +1281,8 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                     <div className="p-4 space-y-3">
                       <ul className="space-y-2 text-xs text-slate-600 leading-relaxed">
                         <li>
-                          <strong className="text-slate-900">1. Pre-Mock Check:</strong> Benchmark your
-                          current knowledge across all categories.
+                          <strong className="text-slate-900">1. 10-Q Pre-Mock:</strong> Pick your
+                          certificate and test your baseline readiness.
                         </li>
                         <li>
                           <strong className="text-slate-900">2. Study Postcards:</strong> Flip 80+
@@ -1115,8 +1293,8 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                           blueprint-weighted mock exams.
                         </li>
                         <li>
-                          <strong className="text-slate-900">4. Track Mastery:</strong> Sign in to
-                          sync domain scores and Credly badges.
+                          <strong className="text-slate-900">4. Share & Verify:</strong> Add your
+                          completed cert to the Testimonials wall.
                         </li>
                       </ul>
                       <button
@@ -1153,9 +1331,16 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                   </div>
                 )}
 
-                <div className="flex items-center justify-between text-xs text-slate-600">
+                <div
+                  className={`flex items-center justify-between text-xs ${
+                    darkSurface ? 'text-emerald-200/80' : 'text-slate-600'
+                  }`}
+                >
                   <span>
-                    Showing <strong className="text-slate-900">{filteredCatalog.length}</strong>{' '}
+                    Showing{' '}
+                    <strong className={darkSurface ? 'text-white' : 'text-slate-900'}>
+                      {filteredCatalog.length}
+                    </strong>{' '}
                     certification tracks
                   </span>
                   {(searchQuery || selectedVendor !== 'All') && (
@@ -1164,7 +1349,9 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                         setSearchQuery('');
                         setSelectedVendor('All');
                       }}
-                      className="text-emerald-800 font-semibold hover:underline"
+                      className={`font-semibold hover:underline ${
+                        darkSurface ? 'text-amber-300' : 'text-emerald-800'
+                      }`}
                     >
                       Reset filters
                     </button>
@@ -1260,12 +1447,6 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                 )}
               </div>
             </div>
-
-            {/* Verified Candidate Testimonials Section on Homepage */}
-            <TestimonialsSection
-              onOpenForum={() => setActiveTab('forum')}
-              onStartPreMock={() => setPreMockOpen(true)}
-            />
           </div>
         )}
 
@@ -1279,9 +1460,26 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
           <CompareTab catalog={catalog} onSelectCert={openBlueprint} />
         )}
 
-        {/* GUIDANCE FORUM TAB (Wide max-w-6xl width) */}
+        {/* DEDICATED TESTIMONIALS TAB (Full max-w-7xl width) */}
+        {activeTab === 'testimonials' && (
+          <TestimonialsTab
+            catalog={catalog}
+            currentUser={user}
+            requireAuth={requireAuth}
+            onStartPreMock={() => setPreMockOpen(true)}
+            onOpenForum={() => setActiveTab('forum')}
+          />
+        )}
+
+        {/* GUIDANCE FORUM TAB + ADD TO TESTIMONIALS FOR CERTIFIED USERS */}
         {activeTab === 'forum' && (
           <div className="max-w-6xl mx-auto">
+            <AddTestimonialBox
+              catalog={catalog}
+              currentUser={user}
+              requireAuth={requireAuth}
+              onNavigateTestimonials={() => setActiveTab('testimonials')}
+            />
             <ForumTab catalog={catalog} currentUser={user} requireAuth={requireAuth} />
           </div>
         )}
@@ -1943,7 +2141,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
         )}
       </main>
 
-      {/* Pre-Mock Diagnostic Knowledge Check Modal */}
+      {/* Certificate-Specific 10-Question Pre-Mock Test Modal */}
       <PreMockModal
         isOpen={preMockOpen}
         onClose={() => setPreMockOpen(false)}
@@ -1965,3 +2163,9 @@ export default function App() {
     </AuthGate>
   );
 }
+'''
+
+with open("App.jsx", "w", encoding="utf-8", newline="\n") as f:
+    f.write(app_jsx_code)
+
+print("Wrote App.jsx:", len(app_jsx_code), "bytes")

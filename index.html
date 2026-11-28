@@ -1,13 +1,60 @@
-<!doctype html>
+index_html = r'''<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>certprep-hub</title>
+    <title>CertPrep Hub — Free Cloud, AI & Security Certification Practice & Mock Exams</title>
+    <meta
+      name="description"
+      content="Practise until you pass. Free blueprint-weighted scenario exams, 10-question pre-mock diagnostics, and interactive study flashcards for Claude (CCDV-F, CCA-F), AWS (SAA-C03, DVA-C03, AIF-C01), Google Cloud (GCP-ACE), Azure (AZ-900), GitHub Copilot (GH-300), and CompTIA Security+ (SY0-701)."
+    />
+    <meta
+      name="keywords"
+      content="Claude certification practice test, CCDV-F mock exam, CCA-F practice questions, AWS SAA-C03 practice exam, GCP-ACE mock test, AZ-900 practice test, Security+ SY0-701 practice questions, AIF-C01, GH-300"
+    />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CertPrep Hub" />
+    <meta
+      property="og:title"
+      content="CertPrep Hub — Free Cloud, AI & Security Scenario Practice Exams"
+    />
+    <meta
+      property="og:description"
+      content="Train with blueprint-weighted scenario questions, timed mock simulations, and 80+ interactive study postcards across 9 Cloud, AI & Security tracks."
+    />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="CertPrep Hub — Practise Until You Pass"
+    />
+    <meta
+      name="twitter:description"
+      content="Free scenario-based practice tests and study postcards for Claude, AWS, Google Cloud, Azure, GitHub Copilot, and Security+."
+    />
+
+    <!-- Structured Data for Search Engines -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "CertPrep Hub",
+        "description": "Free blueprint-weighted certification practice exams, pre-mock diagnostics, and interactive concept flashcards for Cloud, AI, and Security professionals."
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
+'''
+
+with open("index.html", "w", encoding="utf-8", newline="\n") as f:
+    f.write(index_html)
+
+print("Generated index.html:", len(index_html), "bytes")
