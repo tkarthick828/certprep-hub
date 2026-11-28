@@ -1,45 +1,9 @@
-import React, { useState, useEffect } from 'react';
+pre_mock_code = r'''import React, { useState, useEffect } from 'react';
 import {
   Sparkles, X, CheckCircle2, XCircle, ChevronRight,
   ChevronLeft, RotateCcw, Award, Target, ArrowRight,
-  Layers, Clock
+  Clock, Layers, PlayCircle, ArrowLeft
 } from 'lucide-react';
-
-// Pulls 3 real blueprint questions from each core category (12 questions total)
-const DIAGNOSTIC_TRACKS = [
-  {
-    category: 'Claude & AI',
-    badgeClass: 'bg-orange-50 text-orange-800 border-orange-200',
-    barClass: 'bg-orange-500',
-    examIds: ['ccdv-f', 'cca-f'],
-    recommendedCertId: 'ccdv-f',
-    perCategory: 3,
-  },
-  {
-    category: 'AWS Cloud',
-    badgeClass: 'bg-amber-50 text-amber-900 border-amber-200',
-    barClass: 'bg-amber-500',
-    examIds: ['saa-c03', 'dva-c03', 'aif-c01'],
-    recommendedCertId: 'saa-c03',
-    perCategory: 3,
-  },
-  {
-    category: 'Google & Azure Cloud',
-    badgeClass: 'bg-sky-50 text-sky-800 border-sky-200',
-    barClass: 'bg-sky-600',
-    examIds: ['gcp-ace', 'az-900'],
-    recommendedCertId: 'gcp-ace',
-    perCategory: 3,
-  },
-  {
-    category: 'Security & Copilot',
-    badgeClass: 'bg-rose-50 text-rose-800 border-rose-200',
-    barClass: 'bg-rose-600',
-    examIds: ['sy0-701', 'gh-300'],
-    recommendedCertId: 'sy0-701',
-    perCategory: 3,
-  },
-];
 
 function shuffle(items) {
   const arr = [...items];
@@ -50,111 +14,146 @@ function shuffle(items) {
   return arr;
 }
 
+// Picks 10 domain-weighted questions from the selected certification's bank
+function buildTenQuestionDiagnostic(bank, cert) {
+  const targetCount = Math.min(10, bank.length);
+  if (targetCount === 0) return [];
+
+  if (!cert?.domains?.length || bank.length <= targetCount) {
+    return shuffle(bank).slice(0, targetCount);
+  }
+
+  const picked = [];
+  const usedIds = new Set();
+
+  cert.domains.forEach((dom) => {
+    const domShare = Math.max(1, Math.round((dom.weight / 100) * targetCount));
+    const pool = shuffle(bank.filter((q) => q.domain === dom.name));
+    for (const q of pool.slice(0, domShare)) {
+      if (picked.length < targetCount && !usedIds.has(q.id)) {
+        picked.push(q);
+        usedIds.add(q.id);
+      }
+    }
+  });
+
+  if (picked.length < targetCount) {
+    const remaining = shuffle(bank.filter((q) => !usedIds.has(q.id)));
+    picked.push(...remaining.slice(0, targetCount - picked.length));
+  }
+
+  return shuffle(picked.slice(0, targetCount));
+}
+
+function getProviderPill(provider) {
+  switch (provider) {
+    case 'Anthropic':
+      return 'bg-orange-100 text-orange-900 border-orange-200';
+    case 'AWS':
+      return 'bg-amber-100 text-amber-950 border-amber-200';
+    case 'Google Cloud':
+      return 'bg-sky-100 text-sky-900 border-sky-200';
+    case 'Microsoft Azure':
+      return 'bg-indigo-100 text-indigo-900 border-indigo-200';
+    case 'GitHub':
+      return 'bg-slate-200 text-slate-900 border-slate-300';
+    case 'CompTIA':
+      return 'bg-rose-100 text-rose-900 border-rose-200';
+    default:
+      return 'bg-emerald-100 text-emerald-900 border-emerald-200';
+  }
+}
+
 export default function PreMockModal({ isOpen, onClose, catalog, onSelectCert }) {
-  const [loading, setLoading] = useState(true);
+  const [step, setStep] = useState('select'); // 'select' | 'quiz' | 'result'
+  const [chosenCert, setChosenCert] = useState(null);
+  const [loading, setLoading] = useState(false);
   const [questions, setQuestions] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState({});
-  const [finished, setFinished] = useState(false);
-
-  const buildDiagnostic = async () => {
-    setLoading(true);
-    setCurrentIndex(0);
-    setAnswers({});
-    setFinished(false);
-
-    try {
-      const uniqueIds = Array.from(
-        new Set(DIAGNOSTIC_TRACKS.flatMap((t) => t.examIds))
-      );
-
-      const bankEntries = await Promise.all(
-        uniqueIds.map(async (id) => {
-          try {
-            const res = await fetch(`/data/${id}.json`);
-            if (!res.ok) return [id, []];
-            const data = await res.json();
-            return [id, Array.isArray(data.questions) ? data.questions : []];
-          } catch {
-            return [id, []];
-          }
-        })
-      );
-
-      const bankMap = Object.fromEntries(bankEntries);
-      const assembled = [];
-
-      DIAGNOSTIC_TRACKS.forEach((track) => {
-        const pool = track.examIds.flatMap((id) =>
-          (bankMap[id] || []).map((q) => ({
-            ...q,
-            _diagCategory: track.category,
-            _badgeClass: track.badgeClass,
-            _examId: id,
-          }))
-        );
-        const picked = shuffle(pool).slice(0, track.perCategory);
-        assembled.push(...picked);
-      });
-
-      setQuestions(assembled);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   useEffect(() => {
     if (isOpen) {
-      buildDiagnostic();
+      setStep('select');
+      setChosenCert(null);
+      setQuestions([]);
+      setCurrentIndex(0);
+      setAnswers({});
     }
   }, [isOpen]);
 
   if (!isOpen) return null;
+
+  const startCertDiagnostic = async (cert) => {
+    setChosenCert(cert);
+    setLoading(true);
+    setCurrentIndex(0);
+    setAnswers({});
+
+    try {
+      const res = await fetch(`/data/${cert.id}.json`);
+      if (!res.ok) throw new Error('Question bank not available');
+      const data = await res.json();
+      const bank = Array.isArray(data.questions) ? data.questions : [];
+      const selectedTen = buildTenQuestionDiagnostic(bank, cert);
+      setQuestions(selectedTen);
+      setStep('quiz');
+    } catch {
+      setQuestions([]);
+      setStep('quiz');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const activeQ = questions[currentIndex];
   const userChoice = activeQ ? answers[activeQ.id] : undefined;
   const isAnswered = userChoice !== undefined;
   const answeredCount = Object.keys(answers).length;
 
-  const handleChoose = (optId) => {
+  const handleChooseOption = (optId) => {
     if (!activeQ || isAnswered) return;
     setAnswers((prev) => ({ ...prev, [activeQ.id]: optId }));
   };
 
-  const computeSummary = () => {
-    let totalCorrect = 0;
-    const byCategory = DIAGNOSTIC_TRACKS.map((track) => {
-      const catQs = questions.filter((q) => q._diagCategory === track.category);
-      const correct = catQs.filter(
-        (q) => answers[q.id] && q.correctAnswers.includes(answers[q.id])
-      ).length;
-      totalCorrect += correct;
-      const pct = catQs.length ? Math.round((correct / catQs.length) * 100) : 0;
-      return {
-        ...track,
-        total: catQs.length,
-        correct,
-        pct,
-      };
+  const computeResults = () => {
+    const total = questions.length;
+    let correct = 0;
+    const domainMap = {};
+
+    if (chosenCert?.domains) {
+      chosenCert.domains.forEach((d) => {
+        domainMap[d.name] = { total: 0, correct: 0 };
+      });
+    }
+
+    questions.forEach((q) => {
+      const right = Boolean(answers[q.id] && q.correctAnswers.includes(answers[q.id]));
+      if (right) correct += 1;
+      if (!domainMap[q.domain]) {
+        domainMap[q.domain] = { total: 0, correct: 0 };
+      }
+      domainMap[q.domain].total += 1;
+      if (right) domainMap[q.domain].correct += 1;
     });
 
-    const overallPct = questions.length
-      ? Math.round((totalCorrect / questions.length) * 100)
-      : 0;
+    const pct = total ? Math.round((correct / total) * 100) : 0;
+    const domainBreakdown = Object.entries(domainMap)
+      .filter(([, st]) => st.total > 0)
+      .map(([name, st]) => ({
+        name,
+        total: st.total,
+        correct: st.correct,
+        pct: Math.round((st.correct / st.total) * 100),
+      }));
 
-    // Recommend lowest-scoring category's flagship cert to strengthen weak spots first
-    const sortedByWeakest = [...byCategory].sort((a, b) => a.pct - b.pct);
-    const focusTrack = sortedByWeakest[0] || DIAGNOSTIC_TRACKS[0];
-    const recommendedCert =
-      catalog.find((c) => c.id === focusTrack.recommendedCertId) || catalog[0];
-
-    return { totalCorrect, total: questions.length, overallPct, byCategory, focusTrack, recommendedCert };
+    return { total, correct, pct, domainBreakdown };
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
       <div className="bg-white border border-slate-200 rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl my-auto">
-        {/* Top Diagnostic Header */}
+        {/* Top Modal Header */}
         <div className="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 text-white px-5 py-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <div className="bg-amber-400 text-emerald-950 p-1.5 rounded-xl">
@@ -162,244 +161,322 @@ export default function PreMockModal({ isOpen, onClose, catalog, onSelectCert })
             </div>
             <div>
               <h2 className="font-extrabold text-sm sm:text-base text-white leading-tight">
-                Pre-Mock Knowledge Diagnostic
+                {chosenCert
+                  ? `Pre-Mock Test: ${chosenCert.code} (10 Questions)`
+                  : 'Pre-Mock Knowledge Check (10 Questions)'}
               </h2>
               <p className="text-[11px] text-emerald-200">
-                3 scenario questions per category • Baseline readiness check
+                {chosenCert
+                  ? `${chosenCert.title} • Domain-weighted baseline check`
+                  : 'Choose your target certification to test your current exam readiness'}
               </p>
             </div>
           </div>
 
           <button
             onClick={onClose}
-            aria-label="Close Pre-Mock Diagnostic"
-            className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-emerald-100 hover:text-white transition"
+            aria-label="Close Pre-Mock Test"
+            className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-emerald-100 hover:text-white transition cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Body */}
-        {loading ? (
-          <div className="p-10 text-center space-y-2">
-            <div className="w-8 h-8 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin mx-auto" />
-            <p className="text-xs font-semibold text-slate-700">
-              Assembling 3 questions from each certification track...
-            </p>
-          </div>
-        ) : questions.length === 0 ? (
-          <div className="p-8 text-center space-y-3 text-xs text-slate-600">
-            <p>Unable to load diagnostic questions right now.</p>
-            <button
-              onClick={onClose}
-              className="px-4 py-2 rounded-xl bg-emerald-700 text-white font-semibold"
-            >
-              Close
-            </button>
-          </div>
-        ) : finished ? (
-          (() => {
-            const summary = computeSummary();
-            return (
-              <div className="p-5 sm:p-6 space-y-5">
-                <div className="bg-gradient-to-br from-emerald-50 to-teal-50/70 border border-emerald-200 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
-                  <div>
-                    <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-800 text-white mb-1.5">
-                      Diagnostic Complete
-                    </span>
-                    <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900">
-                      Baseline Score: {summary.overallPct}% ({summary.totalCorrect}/{summary.total})
-                    </h3>
-                    <p className="text-xs text-slate-600 mt-0.5">
-                      Here is how you scored across all 4 core certification categories.
-                    </p>
-                  </div>
+        {/* STEP 1: CHOOSE CERTIFICATE */}
+        {step === 'select' && (
+          <div className="p-5 sm:p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
+                  Step 1: Select the Certificate You Want to Test
+                </h3>
+                <p className="text-xs text-slate-600">
+                  We will pull 10 blueprint-weighted scenario questions from your chosen exam bank.
+                </p>
+              </div>
+              <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200">
+                No Sign-In Required
+              </span>
+            </div>
 
+            {loading ? (
+              <div className="py-10 text-center space-y-2">
+                <div className="w-8 h-8 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin mx-auto" />
+                <p className="text-xs font-semibold text-slate-700">
+                  Preparing your 10-question diagnostic...
+                </p>
+              </div>
+            ) : (
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[60vh] overflow-y-auto pr-1">
+                {catalog.map((cert) => (
                   <button
-                    onClick={buildDiagnostic}
-                    className="px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-xs font-bold text-slate-800 flex items-center gap-1.5 shadow-2xs"
+                    key={cert.id}
+                    type="button"
+                    onClick={() => startCertDiagnostic(cert)}
+                    className="text-left bg-slate-50/70 hover:bg-emerald-50/70 border border-slate-200 hover:border-emerald-500 rounded-xl p-3.5 transition flex flex-col justify-between gap-2.5 group cursor-pointer"
                   >
-                    <RotateCcw className="w-3.5 h-3.5" /> Retake New Mix
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between gap-1.5">
+                        <span
+                          className={`text-[10px] font-extrabold px-2 py-0.5 rounded border ${getProviderPill(
+                            cert.provider
+                          )}`}
+                        >
+                          {cert.provider} • {cert.code}
+                        </span>
+                      </div>
+                      <p className="text-xs font-bold text-slate-900 group-hover:text-emerald-950 leading-snug">
+                        {cert.title}
+                      </p>
+                    </div>
+
+                    <div className="pt-2 border-t border-slate-200/80 flex items-center justify-between text-[11px] font-bold text-emerald-800">
+                      <span>10-Q Pre-Mock</span>
+                      <span className="inline-flex items-center gap-0.5 group-hover:translate-x-0.5 transition-transform">
+                        Start <PlayCircle className="w-3.5 h-3.5" />
+                      </span>
+                    </div>
                   </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* STEP 2: 10-QUESTION DIAGNOSTIC QUIZ */}
+        {step === 'quiz' && (
+          <div>
+            {questions.length === 0 ? (
+              <div className="p-8 text-center space-y-3 text-xs text-slate-600">
+                <p>No questions found for {chosenCert?.code}. Please choose another certificate.</p>
+                <button
+                  onClick={() => setStep('select')}
+                  className="px-4 py-2 rounded-xl bg-emerald-800 text-white font-bold"
+                >
+                  Choose Another Certificate
+                </button>
+              </div>
+            ) : (
+              <>
+                <div className="w-full bg-slate-100 h-1.5">
+                  <div
+                    className="bg-emerald-600 h-full transition-all"
+                    style={{
+                      width: `${Math.round(((currentIndex + 1) / questions.length) * 100)}%`,
+                    }}
+                  />
                 </div>
 
-                {/* Per-Category Knowledge Breakdown */}
-                <div className="grid sm:grid-cols-2 gap-3">
-                  {summary.byCategory.map((cat) => (
-                    <div
-                      key={cat.category}
-                      className="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span
-                          className={`text-[11px] font-bold px-2.5 py-0.5 rounded-md border ${cat.badgeClass}`}
+                <div className="p-5 sm:p-6 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setStep('select')}
+                        className="text-slate-500 hover:text-emerald-800 font-semibold inline-flex items-center gap-1"
+                      >
+                        <ArrowLeft className="w-3.5 h-3.5" /> Change Cert
+                      </button>
+                      <span className="text-slate-300">|</span>
+                      <span className="font-extrabold text-slate-900">
+                        Question {currentIndex + 1} of {questions.length}
+                      </span>
+                    </div>
+
+                    <span className="text-[11px] font-semibold bg-emerald-50 text-emerald-900 border border-emerald-200 px-2.5 py-0.5 rounded">
+                      {activeQ.domain}
+                    </span>
+                  </div>
+
+                  <p className="text-sm font-semibold text-slate-900 leading-relaxed">
+                    {activeQ.question}
+                  </p>
+
+                  <div className="space-y-2.5">
+                    {activeQ.options.map((opt) => {
+                      const isSelected = userChoice === opt.id;
+                      const isCorrect = activeQ.correctAnswers.includes(opt.id);
+
+                      let cardStyle =
+                        'border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/40 bg-white';
+                      if (isAnswered) {
+                        if (isCorrect) {
+                          cardStyle = 'border-emerald-600 bg-emerald-50 text-emerald-950';
+                        } else if (isSelected) {
+                          cardStyle = 'border-rose-400 bg-rose-50 text-rose-950';
+                        } else {
+                          cardStyle = 'border-slate-200 opacity-60';
+                        }
+                      }
+
+                      return (
+                        <button
+                          key={opt.id}
+                          onClick={() => handleChooseOption(opt.id)}
+                          className={`w-full text-left p-3.5 rounded-xl border text-xs leading-relaxed transition flex items-start gap-3 ${cardStyle}`}
                         >
-                          {cat.category}
-                        </span>
-                        <span className="text-xs font-extrabold text-slate-900">
-                          {cat.correct}/{cat.total} ({cat.pct}%)
+                          <span className="font-bold shrink-0 mt-0.5">{opt.id}.</span>
+                          <span className="flex-1">{opt.text}</span>
+                          {isAnswered && isCorrect && (
+                            <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+                          )}
+                          {isAnswered && isSelected && !isCorrect && (
+                            <XCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {isAnswered && (
+                    <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs space-y-1">
+                      <p className="font-bold text-emerald-800">
+                        Correct Answer: {activeQ.correctAnswers.join(', ')}
+                      </p>
+                      <p className="text-slate-700 leading-relaxed">{activeQ.explanation}</p>
+                    </div>
+                  )}
+
+                  <div className="flex items-center justify-between pt-3 border-t border-slate-100">
+                    <button
+                      disabled={currentIndex === 0}
+                      onClick={() => setCurrentIndex((i) => i - 1)}
+                      className="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 flex items-center gap-1"
+                    >
+                      <ChevronLeft className="w-4 h-4" /> Prev
+                    </button>
+
+                    <span className="text-[11px] text-slate-500">
+                      {answeredCount} / {questions.length} answered
+                    </span>
+
+                    {currentIndex < questions.length - 1 ? (
+                      <button
+                        onClick={() => setCurrentIndex((i) => i + 1)}
+                        className="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold flex items-center gap-1"
+                      >
+                        Next <ChevronRight className="w-4 h-4" />
+                      </button>
+                    ) : (
+                      <button
+                        onClick={() => setStep('result')}
+                        className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-extrabold flex items-center gap-1 shadow-2xs"
+                      >
+                        See {chosenCert?.code} Baseline <Award className="w-4 h-4" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
+        )}
+
+        {/* STEP 3: CERTIFICATE BASELINE REPORT */}
+        {step === 'result' && chosenCert && (() => {
+          const summary = computeResults();
+          const readyForMock = summary.pct >= 70;
+
+          return (
+            <div className="p-5 sm:p-6 space-y-5">
+              <div className="bg-gradient-to-br from-emerald-50 to-teal-50/70 border border-emerald-200 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <span
+                    className={`inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1.5 ${
+                      readyForMock
+                        ? 'bg-emerald-800 text-white'
+                        : 'bg-amber-200 text-amber-950'
+                    }`}
+                  >
+                    {readyForMock ? 'Strong Baseline Readiness' : 'Needs Targeted Domain Review'}
+                  </span>
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900">
+                    {chosenCert.code} Baseline: {summary.pct}% ({summary.correct}/{summary.total})
+                  </h3>
+                  <p className="text-xs text-slate-600 mt-0.5">
+                    {readyForMock
+                      ? `You are off to a solid start on ${chosenCert.title}. Try a full timed mock sitting next.`
+                      : `Review the Study Postcards for ${chosenCert.code} and drill your weaker domains below.`}
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => startCertDiagnostic(chosenCert)}
+                    className="px-3 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-xs font-bold text-slate-800 flex items-center gap-1.5"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" /> Retry 10 Qs
+                  </button>
+                  <button
+                    onClick={() => setStep('select')}
+                    className="px-3 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-xs font-bold text-slate-800"
+                  >
+                    Test Another Cert
+                  </button>
+                </div>
+              </div>
+
+              {/* Domain Breakdown for Selected Cert */}
+              <div className="space-y-2.5">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                  <Layers className="w-3.5 h-3.5 text-emerald-700" /> {chosenCert.code} Domain Breakdown
+                </h4>
+                <div className="grid sm:grid-cols-2 gap-2.5">
+                  {summary.domainBreakdown.map((dom) => (
+                    <div
+                      key={dom.name}
+                      className="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1.5"
+                    >
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        <span className="font-semibold text-slate-800 truncate">{dom.name}</span>
+                        <span className="font-extrabold text-slate-900 shrink-0">
+                          {dom.correct}/{dom.total} ({dom.pct}%)
                         </span>
                       </div>
-                      <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                      <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
                         <div
-                          className={`h-full rounded-full transition-all ${cat.barClass}`}
-                          style={{ width: `${cat.pct}%` }}
+                          className={`h-full rounded-full ${
+                            dom.pct >= 70 ? 'bg-emerald-600' : 'bg-amber-500'
+                          }`}
+                          style={{ width: `${dom.pct}%` }}
                         />
                       </div>
-                      <p className="text-[11px] text-slate-500">
-                        {cat.pct >= 67
-                          ? 'Strong foundation — ready for timed mock exams.'
-                          : 'Growth opportunity — review Study Postcards & practice drills.'}
-                      </p>
                     </div>
                   ))}
                 </div>
-
-                {/* Personalized Next Step Callout */}
-                {summary.recommendedCert && (
-                  <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-                    <div className="space-y-0.5">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-amber-900 flex items-center gap-1">
-                        <Target className="w-3.5 h-3.5 text-amber-700" /> Recommended Focus Track
-                      </span>
-                      <p className="text-sm font-bold text-slate-900">
-                        {summary.recommendedCert.title} ({summary.recommendedCert.code})
-                      </p>
-                      <p className="text-xs text-slate-600">
-                        Start with a 10-question targeted practice drill in {summary.focusTrack.category}.
-                      </p>
-                    </div>
-
-                    <button
-                      onClick={() => {
-                        onClose();
-                        onSelectCert(summary.recommendedCert);
-                      }}
-                      className="px-4 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition"
-                    >
-                      Open {summary.recommendedCert.code} Blueprint <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                )}
               </div>
-            );
-          })()
-        ) : (
-          <div>
-            {/* Progress Bar */}
-            <div className="w-full bg-slate-100 h-1.5">
-              <div
-                className="bg-emerald-600 h-full transition-all"
-                style={{
-                  width: `${Math.round(((currentIndex + 1) / questions.length) * 100)}%`,
-                }}
-              />
-            </div>
 
-            <div className="p-5 sm:p-6 space-y-4">
-              {/* Top Question Metadata */}
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <div className="flex items-center gap-2">
-                  <span className="font-extrabold text-slate-900">
-                    Question {currentIndex + 1} of {questions.length}
+              {/* Action Footer */}
+              <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                <div className="space-y-0.5">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-amber-900 flex items-center gap-1">
+                    <Target className="w-3.5 h-3.5 text-amber-700" /> Ready for Full Practice?
                   </span>
-                  <span
-                    className={`text-[11px] font-bold px-2.5 py-0.5 rounded-md border ${activeQ._badgeClass}`}
-                  >
-                    {activeQ._diagCategory}
-                  </span>
-                </div>
-
-                <span className="text-[11px] text-slate-500 flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 text-emerald-700" /> ~3 min baseline check
-                </span>
-              </div>
-
-              <p className="text-sm font-semibold text-slate-900 leading-relaxed">
-                {activeQ.question}
-              </p>
-
-              {/* Options */}
-              <div className="space-y-2.5">
-                {activeQ.options.map((opt) => {
-                  const isSelected = userChoice === opt.id;
-                  const isCorrect = activeQ.correctAnswers.includes(opt.id);
-
-                  let cardStyle =
-                    'border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/40 bg-white';
-                  if (isAnswered) {
-                    if (isCorrect) {
-                      cardStyle = 'border-emerald-600 bg-emerald-50 text-emerald-950';
-                    } else if (isSelected) {
-                      cardStyle = 'border-rose-400 bg-rose-50 text-rose-950';
-                    } else {
-                      cardStyle = 'border-slate-200 opacity-60';
-                    }
-                  }
-
-                  return (
-                    <button
-                      key={opt.id}
-                      onClick={() => handleChoose(opt.id)}
-                      className={`w-full text-left p-3.5 rounded-xl border text-xs leading-relaxed transition flex items-start gap-3 ${cardStyle}`}
-                    >
-                      <span className="font-bold shrink-0 mt-0.5">{opt.id}.</span>
-                      <span className="flex-1">{opt.text}</span>
-                      {isAnswered && isCorrect && (
-                        <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
-                      )}
-                      {isAnswered && isSelected && !isCorrect && (
-                        <XCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Instant Explanation */}
-              {isAnswered && (
-                <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs space-y-1">
-                  <p className="font-bold text-emerald-800">
-                    Correct Answer: {activeQ.correctAnswers.join(', ')}
+                  <p className="text-xs text-slate-700">
+                    Open <strong>{chosenCert.title}</strong> to drill specific domains or sit a full {chosenCert.examQuestionCount}-question timed mock exam.
                   </p>
-                  <p className="text-slate-700 leading-relaxed">{activeQ.explanation}</p>
                 </div>
-              )}
 
-              {/* Footer Controls */}
-              <div className="flex items-center justify-between pt-3 border-t border-slate-100">
                 <button
-                  disabled={currentIndex === 0}
-                  onClick={() => setCurrentIndex((i) => i - 1)}
-                  className="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 flex items-center gap-1"
+                  onClick={() => {
+                    onClose();
+                    onSelectCert(chosenCert);
+                  }}
+                  className="px-4 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition"
                 >
-                  <ChevronLeft className="w-4 h-4" /> Prev
+                  Open {chosenCert.code} Blueprint <ArrowRight className="w-3.5 h-3.5" />
                 </button>
-
-                <span className="text-[11px] text-slate-500">
-                  {answeredCount} / {questions.length} answered
-                </span>
-
-                {currentIndex < questions.length - 1 ? (
-                  <button
-                    onClick={() => setCurrentIndex((i) => i + 1)}
-                    className="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold flex items-center gap-1"
-                  >
-                    Next <ChevronRight className="w-4 h-4" />
-                  </button>
-                ) : (
-                  <button
-                    onClick={() => setFinished(true)}
-                    className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-extrabold flex items-center gap-1 shadow-2xs"
-                  >
-                    View Diagnostic Results <Award className="w-4 h-4" />
-                  </button>
-                )}
               </div>
             </div>
-          </div>
-        )}
+          );
+        })()}
       </div>
     </div>
   );
 }
+'''
+
+with open("PreMockModal.jsx", "w", encoding="utf-8", newline="\n") as f:
+    f.write(pre_mock_code)
+
+print("Wrote PreMockModal.jsx:", len(pre_mock_code), "bytes")

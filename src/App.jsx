@@ -1,4 +1,4 @@
-app_jsx_code = r'''import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   BookOpen, Clock, Award, CheckCircle2, XCircle,
   ChevronRight, ChevronLeft, ChevronDown, Flag, Hash, Layers,
@@ -230,17 +230,18 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
       .catch((err) => console.error('Failed to load catalog:', err));
   }, []);
 
+  // Deep-link support for /?cert=<id> and /?premock=1 from SEO landing pages
   useEffect(() => {
-  if (catalog.length === 0) return;
-  const params = new URLSearchParams(window.location.search);
-  const certParam = params.get('cert');
-  if (certParam) {
-    const matched = catalog.find((c) => c.id === certParam);
-    if (matched) openBlueprint(matched);
-  } else if (params.get('premock') === '1') {
-    setPreMockOpen(true);
-  }
-}, [catalog]);
+    if (catalog.length === 0) return;
+    const params = new URLSearchParams(window.location.search);
+    const certParam = params.get('cert');
+    if (certParam) {
+      const matched = catalog.find((c) => c.id === certParam);
+      if (matched) openBlueprint(matched);
+    } else if (params.get('premock') === '1') {
+      setPreMockOpen(true);
+    }
+  }, [catalog]);
 
   const completeSessionAndSave = (qs, ansMap, cert) => {
     if (!cert) return;
@@ -2163,9 +2164,3 @@ export default function App() {
     </AuthGate>
   );
 }
-'''
-
-with open("App.jsx", "w", encoding="utf-8", newline="\n") as f:
-    f.write(app_jsx_code)
-
-print("Wrote App.jsx:", len(app_jsx_code), "bytes")
