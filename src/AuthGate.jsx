@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { ShieldCheck, Mail, Lock, User, AlertCircle, CheckCircle2, X } from 'lucide-react';
 
 // false = public website front door (recommended for AdSense) with login required to take tests or post
@@ -149,7 +149,7 @@ export default function AuthGate({ supabase, children }) {
         <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-100 mb-1">
           <ShieldCheck className="w-6 h-6" />
         </div>
-        <h2 className="text-xl font-bold text-stone-900">Sign in to CertPrep Hub</h2>
+        <h2 className="text-xl font-bold text-stone-900">Sign in to AI Mock Certs</h2>
         <p className="text-xs text-stone-500">
           Save your domain mastery progress, review missed questions, and participate in the forum.
         </p>
@@ -331,7 +331,7 @@ export default function AuthGate({ supabase, children }) {
   if (checkingAuth) {
     return (
       <div className="min-h-screen bg-stone-50 flex items-center justify-center text-sm text-stone-500">
-        Loading CertPrep Hub...
+        Loading AI Mock Certs...
       </div>
     );
   }

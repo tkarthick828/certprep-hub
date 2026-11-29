@@ -1,25 +1,25 @@
-import React from 'react';
+﻿import React from 'react';
 import { ShieldCheck, Quote, Star, MessageSquarePlus, Award } from 'lucide-react';
 
 const TESTIMONIALS = [
   {
     id: 't1',
     name: 'Aravind Subramanian',
-    role: 'Senior Cloud Engineer • Chennai',
+    role: 'Senior Cloud Engineer â€¢ Chennai',
     certCode: 'SAA-C03',
-    certName: 'AWS Solutions Architect – Associate',
-    scoreBadge: 'Passed • 842 / 1000',
+    certName: 'AWS Solutions Architect â€“ Associate',
+    scoreBadge: 'Passed â€¢ 842 / 1000',
     accentClass: 'bg-amber-50 text-amber-900 border-amber-200',
     avatarBg: 'bg-amber-600',
     quote:
-      'The domain-weighted timed exams felt remarkably close to real AWS scenario questions—especially VPC Gateway vs. Interface Endpoints and Aurora Global DR tradeoffs. Drilling my missed queue for 4 days pushed my accuracy from 64% to 86%.',
+      'The domain-weighted timed exams felt remarkably close to real AWS scenario questionsâ€”especially VPC Gateway vs. Interface Endpoints and Aurora Global DR tradeoffs. Drilling my missed queue for 4 days pushed my accuracy from 64% to 86%.',
   },
   {
     id: 't2',
     name: 'Meenakshi Sundaram',
-    role: 'AI Platform Developer • Bengaluru',
+    role: 'AI Platform Developer â€¢ Bengaluru',
     certCode: 'CCDV-F',
-    certName: 'Claude Certified Developer – Foundations',
+    certName: 'Claude Certified Developer â€“ Foundations',
     scoreBadge: 'Passed on 1st Attempt',
     accentClass: 'bg-orange-50 text-orange-800 border-orange-200',
     avatarBg: 'bg-orange-600',
@@ -29,22 +29,22 @@ const TESTIMONIALS = [
   {
     id: 't3',
     name: 'Rahul Deshmukh',
-    role: 'DevOps & SRE Lead • Pune',
+    role: 'DevOps & SRE Lead â€¢ Pune',
     certCode: 'GCP-ACE',
     certName: 'Google Cloud Associate Cloud Engineer',
-    scoreBadge: 'Passed • Certified',
+    scoreBadge: 'Passed â€¢ Certified',
     accentClass: 'bg-sky-50 text-sky-800 border-sky-200',
     avatarBg: 'bg-sky-600',
     quote:
-      'Most free sites only give surface-level trivia. CertPrep Hub forced me to reason through IAM service account attachment, GKE Autopilot vs. Cloud Run scaling, and gcloud configuration switching with clear explanations for why every distractor fails.',
+      'Most free sites only give surface-level trivia. AI Mock Certs forced me to reason through IAM service account attachment, GKE Autopilot vs. Cloud Run scaling, and gcloud configuration switching with clear explanations for why every distractor fails.',
   },
   {
     id: 't4',
     name: 'Priya Narayanan',
-    role: 'Information Security Analyst • Hyderabad',
+    role: 'Information Security Analyst â€¢ Hyderabad',
     certCode: 'SY0-701',
     certName: 'CompTIA Security+ (SY0-701)',
-    scoreBadge: 'Passed • 818 / 900',
+    scoreBadge: 'Passed â€¢ 818 / 900',
     accentClass: 'bg-rose-50 text-rose-800 border-rose-200',
     avatarBg: 'bg-rose-600',
     quote:
@@ -53,10 +53,10 @@ const TESTIMONIALS = [
   {
     id: 't5',
     name: 'Vikramaditya Rao',
-    role: 'Principal Solutions Architect • Bengaluru',
+    role: 'Principal Solutions Architect â€¢ Bengaluru',
     certCode: 'CCA-F',
-    certName: 'Claude Certified Architect – Foundations',
-    scoreBadge: 'Passed • Verified Badge',
+    certName: 'Claude Certified Architect â€“ Foundations',
+    scoreBadge: 'Passed â€¢ Verified Badge',
     accentClass: 'bg-orange-50 text-orange-800 border-orange-200',
     avatarBg: 'bg-emerald-700',
     quote:
@@ -65,10 +65,10 @@ const TESTIMONIALS = [
   {
     id: 't6',
     name: 'Sneha Kulkarni',
-    role: 'Cloud Operations Associate • Mumbai',
+    role: 'Cloud Operations Associate â€¢ Mumbai',
     certCode: 'AZ-900',
     certName: 'Microsoft Azure Fundamentals',
-    scoreBadge: 'Passed • 890 / 1000',
+    scoreBadge: 'Passed â€¢ 890 / 1000',
     accentClass: 'bg-indigo-50 text-indigo-800 border-indigo-200',
     avatarBg: 'bg-indigo-600',
     quote:
@@ -136,7 +136,7 @@ export default function TestimonialsSection({ onOpenForum, onStartPreMock }) {
                   <span
                     className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${item.accentClass}`}
                   >
-                    {item.certCode} • {item.scoreBadge}
+                    {item.certCode} â€¢ {item.scoreBadge}
                   </span>
                 </div>
 

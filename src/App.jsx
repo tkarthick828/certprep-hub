@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+﻿import React, { useState, useEffect, useRef } from 'react';
 import {
   BookOpen, Clock, Award, CheckCircle2, XCircle,
   ChevronRight, ChevronLeft, ChevronDown, Flag, Hash, Layers,
@@ -521,11 +521,11 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
 
     let scaledEstimate = null;
     let passed = pct >= 70;
-    if (selectedCert.scoringType.includes('100–1000')) {
+    if (selectedCert.scoringType.includes('100â€“1000')) {
       scaledEstimate = 100 + Math.round((pct / 100) * 900);
       const passThreshold = selectedCert.passMarkDisplay.includes('720') ? 720 : 700;
       passed = scaledEstimate >= passThreshold;
-    } else if (selectedCert.scoringType.includes('100–900')) {
+    } else if (selectedCert.scoringType.includes('100â€“900')) {
       scaledEstimate = 100 + Math.round((pct / 100) * 800);
       passed = scaledEstimate >= 750;
     }
@@ -536,10 +536,10 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
   const handleCopyScorecard = async (report) => {
     const denom = report.attempted > 0 ? report.attempted : report.total;
     const summary = [
-      `CertPrep Hub — ${selectedCert.title} (${selectedCert.code})`,
+      `AI Mock Certs â€” ${selectedCert.title} (${selectedCert.code})`,
       `Status: ${report.passed ? 'BENCHMARK PASSED' : 'PRACTICE IN PROGRESS'}`,
       `Score: ${report.pct}% (${report.correct}/${denom})${
-        report.scaledEstimate ? ` • Est. Scaled Score: ${report.scaledEstimate}` : ''
+        report.scaledEstimate ? ` â€¢ Est. Scaled Score: ${report.scaledEstimate}` : ''
       }`,
       `Practice free at: ${window.location.origin}`,
     ].join('\n');
@@ -605,7 +605,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                 CPH
               </div>
               <span className="font-extrabold text-sm sm:text-base text-white tracking-tight">
-                CertPrep Hub
+                AI Mock Certs
               </span>
             </div>
 
@@ -806,17 +806,17 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                 className="pointer-events-none hidden lg:grid grid-cols-3 gap-4 absolute inset-0 px-12 py-6 opacity-[0.07] -rotate-3 scale-105 select-none"
               >
                 <div className="border border-emerald-300 rounded-2xl p-4 space-y-2 bg-emerald-950">
-                  <div className="text-[10px] font-mono text-amber-300">CCDV-F • PROMPT CACHING</div>
-                  <div className="text-xs font-bold">Static Tools → System → Documents → History</div>
+                  <div className="text-[10px] font-mono text-amber-300">CCDV-F â€¢ PROMPT CACHING</div>
+                  <div className="text-xs font-bold">Static Tools â†’ System â†’ Documents â†’ History</div>
                   <div className="text-[11px]">Minimum 1,024 tokens for Sonnet/Opus cache breakpoints.</div>
                 </div>
                 <div className="border border-emerald-300 rounded-2xl p-4 space-y-2 bg-emerald-950 translate-y-6">
-                  <div className="text-[10px] font-mono text-amber-300">SAA-C03 • VPC ENDPOINTS</div>
+                  <div className="text-[10px] font-mono text-amber-300">SAA-C03 â€¢ VPC ENDPOINTS</div>
                   <div className="text-xs font-bold">Gateway Endpoint for S3 & DynamoDB</div>
                   <div className="text-[11px]">Eliminates NAT Gateway per-GB charges for private subnets.</div>
                 </div>
                 <div className="border border-emerald-300 rounded-2xl p-4 space-y-2 bg-emerald-950">
-                  <div className="text-[10px] font-mono text-amber-300">SY0-701 • ZERO TRUST</div>
+                  <div className="text-[10px] font-mono text-amber-300">SY0-701 â€¢ ZERO TRUST</div>
                   <div className="text-xs font-bold">Control Plane (PE/PA) vs Data Plane (PEP)</div>
                   <div className="text-[11px]">Verify identity, device posture, and least privilege per session.</div>
                 </div>
@@ -830,7 +830,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                 {/* Left Editorial Typography & Actions (7 cols) */}
                 <div className="lg:col-span-7 min-w-0 space-y-4">
                   <div className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-widest px-3 py-1 rounded-md bg-emerald-950/90 text-emerald-300 border border-emerald-800">
-                    <span>SCENARIO EXAM SIMULATOR • STUDY POSTCARDS • {catalog.length || 12} TRACKS</span>
+                    <span>SCENARIO EXAM SIMULATOR â€¢ STUDY POSTCARDS â€¢ {catalog.length || 12} TRACKS</span>
                   </div>
 
                   <div className="space-y-1.5">
@@ -880,7 +880,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                       </span>
                     </div>
                     <div className="font-mono text-[11px] text-emerald-200/90 tracking-wide">
-                      CCAO-F • CCDV-F • CCDV-P • CCAR-F • CCAR-P • SAA-C03 • DVA-C03 • AZ-900 • GCP-ACE • AIF-C01 • GH-300 • SY0-701
+                      CCAO-F â€¢ CCDV-F â€¢ CCDV-P â€¢ CCAR-F â€¢ CCAR-P â€¢ SAA-C03 â€¢ DVA-C03 â€¢ AZ-900 â€¢ GCP-ACE â€¢ AIF-C01 â€¢ GH-300 â€¢ SY0-701
                     </div>
                   </div>
                 </div>
@@ -956,7 +956,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                     <div className="grid grid-cols-3 gap-2">
                       <div className="bg-emerald-900/50 border border-emerald-800 rounded-xl p-2.5 text-center">
                         <p className="text-base sm:text-lg font-extrabold text-emerald-300">
-                          {aggregateStats.attempted > 0 ? `${overallAccuracy}%` : '—'}
+                          {aggregateStats.attempted > 0 ? `${overallAccuracy}%` : 'â€”'}
                         </p>
                         <p className="text-[10px] text-emerald-100/80">Accuracy</p>
                       </div>
@@ -975,13 +975,13 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                     </div>
                   ) : (
                     <div className="flex items-center justify-between text-[11px] text-emerald-200/90 pt-0.5">
-                      <span>Free scenario drills • No paywall</span>
+                      <span>Free scenario drills â€¢ No paywall</span>
                       <button
                         type="button"
                         onClick={() => setActiveTab('testimonials')}
                         className="font-bold text-amber-300 hover:underline cursor-pointer"
                       >
-                        View Testimonials →
+                        View Testimonials â†’
                       </button>
                     </div>
                   )}
@@ -1099,7 +1099,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                               >
                                 {catalog.map((c) => (
                                   <option key={c.id} value={c.id}>
-                                    {c.code} — {c.title}
+                                    {c.code} â€” {c.title}
                                   </option>
                                 ))}
                               </select>
@@ -1386,7 +1386,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                               <span
                                 className={`text-[11px] font-bold px-2.5 py-0.5 rounded-md ${theme.badge}`}
                               >
-                                {cert.provider} • {cert.code}
+                                {cert.provider} â€¢ {cert.code}
                               </span>
                               <span className={`text-[11px] font-mono font-semibold ${theme.hashtag}`}>
                                 {cert.hashtag}
@@ -1443,7 +1443,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
 
                           <div className="bg-slate-50/90 px-4 py-2.5 border-t border-slate-200/70 flex items-center justify-between gap-2 text-xs text-slate-600">
                             <span className="font-medium shrink-0">
-                              {cert.examQuestionCount} Qs • {cert.durationMinutes}m
+                              {cert.examQuestionCount} Qs â€¢ {cert.durationMinutes}m
                             </span>
                             <span className="text-emerald-800 font-bold flex items-center shrink-0 group-hover:translate-x-0.5 transition-transform">
                               Open Blueprint <ChevronRight className="w-4 h-4" />
@@ -1594,7 +1594,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                           ? 'Syllabus Weightage & Your Mastery'
                           : 'Syllabus Weightage & Question Split'}
                       </span>
-                      <span className="text-slate-400">{user ? 'Weight • Accuracy' : 'Est. Qs'}</span>
+                      <span className="text-slate-400">{user ? 'Weight â€¢ Accuracy' : 'Est. Qs'}</span>
                     </div>
 
                     <div className="space-y-3">
@@ -2011,13 +2011,13 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                           <Keyboard className="w-3.5 h-3.5" />
                           Keys:{' '}
                           <kbd className="px-1 py-0.2 bg-slate-100 rounded border border-slate-200">
-                            A–D
+                            Aâ€“D
                           </kbd>{' '}
-                          Answer •{' '}
+                          Answer â€¢{' '}
                           <kbd className="px-1 py-0.2 bg-slate-100 rounded border border-slate-200">
-                            ←/→
+                            â†/â†’
                           </kbd>{' '}
-                          Nav •{' '}
+                          Nav â€¢{' '}
                           <kbd className="px-1 py-0.2 bg-slate-100 rounded border border-slate-200">
                             S
                           </kbd>{' '}
@@ -2065,11 +2065,11 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                       </span>
                       <h2 className="text-2xl font-extrabold text-slate-900">
                         {report.scaledEstimate ? `Est. ${report.scaledEstimate} ` : ''}(
-                        {report.pct}% • {report.correct}/
+                        {report.pct}% â€¢ {report.correct}/
                         {report.attempted > 0 ? report.attempted : report.total} answered)
                       </h2>
                       <p className="text-xs text-slate-500 mt-1">
-                        Attempted {report.attempted} of {report.total} questions • Target Pass Mark:{' '}
+                        Attempted {report.attempted} of {report.total} questions â€¢ Target Pass Mark:{' '}
                         {selectedCert.passMarkDisplay}
                       </p>
 

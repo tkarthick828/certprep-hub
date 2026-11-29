@@ -1,5 +1,5 @@
-{
-  "appId": "com.certprephub.app",
-  "appName": "CertPrep Hub",
+﻿{
+  "appId": "com.aimockcerts.app",
+  "appName": "AI Mock Certs",
   "webDir": "dist"
 }
