@@ -1,4 +1,4 @@
-build_seo_js = r'''import fs from 'node:fs';
+﻿import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -59,7 +59,7 @@ function renderExamLandingHtml(cert, bankCount, allCerts) {
       (c) =>
         `<a class="chip" href="/exams/${escapeHtml(c.id)}/">${escapeHtml(
           c.code
-        )} — ${escapeHtml(c.title)}</a>`
+        )} â€” ${escapeHtml(c.title)}</a>`
     )
     .join('\n');
 
@@ -129,7 +129,7 @@ function renderExamLandingHtml(cert, bankCount, allCerts) {
     </header>
     <main class="container">
       <section class="hero">
-        <span class="pill">${escapeHtml(cert.provider)} • ${escapeHtml(cert.code)} • ${escapeHtml(cert.hashtag)}</span>
+        <span class="pill">${escapeHtml(cert.provider)} â€¢ ${escapeHtml(cert.code)} â€¢ ${escapeHtml(cert.hashtag)}</span>
         <h1>${escapeHtml(cert.title)} (${escapeHtml(cert.code)}) Practice Exams &amp; Study Guide</h1>
         <p class="sub">${escapeHtml(description)}</p>
         <div class="cta-row">
@@ -230,9 +230,3 @@ ${urls
 }
 
 run();
-'''
-
-with open("build-seo.js", "w", encoding="utf-8", newline="\n") as f:
-    f.write(build_seo_js)
-
-print("Generated build-seo.js:", len(build_seo_js), "bytes")

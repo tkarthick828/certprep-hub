@@ -474,9 +474,3 @@ export default function PreMockModal({ isOpen, onClose, catalog, onSelectCert })
     </div>
   );
 }
-'''
-
-with open("PreMockModal.jsx", "w", encoding="utf-8", newline="\n") as f:
-    f.write(pre_mock_code)
-
-print("Wrote PreMockModal.jsx:", len(pre_mock_code), "bytes")

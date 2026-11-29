@@ -1,10 +1,4 @@
-robots_txt = r'''User-agent: *
+﻿User-agent: *
 Allow: /
 
 Sitemap: https://certprep-hub.tkarthick828.workers.dev/sitemap.xml
-'''
-
-with open("robots.txt", "w", encoding="utf-8", newline="\n") as f:
-    f.write(robots_txt)
-
-print("Generated robots.txt:", len(robots_txt), "bytes")
