@@ -587,10 +587,10 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
         darkSurface ? 'bg-[#071510] text-slate-900' : 'bg-[#F4F7F5] text-slate-900'
       }`}
     >
-      {/* Architectural Deep Forest Navigation Bar (CPH Monogram + Pick Cert Dropdown + Links + Pre-Mock CTA) */}
+      {/* Architectural Deep Forest Navigation Bar (AMC Monogram + Pick Cert Dropdown + Links + Pre-Mock CTA) */}
       <header className="sticky top-0 z-30 bg-[#05120D]/95 backdrop-blur-md text-white border-b border-emerald-900/80 px-4 sm:px-6 py-2.5 shadow-sm">
         <div className="max-w-7xl mx-auto flex flex-wrap lg:flex-nowrap items-center justify-between gap-2.5">
-          {/* Left: CPH Monogram + Brand + Quick Pick Cert Dropdown */}
+          {/* Left: AMC Monogram + Brand + Quick Pick Cert Dropdown */}
           <div className="flex items-center gap-3 min-w-0">
             <div
               onClick={() => {
@@ -602,7 +602,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
               className="flex items-center gap-2.5 cursor-pointer shrink-0"
             >
               <div className="bg-emerald-400 text-emerald-950 px-2 py-1 rounded-lg font-mono font-black text-xs tracking-tighter shadow-xs">
-                CPH
+                AMC
               </div>
               <span className="font-extrabold text-sm sm:text-base text-white tracking-tight">
                 AI Mock Certs
