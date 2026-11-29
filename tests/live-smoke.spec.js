@@ -1,15 +1,15 @@
-import { test, expect } from '@playwright/test';
+﻿import { test, expect } from '@playwright/test';
 
 const LIVE_URL = process.env.LIVE_URL || 'http://localhost:5173';
 
-test.describe('CertPrep Hub Live Verification', () => {
+test.describe('AI Mock Certs Live Verification', () => {
   test('1. Homepage loads hero, 9 certifications, and zero runtime errors', async ({ page }) => {
     const pageErrors = [];
     page.on('pageerror', (err) => pageErrors.push(err.message));
 
     await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
 
-    await expect(page.getByText('CertPrep Hub').first()).toBeVisible();
+    await expect(page.getByText('AI Mock Certs').first()).toBeVisible();
     await expect(
       page.getByRole('heading', { name: /Master Cloud, AI & Security Certifications/i })
     ).toBeVisible();
@@ -35,7 +35,7 @@ test.describe('CertPrep Hub Live Verification', () => {
 
   test('3. Blueprint screen opens and displays domain weightages and quiz buttons', async ({ page }) => {
     await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
-    await page.getByText('Claude Certified Developer – Foundations').first().click();
+    await page.getByText('Claude Certified Developer â€“ Foundations').first().click();
 
     await expect(page.getByText(/Syllabus Weightage/i)).toBeVisible();
     await expect(page.getByRole('button', { name: /Practice Mode/i })).toBeVisible();
