@@ -25,14 +25,14 @@ const VENDOR_MENUS = [
   {
     key: 'All',
     label: 'All Certs',
-    shortDesc: 'Full 9-exam Cloud, AI & Security catalog',
+    shortDesc: 'Full 12-exam Cloud, AI & Security catalog',
     activePill: 'bg-emerald-800 text-white border-emerald-700 shadow-xs',
     dotColor: 'bg-emerald-500',
   },
   {
     key: 'Anthropic',
     label: 'Claude Certs',
-    shortDesc: 'Claude Certified Developer (CCDV-F) & Architect (CCA-F) tracks',
+    shortDesc: 'All 5 Claude Certified Associate (CCAO-F), Developer (CCDV-F/P) & Architect (CCAR-F/P) tracks',
     activePill: 'bg-orange-600 text-white border-orange-600 shadow-xs',
     dotColor: 'bg-orange-500',
   },
@@ -830,7 +830,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                 {/* Left Editorial Typography & Actions (7 cols) */}
                 <div className="lg:col-span-7 min-w-0 space-y-4">
                   <div className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-widest px-3 py-1 rounded-md bg-emerald-950/90 text-emerald-300 border border-emerald-800">
-                    <span>SCENARIO EXAM SIMULATOR • STUDY POSTCARDS • 9 TRACKS</span>
+                    <span>SCENARIO EXAM SIMULATOR • STUDY POSTCARDS • {catalog.length || 12} TRACKS</span>
                   </div>
 
                   <div className="space-y-1.5">
@@ -855,7 +855,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                         type="text"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        placeholder="Search exam code or title (e.g., CCDV-F, SAA-C03)..."
+                        placeholder="Search exam code or title (e.g., CCDV-F, CCAO-F, SAA-C03)..."
                         className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm bg-white text-slate-900 placeholder-slate-400 border border-emerald-700 rounded-xl shadow-xs focus:outline-none focus:ring-2 focus:ring-amber-300"
                       />
                     </div>
@@ -873,14 +873,14 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                   <div className="pt-1 inline-flex flex-wrap items-center gap-3 bg-emerald-950/90 border border-emerald-800/90 rounded-2xl px-4 py-2.5 text-xs">
                     <div className="pr-3 border-r border-emerald-800">
                       <span className="font-extrabold text-sm text-white block leading-none">
-                        9 Tracks
+                        {catalog.length || 12} Tracks
                       </span>
                       <span className="text-[9px] font-mono uppercase tracking-wider text-emerald-400">
-                        Blueprint Ready
+                        Dec 7 Blueprints
                       </span>
                     </div>
                     <div className="font-mono text-[11px] text-emerald-200/90 tracking-wide">
-                      CCDV-F • CCA-F • SAA-C03 • DVA-C03 • AZ-900 • GCP-ACE • AIF-C01 • GH-300 • SY0-701
+                      CCAO-F • CCDV-F • CCDV-P • CCAR-F • CCAR-P • SAA-C03 • DVA-C03 • AZ-900 • GCP-ACE • AIF-C01 • GH-300 • SY0-701
                     </div>
                   </div>
                 </div>
@@ -900,7 +900,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                     ) : (
                       <span className="inline-flex items-center gap-1.5 text-[10px] font-mono text-emerald-300">
                         <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                        LIVE PORTAL
+                        DEC 2026 SYNCED
                       </span>
                     )}
                   </div>
@@ -923,7 +923,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                         className="text-left px-2.5 py-1.5 rounded-lg bg-emerald-950/90 border border-emerald-800 hover:border-orange-400 flex items-center justify-between transition cursor-pointer"
                       >
                         <span className="text-orange-300 font-bold">Claude AI</span>
-                        <span className="text-white font-extrabold">2 Certs</span>
+                        <span className="text-white font-extrabold">5 Certs</span>
                       </button>
                       <button
                         type="button"
@@ -1327,7 +1327,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                       onClick={() => setSelectedVendor('All')}
                       className="text-xs font-bold text-emerald-800 hover:underline shrink-0"
                     >
-                      Show All 9 Certs
+                      Show All {catalog.length} Certs
                     </button>
                   </div>
                 )}
@@ -1394,9 +1394,17 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                             </div>
 
                             <div className="p-4 pb-3">
-                              <h2 className="font-bold text-sm text-slate-900 group-hover:text-emerald-900 transition leading-snug mb-3">
+                              <h2 className="font-bold text-sm text-slate-900 group-hover:text-emerald-900 transition leading-snug mb-2.5">
                                 {cert.title}
                               </h2>
+
+                              {cert.blueprintVersion && (
+                                <div className="mb-2.5">
+                                  <span className="inline-block text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                                    {cert.blueprintVersion}
+                                  </span>
+                                </div>
+                              )}
 
                               {/* Domain Mastery Bar: Shown only when user is logged in */}
                               {user && cardStats && (
@@ -1433,11 +1441,11 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                             </div>
                           </div>
 
-                          <div className="bg-slate-50/90 px-4 py-2.5 border-t border-slate-200/70 flex items-center justify-between text-xs text-slate-600">
-                            <span className="font-medium">
+                          <div className="bg-slate-50/90 px-4 py-2.5 border-t border-slate-200/70 flex items-center justify-between gap-2 text-xs text-slate-600">
+                            <span className="font-medium shrink-0">
                               {cert.examQuestionCount} Qs • {cert.durationMinutes}m
                             </span>
-                            <span className="text-emerald-800 font-bold flex items-center group-hover:translate-x-0.5 transition-transform">
+                            <span className="text-emerald-800 font-bold flex items-center shrink-0 group-hover:translate-x-0.5 transition-transform">
                               Open Blueprint <ChevronRight className="w-4 h-4" />
                             </span>
                           </div>
@@ -1526,9 +1534,16 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                    <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-950/60 text-amber-300 border border-emerald-700">
-                      {selectedCert.provider} ({selectedCert.code})
-                    </span>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-950/60 text-amber-300 border border-emerald-700">
+                        {selectedCert.provider} ({selectedCert.code})
+                      </span>
+                      {selectedCert.blueprintVersion && (
+                        <span className="text-[11px] font-semibold text-emerald-100 bg-emerald-950/70 border border-emerald-700/80 px-2.5 py-0.5 rounded-full">
+                          {selectedCert.blueprintVersion}
+                        </span>
+                      )}
+                    </div>
                     <span className="text-xs font-mono text-emerald-100 bg-white/10 px-2 py-0.5 rounded">
                       {selectedCert.hashtag}
                     </span>

@@ -1,99 +1,142 @@
 import React, { useState } from 'react';
-import { ShieldCheck, X } from 'lucide-react';
+import { Shield, FileText, Info, Mail, X } from 'lucide-react';
 
-const POLICIES = {
+const POLICY_CONTENT = {
   about: {
-    title: 'About CertPrep Hub & Question Methodology',
+    title: 'About AI Mock Certs',
+    icon: Info,
     body: [
-      'CertPrep Hub is a free, community-driven certification preparation platform covering Anthropic Claude, AWS, Microsoft Azure, Google Cloud, GitHub Copilot, and CompTIA exams.',
-      'Every practice question is newly authored against official 2026 exam blueprints, domain weightings, and scaled scoring formats to test real-world architectural reasoning rather than rote memorization.',
-    ],
-  },
-  disclaimer: {
-    title: 'Exam Integrity & Trademark Disclaimer',
-    body: [
-      'CertPrep Hub is an independent educational platform and is not affiliated with, endorsed by, or sponsored by Anthropic, Amazon Web Services (AWS), Microsoft, Google Cloud, GitHub, or CompTIA.',
-      'All exam names and codes (CCA-F, CCDV-F, SAA-C03, DVA-C03, AZ-900, GCP-ACE, AIF-C01, GH-300, SY0-701) are trademarks of their respective owners. We strictly prohibit copyrighted exam dumps; all items are original scenario-based practice questions.',
+      'AI Mock Certs (aimockcerts.com) is an independent certification preparation platform built for cloud engineers, AI developers, solution architects, and security practitioners.',
+      'Our question banks, blueprint weightages, and interactive study postcards cover 12 tracks across Anthropic Claude, Amazon Web Services (AWS), Google Cloud, Microsoft Azure, GitHub, and CompTIA—regularly synced against official exam guides.',
+      'Disclaimer: AI Mock Certs is an independent study resource and is not affiliated with, endorsed by, or sponsored by Anthropic, Amazon Web Services, Google, Microsoft, GitHub, or CompTIA. All certification names and trademarks belong to their respective owners.',
     ],
   },
   privacy: {
     title: 'Privacy Policy',
+    icon: Shield,
     body: [
-      'Practice quizzes and exam simulations run locally in your browser without requiring an account or collecting personal data.',
-      'If you choose to sign in with Google or Email to participate in the Guidance Forum, we store only your public display name, user ID, posts, and upvotes in our secured Supabase database. We never sell user data.',
-      'To keep this platform 100% free, we may display advertisements served by Google AdSense, which uses cookies to serve relevant ads based on prior visits. You can manage ad personalization anytime in your Google Ad Settings.',
+      'Effective Date: December 2026 • Domain: https://aimockcerts.com',
+      '1. Information We Collect: You can browse exam blueprints, take 10-question pre-mock tests, and review study guides without creating an account. If you choose to sign in via Google OAuth or email authentication (powered by Supabase), we store your basic profile identifier, practice accuracy history, bookmarked questions, and optional study goals to sync your progress across devices.',
+      '2. Analytics, Cookies & Advertising: We use local browser storage for theme and session preferences, and may display Google AdSense advertisements to keep core practice banks free. Third-party vendors, including Google, use cookies to serve ads based on prior visits to this or other websites. You may opt out of personalized advertising via Google Ads Settings.',
+      '3. Data Retention & Deletion: We do not sell your personal information. You can reset your exam progress anytime inside the app or request complete account deletion by contacting support@aimockcerts.com.',
     ],
   },
   terms: {
     title: 'Terms of Use',
+    icon: FileText,
     body: [
-      'All practice questions, explanations, and community guides are provided for personal educational study only. Passing scores on CertPrep Hub practice exams do not guarantee passing scores on official vendor exams.',
-      'Community forum contributors must share original study advice and may not post copyrighted exam questions, spam, or abusive content. Posts violating exam NDAs will be removed.',
+      '1. Educational Purpose: All practice scenarios, timed simulations, scaled score estimates, and study postcards on AI Mock Certs (aimockcerts.com) are original educational materials created to help candidates master official exam objectives.',
+      '2. No Live Exam Dumps: AI Mock Certs strictly prohibits proprietary or NDA-protected live exam questions. Passing scores on our mock exams are benchmark estimates and do not guarantee passing results on official vendor exams.',
+      '3. Acceptable Use: Automated scraping, bulk redistribution of question banks, or abusive posts in the community forum/testimonials sections are prohibited.',
+    ],
+  },
+  contact: {
+    title: 'Contact & Blueprint Corrections',
+    icon: Mail,
+    body: [
+      'Have a question about an exam blueprint update, a scenario explanation, or your account on AI Mock Certs?',
+      'Email: support@aimockcerts.com',
+      'Website: https://aimockcerts.com',
+      'If an official vendor updates exam domain weightages or objectives, include the exam code (e.g., CCDV-F, CCAR-F, SAA-C03) in your message so our automated pipeline and review team can verify it promptly.',
     ],
   },
 };
 
 export default function FooterPolicies() {
-  const [activeKey, setActiveKey] = useState(null);
+  const [activePolicy, setActivePolicy] = useState(null);
+  const currentYear = new Date().getFullYear();
 
   return (
     <>
-      <footer className="bg-white border-t border-stone-300/80 text-xs text-stone-500 mt-auto">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-3">
-          <p className="text-[11px] text-stone-600 leading-relaxed">
-            <strong className="text-stone-800">Original Practice Content:</strong> All questions and explanations on CertPrep Hub are original, blueprint-aligned practice scenarios—not official exam dumps. Independent study resource; not affiliated with Anthropic, AWS, Microsoft, Google Cloud, GitHub, or CompTIA.
-          </p>
+      <footer className="bg-[#05120D] text-emerald-100/80 border-t border-emerald-900/80 px-4 sm:px-6 py-6 text-xs">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex flex-col sm:flex-row items-center gap-2 text-center sm:text-left">
+            <span className="font-extrabold text-white tracking-tight">AI Mock Certs</span>
+            <span className="hidden sm:inline text-emerald-700">•</span>
+            <span className="text-emerald-200/70">
+              © {currentYear} aimockcerts.com — Independent Cloud, AI &amp; Security Exam Prep
+            </span>
+          </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1 border-t border-stone-100">
-            <div className="flex items-center gap-1.5 text-stone-700 font-semibold">
-              <ShieldCheck className="w-4 h-4 text-emerald-700" />
-              <span>CertPrep Hub • Blueprint Practice</span>
-            </div>
-
-            <div className="flex flex-wrap justify-center gap-4 font-medium">
-              <button onClick={() => setActiveKey('about')} className="hover:text-emerald-800 transition">
-                About
-              </button>
-              <button onClick={() => setActiveKey('disclaimer')} className="hover:text-emerald-800 transition">
-                Exam Disclaimer
-              </button>
-              <button onClick={() => setActiveKey('privacy')} className="hover:text-emerald-800 transition">
-                Privacy Policy
-              </button>
-              <button onClick={() => setActiveKey('terms')} className="hover:text-emerald-800 transition">
-                Terms of Use
-              </button>
-            </div>
+          <div className="flex flex-wrap items-center justify-center gap-4 font-medium">
+            <button
+              type="button"
+              onClick={() => setActivePolicy('about')}
+              className="hover:text-amber-300 transition cursor-pointer"
+            >
+              About
+            </button>
+            <button
+              type="button"
+              onClick={() => setActivePolicy('privacy')}
+              className="hover:text-amber-300 transition cursor-pointer"
+            >
+              Privacy Policy
+            </button>
+            <button
+              type="button"
+              onClick={() => setActivePolicy('terms')}
+              className="hover:text-amber-300 transition cursor-pointer"
+            >
+              Terms of Use
+            </button>
+            <button
+              type="button"
+              onClick={() => setActivePolicy('contact')}
+              className="hover:text-amber-300 transition cursor-pointer"
+            >
+              Contact
+            </button>
           </div>
         </div>
       </footer>
 
-      {activeKey && (
-        <div
-          onClick={() => setActiveKey(null)}
-          className="fixed inset-0 z-50 bg-stone-900/55 backdrop-blur-xs flex items-center justify-center p-4"
-        >
+      {activePolicy && POLICY_CONTENT[activePolicy] && (() => {
+        const policy = POLICY_CONTENT[activePolicy];
+        const Icon = policy.icon;
+        return (
           <div
-            onClick={(e) => e.stopPropagation()}
-            className="bg-white border border-stone-200 rounded-2xl max-w-lg w-full p-5 shadow-xl space-y-3"
+            onClick={() => setActivePolicy(null)}
+            className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
           >
-            <div className="flex items-center justify-between border-b border-stone-100 pb-3">
-              <h3 className="font-bold text-sm text-stone-900">{POLICIES[activeKey].title}</h3>
-              <button
-                onClick={() => setActiveKey(null)}
-                className="p-1 text-stone-400 hover:text-stone-700"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="space-y-2.5 text-xs text-stone-600 leading-relaxed">
-              {POLICIES[activeKey].body.map((para, idx) => (
-                <p key={idx}>{para}</p>
-              ))}
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="bg-white border border-slate-200 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 text-slate-800"
+            >
+              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div className="flex items-center gap-2 font-extrabold text-sm text-emerald-950">
+                  <Icon className="w-4 h-4 text-emerald-700" />
+                  <span>{policy.title}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActivePolicy(null)}
+                  className="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+                  aria-label="Close policy dialog"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="space-y-2.5 text-xs text-slate-600 leading-relaxed">
+                {policy.body.map((para, idx) => (
+                  <p key={idx}>{para}</p>
+                ))}
+              </div>
+
+              <div className="pt-2 flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => setActivePolicy(null)}
+                  className="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold transition cursor-pointer"
+                >
+                  Close
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
     </>
   );
 }

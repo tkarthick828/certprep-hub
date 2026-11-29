@@ -1,4 +1,4 @@
-﻿User-agent: *
+User-agent: *
 Allow: /
 
-Sitemap: https://certprep-hub.tkarthick828.workers.dev/sitemap.xml
+Sitemap: https://aimockcerts.com/sitemap.xml

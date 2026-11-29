@@ -1,0 +1,46 @@
+name: Automated Certification Blueprint Watcher
+
+on:
+  schedule:
+    # Runs every 7 days (Sundays at 02:00 UTC)
+    - cron: '0 2 */7 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  check-blueprints:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python dependencies
+        run: pip install google-genai pydantic
+
+      - name: Run Blueprint Watcher & Question Bank Sync
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python pipeline/sync_blueprints.py
+
+      - name: Create Pull Request for Blueprint Updates
+        uses: peter-evans/create-pull-request@v8
+        with:
+          commit-message: "chore(blueprints): sync official exam blueprints and question banks"
+          branch: chore/blueprint-sync
+          delete-branch: true
+          title: "chore(blueprints): automated certification blueprint & bank update"
+          body: |
+            Automated weekly check detected changes on one or more official certification pages and updated `public/data/catalog.json` and affected question banks.
+
+            ### Review Checklist
+            - [ ] Verify domain weightages sum to 100% and match the official exam guide.
+            - [ ] Confirm regenerated question bank counts and explanations look clean.
+            - [ ] Merge PR to trigger a fresh Cloudflare Pages/Workers deployment.
