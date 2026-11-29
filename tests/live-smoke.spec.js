@@ -3,7 +3,7 @@
 const LIVE_URL = process.env.LIVE_URL || 'http://localhost:5173';
 
 test.describe('AI Mock Certs Live Verification', () => {
-  test('1. Homepage loads hero, 9 certifications, and zero runtime errors', async ({ page }) => {
+  test('1. Homepage loads hero, 12 certifications, and zero runtime errors', async ({ page }) => {
     const pageErrors = [];
     page.on('pageerror', (err) => pageErrors.push(err.message));
 
@@ -13,16 +13,16 @@ test.describe('AI Mock Certs Live Verification', () => {
     await expect(
       page.getByRole('heading', { name: /Master Cloud, AI & Security Certifications/i })
     ).toBeVisible();
-    await expect(page.getByText(/Showing 9 certification tracks/i)).toBeVisible();
+    await expect(page.getByText(/Showing 12 certification tracks/i)).toBeVisible();
 
     expect(pageErrors).toEqual([]);
   });
 
-  test('2. All 9 certification JSON banks return HTTP 200 with valid questions', async ({ request }) => {
+  test('2. All 12 certification JSON banks return HTTP 200 with valid questions', async ({ request }) => {
     const catalogRes = await request.get(`${LIVE_URL}/data/catalog.json`);
     expect(catalogRes.ok()).toBeTruthy();
     const catalog = await catalogRes.json();
-    expect(catalog.length).toBe(9);
+    expect(catalog.length).toBe(12);
 
     for (const cert of catalog) {
       const bankRes = await request.get(`${LIVE_URL}/data/${cert.id}.json`);
@@ -35,7 +35,7 @@ test.describe('AI Mock Certs Live Verification', () => {
 
   test('3. Blueprint screen opens and displays domain weightages and quiz buttons', async ({ page }) => {
     await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
-    await page.getByText('Claude Certified Developer â€“ Foundations').first().click();
+    await page.getByText(/Claude Certified Developer.*Foundations/i).first().click();
 
     await expect(page.getByText(/Syllabus Weightage/i)).toBeVisible();
     await expect(page.getByRole('button', { name: /Practice Mode/i })).toBeVisible();
