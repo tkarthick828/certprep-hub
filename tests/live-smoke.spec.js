@@ -1,4 +1,4 @@
-﻿import { test, expect } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 
 const LIVE_URL = process.env.LIVE_URL || 'http://localhost:5173';
 
@@ -11,7 +11,7 @@ test.describe('AI Mock Certs Live Verification', () => {
 
     await expect(page.getByText('AI Mock Certs').first()).toBeVisible();
     await expect(
-      page.getByRole('heading', { name: /Master Cloud, AI & Security Certifications/i })
+      page.getByRole('heading', { name: /Practise until you pass\./i })
     ).toBeVisible();
     await expect(page.getByText(/Showing 12 certification tracks/i)).toBeVisible();
 
@@ -68,7 +68,7 @@ test.describe('AI Mock Certs Live Verification', () => {
     await expect(page.getByText(/Certification Hashtag Guidance/i)).toBeVisible();
 
     await page.getByRole('button', { name: /Privacy Policy/i }).click();
-    await expect(page.getByText(/Practice quizzes and exam simulations run locally/i)).toBeVisible();
+    await expect(page.getByText(/1\. Information We Collect:/i)).toBeVisible();
   });
 
   test('7. Mobile viewport (390x844) has no horizontal page overflow', async ({ page }) => {

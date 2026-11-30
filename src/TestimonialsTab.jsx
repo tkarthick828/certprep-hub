@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   ShieldCheck, Quote, Star, MessageSquarePlus,
   ExternalLink, CheckCircle2, Sparkles, Filter, Send,
@@ -332,7 +332,7 @@ export default function TestimonialsTab({
               >
                 {catalog.map((c) => (
                   <option key={c.id} value={c.id}>
-                    {c.code} â€” {c.title}
+                    {c.code} — {c.title}
                   </option>
                 ))}
               </select>
@@ -346,7 +346,7 @@ export default function TestimonialsTab({
                 type="text"
                 value={roleTitle}
                 onChange={(e) => setRoleTitle(e.target.value)}
-                placeholder="e.g., Cloud Architect â€¢ Bengaluru"
+                placeholder="e.g., Cloud Architect • Bengaluru"
                 className="w-full border border-slate-300 rounded-xl px-3 py-2 bg-slate-50"
               />
             </div>
@@ -359,7 +359,7 @@ export default function TestimonialsTab({
                 type="text"
                 value={scoreLabel}
                 onChange={(e) => setScoreLabel(e.target.value)}
-                placeholder="e.g., Passed â€¢ 926 / 1000"
+                placeholder="e.g., Passed • 926 / 1000"
                 className="w-full border border-slate-300 rounded-xl px-3 py-2 bg-slate-50"
               />
             </div>
@@ -437,7 +437,7 @@ export default function TestimonialsTab({
           onClick={onOpenForum}
           className="text-xs font-bold text-emerald-800 hover:underline inline-flex items-center gap-1"
         >
-          <BookOpenCheck className="w-3.5 h-3.5" /> Read Full Exam Debriefs in Guidance Forum â†’
+          <BookOpenCheck className="w-3.5 h-3.5" /> Read Full Exam Debriefs in Guidance Forum →
         </button>
       </div>
 
@@ -504,7 +504,7 @@ export default function TestimonialsTab({
                         item.provider
                       )}`}
                     >
-                      {item.certCode} â€¢ {item.scoreLabel}
+                      {item.certCode} • {item.scoreLabel}
                     </span>
                   </div>
 

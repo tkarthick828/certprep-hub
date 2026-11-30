@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { Award, CheckCircle2, MessageSquarePlus, Send, ShieldCheck } from 'lucide-react';
 import { supabase } from './supabaseClient';
 import { loadLocalTestimonials, saveLocalTestimonials } from './TestimonialsTab';
@@ -18,7 +18,7 @@ export default function AddTestimonialBox({
     completedCerts[0]?.certId || catalog[0]?.id || 'ccdv-f'
   );
   const [roleTitle, setRoleTitle] = useState('');
-  const [scoreLabel, setScoreLabel] = useState('Passed â€¢ Verified');
+  const [scoreLabel, setScoreLabel] = useState('Passed • Verified');
   const [credlyUrl, setCredlyUrl] = useState(completedCerts[0]?.credlyUrl || '');
   const [quote, setQuote] = useState('');
   const [saving, setSaving] = useState(false);
@@ -80,7 +80,7 @@ export default function AddTestimonialBox({
       certCode: certObj.code,
       certTitle: certObj.title,
       provider: certObj.provider,
-      scoreLabel: scoreLabel.trim() || 'Passed â€¢ Verified',
+      scoreLabel: scoreLabel.trim() || 'Passed • Verified',
       credlyUrl: credlyUrl.trim(),
       quote: quote.trim(),
       createdAt: new Date().toISOString(),
@@ -139,7 +139,7 @@ export default function AddTestimonialBox({
             </div>
             <p className="text-xs text-slate-600 mt-0.5">
               {completedCerts.length > 0
-                ? `You have ${completedCerts.length} completed certification(s) on fileâ€”feature your pass story on the Testimonials tab.`
+                ? `You have ${completedCerts.length} completed certification(s) on file—feature your pass story on the Testimonials tab.`
                 : 'Log your passed certification and publish a verified candidate testimonial for upcoming test-takers.'}
             </p>
           </div>
@@ -152,7 +152,7 @@ export default function AddTestimonialBox({
               onClick={onNavigateTestimonials}
               className="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-900 text-xs font-bold inline-flex items-center gap-1"
             >
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" /> View in Testimonials â†’
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" /> View in Testimonials →
             </button>
           )}
           {!expanded && (
@@ -185,7 +185,7 @@ export default function AddTestimonialBox({
               >
                 {catalog.map((c) => (
                   <option key={c.id} value={c.id}>
-                    {c.code} â€” {c.title}
+                    {c.code} — {c.title}
                   </option>
                 ))}
               </select>
@@ -197,7 +197,7 @@ export default function AddTestimonialBox({
                 type="text"
                 value={roleTitle}
                 onChange={(e) => setRoleTitle(e.target.value)}
-                placeholder="e.g., Software Engineer â€¢ Chennai"
+                placeholder="e.g., Software Engineer • Chennai"
                 className="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-2"
               />
             </div>
@@ -208,7 +208,7 @@ export default function AddTestimonialBox({
                 type="text"
                 value={scoreLabel}
                 onChange={(e) => setScoreLabel(e.target.value)}
-                placeholder="e.g., Passed â€¢ 926"
+                placeholder="e.g., Passed • 926"
                 className="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-2"
               />
             </div>
