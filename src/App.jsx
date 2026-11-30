@@ -827,7 +827,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
             {/* Primary Pre-Mock CTA Pill in Header */}
             <button
               onClick={() => setPreMockOpen(true)}
-              className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-extrabold whitespace-nowrap transition shadow-2xs shrink-0 cursor-pointer"
+              className="hidden 2xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-extrabold whitespace-nowrap transition shadow-2xs shrink-0 cursor-pointer"
             >
               <PlayCircle className="w-3.5 h-3.5" />
               <span>Pre-Mock Test</span>
