@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ShieldCheck, Mail, Lock, User, AlertCircle, CheckCircle2, X } from 'lucide-react';
 
 // false = public website front door (recommended for AdSense) with login required to take tests or post
@@ -74,6 +74,17 @@ export default function AuthGate({ supabase, children }) {
     setInfoMsg('');
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
+      options: { redirectTo: window.location.origin },
+    });
+    if (error) setErrorMsg(error.message);
+  };
+
+  const handleLinkedInSSO = async () => {
+    if (!supabase) return;
+    setErrorMsg('');
+    setInfoMsg('');
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'linkedin_oidc',
       options: { redirectTo: window.location.origin },
     });
     if (error) setErrorMsg(error.message);
@@ -179,7 +190,19 @@ export default function AuthGate({ supabase, children }) {
             d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
           />
         </svg>
-        Continue with Google
+                Continue with Google
+      </button>
+
+      {/* LinkedIn OIDC SSO Button */}
+      <button
+        type="button"
+        onClick={handleLinkedInSSO}
+        className="w-full flex items-center justify-center gap-2.5 bg-[#0A66C2] hover:bg-[#004182] text-white font-semibold text-sm rounded-xl py-2.5 px-4 transition"
+      >
+        <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+        </svg>
+        Continue with LinkedIn
       </button>
 
       <div className="relative flex items-center justify-center">
