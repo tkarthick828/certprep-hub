@@ -49,7 +49,7 @@ export default function FooterPolicies() {
 
   return (
     <>
-      <footer className="bg-[#05120D] text-emerald-100/80 border-t border-emerald-900/80 px-4 sm:px-6 py-6 text-xs">
+      <footer className="bg-[#05120D] text-emerald-100/80 border-t border-emerald-900/80 px-4 sm:px-6 sm:pr-32 py-6 text-xs">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex flex-col sm:flex-row items-center gap-2 text-center sm:text-left">
             <span className="font-extrabold text-white tracking-tight">AI Mock Certs</span>
