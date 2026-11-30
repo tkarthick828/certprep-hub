@@ -1,5 +1,3 @@
-$utf8NoBom = New-Object System.Text.UTF8Encoding $false
-$counterCode = @'
 import React, { useEffect, useState } from 'react';
 import { Users } from 'lucide-react';
 import { supabase } from './supabaseClient';
@@ -83,7 +81,3 @@ export default function VisitorCounter() {
     </span>
   );
 }
-'@
-
-[System.IO.File]::WriteAllText("src\VisitorCounter.jsx", $counterCode, $utf8NoBom)
-Write-Host "Created src\VisitorCounter.jsx" -ForegroundColor Green

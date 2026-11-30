@@ -1,5 +1,3 @@
-$utf8NoBom = New-Object System.Text.UTF8Encoding $false
-$widgetCode = @'
 import React, { useState } from 'react';
 import { MessageSquarePlus, X, Send, CheckCircle2, AlertCircle } from 'lucide-react';
 import { supabase } from './supabaseClient';
@@ -177,7 +175,3 @@ export default function FeedbackWidget({ user, pageContext = '' }) {
     </div>
   );
 }
-'@
-
-[System.IO.File]::WriteAllText("src\FeedbackWidget.jsx", $widgetCode, $utf8NoBom)
-Write-Host "Created src\FeedbackWidget.jsx" -ForegroundColor Green
