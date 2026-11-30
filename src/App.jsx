@@ -735,7 +735,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
 
           {/* Center & Right Navigation */}
           <div className="flex items-center gap-2 max-w-full min-w-0">
-            <nav className="flex flex-wrap items-center gap-0.5 max-w-full min-w-0 bg-emerald-950/90 border border-emerald-900 p-1 rounded-xl text-xs font-medium">
+            <nav className="flex flex-wrap lg:flex-nowrap items-center gap-0.5 max-w-full min-w-0 bg-emerald-950/90 border border-emerald-900 p-1 rounded-xl text-[11px] xl:text-xs font-medium">
               <button
                 onClick={() => {
                   setActiveTab('certs');
@@ -1620,7 +1620,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
 
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-950/60 text-amber-300 border border-emerald-700">
+                      <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-950/60 text-amber-300 border border-emerald-700 whitespace-nowrap shrink-0">
                         {selectedCert.provider} ({selectedCert.code})
                       </span>
                       {selectedCert.blueprintVersion && (

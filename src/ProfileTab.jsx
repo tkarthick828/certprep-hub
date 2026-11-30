@@ -14,6 +14,7 @@ export default function ProfileTab({ user, catalog = [], onRequireAuth }) {
   const [credlyProfileUrl, setCredlyProfileUrl] = useState(meta.credly_profile_url || '');
   const [linkedinUrl, setLinkedinUrl] = useState(meta.linkedin_url || '');
   const [savingProfile, setSavingProfile] = useState(false);
+  const [linkingLinkedIn, setLinkingLinkedIn] = useState(false);
   const [profileMsg, setProfileMsg] = useState({ type: '', text: '' });
 
   // Completed Certifications State
