@@ -1901,7 +1901,57 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                       />
                     </div>
 
-                    <div className="p-5">
+                    {/* Active Exam Title Header */}
+
+
+                    {selectedCert && (
+
+
+                      <div className="px-5 py-2.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+
+
+                        <div className="flex items-center gap-2 min-w-0">
+
+
+                          <span className="inline-flex items-center px-2 py-0.5 rounded bg-emerald-700 text-white text-[11px] font-bold tracking-wide shrink-0">
+
+
+                            {selectedCert.code}
+
+
+                          </span>
+
+
+                          <span className="text-xs font-bold text-slate-900 truncate">
+
+
+                            {selectedCert.title}
+
+
+                          </span>
+
+
+                        </div>
+
+
+                        <span className="text-[11px] font-semibold text-slate-500 shrink-0">
+
+
+                          {mode === 'exam' ? 'Timed Mock Exam' : 'Practice Mode'}
+
+
+                        </span>
+
+
+                      </div>
+
+
+                    )}
+
+
+                    <div className="p-5 min-w-0">
+
+
                       {/* Top Session Bar with Midway Finish Test Button */}
                       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100 text-xs">
                         <div className="flex items-center gap-2">
@@ -1923,8 +1973,85 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                             </span>
                           )}
 
-                          <button
-                            onClick={() => toggleBookmark(selectedCert.id, q, currentIndex)}
+                          {/* Quiz Font Size Toggle (A- / A / A+) */}
+
+
+                          <div
+
+
+                            className="inline-flex items-center rounded-md border border-slate-200 bg-slate-50 p-0.5 shrink-0"
+
+
+                            role="group"
+
+
+                            aria-label="Quiz text size"
+
+
+                          >
+
+
+                            {[
+
+
+                              { id: 'sm', label: 'A-', title: 'Compact text' },
+
+
+                              { id: 'md', label: 'A', title: 'Default text' },
+
+
+                              { id: 'lg', label: 'A+', title: 'Large text' },
+
+
+                            ].map((sz) => (
+
+
+                              <button
+
+
+                                key={sz.id}
+
+
+                                type="button"
+
+
+                                onClick={() => setQuizFontSize(sz.id)}
+
+
+                                title={sz.title}
+
+
+                                className={`px-1.5 py-0.5 rounded text-[11px] font-bold transition ${
+
+
+                                  quizFontSize === sz.id
+
+
+                                    ? 'bg-emerald-700 text-white'
+
+
+                                    : 'text-slate-600 hover:text-slate-900'
+
+
+                                }`}
+
+
+                              >
+
+
+                                {sz.label}
+
+
+                              </button>
+
+
+                            ))}
+
+
+                          </div>
+
+
+                          <button onClick={() => toggleBookmark(selectedCert.id, q, currentIndex)}
                             className={`p-1.5 rounded-md border transition ${
                               isBookmarked
                                 ? 'bg-amber-50 border-amber-300 text-amber-700'
