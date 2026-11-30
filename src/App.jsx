@@ -2025,9 +2025,15 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                       </p>
 
                       <div className="space-y-2.5 mb-5">
-                        {q.options.map((opt) => {
-                          const isSelected = userAns === opt.id;
-                          const isCorrect = (q?.correctAnswers || []).includes(opt.id);
+                        {(Array.isArray(q.options) ? q.options : []).map((rawOpt, optIdx) => {
+                          const isObj = rawOpt && typeof rawOpt === 'object';
+                          const optId = isObj && rawOpt.id ? String(rawOpt.id) : String.fromCharCode(65 + optIdx);
+                          const optText = isObj
+                            ? String(rawOpt.text ?? rawOpt.label ?? rawOpt.value ?? '')
+                            : String(rawOpt ?? '');
+                          const correctList = Array.isArray(q.correctAnswers) ? q.correctAnswers : [];
+                          const isSelected = userAns === optId;
+                          const isCorrect = correctList.includes(optId);
 
                           let cardStyle =
                             'border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/30 bg-white';
