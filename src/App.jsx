@@ -1473,7 +1473,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                               >
                                 {cert.provider} • {cert.code}
                               </span>
-                              <span className={`text-[11px] font-mono font-semibold ${theme.hashtag}`}>
+                              <span className={`text-[11px] font-mono font-semibold truncate min-w-0 ${theme.hashtag}`}>
                                 {cert.hashtag}
                               </span>
                             </div>
