@@ -318,7 +318,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
     if (!cert) return;
     qs.forEach((q, idx) => {
       if (ansMap[q.id] !== undefined) {
-        const isRight = q.correctAnswers.includes(ansMap[q.id]);
+        const isRight = (q?.correctAnswers || []).includes(ansMap[q.id]);
         recordAnswer(cert.id, q, isRight, idx);
       }
     });
@@ -347,7 +347,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
     setAnswers((prev) => ({ ...prev, [q.id]: optId }));
     if (mode === 'practice') {
       setRevealed((prev) => ({ ...prev, [q.id]: true }));
-      const isRight = q.correctAnswers.includes(optId);
+      const isRight = (q?.correctAnswers || []).includes(optId);
       recordAnswer(selectedCert.id, q, isRight, currentIndex);
     }
   };
@@ -574,7 +574,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
     sessionQuestions.forEach((q) => {
       const userChoice = answers[q.id];
       const wasAnswered = userChoice !== undefined;
-      const isRight = wasAnswered && q.correctAnswers.includes(userChoice);
+      const isRight = wasAnswered && (q?.correctAnswers || []).includes(userChoice);
       if (wasAnswered) attempted += 1;
       if (isRight) correct += 1;
 
@@ -592,11 +592,11 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
 
     let scaledEstimate = null;
     let passed = pct >= 70;
-    if (selectedCert.scoringType.includes('100–1000')) {
+    if ((selectedCert?.scoringType || []).includes('100–1000')) {
       scaledEstimate = 100 + Math.round((pct / 100) * 900);
-      const passThreshold = selectedCert.passMarkDisplay.includes('720') ? 720 : 700;
+      const passThreshold = (selectedCert?.passMarkDisplay || []).includes('720') ? 720 : 700;
       passed = scaledEstimate >= passThreshold;
-    } else if (selectedCert.scoringType.includes('100–900')) {
+    } else if ((selectedCert?.scoringType || []).includes('100–900')) {
       scaledEstimate = 100 + Math.round((pct / 100) * 800);
       passed = scaledEstimate >= 750;
     }
@@ -1852,6 +1852,16 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
               </div>
             )}
 
+            <QuizErrorBoundary
+              onSkipQuestion={() => {
+                setCurrentIndex((prev) =>
+                  sessionQuestions.length > 0 ? Math.min(prev + 1, sessionQuestions.length - 1) : 0
+                );
+              }}
+              onExitQuiz={() => {
+                setMode(null);
+              }}
+            >
             {/* ACTIVE PRACTICE OR TIMED EXAM SESSION */}
             {(mode === 'practice' || mode === 'exam') &&
               sessionQuestions[currentIndex] &&
@@ -1861,7 +1871,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                 const userAns = answers[q.id];
                 const isRevealed = mode === 'practice' && revealed[q.id];
                 const qKey = getQuestionKey(q, currentIndex);
-                const isBookmarked = currentStats.bookmarkedIds.includes(qKey);
+                const isBookmarked = (currentStats?.bookmarkedIds || []).includes(qKey);
                 const answeredCount = Object.keys(answers).length;
                 const progressPct = Math.round(
                   ((currentIndex + 1) / sessionQuestions.length) * 100
@@ -2017,7 +2027,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                       <div className="space-y-2.5 mb-5">
                         {q.options.map((opt) => {
                           const isSelected = userAns === opt.id;
-                          const isCorrect = q.correctAnswers.includes(opt.id);
+                          const isCorrect = (q?.correctAnswers || []).includes(opt.id);
 
                           let cardStyle =
                             'border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/30 bg-white';
@@ -2117,6 +2127,8 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                   </div>
                 );
               })()}
+
+            </QuizErrorBoundary>
 
             {/* SCORE REPORT */}
             {mode === 'report' &&
