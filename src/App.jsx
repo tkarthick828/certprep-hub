@@ -195,6 +195,20 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
   const [showGrid, setShowGrid] = useState(false);
   const [confirmFinish, setConfirmFinish] = useState(false);
   const [copiedScore, setCopiedScore] = useState(false);
+  const [quizFontSize, setQuizFontSize] = useState(() => {
+    try {
+      const saved = localStorage.getItem('certprep_quiz_font_size');
+      return saved === 'sm' || saved === 'lg' ? saved : 'md';
+    } catch {
+      return 'md';
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('certprep_quiz_font_size', quizFontSize);
+    } catch {}
+  }, [quizFontSize]);
 
   const latestAnswersRef = useRef({});
   latestAnswersRef.current = answers;
@@ -721,7 +735,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
 
           {/* Center & Right Navigation */}
           <div className="flex items-center gap-2 max-w-full min-w-0">
-            <nav className="flex max-w-full overflow-x-auto min-w-0 bg-emerald-950/90 border border-emerald-900 p-1 rounded-xl text-xs font-medium">
+            <nav className="flex flex-wrap items-center gap-0.5 max-w-full min-w-0 bg-emerald-950/90 border border-emerald-900 p-1 rounded-xl text-xs font-medium">
               <button
                 onClick={() => {
                   setActiveTab('certs');
@@ -2020,7 +2034,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                         {q.domain}
                       </span>
 
-                      <p className="text-sm font-medium text-slate-900 leading-relaxed mb-5 min-w-0 break-words">
+                      <p className={`${quizFontSize === 'lg' ? 'text-base sm:text-lg' : quizFontSize === 'sm' ? 'text-xs sm:text-sm' : 'text-sm sm:text-base'} font-medium text-slate-900 leading-relaxed mb-5 min-w-0 break-words`}>
                         {q.question}
                       </p>
 
@@ -2051,7 +2065,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                             <button
                               key={`${optId}-${optIdx}`}
                               onClick={() => handleSelectOption(q, optId)}
-                              className={`w-full min-w-0 text-left p-3.5 rounded-xl border text-xs leading-relaxed transition flex items-start gap-3 ${cardStyle}`}
+                              className={`w-full min-w-0 text-left p-3.5 rounded-xl border ${quizFontSize === 'lg' ? 'text-sm sm:text-base' : quizFontSize === 'sm' ? 'text-xs' : 'text-xs sm:text-sm'} leading-relaxed transition flex items-start gap-3 ${cardStyle}`}
                             >
                               <span className="font-bold shrink-0 mt-0.5">{optId}.</span>
                               <span className="flex-1 min-w-0 break-words">{optText}</span>
@@ -2067,7 +2081,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                       </div>
 
                       {isRevealed && (
-                        <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-5 text-xs space-y-2">
+                        <div className={`bg-slate-50 border border-slate-200 rounded-xl p-4 mb-5 ${quizFontSize === 'lg' ? 'text-sm' : 'text-xs'} space-y-2`}>
                           <p className="font-bold text-emerald-800">
                             Why {(Array.isArray(q.correctAnswers) ? q.correctAnswers : []).join(', ')} is correct:
                           </p>
