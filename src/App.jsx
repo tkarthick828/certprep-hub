@@ -243,6 +243,75 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
     }
   }, [catalog]);
 
+  // Browser Back/Forward History API sync (#/certs/<id>/<mode> & #/<tab>)
+  const isPopStateRef = useRef(false);
+
+  useEffect(() => {
+    if (isPopStateRef.current) {
+      isPopStateRef.current = false;
+      return;
+    }
+    let nextHash = '#/';
+    if (activeTab === 'certs' && selectedCert) {
+      nextHash = mode ? #/certs// : #/certs/;
+    } else if (activeTab && activeTab !== 'certs') {
+      nextHash = #/;
+    }
+    if (window.location.hash !== nextHash) {
+      window.history.pushState(
+        { activeTab, certId: selectedCert?.id || null, mode: mode || null },
+        '',
+        nextHash
+      );
+    }
+  }, [activeTab, selectedCert, mode]);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      isPopStateRef.current = true;
+      const rawHash = (window.location.hash || '#/').replace(/^#\/?/, '');
+      const parts = rawHash.split('/').filter(Boolean);
+
+      if (parts.length === 0) {
+        setActiveTab('certs');
+        setSelectedCert(null);
+        setMode(null);
+        setConfirmFinish(false);
+        return;
+      }
+
+      if (parts[0] === 'certs') {
+        const certId = parts[1];
+        const nextMode = parts[2] || null;
+        if (!certId) {
+          setActiveTab('certs');
+          setSelectedCert(null);
+          setMode(null);
+          return;
+        }
+        const matched = catalog.find((c) => c.id === certId);
+        if (matched && selectedCert?.id !== matched.id) {
+          openBlueprint(matched);
+        } else {
+          setActiveTab('certs');
+          setMode(nextMode);
+          setConfirmFinish(false);
+        }
+        return;
+      }
+
+      const validTabs = ['guides', 'compare', 'testimonials', 'forum', 'profile'];
+      if (validTabs.includes(parts[0])) {
+        setActiveTab(parts[0]);
+        setSelectedCert(null);
+        setMode(null);
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [catalog, selectedCert]);
+
   const completeSessionAndSave = (qs, ansMap, cert) => {
     if (!cert) return;
     qs.forEach((q, idx) => {
