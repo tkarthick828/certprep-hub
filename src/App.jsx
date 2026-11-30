@@ -253,9 +253,9 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
     }
     let nextHash = '#/';
     if (activeTab === 'certs' && selectedCert) {
-      nextHash = mode ? #/certs// : #/certs/;
+      nextHash = mode ? `#/certs/${selectedCert.id}/${mode}` : `#/certs/${selectedCert.id}`;
     } else if (activeTab && activeTab !== 'certs') {
-      nextHash = #/;
+      nextHash = `#/${activeTab}`;
     }
     if (window.location.hash !== nextHash) {
       window.history.pushState(
