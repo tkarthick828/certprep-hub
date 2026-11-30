@@ -1,3 +1,4 @@
+﻿import QuizErrorBoundary from './QuizErrorBoundary';
 import React, { useState, useEffect, useRef } from 'react';
 import {
   BookOpen, Clock, Award, CheckCircle2, XCircle,
