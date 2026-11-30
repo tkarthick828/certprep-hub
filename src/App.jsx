@@ -10,6 +10,7 @@ import {
   Compass, Sun, Moon, Globe2, MessageSquareQuote
 } from 'lucide-react';
 import { supabase } from './supabaseClient';
+import FeedbackWidget from './FeedbackWidget';
 import AuthGate from './AuthGate';
 import ForumTab from './ForumTab';
 import StudyGuidesTab from './StudyGuidesTab';
@@ -2235,6 +2236,14 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
       />
 
       <FooterPolicies />
+      <FeedbackWidget
+        user={user}
+        pageContext={
+          selectedCert
+            ? `${selectedCert.id}${mode ? `/${mode}` : ''}`
+            : activeTab
+        }
+      />
     </div>
   );
 }
