@@ -1,4 +1,4 @@
-﻿import QuizErrorBoundary from './QuizErrorBoundary';
+import QuizErrorBoundary from './QuizErrorBoundary';
 import React, { useState, useEffect, useRef } from 'react';
 import {
   BookOpen, Clock, Award, CheckCircle2, XCircle,
@@ -2010,7 +2010,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                         {q.domain}
                       </span>
 
-                      <p className="text-sm font-medium text-slate-900 leading-relaxed mb-5">
+                      <p className="text-sm font-medium text-slate-900 leading-relaxed mb-5 min-w-0 break-words">
                         {q.question}
                       </p>
 
@@ -2033,12 +2033,12 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
 
                           return (
                             <button
-                              key={opt.id}
-                              onClick={() => handleSelectOption(q, opt.id)}
-                              className={`w-full text-left p-3.5 rounded-xl border text-xs leading-relaxed transition flex items-start gap-3 ${cardStyle}`}
+                              key={`${optId}-${optIdx}`}
+                              onClick={() => handleSelectOption(q, optId)}
+                              className={`w-full min-w-0 text-left p-3.5 rounded-xl border text-xs leading-relaxed transition flex items-start gap-3 ${cardStyle}`}
                             >
-                              <span className="font-bold shrink-0 mt-0.5">{opt.id}.</span>
-                              <span className="flex-1">{opt.text}</span>
+                              <span className="font-bold shrink-0 mt-0.5">{optId}.</span>
+                              <span className="flex-1 min-w-0 break-words">{optText}</span>
                               {isRevealed && isCorrect && (
                                 <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
                               )}
@@ -2053,9 +2053,9 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                       {isRevealed && (
                         <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-5 text-xs space-y-2">
                           <p className="font-bold text-emerald-800">
-                            Why {q.correctAnswers.join(', ')} is correct:
+                            Why {(Array.isArray(q.correctAnswers) ? q.correctAnswers : []).join(', ')} is correct:
                           </p>
-                          <p className="text-slate-700 leading-relaxed">{q.explanation}</p>
+                          <p className="text-slate-700 leading-relaxed break-words">{q.explanation || ''}</p>
                           {q.wrongOptionNotes && (
                             <div className="pt-2 border-t border-slate-200/80 space-y-1 text-slate-600">
                               <p className="font-semibold text-slate-700">Why other options fail:</p>
