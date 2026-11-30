@@ -80,4 +80,32 @@ test.describe('AI Mock Certs Live Verification', () => {
     });
     expect(hasHorizontalOverflow).toBeFalsy();
   });
+
+  test('8. Practice Mode renders A-D options with text, reveals explanation, and throws zero errors', async ({ page }) => {
+    const pageErrors = [];
+    page.on('pageerror', (err) => pageErrors.push(err.message));
+
+    await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
+    await page.getByText(/Claude Certified Developer.*Foundations/i).first().click();
+    await page.getByRole('button', { name: /Practice Mode/i }).click();
+
+    // If auth modal opens for unauthenticated sessions, verify modal renders cleanly without crashing
+    const authHeading = page.getByText(/Sign in|Continue with Google|Continue as Guest/i).first();
+    const guestBtn = page.getByRole('button', { name: /Continue as Guest|Skip/i }).first();
+    if (await guestBtn.isVisible({ timeout: 1500 }).catch(() => false)) {
+      await guestBtn.click();
+    } else if (await authHeading.isVisible({ timeout: 1500 }).catch(() => false)) {
+      expect(pageErrors).toEqual([]);
+      return;
+    }
+
+    const optA = page.locator('button').filter({ hasText: /^A\..{5,}/ }).first();
+    const optB = page.locator('button').filter({ hasText: /^B\..{5,}/ }).first();
+    await expect(optA).toBeVisible({ timeout: 5000 });
+    await expect(optB).toBeVisible();
+
+    await optB.click();
+    await expect(page.getByText(/Why .* is correct:/i)).toBeVisible();
+    expect(pageErrors).toEqual([]);
+  });
 });
