@@ -1,0 +1,89 @@
+$utf8NoBom = New-Object System.Text.UTF8Encoding $false
+$counterCode = @'
+import React, { useEffect, useState } from 'react';
+import { Users } from 'lucide-react';
+import { supabase } from './supabaseClient';
+
+const SESSION_KEY = 'certprep_visit_counted_v1';
+const CACHE_KEY = 'certprep_visit_count_cache';
+
+export default function VisitorCounter() {
+  const [count, setCount] = useState(() => {
+    try {
+      const cached = Number(localStorage.getItem(CACHE_KEY));
+      return Number.isFinite(cached) && cached > 0 ? cached : null;
+    } catch {
+      return null;
+    }
+  });
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function trackOrFetchVisits() {
+      if (!supabase) return;
+
+      let alreadyCounted = false;
+      try {
+        alreadyCounted = sessionStorage.getItem(SESSION_KEY) === '1';
+      } catch {
+        alreadyCounted = false;
+      }
+
+      try {
+        if (!alreadyCounted) {
+          const { data, error } = await supabase.rpc('increment_site_visits');
+          if (!error && typeof data === 'number') {
+            try {
+              sessionStorage.setItem(SESSION_KEY, '1');
+              localStorage.setItem(CACHE_KEY, String(data));
+            } catch {
+              // Ignore storage restrictions
+            }
+            if (!cancelled) setCount(data);
+            return;
+          }
+        }
+
+        const { data: row, error: readErr } = await supabase
+          .from('site_metrics')
+          .select('metric_value')
+          .eq('metric_key', 'total_visits')
+          .maybeSingle();
+
+        if (!readErr && row?.metric_value != null) {
+          const val = Number(row.metric_value);
+          try {
+            localStorage.setItem(CACHE_KEY, String(val));
+          } catch {
+            // Ignore storage restrictions
+          }
+          if (!cancelled) setCount(val);
+        }
+      } catch (err) {
+        console.error('Visitor counter error:', err);
+      }
+    }
+
+    trackOrFetchVisits();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  if (!count) return null;
+
+  return (
+    <span
+      title="Total learner sessions on AI Mock Certs"
+      className="inline-flex items-center gap-1.5 rounded-full border border-emerald-800/80 bg-emerald-950/80 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-200"
+    >
+      <Users className="w-3 h-3 text-emerald-400" />
+      <span>{count.toLocaleString()} learners</span>
+    </span>
+  );
+}
+'@
+
+[System.IO.File]::WriteAllText("src\VisitorCounter.jsx", $counterCode, $utf8NoBom)
+Write-Host "Created src\VisitorCounter.jsx" -ForegroundColor Green

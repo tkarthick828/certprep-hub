@@ -1,3 +1,4 @@
+import VisitorCounter from './VisitorCounter';
 import React, { useState } from 'react';
 import { Shield, FileText, Info, Mail, X } from 'lucide-react';
 
@@ -52,6 +53,7 @@ export default function FooterPolicies() {
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex flex-col sm:flex-row items-center gap-2 text-center sm:text-left">
             <span className="font-extrabold text-white tracking-tight">AI Mock Certs</span>
+            <VisitorCounter />
             <span className="hidden sm:inline text-emerald-700">•</span>
             <span className="text-emerald-200/70">
               © {currentYear} aimockcerts.com — Independent Cloud, AI &amp; Security Exam Prep
