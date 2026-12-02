@@ -364,7 +364,7 @@
     "id": "az-900",
     "provider": "Microsoft Azure",
     "code": "AZ-900",
-    "hashtag": "#AzureFundamentals",
+    "hashtag": "#AzureAZ900",
     "title": "Microsoft Certified: Azure Fundamentals",
     "examQuestionCount": 40,
     "durationMinutes": 45,

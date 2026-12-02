@@ -21,6 +21,20 @@ const COUNTRY_COORDS = {
   PL: { name: 'Poland', lat: 51.9194, lng: 19.1451 },
 };
 
+function detectLocalCountry() {
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    if (tz.includes('Calcutta') || tz.includes('Kolkata')) return 'IN';
+    if (tz.includes('America/')) return 'US';
+    if (tz.includes('London')) return 'GB';
+    if (tz.includes('Berlin')) return 'DE';
+    if (tz.includes('Singapore')) return 'SG';
+    if (tz.includes('Tokyo')) return 'JP';
+    if (tz.includes('Sydney') || tz.includes('Melbourne')) return 'AU';
+  } catch {}
+  return 'IN';
+}
+
 export default function GlobalLearnersGlobe() {
   const canvasRef = useRef(null);
   const [countries, setCountries] = useState([]);
@@ -29,9 +43,12 @@ export default function GlobalLearnersGlobe() {
   useEffect(() => {
     let cancelled = false;
     const sessionFlag = 'amc_geo_logged_v1';
+
     async function syncGeoVisits() {
+      const alreadyLogged = sessionStorage.getItem(sessionFlag) === '1';
+
+      // 1. Try Cloudflare Pages Function (/api/geo-visit)
       try {
-        const alreadyLogged = sessionStorage.getItem(sessionFlag) === '1';
         const res = await fetch('/api/geo-visit', { method: alreadyLogged ? 'GET' : 'POST' });
         if (res.ok) {
           const payload = await res.json();
@@ -42,15 +59,33 @@ export default function GlobalLearnersGlobe() {
           }
         }
       } catch {}
+
+      // 2. Try Supabase directly (works both locally and in production)
       if (supabase) {
-        const { data } = await supabase
-          .from('country_visits')
-          .select('country_code, visit_count')
-          .order('visit_count', { ascending: false })
-          .limit(20);
-        if (!cancelled && Array.isArray(data) && data.length > 0) setCountries(data);
+        try {
+          const localCode = detectLocalCountry();
+          if (!alreadyLogged) {
+            await supabase.rpc('increment_country_visit', { p_country_code: localCode });
+            sessionStorage.setItem(sessionFlag, '1');
+          }
+          const { data } = await supabase
+            .from('country_visits')
+            .select('country_code, visit_count')
+            .order('visit_count', { ascending: false })
+            .limit(20);
+          if (!cancelled && Array.isArray(data) && data.length > 0) {
+            setCountries(data);
+            return;
+          }
+        } catch {}
+      }
+
+      // 3. Fallback when offline/unconfigured: show current live session only (1)
+      if (!cancelled) {
+        setCountries([{ country_code: detectLocalCountry(), visit_count: 1 }]);
       }
     }
+
     syncGeoVisits();
     return () => { cancelled = true; };
   }, []);
@@ -72,9 +107,9 @@ export default function GlobalLearnersGlobe() {
 
     let globe;
     let phi = 1.2;
-    let width = canvas.offsetWidth || 176;
+    let width = canvas.offsetWidth || 168;
     const onResize = () => {
-      if (canvasRef.current) width = canvasRef.current.offsetWidth || 176;
+      if (canvasRef.current) width = canvasRef.current.offsetWidth || 168;
     };
     window.addEventListener('resize', onResize);
 
@@ -82,7 +117,7 @@ export default function GlobalLearnersGlobe() {
       .filter((c) => COUNTRY_COORDS[c.country_code])
       .map((c) => ({
         location: [COUNTRY_COORDS[c.country_code].lat, COUNTRY_COORDS[c.country_code].lng],
-        size: Math.min(0.09, Math.max(0.04, 0.035 + Math.log10((c.visit_count || 1) + 1) * 0.025)),
+        size: Math.min(0.09, Math.max(0.045, 0.04 + Math.log10((c.visit_count || 1) + 1) * 0.025)),
       }));
 
     try {
@@ -117,7 +152,6 @@ export default function GlobalLearnersGlobe() {
     };
   }, [countries]);
 
-  if (countries.length === 0) return null;
   const totalLearners = countries.reduce((sum, c) => sum + (c.visit_count || 0), 0);
 
   return (
@@ -127,9 +161,11 @@ export default function GlobalLearnersGlobe() {
           <Globe2 className="w-3.5 h-3.5 text-amber-300" />
           <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-100">Global Learners Live</h3>
         </div>
-        <span className="text-[10px] font-mono text-emerald-300 bg-emerald-900/80 px-2 py-0.5 rounded-full">
-          {totalLearners.toLocaleString()} • {countries.length} countries
-        </span>
+        {countries.length > 0 && (
+          <span className="text-[10px] font-mono text-emerald-300 bg-emerald-900/80 px-2 py-0.5 rounded-full">
+            {totalLearners.toLocaleString()} • {countries.length} {countries.length === 1 ? 'country' : 'countries'}
+          </span>
+        )}
       </div>
       <div className="p-3.5 flex flex-col items-center">
         <div className="w-40 h-40 relative flex items-center justify-center">
@@ -150,25 +186,23 @@ export default function GlobalLearnersGlobe() {
               <ellipse cx="80" cy="80" rx="26" ry="68" fill="none" stroke="#34d399" strokeOpacity="0.25" strokeWidth="1" />
               <ellipse cx="80" cy="80" rx="52" ry="68" fill="none" stroke="#34d399" strokeOpacity="0.2" strokeWidth="1" />
               <circle cx="108" cy="76" r="4.5" fill="#fbbf24" />
-              <circle cx="46" cy="64" r="4" fill="#fbbf24" />
-              <circle cx="76" cy="54" r="3.5" fill="#fbbf24" />
-              <circle cx="84" cy="58" r="3" fill="#fbbf24" />
-              <circle cx="116" cy="92" r="3" fill="#fbbf24" />
             </svg>
           )}
         </div>
-        <div className="w-full mt-2 pt-2.5 border-t border-emerald-900/80 flex flex-wrap gap-1.5 justify-center">
-          {countries.slice(0, 5).map((item) => {
-            const meta = COUNTRY_COORDS[item.country_code];
-            return (
-              <span key={item.country_code} className="inline-flex items-center gap-1 text-[10px] font-mono bg-emerald-900/80 border border-emerald-800 px-2 py-0.5 rounded-full text-emerald-100">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                <span>{meta ? meta.name : item.country_code}</span>
-                <span className="text-amber-300 font-bold">{item.visit_count}</span>
-              </span>
-            );
-          })}
-        </div>
+        {countries.length > 0 && (
+          <div className="w-full mt-2 pt-2.5 border-t border-emerald-900/80 flex flex-wrap gap-1.5 justify-center">
+            {countries.slice(0, 5).map((item) => {
+              const meta = COUNTRY_COORDS[item.country_code];
+              return (
+                <span key={item.country_code} className="inline-flex items-center gap-1 text-[10px] font-mono bg-emerald-900/80 border border-emerald-800 px-2 py-0.5 rounded-full text-emerald-100">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                  <span>{meta ? meta.name : item.country_code}</span>
+                  <span className="text-amber-300 font-bold">{item.visit_count}</span>
+                </span>
+              );
+            })}
+          </div>
+        )}
       </div>
     </div>
   );
