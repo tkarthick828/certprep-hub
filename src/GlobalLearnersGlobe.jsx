@@ -110,7 +110,8 @@ export default function GlobalLearnersGlobe() {
     }
 
     let globe;
-    let phi = 1.2;
+    let animId;
+    let phi = 4.6;
     let width = canvas.offsetWidth || 168;
     const onResize = () => {
       if (canvasRef.current) width = canvasRef.current.offsetWidth || 168;
@@ -121,7 +122,7 @@ export default function GlobalLearnersGlobe() {
       .filter((c) => COUNTRY_COORDS[c.country_code])
       .map((c) => ({
         location: [COUNTRY_COORDS[c.country_code].lat, COUNTRY_COORDS[c.country_code].lng],
-        size: Math.min(0.09, Math.max(0.045, 0.04 + Math.log10((c.visit_count || 1) + 1) * 0.025)),
+        size: Math.min(0.095, Math.max(0.05, 0.045 + Math.log10((c.visit_count || 1) + 1) * 0.025)),
       }));
 
     try {
@@ -129,28 +130,33 @@ export default function GlobalLearnersGlobe() {
         devicePixelRatio: 2,
         width: width * 2,
         height: width * 2,
-        phi: 1.2,
+        phi,
         theta: 0.22,
-        dark: 0,
+        dark: 1,
         diffuse: 1.2,
         mapSamples: 16000,
-        mapBrightness: 6,
-        baseColor: [0.22, 0.72, 0.52],
-        markerColor: [0.98, 0.75, 0.14],
-        glowColor: [0.08, 0.45, 0.32],
+        mapBrightness: 8,
+        mapBaseBrightness: 0.15,
+        baseColor: [0.24, 0.82, 0.58],
+        markerColor: [0.98, 0.78, 0.16],
+        glowColor: [0.1, 0.5, 0.35],
         markers,
-        onRender: (state) => {
-          state.phi = phi;
-          phi += 0.004;
-          state.width = width * 2;
-          state.height = width * 2;
-        },
       });
+
+      const animate = () => {
+        phi += 0.004;
+        if (globe && typeof globe.update === 'function') {
+          globe.update({ phi, width: width * 2, height: width * 2 });
+        }
+        animId = requestAnimationFrame(animate);
+      };
+      animId = requestAnimationFrame(animate);
     } catch {
       setWebglReady(false);
     }
 
     return () => {
+      if (animId) cancelAnimationFrame(animId);
       if (globe) globe.destroy();
       window.removeEventListener('resize', onResize);
     };
