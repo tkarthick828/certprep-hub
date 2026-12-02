@@ -965,7 +965,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
 
                   <div className="space-y-1.5">
                     <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-[1.05]">
-                      Practise until{' '}
+                      Practice until{' '}
                       <span className="text-emerald-400">you pass.</span>
                     </h1>
                     <p className="text-sm sm:text-base font-bold text-emerald-100/95">
@@ -1094,7 +1094,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                         <p className="text-base sm:text-lg font-extrabold text-white">
                           {dailyMetrics?.todayCount || 0}/{dailyMetrics?.dailyTarget || 15}
                         </p>
-                        <p className="text-[10px] text-emerald-100/80">Today's Goal</p>
+                        <p className="text-[10px] text-emerald-100/80">Practiced Today</p>
                       </div>
                       <div className="bg-emerald-900/50 border border-emerald-800 rounded-xl p-2.5 text-center">
                         <p className="text-base sm:text-lg font-extrabold text-amber-300">
@@ -1456,7 +1456,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
 
                           <div className="bg-slate-50/90 px-4 py-2.5 border-t border-slate-200/70 flex items-center justify-between gap-2 text-xs text-slate-600">
                             <span className="font-medium shrink-0">
-                              {cert.examQuestionCount} Qs • {cert.durationMinutes}m</span>{(certAttempts[cert.id] || 0) > 0 && <span className="ml-1.5 text-[10px] font-semibold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded-full">{certAttempts[cert.id].toLocaleString()} attempted</span>}
+                              {cert.examQuestionCount} Qs • {cert.durationMinutes}m</span>{(certAttempts[cert.id] || 0) > 0 && <span className="ml-1.5 text-[10px] font-semibold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded-full whitespace-nowrap">{certAttempts[cert.id].toLocaleString()} attempted</span>}
                             <span className="text-emerald-800 font-bold flex items-center shrink-0 group-hover:translate-x-0.5 transition-transform">
                               Open Blueprint <ChevronRight className="w-4 h-4" />
                             </span>
