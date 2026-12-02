@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+﻿import React, { useEffect, useRef, useState } from 'react';
 import createGlobe from 'cobe';
 import { Globe2 } from 'lucide-react';
 import { supabase } from './supabaseClient';
@@ -131,10 +131,10 @@ export default function GlobalLearnersGlobe() {
         height: width * 2,
         phi: 1.2,
         theta: 0.22,
-        dark: 1,
-        diffuse: 1.8,
+        dark: 0,
+        diffuse: 1.2,
         mapSamples: 16000,
-        mapBrightness: 10,
+        mapBrightness: 6,
         baseColor: [0.22, 0.72, 0.52],
         markerColor: [0.98, 0.75, 0.14],
         glowColor: [0.08, 0.45, 0.32],
@@ -167,7 +167,7 @@ export default function GlobalLearnersGlobe() {
         </div>
         {countries.length > 0 && (
           <span className="text-[10px] font-mono text-emerald-300 bg-emerald-900/80 px-2 py-0.5 rounded-full">
-            {totalLearners.toLocaleString()} • {countries.length} {countries.length === 1 ? 'country' : 'countries'}
+            {totalLearners.toLocaleString()} â€¢ {countries.length} {countries.length === 1 ? 'country' : 'countries'}
           </span>
         )}
       </div>
@@ -211,3 +211,4 @@ export default function GlobalLearnersGlobe() {
     </div>
   );
 }
+
