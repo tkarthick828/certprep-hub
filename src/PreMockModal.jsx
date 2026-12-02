@@ -293,9 +293,11 @@ export default function PreMockModal({ isOpen, onClose, catalog, onSelectCert })
                   </p>
 
                   <div className="space-y-2.5">
-                    {activeQ.options.map((opt) => {
-                      const isSelected = userChoice === opt.id;
-                      const isCorrect = activeQ.correctAnswers.includes(opt.id);
+                    {activeQ.options.map((opt, optIdx) => {
+                      const optId = typeof opt === 'string' ? String.fromCharCode(65 + optIdx) : opt.id;
+                      const optText = typeof opt === 'string' ? opt : opt.text;
+                      const isSelected = userChoice === optId;
+                      const isCorrect = activeQ.correctAnswers.includes(optId);
 
                       let cardStyle =
                         'border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/40 bg-white';
@@ -311,12 +313,12 @@ export default function PreMockModal({ isOpen, onClose, catalog, onSelectCert })
 
                       return (
                         <button
-                          key={opt.id}
-                          onClick={() => handleChooseOption(opt.id)}
+                          key={optId}
+                          onClick={() => handleChooseOption(optId)}
                           className={`w-full text-left p-3.5 rounded-xl border text-xs leading-relaxed transition flex items-start gap-3 ${cardStyle}`}
                         >
-                          <span className="font-bold shrink-0 mt-0.5">{opt.id}.</span>
-                          <span className="flex-1">{opt.text}</span>
+                          <span className="font-bold shrink-0 mt-0.5">{optId}.</span>
+                          <span className="flex-1">{optText}</span>
                           {isAnswered && isCorrect && (
                             <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
                           )}

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import {
   BookOpenCheck, ChevronLeft, ChevronRight, ArrowRight,
   Check, RotateCcw, Layers, Sparkles, FlipHorizontal,
-  LayoutGrid, Presentation, Lightbulb, HelpCircle, CheckCircle2
+  LayoutGrid, Presentation, Lightbulb, HelpCircle, CheckCircle2, Zap, Clock
 } from 'lucide-react';
 
 const STUDY_DECKS = [
@@ -1308,7 +1308,9 @@ export default function StudyGuidesTab({ catalog, onSelectCert }) {
   const [selectedId, setSelectedId] = useState(STUDY_DECKS[0].id);
   const [slideIndex, setSlideIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
-  const [viewMode, setViewMode] = useState('deck'); // 'deck' | 'grid'
+  const [viewMode, setViewMode] = useState('deck');
+  const [recapsMap, setRecapsMap] = useState({});
+  useEffect(() => { fetch('/data/recaps.json').then(r => r.ok ? r.json() : {}).then(d => setRecapsMap(d || {})).catch(() => {}); }, []);
   const [filterMode, setFilterMode] = useState('all'); // 'all' | 'unreviewed'
   const [reviewedIds, setReviewedIds] = useState(() => {
     try {
@@ -1437,9 +1439,7 @@ export default function StudyGuidesTab({ catalog, onSelectCert }) {
               }`}
             >
               <LayoutGrid className="w-3.5 h-3.5" />
-              <span>All Postcards</span>
-            </button>
-          </div>
+              <span>All Postcards</span></button><button type="button" onClick={() => setViewMode('recap')} className={`px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition ${viewMode === 'recap' ? 'bg-amber-300 text-emerald-950 font-bold shadow-xs' : 'text-amber-200 hover:text-white'}`}><Zap className="w-3.5 h-3.5" /><span>1-Min Cheat Sheet</span></button></div>
 
           <button
             onClick={() => handleOpenCert(activeDeck.id)}

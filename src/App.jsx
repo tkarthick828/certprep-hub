@@ -21,6 +21,7 @@ import TestimonialsTab from './TestimonialsTab';
 import AddTestimonialBox from './AddTestimonialBox';
 import PreMockModal from './PreMockModal';
 import FooterPolicies from './FooterPolicies';
+import GlobalLearnersGlobe from './GlobalLearnersGlobe';
 import { useStudyProgress, getQuestionKey } from './useStudyProgress';
 
 const VENDOR_MENUS = [
@@ -282,8 +283,48 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
     }
   }, [activeTab, selectedCert, mode]);
 
+  const [certAttempts, setCertAttempts] = useState({});
+  useEffect(() => {
+    if (!supabase) return;
+    supabase.from('cert_stats').select('cert_id, attempts').then(({ data }) => {
+      if (Array.isArray(data)) {
+        const m = {};
+        data.forEach((r) => { m[r.cert_id] = Number(r.attempts) || 0; });
+        setCertAttempts(m);
+      }
+    }).catch(() => {});
+  }, []);
+  const bumpCertAttempt = async (id) => {
+    if (!id) return;
+    setCertAttempts((p) => ({ ...p, [id]: (p[id] || 0) + 1 }));
+    if (!supabase) return;
+    try { await supabase.rpc('increment_cert_attempts', { p_cert_id: id }); } catch {}
+  };
+  const isQuizActive = mode === 'practice' || mode === 'exam';
+
+  const confirmLeaveActiveQuiz = () => {
+    if (!isQuizActive) return true;
+    return window.confirm(
+      'You have an active quiz in progress. Leave now and discard your current session?'
+    );
+  };
+
+  useEffect(() => {
+    if (!isQuizActive) return undefined;
+    const handleBeforeUnload = (e) => {
+      e.preventDefault();
+      e.returnValue = '';
+    };
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+  }, [isQuizActive]);
+
   useEffect(() => {
     const handlePopState = () => {
+      if ((mode === 'practice' || mode === 'exam') && !window.confirm('You have an active quiz in progress. Leave now and discard your current session?')) {
+        window.history.pushState(null, '', window.location.href);
+        return;
+      }
       isPopStateRef.current = true;
       const rawHash = (window.location.hash || '#/').replace(/^#\/?/, '');
       const parts = rawHash.split('/').filter(Boolean);
@@ -519,10 +560,15 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
       setSessionQuestions(filtered.slice(0, limit));
     }
 
+    if (selectedCert?.id) bumpCertAttempt(selectedCert.id);
     setMode(chosenMode);
   };
 
   const startSession = (chosenMode, overrideFilter = null) => {
+    if (chosenMode === 'practice') {
+      launchSession(chosenMode, overrideFilter);
+      return;
+    }
     requireAuth(() => launchSession(chosenMode, overrideFilter));
   };
 
@@ -679,6 +725,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
           <div className="flex items-center gap-3 min-w-0">
             <div
               onClick={() => {
+                if (!confirmLeaveActiveQuiz()) return;
                 setSelectedCert(null);
                 setMode(null);
                 setSelectedVendor('All');
@@ -738,6 +785,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
             <nav className="flex flex-wrap lg:flex-nowrap items-center gap-0.5 max-w-full min-w-0 bg-emerald-950/90 border border-emerald-900 p-1 rounded-xl text-[11px] xl:text-xs font-medium">
               <button
                 onClick={() => {
+                  if (!confirmLeaveActiveQuiz()) return;
                   setActiveTab('certs');
                   setSelectedCert(null);
                   setMode(null);
@@ -750,6 +798,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
 
               <button
                 onClick={() => {
+                  if (!confirmLeaveActiveQuiz()) return;
                   setActiveTab('guides');
                   setSelectedCert(null);
                   setMode(null);
@@ -763,6 +812,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
 
               <button
                 onClick={() => {
+                  if (!confirmLeaveActiveQuiz()) return;
                   setActiveTab('compare');
                   setSelectedCert(null);
                   setMode(null);
@@ -775,6 +825,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
 
               <button
                 onClick={() => {
+                  if (!confirmLeaveActiveQuiz()) return;
                   setActiveTab('testimonials');
                   setSelectedCert(null);
                   setMode(null);
@@ -787,6 +838,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
 
               <button
                 onClick={() => {
+                  if (!confirmLeaveActiveQuiz()) return;
                   setActiveTab('forum');
                   setSelectedCert(null);
                   setMode(null);
@@ -801,7 +853,8 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
               {user && (
                 <button
                   onClick={() => {
-                    setActiveTab('profile');
+                    if (!confirmLeaveActiveQuiz()) return;
+                  setActiveTab('profile');
                     setSelectedCert(null);
                     setMode(null);
                   }}
@@ -824,15 +877,6 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
               )}
             </nav>
 
-            {/* Primary Pre-Mock CTA Pill in Header */}
-            <button
-              onClick={() => setPreMockOpen(true)}
-              className="hidden 2xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-extrabold whitespace-nowrap transition shadow-2xs shrink-0 cursor-pointer"
-            >
-              <PlayCircle className="w-3.5 h-3.5" />
-              <span>Pre-Mock Test</span>
-            </button>
-
             {/* Dark / Light Forest Canvas Switcher */}
             <button
               type="button"
@@ -848,7 +892,8 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
               <div className="flex items-center gap-2 pl-2 border-l border-emerald-800 text-xs shrink-0">
                 <button
                   onClick={() => {
-                    setActiveTab('profile');
+                    if (!confirmLeaveActiveQuiz()) return;
+                  setActiveTab('profile');
                     setSelectedCert(null);
                     setMode(null);
                   }}
@@ -1153,6 +1198,8 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                   </button>
                 </div>
 
+                <GlobalLearnersGlobe />
+
                 {/* Personal Widgets: Shown ONLY when logged in */}
                 {user && dailyMetrics ? (
                   <>
@@ -1234,9 +1281,19 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                                     {targetCertObj.code}
                                   </span>
                                   {dailyMetrics.daysLeft !== null && (
-                                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-900 bg-amber-200/80 px-2 py-0.5 rounded-full">
-                                      <Calendar className="w-3 h-3" /> {dailyMetrics.daysLeft}d left
-                                    </span>
+                                    dailyMetrics.daysLeft > 0 ? (
+                                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-900 bg-amber-200/80 px-2 py-0.5 rounded-full">
+                                        <Calendar className="w-3 h-3" /> {dailyMetrics.daysLeft}d left
+                                      </span>
+                                    ) : (
+                                      <button
+                                        type="button"
+                                        onClick={() => setEditingGoal(true)}
+                                        className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-900 bg-rose-100 hover:bg-rose-200 px-2 py-0.5 rounded-full transition cursor-pointer"
+                                      >
+                                        <Calendar className="w-3 h-3" /> Target date passed — Set next goal
+                                      </button>
+                                    )
                                   )}
                                 </div>
                                 <p className="text-[11px] text-emerald-800 truncate mt-0.5">
@@ -1469,9 +1526,9 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                               className={`${theme.headerBg} border-b px-4 py-2.5 flex items-center justify-between gap-2`}
                             >
                               <span
-                                className={`text-[11px] font-bold px-2.5 py-0.5 rounded-md ${theme.badge}`}
+                                className={`text-[11px] font-bold px-2.5 py-0.5 rounded-md whitespace-nowrap shrink-0 ${theme.badge}`}
                               >
-                                {cert.provider} • {cert.code}
+                                {cert.provider} · {cert.code}
                               </span>
                               <span className={`text-[11px] font-mono font-semibold truncate min-w-0 ${theme.hashtag}`}>
                                 {cert.hashtag}
@@ -1528,8 +1585,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
 
                           <div className="bg-slate-50/90 px-4 py-2.5 border-t border-slate-200/70 flex items-center justify-between gap-2 text-xs text-slate-600">
                             <span className="font-medium shrink-0">
-                              {cert.examQuestionCount} Qs • {cert.durationMinutes}m
-                            </span>
+                              {cert.examQuestionCount} Qs • {cert.durationMinutes}m</span>{(certAttempts[cert.id] || 0) > 0 && <span className="ml-1.5 text-[10px] font-semibold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded-full">{certAttempts[cert.id].toLocaleString()} attempted</span>}
                             <span className="text-emerald-800 font-bold flex items-center shrink-0 group-hover:translate-x-0.5 transition-transform">
                               Open Blueprint <ChevronRight className="w-4 h-4" />
                             </span>

@@ -1,0 +1,442 @@
+{
+  "ccao-f": {
+    "code": "CCAO-F",
+    "title": "Claude Certified Associate – Foundations",
+    "seconds0to20": [
+      "Exam Format: 70 questions in120 minutes • Pass Mark: 720 / 1000.",
+      "Highest-Weight Domains: Output Evaluation and Quality Control (20%) • Workflow Design and Integration (18%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
+    ],
+    "seconds20to40": [
+      "Trap: Choosing over-engineered custom scripts when Anthropic offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
+    ],
+    "seconds40to60": [
+      "Remaining Domains: Responsible Use, Data Protection, and Governance (17%) • Task Definition and Prompting (15%) • Capability, Model, and Context Selection (15%) • Configuration and Knowledge Management (15%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live CCAO-F exam."
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "High-priority scenario testing Output Evaluation and Quality Control (20% weight)",
+        "choice": "Select the native Anthropic managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Workflow Design and Integration (18% weight)",
+        "choice": "Select the native Anthropic managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Responsible Use, Data Protection, and Governance (17% weight)",
+        "choice": "Select the native Anthropic managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Task Definition and Prompting (15% weight)",
+        "choice": "Select the native Anthropic managed architecture enforcing least privilege & automated resilience"
+      }
+    ]
+  },
+  "ccdv-f": {
+    "code": "CCDV-F",
+    "title": "Claude Certified Developer – Foundations",
+    "seconds0to20": [
+      "Prompt Cache Order: Tools -> System -> Reference Docs -> Chat History (1,024 tok min Sonnet/Opus; 2,048 Haiku).",
+      "Tool Use Loop: Every assistant tool_use block MUST be followed immediately by a user role message containing tool_result with matching tool_use_id.",
+      "Message Batches API: 50% cost discount for async workloads completing within 24 hours; ideal for offline evals and bulk tagging."
+    ],
+    "seconds20to40": [
+      "Trap: Putting dynamic per-user JSON inside the system prompt -> invalidates prefix cache across requests.",
+      "Trap: Using tool_choice: {\"type\": \"any\"} when you want Claude to answer directly without tools -> forces a tool call every turn.",
+      "Trap: Concatenating untrusted user text into system string -> wrap untrusted text in XML tags inside user messages."
+    ],
+    "seconds40to60": [
+      "Need 100% deterministic JSON schema -> Structured Outputs / strict tool input_schema.",
+      "Need multi-step internal reasoning before answering -> Extended Thinking (budget_tokens < max_tokens).",
+      "Passing score benchmark: 700 / 1000."
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "1,800-token static JSON schema reused across 10,000 calls",
+        "choice": "Place in system block with cache_control: {\"type\": \"ephemeral\"}"
+      },
+      {
+        "scenario": "External API returns transient 429 inside tool execution",
+        "choice": "Return tool_result with is_error: true and retry guidance"
+      },
+      {
+        "scenario": "Nightly evaluation of 5,000 support transcripts",
+        "choice": "Anthropic Message Batches API (50% cost savings)"
+      },
+      {
+        "scenario": "Force Claude to invoke a specific extractor tool",
+        "choice": "tool_choice: {\"type\": \"tool\", \"name\": \"extract_invoice\"}"
+      }
+    ]
+  },
+  "ccdv-p": {
+    "code": "CCDV-P",
+    "title": "Claude Certified Developer – Professional",
+    "seconds0to20": [
+      "Exam Format: 70 questions in120 minutes • Pass Mark: 720 / 1000.",
+      "Highest-Weight Domains: Production Integration, Reliability, and Knowledge Grounding (20%) • Advanced Agent Architecture and Orchestration (17%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
+    ],
+    "seconds20to40": [
+      "Trap: Choosing over-engineered custom scripts when Anthropic offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
+    ],
+    "seconds40to60": [
+      "Remaining Domains: Observability and Production Monitoring (12%) • Evaluation Engineering and Quality Assurance (12%) • Runtime Guardrails and Production Security (11%) • Advanced Debugging and Incident Response (10%) • Agent Fleet Operations for Software Delivery (10%) • Cost and Latency Optimization at Scale (8%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live CCDV-P exam."
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "High-priority scenario testing Production Integration, Reliability, and Knowledge Grounding (20% weight)",
+        "choice": "Select the native Anthropic managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Advanced Agent Architecture and Orchestration (17% weight)",
+        "choice": "Select the native Anthropic managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Observability and Production Monitoring (12% weight)",
+        "choice": "Select the native Anthropic managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Evaluation Engineering and Quality Assurance (12% weight)",
+        "choice": "Select the native Anthropic managed architecture enforcing least privilege & automated resilience"
+      }
+    ]
+  },
+  "cca-f": {
+    "code": "CCAR-F",
+    "title": "Claude Certified Architect – Foundations",
+    "seconds0to20": [
+      "Subagent Isolation: Subagents do NOT inherit coordinator context or tools; scope each via AgentDefinition allowedTools.",
+      "Claude Code Rules: Root CLAUDE.md = repo-wide commands; .claude/rules/*.md with YAML paths globs = directory-scoped rules.",
+      "Headless CI/CD: claude -p \"<prompt>\" --output-format json --json-schema \"<schema>\" for deterministic pipeline checks."
+    ],
+    "seconds20to40": [
+      "Trap: Relying on CLAUDE.md prose to block edits to prod/ -> use deterministic PreToolUse hooks on Edit/Write.",
+      "Trap: Running heavy 25-file audit skills in main session -> set context: fork in SKILL.md frontmatter.",
+      "Trap: Non-null string schema for optional dates -> forces hallucinated dates; use type: [\"string\", \"null\"]."
+    ],
+    "seconds40to60": [
+      "Team MCP servers -> commit .mcp.json using ${ENV_VAR} syntax; never commit raw tokens.",
+      "Steer active subagent mid-run -> SendMessage instead of mutating history or restarting.",
+      "Long-horizon loops -> trim verbose tool_result payloads while pinning verified IDs/totals in structured state."
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "Prevent Verification subagent from editing source files",
+        "choice": "AgentDefinition with read/test-only allowedTools allowlist"
+      },
+      {
+        "scenario": "Terraform rules should load only when editing infra/**",
+        "choice": ".claude/rules/terraform.md with YAML paths: [\"infra/**\"]"
+      },
+      {
+        "scenario": "Upstream API returns 429 vs 404 inside MCP server",
+        "choice": "Return isError: true with structured isRetryable metadata"
+      },
+      {
+        "scenario": "Hard block writes to deploy/prod/** even in auto-edit",
+        "choice": "PreToolUse hook inspecting target file path and exiting non-zero"
+      }
+    ]
+  },
+  "ccar-p": {
+    "code": "CCAR-P",
+    "title": "Claude Certified Architect – Professional",
+    "seconds0to20": [
+      "Exam Format: 70 questions in120 minutes • Pass Mark: 720 / 1000.",
+      "Highest-Weight Domains: Integration (21%) • Solution Design and Architecture (18%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
+    ],
+    "seconds20to40": [
+      "Trap: Choosing over-engineered custom scripts when Anthropic offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
+    ],
+    "seconds40to60": [
+      "Remaining Domains: Evaluation, Testing, and Optimization (17%) • Governance, Safety, and Risk Management (16%) • Claude Models, Prompting, and Context Engineering (13%) • Developer Productivity and Operational Enablement (8%) • Stakeholder Communication and Lifecycle Management (7%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live CCAR-P exam."
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "High-priority scenario testing Integration (21% weight)",
+        "choice": "Select the native Anthropic managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Solution Design and Architecture (18% weight)",
+        "choice": "Select the native Anthropic managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Evaluation, Testing, and Optimization (17% weight)",
+        "choice": "Select the native Anthropic managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Governance, Safety, and Risk Management (16% weight)",
+        "choice": "Select the native Anthropic managed architecture enforcing least privilege & automated resilience"
+      }
+    ]
+  },
+  "saa-c03": {
+    "code": "SAA-C03",
+    "title": "AWS Certified Solutions Architect – Associate",
+    "seconds0to20": [
+      "Exam Format: 65 questions in130 minutes • Pass Mark: 720 / 1000.",
+      "Highest-Weight Domains: Design Secure Architectures (30%) • Design Resilient Architectures (26%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
+    ],
+    "seconds20to40": [
+      "Trap: Choosing over-engineered custom scripts when AWS offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
+    ],
+    "seconds40to60": [
+      "Remaining Domains: Design High-Performing Architectures (24%) • Design Cost-Optimized Architectures (20%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live SAA-C03 exam."
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "High-priority scenario testing Design Secure Architectures (30% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Design Resilient Architectures (26% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Design High-Performing Architectures (24% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Design Cost-Optimized Architectures (20% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
+      }
+    ]
+  },
+  "dva-c03": {
+    "code": "DVA-C03",
+    "title": "AWS Certified Developer – Associate",
+    "seconds0to20": [
+      "Exam Format: 65 questions in130 minutes • Pass Mark: 720 / 1000.",
+      "Highest-Weight Domains: Development with AWS Services (32%) • Security (26%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
+    ],
+    "seconds20to40": [
+      "Trap: Choosing over-engineered custom scripts when AWS offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
+    ],
+    "seconds40to60": [
+      "Remaining Domains: Deployment (24%) • Troubleshooting and Optimization (18%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live DVA-C03 exam."
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "High-priority scenario testing Development with AWS Services (32% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Security (26% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Deployment (24% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Troubleshooting and Optimization (18% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
+      }
+    ]
+  },
+  "aif-c01": {
+    "code": "AIF-C01",
+    "title": "AWS Certified AI Practitioner",
+    "seconds0to20": [
+      "Exam Format: 65 questions in90 minutes • Pass Mark: 700 / 1000.",
+      "Highest-Weight Domains: Fundamentals of AI and ML (20%) • Fundamentals of Generative AI (24%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
+    ],
+    "seconds20to40": [
+      "Trap: Choosing over-engineered custom scripts when AWS offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
+    ],
+    "seconds40to60": [
+      "Remaining Domains: Applications of Foundation Models (28%) • Guidelines for Responsible AI (14%) • Security, Compliance, and Governance for AI Solutions (14%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live AIF-C01 exam."
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "High-priority scenario testing Fundamentals of AI and ML (20% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Fundamentals of Generative AI (24% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Applications of Foundation Models (28% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Guidelines for Responsible AI (14% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
+      }
+    ]
+  },
+  "gcp-ace": {
+    "code": "GCP-ACE",
+    "title": "Google Cloud Associate Cloud Engineer",
+    "seconds0to20": [
+      "Exam Format: 50 questions in120 minutes • Pass Mark: ~70% (Pass/Fail).",
+      "Highest-Weight Domains: Setting up a cloud solution environment (20%) • Planning and configuring a cloud solution (20%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
+    ],
+    "seconds20to40": [
+      "Trap: Choosing over-engineered custom scripts when Google Cloud offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
+    ],
+    "seconds40to60": [
+      "Remaining Domains: Deploying and implementing a cloud solution (25%) • Ensuring successful operation of a cloud solution (20%) • Configuring access and security (15%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live GCP-ACE exam."
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "High-priority scenario testing Setting up a cloud solution environment (20% weight)",
+        "choice": "Select the native Google Cloud managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Planning and configuring a cloud solution (20% weight)",
+        "choice": "Select the native Google Cloud managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Deploying and implementing a cloud solution (25% weight)",
+        "choice": "Select the native Google Cloud managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Ensuring successful operation of a cloud solution (20% weight)",
+        "choice": "Select the native Google Cloud managed architecture enforcing least privilege & automated resilience"
+      }
+    ]
+  },
+  "az-900": {
+    "code": "AZ-900",
+    "title": "Microsoft Certified: Azure Fundamentals",
+    "seconds0to20": [
+      "Exam Format: 40 questions in45 minutes • Pass Mark: 700 / 1000.",
+      "Highest-Weight Domains: Describe cloud concepts (28%) • Describe Azure architecture and services (38%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
+    ],
+    "seconds20to40": [
+      "Trap: Choosing over-engineered custom scripts when Microsoft Azure offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
+    ],
+    "seconds40to60": [
+      "Remaining Domains: Describe Azure management and governance (34%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live AZ-900 exam."
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "High-priority scenario testing Describe cloud concepts (28% weight)",
+        "choice": "Select the native Microsoft Azure managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Describe Azure architecture and services (38% weight)",
+        "choice": "Select the native Microsoft Azure managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Describe Azure management and governance (34% weight)",
+        "choice": "Select the native Microsoft Azure managed architecture enforcing least privilege & automated resilience"
+      }
+    ]
+  },
+  "gh-300": {
+    "code": "GH-300",
+    "title": "GitHub Copilot Certification",
+    "seconds0to20": [
+      "Exam Format: 50 questions in100 minutes • Pass Mark: 700 / 1000.",
+      "Highest-Weight Domains: Responsible AI (7%) • GitHub Copilot plans and features (31%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
+    ],
+    "seconds20to40": [
+      "Trap: Choosing over-engineered custom scripts when GitHub offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
+    ],
+    "seconds40to60": [
+      "Remaining Domains: How GitHub Copilot works and handles data (15%) • Prompt crafting and prompt engineering (9%) • Developer use cases for AI (14%) • Testing with GitHub Copilot (9%) • Privacy fundamentals and context exclusions (15%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live GH-300 exam."
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "High-priority scenario testing Responsible AI (7% weight)",
+        "choice": "Select the native GitHub managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing GitHub Copilot plans and features (31% weight)",
+        "choice": "Select the native GitHub managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing How GitHub Copilot works and handles data (15% weight)",
+        "choice": "Select the native GitHub managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Prompt crafting and prompt engineering (9% weight)",
+        "choice": "Select the native GitHub managed architecture enforcing least privilege & automated resilience"
+      }
+    ]
+  },
+  "sy0-701": {
+    "code": "SY0-701",
+    "title": "CompTIA Security+ (SY0-701)",
+    "seconds0to20": [
+      "Exam Format: 90 questions in90 minutes • Pass Mark: 750 / 900.",
+      "Highest-Weight Domains: General Security Concepts (12%) • Threats, Vulnerabilities, and Mitigations (22%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
+    ],
+    "seconds20to40": [
+      "Trap: Choosing over-engineered custom scripts when CompTIA offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
+    ],
+    "seconds40to60": [
+      "Remaining Domains: Security Architecture (18%) • Security Operations (28%) • Security Program Management and Oversight (20%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live SY0-701 exam."
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "High-priority scenario testing General Security Concepts (12% weight)",
+        "choice": "Select the native CompTIA managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Threats, Vulnerabilities, and Mitigations (22% weight)",
+        "choice": "Select the native CompTIA managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Security Architecture (18% weight)",
+        "choice": "Select the native CompTIA managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Security Operations (28% weight)",
+        "choice": "Select the native CompTIA managed architecture enforcing least privilege & automated resilience"
+      }
+    ]
+  }
+}
