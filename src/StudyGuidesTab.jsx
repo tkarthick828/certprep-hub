@@ -1798,6 +1798,99 @@ export default function StudyGuidesTab({ catalog, onSelectCert }) {
                 </div>
               </article>
             </div>
+          ) : viewMode === 'recap' ? (
+            (() => {
+              const recap = recapsMap[activeDeck.id];
+              if (!recap) {
+                return (
+                  <div className="bg-white border border-stone-300/80 rounded-2xl p-8 text-center text-xs text-stone-600">
+                    1-Minute Cheat Sheet for {activeDeck.code} is loading...
+                  </div>
+                );
+              }
+              return (
+                <div className="bg-white border-2 border-stone-300/90 rounded-2xl overflow-hidden shadow-md">
+                  <div className="bg-emerald-950 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <Clock className="w-4 h-4 text-amber-300" />
+                      <h3 className="text-sm sm:text-base font-extrabold">
+                        60-Second Exam-Day Cheat Sheet — {recap.code}
+                      </h3>
+                    </div>
+                    <span className="text-[11px] font-mono bg-emerald-900 text-amber-300 border border-emerald-700 px-2.5 py-0.5 rounded-full">
+                      Rapid Pre-Exam Scan
+                    </span>
+                  </div>
+
+                  <div className="p-6 space-y-6">
+                    <div className="grid md:grid-cols-3 gap-4">
+                      <div className="bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 space-y-2.5">
+                        <span className="inline-block text-[11px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-emerald-800 text-white">
+                          0–20 Sec • Core Mechanics
+                        </span>
+                        <ul className="space-y-2 text-xs text-stone-800 leading-relaxed">
+                          {(recap.seconds0to20 || []).map((item, i) => (
+                            <li key={i} className="flex items-start gap-2">
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-700 shrink-0 mt-1.5" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="bg-rose-50/70 border border-rose-200 rounded-xl p-4 space-y-2.5">
+                        <span className="inline-block text-[11px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-rose-700 text-white">
+                          20–40 Sec • Exam Traps
+                        </span>
+                        <ul className="space-y-2 text-xs text-stone-800 leading-relaxed">
+                          {(recap.seconds20to40 || []).map((item, i) => (
+                            <li key={i} className="flex items-start gap-2">
+                              <span className="w-1.5 h-1.5 rounded-full bg-rose-600 shrink-0 mt-1.5" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="bg-amber-50/80 border border-amber-200 rounded-xl p-4 space-y-2.5">
+                        <span className="inline-block text-[11px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-600 text-white">
+                          40–60 Sec • Rapid Rules
+                        </span>
+                        <ul className="space-y-2 text-xs text-stone-800 leading-relaxed">
+                          {(recap.seconds40to60 || []).map((item, i) => (
+                            <li key={i} className="flex items-start gap-2">
+                              <span className="w-1.5 h-1.5 rounded-full bg-amber-600 shrink-0 mt-1.5" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+
+                    {Array.isArray(recap.decisionMatrix) && recap.decisionMatrix.length > 0 && (
+                      <div className="border border-stone-200 rounded-xl overflow-hidden">
+                        <div className="bg-stone-100 px-4 py-2.5 border-b border-stone-200 text-xs font-extrabold uppercase tracking-wider text-stone-700">
+                          Exam Decision Matrix (If You See X → Pick Y)
+                        </div>
+                        <div className="divide-y divide-stone-200">
+                          {recap.decisionMatrix.map((row, idx) => (
+                            <div key={idx} className="grid sm:grid-cols-12 gap-2 px-4 py-3 text-xs">
+                              <div className="sm:col-span-6 font-medium text-stone-700">
+                                {row.scenario}
+                              </div>
+                              <div className="sm:col-span-6 font-bold text-emerald-900 flex items-start gap-1.5">
+                                <span className="text-emerald-600">→</span>
+                                <span>{row.choice}</span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              );
+            })()
           ) : (
             /* All Postcards 2-Column Grid View */
             <div className="grid md:grid-cols-2 gap-4">
