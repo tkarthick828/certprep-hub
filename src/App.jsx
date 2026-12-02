@@ -565,10 +565,6 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
   };
 
   const startSession = (chosenMode, overrideFilter = null) => {
-    if (chosenMode === 'practice') {
-      launchSession(chosenMode, overrideFilter);
-      return;
-    }
     requireAuth(() => launchSession(chosenMode, overrideFilter));
   };
 
