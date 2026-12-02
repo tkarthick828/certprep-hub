@@ -19,6 +19,8 @@ const COUNTRY_COORDS = {
   SE: { name: 'Sweden', lat: 60.1282, lng: 18.6435 },
   IE: { name: 'Ireland', lat: 53.1424, lng: -7.6921 },
   PL: { name: 'Poland', lat: 51.9194, lng: 19.1451 },
+  KR: { name: 'South Korea', lat: 35.9078, lng: 127.7669 },
+  ID: { name: 'Indonesia', lat: -0.7893, lng: 113.9213 },
 };
 
 function detectLocalCountry() {
@@ -96,7 +98,8 @@ export default function GlobalLearnersGlobe() {
     if (!canvas) return undefined;
 
     try {
-      const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+      const testCanvas = document.createElement('canvas');
+      const gl = testCanvas.getContext('webgl') || testCanvas.getContext('experimental-webgl');
       if (!gl) {
         setWebglReady(false);
         return undefined;
