@@ -24,3 +24,5 @@ dist-ssr
 *.sw?
 
 *.upgraded-progress.json
+
+*.upgraded-progress.json

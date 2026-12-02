@@ -84,12 +84,12 @@ export default function GlobalLearnersGlobe() {
       phi: 1.2,
       theta: 0.22,
       dark: 1,
-      diffuse: 1.2,
-      mapSamples: 12000,
-      mapBrightness: 6,
-      baseColor: [0.06, 0.26, 0.2],
+      diffuse: 1.8,
+      mapSamples: 16000,
+      mapBrightness: 10,
+      baseColor: [0.22, 0.72, 0.52],
       markerColor: [0.98, 0.75, 0.14],
-      glowColor: [0.05, 0.35, 0.25],
+      glowColor: [0.08, 0.45, 0.32],
       markers,
       onRender: (state) => {
         state.phi = phi;
