@@ -80,18 +80,19 @@ function getVendorCardTheme(provider) {
   switch (provider) {
     case 'Anthropic':
       return {
-        topBar: 'from-orange-500 via-amber-500 to-orange-600',
-        headerBg: 'bg-orange-50/75 border-orange-100',
+        topBar: 'from-orange-600 via-amber-500 to-orange-600',
+        headerBg: 'bg-orange-50/80 border-orange-100',
         badge: 'bg-orange-600 text-white',
-        hashtag: 'text-orange-900/75',
+        hashtag: 'text-orange-900/80',
         hoverBorder: 'hover:border-orange-500',
       };
     case 'AWS':
+    case 'Amazon Web Services':
       return {
-        topBar: 'from-amber-500 via-orange-500 to-amber-600',
-        headerBg: 'bg-amber-50/80 border-amber-100',
-        badge: 'bg-amber-600 text-white',
-        hashtag: 'text-amber-950/75',
+        topBar: 'from-slate-800 via-amber-500 to-slate-900',
+        headerBg: 'bg-amber-50/70 border-amber-200/80',
+        badge: 'bg-slate-900 text-amber-300',
+        hashtag: 'text-slate-700',
         hoverBorder: 'hover:border-amber-500',
       };
     case 'Google Cloud':
@@ -1397,15 +1398,26 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                               >
                                 {cert.provider} · {cert.code}
                               </span>
-                              <span className={`text-[11px] font-mono font-semibold truncate min-w-0 ${theme.hashtag}`}>
-                                {cert.hashtag}
+                              <span className={`text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white/80 border border-slate-200/80 whitespace-nowrap shrink-0 ${theme.hashtag}`}>
+                                {cert.title.includes('Professional')
+                                  ? 'Professional'
+                                  : cert.title.includes('Associate')
+                                  ? 'Associate'
+                                  : cert.title.includes('Foundations') || cert.title.includes('Fundamentals') || cert.title.includes('Practitioner')
+                                  ? 'Foundations'
+                                  : 'Core Track'}
                               </span>
                             </div>
 
                             <div className="p-4 pb-3">
-                              <h2 className="font-bold text-sm text-slate-900 group-hover:text-emerald-900 transition leading-snug mb-2.5">
+                              <h2 className="font-bold text-sm text-slate-900 group-hover:text-emerald-900 transition leading-snug mb-1.5">
                                 {cert.title}
                               </h2>
+                              {cert.hashtag && (
+                                <p className="text-[11px] font-mono text-slate-500 mb-2.5">
+                                  {cert.hashtag}
+                                </p>
+                              )}
 
                               {cert.blueprintVersion && (
                                 <div className="mb-2.5">
@@ -1451,8 +1463,16 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                           </div>
 
                           <div className="bg-slate-50/90 px-4 py-2.5 border-t border-slate-200/70 flex items-center justify-between gap-2 text-xs text-slate-600">
-                            <span className="font-medium shrink-0">
-                              {cert.examQuestionCount} Qs • {cert.durationMinutes}m</span>{(certAttempts[cert.id] || 0) > 0 && <span className="ml-1.5 text-[10px] font-semibold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded-full whitespace-nowrap">{certAttempts[cert.id].toLocaleString()} attempted</span>}
+                            <div className="flex items-center flex-wrap gap-1.5 min-w-0">
+                              <span className="font-medium whitespace-nowrap">
+                                {cert.examQuestionCount} Qs • {cert.durationMinutes}m
+                              </span>
+                              {(certAttempts[cert.id] || 0) > 0 && (
+                                <span className="text-[10px] font-semibold text-emerald-800 bg-emerald-100/90 border border-emerald-200/80 px-2 py-0.5 rounded-full whitespace-nowrap">
+                                  {certAttempts[cert.id].toLocaleString()} attempted
+                                </span>
+                              )}
+                            </div>
                             <span className="text-emerald-800 font-bold flex items-center shrink-0 group-hover:translate-x-0.5 transition-transform">
                               Open Blueprint <ChevronRight className="w-4 h-4" />
                             </span>
