@@ -45,7 +45,8 @@ export default function GlobalLearnersGlobe() {
     const sessionFlag = 'amc_geo_logged_v1';
 
     async function syncGeoVisits() {
-      const alreadyLogged = sessionStorage.getItem(sessionFlag) === '1';
+      const isLocal = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+      const alreadyLogged = isLocal || sessionStorage.getItem(sessionFlag) === '1';
 
       // 1. Try Cloudflare Pages Function (/api/geo-visit)
       try {
@@ -159,7 +160,7 @@ export default function GlobalLearnersGlobe() {
       <div className="px-4 py-2.5 border-b border-emerald-900/90 flex items-center justify-between">
         <div className="flex items-center gap-1.5">
           <Globe2 className="w-3.5 h-3.5 text-amber-300" />
-          <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-100">Global Learners Live</h3>
+          <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-100">Learners by Country</h3>
         </div>
         {countries.length > 0 && (
           <span className="text-[10px] font-mono text-emerald-300 bg-emerald-900/80 px-2 py-0.5 rounded-full">

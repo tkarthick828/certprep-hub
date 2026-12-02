@@ -21,7 +21,8 @@ export default function VisitorCounter() {
     async function trackOrFetchVisits() {
       if (!supabase) return;
 
-      let alreadyCounted = false;
+      const isLocal = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+      let alreadyCounted = isLocal;
       try {
         alreadyCounted = sessionStorage.getItem(SESSION_KEY) === '1';
       } catch {
