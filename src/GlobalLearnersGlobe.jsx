@@ -133,11 +133,11 @@ export default function GlobalLearnersGlobe() {
         phi,
         theta: 0.22,
         dark: 1,
-        diffuse: 1.2,
+        diffuse: 2,
         mapSamples: 16000,
-        mapBrightness: 8,
-        mapBaseBrightness: 0.15,
-        baseColor: [0.24, 0.82, 0.58],
+        mapBrightness: 12,
+        mapBaseBrightness: 0,
+        baseColor: [0.22, 0.85, 0.6],
         markerColor: [0.98, 0.78, 0.16],
         glowColor: [0.1, 0.5, 0.35],
         markers,
@@ -173,7 +173,7 @@ export default function GlobalLearnersGlobe() {
         </div>
         {countries.length > 0 && (
           <span className="text-[10px] font-mono text-emerald-300 bg-emerald-900/80 px-2 py-0.5 rounded-full">
-            {totalLearners.toLocaleString()} â€¢ {countries.length} {countries.length === 1 ? 'country' : 'countries'}
+            {totalLearners.toLocaleString()} {'\u2022'} {countries.length} {countries.length === 1 ? 'country' : 'countries'}
           </span>
         )}
       </div>
