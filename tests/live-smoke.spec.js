@@ -47,6 +47,7 @@ test.describe('AI Mock Certs Live Verification', () => {
     await page.getByRole('button', { name: /Study Guides/i }).click();
 
     await expect(page.getByText(/SLIDE 01/i)).toBeVisible();
+    await expect(page.getByText(/Watch Out \(Common Trap\):/i)).toBeVisible();
     await page.getByRole('button', { name: /Flip: Quick Check/i }).click();
     await expect(page.getByText(/Active Recall Check/i)).toBeVisible();
 
@@ -129,6 +130,8 @@ test.describe('AI Mock Certs Live Verification', () => {
     await page.getByText(/AWS Certified Solutions Architect/i).first().click();
     await page.getByRole('button', { name: /1-Min Cheat Sheet/i }).click();
     await expect(page.getByText(/60-Second Exam-Day Cheat Sheet — SAA-C03/i)).toBeVisible();
+    await expect(page.getByText(/Numbers, Limits & Rules to Memorize Before Exam Start/i)).toBeVisible();
+    await expect(page.getByText(/Final 30-Second Pre-Exam Sanity Check/i)).toBeVisible();
 
     expect(pageErrors).toEqual([]);
   });
@@ -212,6 +215,16 @@ test.describe('AI Mock Certs Live Verification', () => {
     const sitemap = await (await request.get(`${LIVE_URL}/sitemap.xml`)).text();
     expect(sitemap).toContain('https://aimockcerts.com/privacy/');
     expect(sitemap).toContain('https://aimockcerts.com/about/');
+
+    const recapsRes = await request.get(`${LIVE_URL}/data/recaps.json`);
+    expect(recapsRes.ok()).toBeTruthy();
+    const recaps = await recapsRes.json();
+    expect(Object.keys(recaps).length).toBe(12);
+    for (const key of Object.keys(recaps)) {
+      expect(recaps[key].numbersToMemorize?.length).toBeGreaterThanOrEqual(4);
+      expect(recaps[key].preExamChecklist?.length).toBeGreaterThanOrEqual(3);
+      expect(JSON.stringify(recaps[key])).not.toContain('enforcing least privilege & automated resilience');
+    }
   });
 
   test('12. Testimonials tab displays authentic pass wall and platform benchmark highlights', async ({ page }) => {
