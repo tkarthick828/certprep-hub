@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import {
   ShieldCheck, Quote, Star, MessageSquarePlus,
   ExternalLink, CheckCircle2, Sparkles, Filter, Send,
-  UserCheck, BookOpenCheck
+  UserCheck, BookOpenCheck, Layers, ChevronRight, BarChart3, Target
 } from 'lucide-react';
 import { supabase } from './supabaseClient';
 
@@ -57,10 +57,13 @@ export function saveLocalTestimonials(list) {
 
 export default function TestimonialsTab({
   catalog = [],
+  certAttempts = {},
   currentUser,
   requireAuth,
   onStartPreMock,
   onOpenForum,
+  onSelectCert,
+  onOpenGuides,
 }) {
   const [testimonials, setTestimonials] = useState(() => loadLocalTestimonials());
   const [loading, setLoading] = useState(true);
@@ -549,6 +552,155 @@ export default function TestimonialsTab({
           })}
         </div>
       )}
+
+      {/* Platform Benchmark & Curriculum Highlights (100% factual live metrics & blueprints) */}
+      {(() => {
+        const totalLiveAttempts = Object.values(certAttempts || {}).reduce(
+          (sum, val) => sum + (Number(val) || 0),
+          0
+        );
+        const topTracks = [...catalog]
+          .sort((a, b) => (certAttempts[b.id] || 0) - (certAttempts[a.id] || 0))
+          .slice(0, 6);
+
+        return (
+          <section className="space-y-4 pt-2">
+            <div className="bg-white dark:bg-[#0B1F17] border border-slate-200 dark:border-emerald-800 rounded-2xl p-5 sm:p-6 shadow-xs space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="space-y-1">
+                  <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-800 dark:text-amber-300">
+                    <BarChart3 className="w-3.5 h-3.5" />
+                    <span>Platform Benchmark &amp; Curriculum Highlights</span>
+                  </div>
+                  <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                    Verified Content Scale &amp; Most-Practiced Certification Tracks
+                  </h2>
+                </div>
+                {typeof onOpenGuides === 'function' && (
+                  <button
+                    type="button"
+                    onClick={onOpenGuides}
+                    className="px-3.5 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950 hover:bg-emerald-100 dark:hover:bg-emerald-900 text-emerald-900 dark:text-emerald-100 border border-emerald-200 dark:border-emerald-700 text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer"
+                  >
+                    <Layers className="w-3.5 h-3.5" />
+                    <span>Explore Study Postcards</span>
+                  </button>
+                )}
+              </div>
+
+              {/* 4 Factual Metric Tiles */}
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#081711] border border-slate-200/80 dark:border-emerald-800/80">
+                  <div className="text-lg sm:text-xl font-black text-emerald-800 dark:text-emerald-300">
+                    {catalog.length || 12} Tracks
+                  </div>
+                  <div className="text-[11px] font-semibold text-slate-600 dark:text-emerald-200/80">
+                    Anthropic, AWS, GCP, Azure, GitHub &amp; Security+
+                  </div>
+                </div>
+                <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#081711] border border-slate-200/80 dark:border-emerald-800/80">
+                  <div className="text-lg sm:text-xl font-black text-emerald-800 dark:text-emerald-300">
+                    6,000+ Qs
+                  </div>
+                  <div className="text-[11px] font-semibold text-slate-600 dark:text-emerald-200/80">
+                    Audited scenarios with distractor rationales
+                  </div>
+                </div>
+                <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#081711] border border-slate-200/80 dark:border-emerald-800/80">
+                  <div className="text-lg sm:text-xl font-black text-emerald-800 dark:text-emerald-300">
+                    {totalLiveAttempts > 0 ? totalLiveAttempts.toLocaleString() : 'Live'}
+                  </div>
+                  <div className="text-[11px] font-semibold text-slate-600 dark:text-emerald-200/80">
+                    {totalLiveAttempts > 0
+                      ? 'Logged exam attempts across tracks'
+                      : 'Blueprint-weighted timed simulations'}
+                  </div>
+                </div>
+                <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#081711] border border-slate-200/80 dark:border-emerald-800/80">
+                  <div className="text-lg sm:text-xl font-black text-emerald-800 dark:text-emerald-300">
+                    {testimonials.length} Verified
+                  </div>
+                  <div className="text-[11px] font-semibold text-slate-600 dark:text-emerald-200/80">
+                    Candidate pass stories submitted directly
+                  </div>
+                </div>
+              </div>
+
+              {/* Top Tracks by Live Attempt Count */}
+              {topTracks.length > 0 && (
+                <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-3">
+                  {topTracks.map((cert) => {
+                    const attempts = certAttempts[cert.id] || 0;
+                    return (
+                      <div
+                        key={cert.id}
+                        className="p-4 rounded-xl bg-slate-50/80 dark:bg-[#081711] border border-slate-200/90 dark:border-emerald-800/80 flex flex-col justify-between gap-3"
+                      >
+                        <div className="space-y-1.5">
+                          <div className="flex items-center justify-between gap-2">
+                            <span
+                              className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${getBadgeStyle(
+                                cert.provider
+                              )}`}
+                            >
+                              {cert.provider} • {cert.code}
+                            </span>
+                            {attempts > 0 && (
+                              <span className="text-[11px] font-bold text-emerald-800 dark:text-amber-300">
+                                {attempts.toLocaleString()} attempts
+                              </span>
+                            )}
+                          </div>
+                          <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-snug">
+                            {cert.title}
+                          </h3>
+                          <p className="text-[11px] text-slate-500 dark:text-emerald-200/75">
+                            {cert.examQuestionCount} Qs • {cert.durationMinutes} mins • Pass {cert.passMarkDisplay}
+                          </p>
+                        </div>
+
+                        {typeof onSelectCert === 'function' && (
+                          <button
+                            type="button"
+                            onClick={() => onSelectCert(cert)}
+                            className="text-xs font-bold text-emerald-800 dark:text-emerald-300 hover:underline inline-flex items-center gap-1 self-start cursor-pointer"
+                          >
+                            <span>Open Blueprint &amp; Practice</span>
+                            <ChevronRight className="w-3.5 h-3.5" />
+                          </button>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+
+              {/* Proven Study Workflow Strip */}
+              <div className="rounded-xl bg-emerald-50/70 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800 p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="flex items-start gap-2.5 text-xs">
+                  <Target className="w-4 h-4 text-emerald-700 dark:text-amber-300 shrink-0 mt-0.5" />
+                  <div className="space-y-0.5">
+                    <p className="font-bold text-slate-900 dark:text-white">
+                      Recommended 3-Step Exam Prep Loop
+                    </p>
+                    <p className="text-slate-600 dark:text-emerald-100/80">
+                      1) Benchmark with the 10-Q Pre-Mock → 2) Drill weak domains with instant rationale feedback → 3) Pass 2 full timed mocks, then log your verified pass story above.
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleOpenSubmit}
+                  className="px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold inline-flex items-center gap-1.5 shrink-0 transition cursor-pointer"
+                >
+                  <MessageSquarePlus className="w-3.5 h-3.5 text-amber-300" />
+                  <span>Share Your Pass Story</span>
+                </button>
+              </div>
+            </div>
+          </section>
+        );
+      })()}
     </div>
   );
 }

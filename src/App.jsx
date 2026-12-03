@@ -1708,10 +1708,13 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
         {activeTab === 'testimonials' && (
           <TestimonialsTab
             catalog={catalog}
+            certAttempts={certAttempts}
             currentUser={user}
             requireAuth={requireAuth}
             onStartPreMock={() => setPreMockOpen(true)}
             onOpenForum={() => setActiveTab('forum')}
+            onSelectCert={openBlueprint}
+            onOpenGuides={() => setActiveTab('guides')}
           />
         )}
 

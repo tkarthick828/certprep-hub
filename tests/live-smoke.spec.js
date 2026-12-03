@@ -205,4 +205,16 @@ test.describe('AI Mock Certs Live Verification', () => {
     expect(sitemap).toContain('https://aimockcerts.com/privacy/');
     expect(sitemap).toContain('https://aimockcerts.com/about/');
   });
+
+  test('12. Testimonials tab displays authentic pass wall and platform benchmark highlights', async ({ page }) => {
+    const pageErrors = [];
+    page.on('pageerror', (err) => pageErrors.push(err.message));
+
+    await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: /^Testimonials$/i }).click();
+
+    await expect(page.getByRole('heading', { name: /Verified Candidate Testimonials/i })).toBeVisible();
+    await expect(page.getByText(/Platform Benchmark & Curriculum Highlights/i)).toBeVisible();
+    expect(pageErrors).toEqual([]);
+  });
 });
