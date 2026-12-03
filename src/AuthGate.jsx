@@ -20,6 +20,7 @@ export default function AuthGate({ supabase, children }) {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [emailUpdatesOptIn, setEmailUpdatesOptIn] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [infoMsg, setInfoMsg] = useState('');
@@ -185,7 +186,13 @@ export default function AuthGate({ supabase, children }) {
         const { data, error } = await supabase.auth.signUp({
           email: email.trim(),
           password,
-          options: { data: { full_name: displayName } },
+          options: {
+            data: {
+              full_name: displayName,
+              email_updates_opt_in: Boolean(emailUpdatesOptIn),
+              email_updates_updated_at: new Date().toISOString(),
+            },
+          },
         });
         if (error) throw error;
         if (!data.session) {
@@ -395,6 +402,20 @@ export default function AuthGate({ supabase, children }) {
               />
             </div>
           </div>
+        )}
+
+        {mode === 'signup' && (
+          <label className="flex items-start gap-2.5 p-3 rounded-xl bg-stone-50 dark:bg-[#081711] border border-stone-200 dark:border-emerald-800/80 text-xs text-stone-700 dark:text-emerald-100/90 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={emailUpdatesOptIn}
+              onChange={(e) => setEmailUpdatesOptIn(e.target.checked)}
+              className="mt-0.5 w-4 h-4 rounded border-stone-300 text-emerald-700 focus:ring-emerald-600 cursor-pointer"
+            />
+            <span className="leading-snug">
+              Email me occasional updates when new study cards, 1-min cheat sheets, or exam Q&amp;As launch (opt out anytime in Profile).
+            </span>
+          </label>
         )}
 
         <button

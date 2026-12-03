@@ -13,6 +13,7 @@ export default function ProfileTab({ user, catalog = [], onRequireAuth }) {
   const [headline, setHeadline] = useState(meta.headline || '');
   const [credlyProfileUrl, setCredlyProfileUrl] = useState(meta.credly_profile_url || '');
   const [linkedinUrl, setLinkedinUrl] = useState(meta.linkedin_url || '');
+  const [emailUpdatesOptIn, setEmailUpdatesOptIn] = useState(Boolean(meta.email_updates_opt_in));
   const [savingProfile, setSavingProfile] = useState(false);
   const [linkingLinkedIn, setLinkingLinkedIn] = useState(false);
   const [profileMsg, setProfileMsg] = useState({ type: '', text: '' });
@@ -42,6 +43,7 @@ export default function ProfileTab({ user, catalog = [], onRequireAuth }) {
     setHeadline(m.headline || '');
     setCredlyProfileUrl(m.credly_profile_url || '');
     setLinkedinUrl(m.linkedin_url || '');
+    setEmailUpdatesOptIn(Boolean(m.email_updates_opt_in));
     setCompletedCerts(Array.isArray(m.completed_certs) ? m.completed_certs : []);
   }, [user]);
 
@@ -77,6 +79,8 @@ export default function ProfileTab({ user, catalog = [], onRequireAuth }) {
         headline: headline.trim(),
         credly_profile_url: credlyProfileUrl.trim(),
         linkedin_url: linkedinUrl.trim(),
+        email_updates_opt_in: Boolean(emailUpdatesOptIn),
+        email_updates_updated_at: new Date().toISOString(),
       },
     });
 
@@ -434,6 +438,23 @@ export default function ProfileTab({ user, catalog = [], onRequireAuth }) {
             />
           </div>
         </div>
+
+        <label className="flex items-start gap-2.5 p-3.5 rounded-xl bg-stone-50 dark:bg-[#081711] border border-stone-200 dark:border-emerald-800/80 text-xs text-stone-700 dark:text-emerald-100 cursor-pointer">
+          <input
+            type="checkbox"
+            checked={emailUpdatesOptIn}
+            onChange={(e) => setEmailUpdatesOptIn(e.target.checked)}
+            className="mt-0.5 w-4 h-4 rounded border-stone-300 text-emerald-700 focus:ring-emerald-600 cursor-pointer"
+          />
+          <div className="space-y-0.5">
+            <span className="font-bold text-stone-900 dark:text-white block">
+              Study Card &amp; Question-Bank Email Updates
+            </span>
+            <span className="text-[11px] text-stone-500 dark:text-emerald-200/80 leading-relaxed block">
+              Receive occasional announcements when we add new study slides, 1-minute cheat sheets, updated blueprints, or newly requested certifications. Uncheck anytime to opt out.
+            </span>
+          </div>
+        </label>
 
         <button
           type="submit"

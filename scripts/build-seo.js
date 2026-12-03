@@ -467,7 +467,13 @@ const policyPages = [
           or request full account deletion by emailing <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.
         </p>
 
-        <h2>5. Children&apos;s Privacy</h2>
+        <h2>5. Optional Study Update Emails &amp; Unsubscribe</h2>
+        <p>
+          If you explicitly opt in during account registration or inside your Profile settings, ${BRAND_NAME} may send occasional educational emails when new study cards, 1-minute cheat sheets, blueprint updates, or newly requested certifications go live.
+          You can withdraw consent and unsubscribe anytime by unchecking the option in your Profile settings, clicking the unsubscribe link in any update email, or writing to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.
+        </p>
+
+        <h2>6. Children&apos;s Privacy</h2>
         <p>
           ${BRAND_NAME} is intended for adult professionals and students aged 13 and older preparing for technical certifications and does not knowingly collect personal information from children under 13.
         </p>

@@ -207,6 +207,7 @@ test.describe('AI Mock Certs Live Verification', () => {
     expect(privacyHtml).toContain('admin@aimockcerts.com');
     expect(privacyHtml).toContain('Google AdSense');
     expect(privacyHtml).toContain('ca-pub-6257167506307460');
+    expect(privacyHtml).toContain('Optional Study Update Emails');
 
     const examHtml = await (await request.get(`${LIVE_URL}/exams/saa-c03/`)).text();
     expect(examHtml).toContain('Sample SAA-C03 Practice Scenarios');

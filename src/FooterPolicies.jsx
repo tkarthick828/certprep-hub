@@ -21,7 +21,8 @@ const POLICY_CONTENT = {
       'Effective Date: December 2026 • Domain: https://aimockcerts.com',
       '1. Information We Collect: You can browse exam blueprints, take 10-question pre-mock tests, and review study guides without creating an account. If you choose to sign in via Google OAuth or email authentication (powered by Supabase), we store your basic profile identifier, practice accuracy history, bookmarked questions, and optional study goals to sync your progress across devices.',
       '2. Analytics, Cookies & Google AdSense: We use browser localStorage for theme and session preferences, and display or may display Google AdSense advertisements to keep core practice banks free. Third-party vendors, including Google, use cookies to serve ads based on prior visits to this or other websites. You may opt out of personalized advertising via Google My Ad Center (myadcenter.google.com) or aboutads.info.',
-      '3. Data Retention, GDPR/CCPA & Deletion: We do not sell your personal information. You can reset your exam progress anytime inside the app or request complete account deletion by contacting admin@aimockcerts.com.',
+      '3. Optional Study Update Emails & Unsubscribe: Only learners who explicitly opt in during registration or in Profile settings receive occasional emails about new study cards, 1-minute cheat sheets, or updated exam Q&As. Unsubscribe anytime via Profile settings or admin@aimockcerts.com.',
+      '4. Data Retention, GDPR/CCPA & Deletion: We do not sell your personal information. You can reset your exam progress anytime inside the app or request complete account deletion by contacting admin@aimockcerts.com.',
     ],
   },
   terms: {
