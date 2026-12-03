@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { MessageSquarePlus, X, Send, CheckCircle2, AlertCircle } from 'lucide-react';
 import { supabase } from './supabaseClient';
 
-const CATEGORIES = ['Bug Report', 'Question Fix', 'Feature Request', 'General'];
+const CATEGORIES = ['Bug Report', 'Question Fix', 'Feature Request', 'Cert Request', 'General'];
 
 export default function FeedbackWidget({ user, pageContext = '', compact = false }) {
   const [open, setOpen] = useState(false);
@@ -106,13 +106,13 @@ export default function FeedbackWidget({ user, pageContext = '', compact = false
                 <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
                   Category
                 </label>
-                <div className="grid grid-cols-2 gap-1.5">
+                <div className="flex flex-wrap gap-1.5">
                   {CATEGORIES.map((cat) => (
                     <button
                       key={cat}
                       type="button"
                       onClick={() => setCategory(cat)}
-                      className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition text-left ${
+                      className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition text-left cursor-pointer ${
                         category === cat
                           ? 'bg-emerald-600 text-white border-emerald-600'
                           : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-emerald-400'

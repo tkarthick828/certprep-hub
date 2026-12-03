@@ -132,4 +132,58 @@ test.describe('AI Mock Certs Live Verification', () => {
 
     expect(pageErrors).toEqual([]);
   });
+
+  test('10. Request Certificate hero button, empty-search prefill, and modal submission work cleanly', async ({ page }) => {
+    const pageErrors = [];
+    page.on('pageerror', (err) => pageErrors.push(err.message));
+
+    // Stub Supabase REST endpoints so smoke testing does not write test rows to live DB
+    await page.route('**/rest/v1/cert_requests**', async (route) => {
+      const method = route.request().method();
+      if (method === 'GET') {
+        await route.fulfill({ status: 200, contentType: 'application/json', body: '[]' });
+      } else {
+        await route.fulfill({
+          status: 201,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            id: '11111111-1111-1111-1111-111111111111',
+            exam_name: 'CKA',
+            normalized_name: 'cka',
+            provider: 'Kubernetes / CNCF',
+            upvotes: 1,
+            status: 'requested',
+            created_at: new Date().toISOString(),
+          }),
+        });
+      }
+    });
+    await page.route('**/rest/v1/site_feedback**', async (route) => {
+      await route.fulfill({ status: 201, contentType: 'application/json', body: '{}' });
+    });
+
+    await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
+
+    // Dedicated homepage hero button opens Request Certificate modal and closes via Escape
+    await page.getByRole('button', { name: /Request Certificate/i }).first().click();
+    await expect(page.getByRole('dialog', { name: /Request a Certification/i })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog', { name: /Request a Certification/i })).toBeHidden();
+
+    // Searching an unavailable exam shows empty-search Request CTA pre-filled with query
+    const searchInput = page.getByPlaceholder(/Search exam code or title/i);
+    await searchInput.fill('CKA');
+    await expect(page.getByText(/No certifications matched "CKA"/i)).toBeVisible();
+
+    await page.getByRole('button', { name: /Request "CKA"/i }).click();
+    const dialog = page.getByRole('dialog', { name: /Request a Certification/i });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('#request-cert-name')).toHaveValue('CKA');
+
+    await dialog.locator('#request-cert-provider').selectOption('Kubernetes / CNCF');
+    await dialog.getByRole('button', { name: /Submit Certificate Request/i }).click();
+
+    await expect(dialog.getByRole('button', { name: /Upvote CKA/i })).toBeVisible();
+    expect(pageErrors).toEqual([]);
+  });
 });
