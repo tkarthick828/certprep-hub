@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import {
   BookOpenCheck, ChevronLeft, ChevronRight, ArrowRight,
   Check, RotateCcw, Layers, Sparkles, FlipHorizontal,
-  LayoutGrid, Presentation, Lightbulb, HelpCircle, CheckCircle2, Zap, Clock
+  LayoutGrid, Presentation, Lightbulb, HelpCircle, CheckCircle2, Zap, Clock, Shuffle
 } from 'lucide-react';
 
 const STUDY_DECKS = [
@@ -1342,6 +1342,74 @@ const STUDY_DECKS = [
           answer: 'Injecting a dynamic variable (such as current timestamp or request ID) before the cache_control breakpoint.',
         },
       },
+      {
+        id: 'ccao-03',
+        domain: 'Output Evaluation and Quality Control',
+        title: 'LLM-as-a-Judge Calibration & Deterministic Assertions',
+        definition:
+          'Automated output quality gates combine fast deterministic validators (JSON schema, regex, field bounds) with calibrated rubric-based LLM judges to prevent silent regressions.',
+        characteristics: [
+          'Run schema and PII checks first in code—reserve LLM-as-a-Judge for semantic accuracy and tone.',
+          'Pin a fixed judge model snapshot and low temperature (0.0) to eliminate evaluation drift across releases.',
+          'Validate judge scores against a human-labeled golden dataset (Cohen’s kappa / precision-recall) before automating rollouts.',
+        ],
+        examTip: 'Always pair deterministic assertions with calibrated golden-set rubrics rather than uncalibrated LLM scoring.',
+        quickCheck: {
+          question: 'Why must deterministic JSON/regex checks run before invoking an LLM-as-a-Judge evaluator?',
+          answer: 'Deterministic checks catch structural and policy violations instantaneously at zero token cost before semantic grading.',
+        },
+      },
+      {
+        id: 'ccao-04',
+        domain: 'Responsible Use, Data Protection, and Governance',
+        title: 'Zero Data Retention (ZDR), PII Redaction & Audit Trails',
+        definition:
+          'Enterprise AI governance enforces pre-flight PII scrubbing, Zero Data Retention agreements, and immutable audit logs separating prompt metadata from sensitive payloads.',
+        characteristics: [
+          'Redact or tokenize SSNs, payment tokens, and PHI at the gateway before prompts leave the VPC.',
+          'Use Zero Data Retention (ZDR) endpoints for regulated healthcare/financial workloads where prompt logging is prohibited.',
+          'Log correlation IDs, policy verdicts, and token counts separately from raw user text.',
+        ],
+        examTip: 'Post-response redaction does not prevent sensitive PII from crossing external API boundaries.',
+        quickCheck: {
+          question: 'Where must PII masking occur when regulated customer records cannot be transmitted to an external LLM API?',
+          answer: 'Pre-flight at the internal gateway/proxy before the prompt is sent to the model provider.',
+        },
+      },
+      {
+        id: 'ccao-05',
+        domain: 'Capability, Model, and Context Selection',
+        title: 'Model Tier Routing & Context Window Economics',
+        definition:
+          'AI operations teams route requests across Haiku, Sonnet, and Opus based on latency SLAs and reasoning depth while keeping retrieved context compact and high-signal.',
+        characteristics: [
+          'Route simple classification, triage, and extraction to Haiku; escalate multi-step synthesis to Sonnet or Opus.',
+          'Use hybrid BM25 + vector retrieval with reranking instead of stuffing entire knowledge bases into the context window.',
+          'Monitor p95 TTFT and output-token spikes per route to detect runaway verbose prompts.',
+        ],
+        examTip: 'Larger context windows do not justify unranked document dumps—latency and cost scale linearly with input tokens.',
+        quickCheck: {
+          question: 'How do you cut p95 latency and input cost on a RAG pipeline stuffing 60k tokens per query?',
+          answer: 'Introduce top-k reranking and concise chunking so only high-relevance context enters the prompt.',
+        },
+      },
+      {
+        id: 'ccao-06',
+        domain: 'Configuration and Knowledge Management',
+        title: 'Versioned Prompt Registries & Staged Canary Rollouts',
+        definition:
+          'Treating system prompts, tool schemas, and RAG indexes as versioned artifacts enables shadow evaluation, canary traffic splitting, and instant rollback on regression.',
+        characteristics: [
+          'Store prompt templates and model parameters in Git or a prompt registry with immutable semantic versions.',
+          'Shadow-test new prompt versions on mirrored production traffic before shifting live user percentages.',
+          'Decouple knowledge-base re-indexing schedules from application deploys with atomic index swaps.',
+        ],
+        examTip: 'Never edit production system prompts directly in a live console without golden-set evaluation and rollback tags.',
+        quickCheck: {
+          question: 'What is the safest way to validate a major system prompt rewrite against live production inputs?',
+          answer: 'Run it in shadow mode (or a 5% canary) against golden regression metrics before full cutover.',
+        },
+      },
     ],
   },
   {
@@ -1382,6 +1450,74 @@ const STUDY_DECKS = [
         quickCheck: {
           question: 'What happens if you strip thinking blocks from assistant history mid-way through a tool-use loop?',
           answer: 'The API rejects or degrades multi-step reasoning because signed thinking blocks must remain intact until the turn completes.',
+        },
+      },
+      {
+        id: 'ccdvp-03',
+        domain: 'Production Integration, Reliability, and Knowledge Grounding',
+        title: 'Idempotent Tool Execution, Jittered Retries & Citation Grounding',
+        definition:
+          'Production Claude integrations attach idempotency keys to side-effecting tools, recover gracefully from HTTP 529 overloaded_error responses, and require verbatim chunk citations for RAG answers.',
+        characteristics: [
+          'Use exponential backoff with full jitter on HTTP 429 and 529 responses; never tight-loop synchronous retries.',
+          'Require tool handlers executing payments or mutations to check an idempotency key before committing state.',
+          'Bind RAG answers to source document IDs and verify cited spans exist before returning responses to users.',
+        ],
+        examTip: 'Retrying non-idempotent POST/write tools after a network timeout causes duplicate mutations unless guarded by an idempotency key.',
+        quickCheck: {
+          question: 'Which pattern prevents duplicate database writes when a tool call times out after succeeding upstream?',
+          answer: 'Passing deterministic idempotency keys checked by the downstream service before committing mutations.',
+        },
+      },
+      {
+        id: 'ccdvp-04',
+        domain: 'Observability and Production Monitoring',
+        title: 'OpenTelemetry Trace Correlation Across Agent Loops',
+        definition:
+          'End-to-end OpenTelemetry instrumentation links parent HTTP requests, individual Messages API turns, tool spans, and token/cache metrics under a single trace_id.',
+        characteristics: [
+          'Propagate traceparent headers into MCP servers and downstream tool APIs for unified latency attribution.',
+          'Record model ID, stop_reason, input/output/cache tokens, and retry counts on every LLM span.',
+          'Alert on rising max_tokens stop_reason ratios, which signal truncated JSON or runaway loops.',
+        ],
+        examTip: 'Tracking aggregate daily spend misses per-step tool latency spikes and infinite loop regressions.',
+        quickCheck: {
+          question: 'Which Messages API response field alerts you that output JSON was cut off mid-generation?',
+          answer: 'stop_reason: "max_tokens" (instead of "end_turn" or "tool_use").',
+        },
+      },
+      {
+        id: 'ccdvp-05',
+        domain: 'Runtime Guardrails and Production Security',
+        title: 'Indirect Prompt Injection Defense & Least-Privilege Tools',
+        definition:
+          'Untrusted external documents, web pages, and emails fetched by tools must be treated as untrusted data, isolated from instructions, and constrained by deterministic authorization.',
+        characteristics: [
+          'Scope tool credentials to the calling user’s RBAC permissions—never execute tools with a shared superuser token.',
+          'Gate destructive or external-egress actions behind deterministic policy checks or human-in-the-loop approval.',
+          'Validate tool parameters strictly against allowlists (URLs, SQL read-only views, path prefixes) outside the model.',
+        ],
+        examTip: 'Prompt instructions alone cannot stop indirect prompt injection inside retrieved emails or web pages.',
+        quickCheck: {
+          question: 'How do you prevent a malicious webpage fetched by a research agent from triggering an unauthorized wire transfer tool?',
+          answer: 'Enforce deterministic server-side authorization/allowlists and human approval gates outside the LLM prompt.',
+        },
+      },
+      {
+        id: 'ccdvp-06',
+        domain: 'Evaluation Engineering and Quality Assurance',
+        title: 'Trajectory Evals & Regression Gates for Multi-Step Agents',
+        definition:
+          'Evaluating multi-step developer agents requires checking both the final artifact and the tool-call trajectory (tool choice, argument validity, and step efficiency) in CI.',
+        characteristics: [
+          'Mock deterministic external tools in CI to replay edge cases (429s, empty results, schema errors) reproducibly.',
+          'Score trajectory precision (unnecessary tool calls, redundant retries) alongside final output pass@k.',
+          'Gate merges on golden eval suites covering adversarial inputs and multi-turn edge cases.',
+        ],
+        examTip: 'Checking only the final answer misses inefficient 15-step loops that blow latency and cost SLAs in production.',
+        quickCheck: {
+          question: 'Why do agent benchmarks evaluate tool-call trajectories in addition to final answers?',
+          answer: 'To catch redundant tool invocations, wrong parameter retries, and latency/cost regressions that still happen to reach a right answer.',
         },
       },
     ],
@@ -1426,15 +1562,93 @@ const STUDY_DECKS = [
           answer: 'Cache prefixes miss on the first request in the secondary region until the warm cache is populated there.',
         },
       },
+      {
+        id: 'ccarp-03',
+        domain: 'Solution Design and Architecture',
+        title: 'Event-Driven Async Pipelines vs. Synchronous Agent Loops',
+        definition:
+          'Architecting scalable Claude systems separates fast synchronous user interactions from long-running document ingestion, batch evaluation, and multi-agent fan-out via queues.',
+        characteristics: [
+          'Use durable queues (SQS/PubSub/Temporal) with dead-letter queues for workflows exceeding interactive HTTP timeouts.',
+          'Combine Streaming Messages for perceived low TTFT in chat with Message Batches API for 50%-discounted offline processing.',
+          'Decompose monolithic prompts into specialized parallel stages only when subtasks have independent context.',
+        ],
+        examTip: 'Never hold synchronous API gateway connections open for 5-minute multi-agent research workflows.',
+        quickCheck: {
+          question: 'Which architecture pattern handles 10,000 nightly contract audits without hitting synchronous RPM rate limits?',
+          answer: 'An asynchronous queue feeding the Anthropic Message Batches API (50% cost discount, 24h SLA).',
+        },
+      },
+      {
+        id: 'ccarp-04',
+        domain: 'Evaluation, Testing, and Optimization',
+        title: 'Automated Eval Flywheels & Cost-Latency Pareto Routing',
+        definition:
+          'Enterprise AI architects continuously convert production failures into regression test cases and use empirical accuracy-vs-cost curves to assign model tiers per task.',
+        characteristics: [
+          'Feed flagged production edge cases and human overrides directly into versioned CI evaluation datasets.',
+          'Benchmark Haiku vs. Sonnet vs. Opus on real domain tasks before defaulting every route to the largest model.',
+          'Apply prompt caching ordering (Tools → System → Corpus → User) before considering fine-tuning or distillation.',
+        ],
+        examTip: 'Exhaust prompt engineering, retrieval tuning, and model routing before investing in custom infrastructure.',
+        quickCheck: {
+          question: 'What is the highest-leverage first step when an accurate Sonnet pipeline exceeds its monthly token budget?',
+          answer: 'Order static prefixes for prompt caching (90% read discount) and cascade simpler routes to Haiku.',
+        },
+      },
+      {
+        id: 'ccarp-05',
+        domain: 'Developer Productivity and Operational Enablement',
+        title: 'Org-Wide CLAUDE.md Governance & Shared MCP Catalogs',
+        definition:
+          'Standardizing engineering productivity across teams relies on versioned CLAUDE.md conventions, path-scoped .claude/rules/, and vetted internal MCP servers.',
+        characteristics: [
+          'Commit shared .mcp.json using ${ENV_VAR} placeholders—never hardcode API secrets in repository configs.',
+          'Scope language/infra instructions via .claude/rules/*.md YAML paths globs to avoid bloating every session.',
+          'Run headless claude -p with --json-schema in CI pipelines for deterministic PR review and compliance checks.',
+        ],
+        examTip: 'Use PreToolUse hooks—not CLAUDE.md prose—whenever a rule must be 100% deterministically enforced.',
+        quickCheck: {
+          question: 'How should a platform team share authenticated internal MCP servers across 200 engineers without leaking secrets?',
+          answer: 'Commit .mcp.json with ${ENV_VAR} references and inject personal/CI credentials via environment variables.',
+        },
+      },
+      {
+        id: 'ccarp-06',
+        domain: 'Stakeholder Communication and Lifecycle Management',
+        title: 'Model Deprecation Readiness, SLOs & Risk Sign-Off',
+        definition:
+          'Managing enterprise Claude lifecycles requires pinning explicit model versions, maintaining migration playbooks for model retirements, and aligning AI SLOs with business risk owners.',
+        characteristics: [
+          'Abstract model IDs behind gateway routing profiles so snapshot upgrades only require a single config change after evals pass.',
+          'Define explicit accuracy, hallucination, and latency SLOs alongside human fallback paths before launch.',
+          'Track vendor deprecation dates and test successor snapshots against frozen golden eval suites 60+ days ahead.',
+        ],
+        examTip: 'Never hardcode unaliased or undocumented model strings across dozens of microservices without a gateway abstraction.',
+        quickCheck: {
+          question: 'What prevents unexpected behavioral drift when upgrading a production app to a newer Claude snapshot?',
+          answer: 'Pinning explicit model IDs behind a gateway and passing frozen golden-set eval regressions before cutover.',
+        },
+      },
     ],
   },
 ];
 
-export default function StudyGuidesTab({ catalog, onSelectCert }) {
-  const [selectedId, setSelectedId] = useState(STUDY_DECKS[0].id);
+export default function StudyGuidesTab({
+  catalog,
+  onSelectCert,
+  initialDeckId = null,
+  initialViewMode = 'deck',
+  initialNonce = 0,
+}) {
+  const [selectedId, setSelectedId] = useState(
+    initialDeckId && STUDY_DECKS.some((d) => d.id === initialDeckId) ? initialDeckId : STUDY_DECKS[0].id
+  );
   const [slideIndex, setSlideIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
-  const [viewMode, setViewMode] = useState('deck');
+  const [viewMode, setViewMode] = useState(initialViewMode || 'deck');
+  const [domainFilter, setDomainFilter] = useState('All');
+  const [shuffledIds, setShuffledIds] = useState(null);
   const [recapsMap, setRecapsMap] = useState({});
   useEffect(() => { fetch('/data/recaps.json').then(r => r.ok ? r.json() : {}).then(d => setRecapsMap(d || {})).catch(() => {}); }, []);
   const [filterMode, setFilterMode] = useState('all'); // 'all' | 'unreviewed'
@@ -1448,6 +1662,20 @@ export default function StudyGuidesTab({ catalog, onSelectCert }) {
   });
 
   useEffect(() => {
+    if (!initialNonce) return;
+    if (initialDeckId && STUDY_DECKS.some((d) => d.id === initialDeckId)) {
+      setSelectedId(initialDeckId);
+      setDomainFilter('All');
+      setShuffledIds(null);
+      setSlideIndex(0);
+      setIsFlipped(false);
+    }
+    if (initialViewMode) {
+      setViewMode(initialViewMode);
+    }
+  }, [initialNonce, initialDeckId, initialViewMode]);
+
+  useEffect(() => {
     try {
       localStorage.setItem('certprep_reviewed_topics', JSON.stringify(Array.from(reviewedIds)));
     } catch {
@@ -1456,11 +1684,17 @@ export default function StudyGuidesTab({ catalog, onSelectCert }) {
   }, [reviewedIds]);
 
   const activeDeck = STUDY_DECKS.find((d) => d.id === selectedId) || STUDY_DECKS[0];
+  const deckDomains = Array.from(new Set(activeDeck.topics.map((t) => t.domain)));
 
-  const visibleTopics =
-    filterMode === 'unreviewed'
-      ? activeDeck.topics.filter((t) => !reviewedIds.has(t.id))
-      : activeDeck.topics;
+  const baseTopics = shuffledIds
+    ? shuffledIds.map((id) => activeDeck.topics.find((t) => t.id === id)).filter(Boolean)
+    : activeDeck.topics;
+
+  const visibleTopics = baseTopics.filter((t) => {
+    if (domainFilter !== 'All' && t.domain !== domainFilter) return false;
+    if (filterMode === 'unreviewed' && reviewedIds.has(t.id)) return false;
+    return true;
+  });
 
   const safeIndex =
     visibleTopics.length > 0 ? Math.min(slideIndex, visibleTopics.length - 1) : 0;
@@ -1468,6 +1702,19 @@ export default function StudyGuidesTab({ catalog, onSelectCert }) {
 
   const handleSelectDeck = (deckId) => {
     setSelectedId(deckId);
+    setDomainFilter('All');
+    setShuffledIds(null);
+    setSlideIndex(0);
+    setIsFlipped(false);
+  };
+
+  const handleShuffleDeck = () => {
+    const ids = activeDeck.topics.map((t) => t.id);
+    for (let i = ids.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [ids[i], ids[j]] = [ids[j], ids[i]];
+    }
+    setShuffledIds(ids);
     setSlideIndex(0);
     setIsFlipped(false);
   };
@@ -1587,16 +1834,16 @@ export default function StudyGuidesTab({ catalog, onSelectCert }) {
               onClick={() => handleSelectDeck(deck.id)}
               className={`px-3.5 py-2 rounded-xl text-xs font-mono border whitespace-nowrap transition flex items-center gap-2 ${
                 isSelected
-                  ? 'bg-emerald-900 text-white border-emerald-900 font-bold shadow-xs'
-                  : 'bg-white text-emerald-950 border-stone-300/80 hover:border-emerald-500'
+                  ? 'bg-emerald-900 text-white border-emerald-900 dark:bg-emerald-500 dark:text-emerald-950 dark:border-emerald-400 font-bold shadow-xs'
+                  : 'bg-white dark:bg-[#0B1F17] text-emerald-950 dark:text-emerald-100 border-stone-300/80 dark:border-emerald-800 hover:border-emerald-500'
               }`}
             >
               <span>{deck.code}</span>
               <span
                 className={`text-[10px] px-1.5 py-0.2 rounded-full ${
                   isSelected
-                    ? 'bg-emerald-700 text-emerald-100'
-                    : 'bg-stone-100 text-stone-600'
+                    ? 'bg-emerald-700 text-emerald-100 dark:bg-emerald-950/30 dark:text-emerald-950'
+                    : 'bg-stone-100 dark:bg-emerald-950 text-stone-600 dark:text-emerald-300'
                 }`}
               >
                 {doneCount}/{deck.topics.length}
@@ -1609,42 +1856,72 @@ export default function StudyGuidesTab({ catalog, onSelectCert }) {
       {/* Full-Width 12-Column Interactive Studio */}
       <div className="grid lg:grid-cols-12 gap-6 items-start">
         {/* Left Sidebar: Slide Navigator & Progress (3 cols) */}
-        <aside className="lg:col-span-3 bg-white border border-stone-300/80 rounded-2xl overflow-hidden shadow-xs">
+        <aside className="lg:col-span-3 bg-white dark:bg-[#0B1F17] border border-stone-300/80 dark:border-emerald-800/80 rounded-2xl overflow-hidden shadow-xs">
           <div className="bg-emerald-900 text-white px-4 py-3 flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider">
               Deck Topics ({activeDeck.topics.length})
             </span>
-            {reviewedCount > 0 && (
+            <div className="flex items-center gap-2.5">
               <button
-                onClick={() => {
-                  setReviewedIds((prev) => {
-                    const next = new Set(prev);
-                    activeDeck.topics.forEach((t) => next.delete(t.id));
-                    return next;
-                  });
-                }}
-                className="text-[11px] text-amber-300 hover:underline flex items-center gap-0.5"
+                type="button"
+                onClick={handleShuffleDeck}
+                title="Shuffle deck order"
+                className="text-[11px] text-emerald-200 hover:text-white flex items-center gap-1 cursor-pointer"
               >
-                <RotateCcw className="w-3 h-3" /> Reset
+                <Shuffle className="w-3 h-3" /> Shuffle
               </button>
-            )}
+              {reviewedCount > 0 && (
+                <button
+                  onClick={() => {
+                    setReviewedIds((prev) => {
+                      const next = new Set(prev);
+                      activeDeck.topics.forEach((t) => next.delete(t.id));
+                      return next;
+                    });
+                  }}
+                  className="text-[11px] text-amber-300 hover:underline flex items-center gap-0.5 cursor-pointer"
+                >
+                  <RotateCcw className="w-3 h-3" /> Reset
+                </button>
+              )}
+            </div>
           </div>
 
-          <div className="p-3.5 border-b border-stone-200/80 bg-stone-50 space-y-2">
+          <div className="p-3.5 border-b border-stone-200/80 dark:border-emerald-900 bg-stone-50 dark:bg-[#081711] space-y-2.5">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-stone-700">Mastered</span>
-              <span className="font-bold text-emerald-800">
+              <span className="font-semibold text-stone-700 dark:text-emerald-100">Mastered</span>
+              <span className="font-bold text-emerald-800 dark:text-emerald-300">
                 {reviewedCount} / {activeDeck.topics.length} ({deckPct}%)
               </span>
             </div>
-            <div className="w-full bg-stone-200 h-2 rounded-full overflow-hidden">
+            <div className="w-full bg-stone-200 dark:bg-emerald-950 h-2 rounded-full overflow-hidden">
               <div
-                className="bg-emerald-600 h-full rounded-full transition-all"
+                className="bg-emerald-600 dark:bg-emerald-400 h-full rounded-full transition-all"
                 style={{ width: `${deckPct}%` }}
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-1 pt-1">
+            {deckDomains.length > 1 && (
+              <select
+                value={domainFilter}
+                onChange={(e) => {
+                  setDomainFilter(e.target.value);
+                  setSlideIndex(0);
+                  setIsFlipped(false);
+                }}
+                aria-label="Filter postcards by domain"
+                className="w-full bg-white dark:bg-[#0B1F17] border border-stone-200 dark:border-emerald-800 rounded-lg px-2 py-1.5 text-[11px] font-medium text-stone-700 dark:text-emerald-100"
+              >
+                <option value="All">All Domains ({activeDeck.topics.length})</option>
+                {deckDomains.map((dom) => (
+                  <option key={dom} value={dom}>
+                    {dom}
+                  </option>
+                ))}
+              </select>
+            )}
+
+            <div className="grid grid-cols-2 gap-1 pt-0.5">
               <button
                 onClick={() => {
                   setFilterMode('all');
@@ -1654,7 +1931,7 @@ export default function StudyGuidesTab({ catalog, onSelectCert }) {
                 className={`py-1 rounded-lg text-[11px] font-semibold transition ${
                   filterMode === 'all'
                     ? 'bg-emerald-700 text-white'
-                    : 'bg-white border border-stone-200 text-stone-600'
+                    : 'bg-white dark:bg-[#0B1F17] border border-stone-200 dark:border-emerald-800 text-stone-600 dark:text-emerald-200'
                 }`}
               >
                 All ({activeDeck.topics.length})
@@ -1668,7 +1945,7 @@ export default function StudyGuidesTab({ catalog, onSelectCert }) {
                 className={`py-1 rounded-lg text-[11px] font-semibold transition ${
                   filterMode === 'unreviewed'
                     ? 'bg-emerald-700 text-white'
-                    : 'bg-white border border-stone-200 text-stone-600'
+                    : 'bg-white dark:bg-[#0B1F17] border border-stone-200 dark:border-emerald-800 text-stone-600 dark:text-emerald-200'
                 }`}
               >
                 To Review ({activeDeck.topics.length - reviewedCount})
@@ -1679,8 +1956,8 @@ export default function StudyGuidesTab({ catalog, onSelectCert }) {
           {/* Clickable Slide Index List */}
           <div className="p-2.5 max-h-[460px] overflow-y-auto space-y-1">
             {visibleTopics.length === 0 ? (
-              <p className="text-xs text-stone-500 text-center py-6">
-                All topics mastered! Switch to "All" to review again.
+              <p className="text-xs text-stone-500 dark:text-emerald-200/70 text-center py-6">
+                No matching cards. Switch to "All" or clear domain filter.
               </p>
             ) : (
               visibleTopics.map((topic, idx) => {
@@ -1696,8 +1973,8 @@ export default function StudyGuidesTab({ catalog, onSelectCert }) {
                     }}
                     className={`w-full text-left px-3 py-2 rounded-xl text-xs flex items-center gap-2.5 transition ${
                       isActive
-                        ? 'bg-emerald-50 border border-emerald-400 text-emerald-950 font-bold'
-                        : 'hover:bg-stone-100 text-stone-700'
+                        ? 'bg-emerald-50 dark:bg-emerald-900/60 border border-emerald-400 dark:border-emerald-500 text-emerald-950 dark:text-white font-bold'
+                        : 'hover:bg-stone-100 dark:hover:bg-emerald-950/60 text-stone-700 dark:text-emerald-100/80'
                     }`}
                   >
                     <span
@@ -1706,7 +1983,7 @@ export default function StudyGuidesTab({ catalog, onSelectCert }) {
                           ? 'bg-emerald-700 text-white'
                           : isActive
                           ? 'bg-emerald-900 text-white'
-                          : 'bg-stone-200 text-stone-700'
+                          : 'bg-stone-200 dark:bg-emerald-950 text-stone-700 dark:text-emerald-300'
                       }`}
                     >
                       {isDone ? <Check className="w-3 h-3" /> : idx + 1}
@@ -1722,18 +1999,21 @@ export default function StudyGuidesTab({ catalog, onSelectCert }) {
         {/* Right Main Stage: Interactive Postcard / Slide Stage or Full Grid (9 cols) */}
         <div className="lg:col-span-9">
           {visibleTopics.length === 0 ? (
-            <div className="bg-white border border-stone-300/80 rounded-2xl p-10 text-center space-y-3">
-              <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto" />
-              <h3 className="font-bold text-base text-stone-900">
+            <div className="bg-white dark:bg-[#0B1F17] border border-stone-300/80 dark:border-emerald-800/80 rounded-2xl p-10 text-center space-y-3">
+              <CheckCircle2 className="w-10 h-10 text-emerald-600 dark:text-emerald-400 mx-auto" />
+              <h3 className="font-bold text-base text-stone-900 dark:text-white">
                 All {activeDeck.code} Concept Postcards Mastered!
               </h3>
-              <p className="text-xs text-stone-600 max-w-md mx-auto">
+              <p className="text-xs text-stone-600 dark:text-emerald-100/80 max-w-md mx-auto">
                 You have marked every topic in this deck as mastered. Jump into a timed or practice drill to test your recall under exam conditions.
               </p>
               <div className="flex justify-center gap-2.5 pt-2">
                 <button
-                  onClick={() => setFilterMode('all')}
-                  className="px-4 py-2 rounded-xl border border-stone-300 text-xs font-semibold text-stone-700 hover:bg-stone-50"
+                  onClick={() => {
+                    setFilterMode('all');
+                    setDomainFilter('All');
+                  }}
+                  className="px-4 py-2 rounded-xl border border-stone-300 dark:border-emerald-700 text-xs font-semibold text-stone-700 dark:text-emerald-100 hover:bg-stone-50 dark:hover:bg-emerald-900/50"
                 >
                   Show All Cards
                 </button>
@@ -1748,7 +2028,7 @@ export default function StudyGuidesTab({ catalog, onSelectCert }) {
           ) : viewMode === 'deck' && currentTopic ? (
             <div className="space-y-4">
               {/* Interactive Postcard / Slide Canvas */}
-              <article className="bg-white border-2 border-stone-300/90 rounded-2xl overflow-hidden shadow-md">
+              <article className="bg-white dark:bg-[#0B1F17] border-2 border-stone-300/90 dark:border-emerald-800 rounded-2xl overflow-hidden shadow-md">
                 {/* Postcard Top Header Band */}
                 <div className="bg-emerald-950 text-white px-5 sm:px-7 py-3.5 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
@@ -1792,30 +2072,30 @@ export default function StudyGuidesTab({ catalog, onSelectCert }) {
                 {!isFlipped ? (
                   <div className="p-6 sm:p-8 space-y-6 min-h-[340px] flex flex-col justify-between">
                     <div className="space-y-5">
-                      <h3 className="text-xl sm:text-2xl font-extrabold text-stone-900 tracking-tight">
+                      <h3 className="text-xl sm:text-2xl font-extrabold text-stone-900 dark:text-white tracking-tight">
                         {currentTopic.title}
                       </h3>
 
                       {/* Definition Callout */}
-                      <div className="bg-emerald-50/80 border-l-4 border-emerald-700 rounded-r-xl p-4">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-900 block mb-1">
+                      <div className="bg-emerald-50/80 dark:bg-emerald-950/70 border-l-4 border-emerald-700 dark:border-emerald-400 rounded-r-xl p-4">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-900 dark:text-emerald-300 block mb-1">
                           Core Definition
                         </span>
-                        <p className="text-sm text-stone-900 leading-relaxed font-medium">
+                        <p className="text-sm text-stone-900 dark:text-emerald-50 leading-relaxed font-medium">
                           {currentTopic.definition}
                         </p>
                       </div>
 
                       {/* Key Characteristics */}
                       <div className="space-y-2.5">
-                        <span className="text-xs font-bold uppercase tracking-wider text-stone-500 flex items-center gap-1.5">
-                          <Layers className="w-3.5 h-3.5 text-emerald-700" /> Key Exam Characteristics
+                        <span className="text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-emerald-300/80 flex items-center gap-1.5">
+                          <Layers className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" /> Key Exam Characteristics
                         </span>
                         <ul className="grid sm:grid-cols-1 gap-2.5">
                           {currentTopic.characteristics.map((point, i) => (
                             <li
                               key={i}
-                              className="flex items-start gap-3 bg-stone-50 border border-stone-200/90 rounded-xl p-3 text-xs sm:text-sm text-stone-800 leading-relaxed"
+                              className="flex items-start gap-3 bg-stone-50 dark:bg-[#081711] border border-stone-200/90 dark:border-emerald-900 rounded-xl p-3 text-xs sm:text-sm text-stone-800 dark:text-emerald-100 leading-relaxed"
                             >
                               <span className="w-5 h-5 rounded-full bg-emerald-800 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
                                 {i + 1}
@@ -1828,40 +2108,40 @@ export default function StudyGuidesTab({ catalog, onSelectCert }) {
                     </div>
 
                     {/* Bottom Exam Decision Rule Strip */}
-                    <div className="bg-amber-50 border border-amber-200 rounded-xl p-3.5 flex items-start gap-2.5 text-xs">
-                      <Lightbulb className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
-                      <div className="text-amber-950 leading-relaxed">
+                    <div className="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-700/60 rounded-xl p-3.5 flex items-start gap-2.5 text-xs">
+                      <Lightbulb className="w-4 h-4 text-amber-700 dark:text-amber-300 shrink-0 mt-0.5" />
+                      <div className="text-amber-950 dark:text-amber-100 leading-relaxed">
                         <strong>Exam Decision Rule:</strong> {currentTopic.examTip}
                       </div>
                     </div>
                   </div>
                 ) : (
-                  <div className="p-6 sm:p-8 min-h-[340px] bg-stone-50 flex flex-col justify-between space-y-6">
+                  <div className="p-6 sm:p-8 min-h-[340px] bg-stone-50 dark:bg-[#081711] flex flex-col justify-between space-y-6">
                     <div className="space-y-4">
                       <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-200/80 text-amber-950">
                         <HelpCircle className="w-3.5 h-3.5" /> Postcard Back • Active Recall Check
                       </span>
 
-                      <h3 className="text-lg sm:text-xl font-bold text-stone-900 leading-snug">
+                      <h3 className="text-lg sm:text-xl font-bold text-stone-900 dark:text-white leading-snug">
                         {currentTopic.quickCheck.question}
                       </h3>
 
-                      <div className="bg-white border-2 border-emerald-600 rounded-2xl p-5 shadow-xs space-y-1.5">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-800 flex items-center gap-1">
+                      <div className="bg-white dark:bg-[#0B1F17] border-2 border-emerald-600 dark:border-emerald-500 rounded-2xl p-5 shadow-xs space-y-1.5">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 flex items-center gap-1">
                           <Sparkles className="w-3.5 h-3.5" /> Verified Exam Answer
                         </span>
-                        <p className="text-sm sm:text-base font-semibold text-stone-900 leading-relaxed">
+                        <p className="text-sm sm:text-base font-semibold text-stone-900 dark:text-emerald-50 leading-relaxed">
                           {currentTopic.quickCheck.answer}
                         </p>
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between pt-3 border-t border-stone-200 text-xs text-stone-500">
+                    <div className="flex items-center justify-between pt-3 border-t border-stone-200 dark:border-emerald-900 text-xs text-stone-500 dark:text-emerald-200/70">
                       <span>Press Spacebar anytime to flip between concept and answer</span>
                       <button
                         type="button"
                         onClick={() => setIsFlipped(false)}
-                        className="font-bold text-emerald-800 hover:underline"
+                        className="font-bold text-emerald-800 dark:text-emerald-300 hover:underline"
                       >
                         ← Back to Concept Front
                       </button>
@@ -1870,14 +2150,14 @@ export default function StudyGuidesTab({ catalog, onSelectCert }) {
                 )}
 
                 {/* Slide Navigation Footer */}
-                <div className="bg-stone-100 border-t border-stone-200 px-5 sm:px-7 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                <div className="bg-stone-100 dark:bg-[#071510] border-t border-stone-200 dark:border-emerald-900 px-5 sm:px-7 py-3.5 flex flex-wrap items-center justify-between gap-3">
                   <button
                     disabled={safeIndex === 0}
                     onClick={() => {
                       setSlideIndex((i) => i - 1);
                       setIsFlipped(false);
                     }}
-                    className="px-4 py-2 rounded-xl bg-white border border-stone-300 text-xs font-bold text-stone-800 hover:bg-stone-50 disabled:opacity-40 flex items-center gap-1.5 transition"
+                    className="px-4 py-2 rounded-xl bg-white dark:bg-[#0B1F17] border border-stone-300 dark:border-emerald-800 text-xs font-bold text-stone-800 dark:text-emerald-100 hover:bg-stone-50 dark:hover:bg-emerald-950 disabled:opacity-40 flex items-center gap-1.5 transition"
                   >
                     <ChevronLeft className="w-4 h-4" /> Previous Slide
                   </button>
@@ -1894,10 +2174,10 @@ export default function StudyGuidesTab({ catalog, onSelectCert }) {
                         aria-label={`Go to slide ${idx + 1}`}
                         className={`h-2.5 rounded-full transition-all ${
                           idx === safeIndex
-                            ? 'w-7 bg-emerald-800'
+                            ? 'w-7 bg-emerald-800 dark:bg-emerald-400'
                             : reviewedIds.has(t.id)
                             ? 'w-2.5 bg-emerald-500'
-                            : 'w-2.5 bg-stone-300 hover:bg-stone-400'
+                            : 'w-2.5 bg-stone-300 dark:bg-emerald-900 hover:bg-stone-400'
                         }`}
                       />
                     ))}
@@ -1929,13 +2209,13 @@ export default function StudyGuidesTab({ catalog, onSelectCert }) {
               const recap = recapsMap[activeDeck.id];
               if (!recap) {
                 return (
-                  <div className="bg-white border border-stone-300/80 rounded-2xl p-8 text-center text-xs text-stone-600">
+                  <div className="bg-white dark:bg-[#0B1F17] border border-stone-300/80 dark:border-emerald-800 rounded-2xl p-8 text-center text-xs text-stone-600 dark:text-emerald-200">
                     1-Minute Cheat Sheet for {activeDeck.code} is loading...
                   </div>
                 );
               }
               return (
-                <div className="bg-white border-2 border-stone-300/90 rounded-2xl overflow-hidden shadow-md">
+                <div className="bg-white dark:bg-[#0B1F17] border-2 border-stone-300/90 dark:border-emerald-800 rounded-2xl overflow-hidden shadow-md">
                   <div className="bg-emerald-950 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <Clock className="w-4 h-4 text-amber-300" />
@@ -1950,42 +2230,42 @@ export default function StudyGuidesTab({ catalog, onSelectCert }) {
 
                   <div className="p-6 space-y-6">
                     <div className="grid md:grid-cols-3 gap-4">
-                      <div className="bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 space-y-2.5">
+                      <div className="bg-emerald-50/80 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 rounded-xl p-4 space-y-2.5">
                         <span className="inline-block text-[11px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-emerald-800 text-white">
                           0–20 Sec • Core Mechanics
                         </span>
-                        <ul className="space-y-2 text-xs text-stone-800 leading-relaxed">
+                        <ul className="space-y-2 text-xs text-stone-800 dark:text-emerald-100 leading-relaxed">
                           {(recap.seconds0to20 || []).map((item, i) => (
                             <li key={i} className="flex items-start gap-2">
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-700 shrink-0 mt-1.5" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-700 dark:bg-emerald-400 shrink-0 mt-1.5" />
                               <span>{item}</span>
                             </li>
                           ))}
                         </ul>
                       </div>
 
-                      <div className="bg-rose-50/70 border border-rose-200 rounded-xl p-4 space-y-2.5">
+                      <div className="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/70 rounded-xl p-4 space-y-2.5">
                         <span className="inline-block text-[11px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-rose-700 text-white">
                           20–40 Sec • Exam Traps
                         </span>
-                        <ul className="space-y-2 text-xs text-stone-800 leading-relaxed">
+                        <ul className="space-y-2 text-xs text-stone-800 dark:text-rose-100 leading-relaxed">
                           {(recap.seconds20to40 || []).map((item, i) => (
                             <li key={i} className="flex items-start gap-2">
-                              <span className="w-1.5 h-1.5 rounded-full bg-rose-600 shrink-0 mt-1.5" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-rose-600 dark:bg-rose-400 shrink-0 mt-1.5" />
                               <span>{item}</span>
                             </li>
                           ))}
                         </ul>
                       </div>
 
-                      <div className="bg-amber-50/80 border border-amber-200 rounded-xl p-4 space-y-2.5">
+                      <div className="bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70 rounded-xl p-4 space-y-2.5">
                         <span className="inline-block text-[11px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-600 text-white">
                           40–60 Sec • Rapid Rules
                         </span>
-                        <ul className="space-y-2 text-xs text-stone-800 leading-relaxed">
+                        <ul className="space-y-2 text-xs text-stone-800 dark:text-amber-100 leading-relaxed">
                           {(recap.seconds40to60 || []).map((item, i) => (
                             <li key={i} className="flex items-start gap-2">
-                              <span className="w-1.5 h-1.5 rounded-full bg-amber-600 shrink-0 mt-1.5" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-amber-600 dark:bg-amber-400 shrink-0 mt-1.5" />
                               <span>{item}</span>
                             </li>
                           ))}
@@ -1994,18 +2274,18 @@ export default function StudyGuidesTab({ catalog, onSelectCert }) {
                     </div>
 
                     {Array.isArray(recap.decisionMatrix) && recap.decisionMatrix.length > 0 && (
-                      <div className="border border-stone-200 rounded-xl overflow-hidden">
-                        <div className="bg-stone-100 px-4 py-2.5 border-b border-stone-200 text-xs font-extrabold uppercase tracking-wider text-stone-700">
+                      <div className="border border-stone-200 dark:border-emerald-800 rounded-xl overflow-hidden">
+                        <div className="bg-stone-100 dark:bg-emerald-950 px-4 py-2.5 border-b border-stone-200 dark:border-emerald-800 text-xs font-extrabold uppercase tracking-wider text-stone-700 dark:text-emerald-200">
                           Exam Decision Matrix (If You See X → Pick Y)
                         </div>
-                        <div className="divide-y divide-stone-200">
+                        <div className="divide-y divide-stone-200 dark:divide-emerald-900">
                           {recap.decisionMatrix.map((row, idx) => (
                             <div key={idx} className="grid sm:grid-cols-12 gap-2 px-4 py-3 text-xs">
-                              <div className="sm:col-span-6 font-medium text-stone-700">
+                              <div className="sm:col-span-6 font-medium text-stone-700 dark:text-emerald-100/90">
                                 {row.scenario}
                               </div>
-                              <div className="sm:col-span-6 font-bold text-emerald-900 flex items-start gap-1.5">
-                                <span className="text-emerald-600">→</span>
+                              <div className="sm:col-span-6 font-bold text-emerald-900 dark:text-emerald-300 flex items-start gap-1.5">
+                                <span className="text-emerald-600 dark:text-emerald-400">→</span>
                                 <span>{row.choice}</span>
                               </div>
                             </div>
@@ -2025,7 +2305,7 @@ export default function StudyGuidesTab({ catalog, onSelectCert }) {
                 return (
                   <div
                     key={topic.id}
-                    className="bg-white border border-stone-300/80 rounded-2xl overflow-hidden shadow-xs flex flex-col justify-between"
+                    className="bg-white dark:bg-[#0B1F17] border border-stone-300/80 dark:border-emerald-800/80 rounded-2xl overflow-hidden shadow-xs flex flex-col justify-between"
                   >
                     <div>
                       <div className="bg-emerald-900 text-white px-4 py-2.5 flex items-center justify-between gap-2">
@@ -2045,14 +2325,14 @@ export default function StudyGuidesTab({ catalog, onSelectCert }) {
                       </div>
 
                       <div className="p-4 space-y-3">
-                        <h3 className="font-bold text-sm text-stone-900">{topic.title}</h3>
-                        <p className="text-xs text-stone-700 bg-emerald-50/70 border-l-2 border-emerald-700 pl-3 py-1.5 rounded-r leading-relaxed">
+                        <h3 className="font-bold text-sm text-stone-900 dark:text-white">{topic.title}</h3>
+                        <p className="text-xs text-stone-700 dark:text-emerald-100 bg-emerald-50/70 dark:bg-emerald-950/60 border-l-2 border-emerald-700 dark:border-emerald-400 pl-3 py-1.5 rounded-r leading-relaxed">
                           {topic.definition}
                         </p>
-                        <ul className="space-y-1.5 text-xs text-stone-700">
+                        <ul className="space-y-1.5 text-xs text-stone-700 dark:text-emerald-100/90">
                           {topic.characteristics.map((pt, i) => (
                             <li key={i} className="flex items-start gap-2">
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-700 shrink-0 mt-1.5" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-700 dark:bg-emerald-400 shrink-0 mt-1.5" />
                               <span>{pt}</span>
                             </li>
                           ))}
@@ -2060,8 +2340,8 @@ export default function StudyGuidesTab({ catalog, onSelectCert }) {
                       </div>
                     </div>
 
-                    <div className="bg-amber-50/80 border-t border-amber-200/80 px-4 py-2.5 flex items-center justify-between gap-2 text-[11px]">
-                      <span className="text-amber-950 truncate">
+                    <div className="bg-amber-50/80 dark:bg-amber-950/35 border-t border-amber-200/80 dark:border-amber-800/50 px-4 py-2.5 flex items-start justify-between gap-3 text-[11px]">
+                      <span className="text-amber-950 dark:text-amber-100 leading-relaxed">
                         <strong>Rule:</strong> {topic.examTip}
                       </span>
                       <button
@@ -2070,7 +2350,7 @@ export default function StudyGuidesTab({ catalog, onSelectCert }) {
                           setSlideIndex(idx);
                           setIsFlipped(true);
                         }}
-                        className="shrink-0 font-bold text-emerald-800 hover:underline"
+                        className="shrink-0 font-bold text-emerald-800 dark:text-emerald-300 hover:underline pt-0.5"
                       >
                         Quick Check →
                       </button>

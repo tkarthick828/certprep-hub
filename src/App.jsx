@@ -150,9 +150,10 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
   const [practiceCount, setPracticeCount] = useState('10'); // '10' | '20' | '30' | '50' | 'ALL'
   const [loadingQs, setLoadingQs] = useState(false);
 
-  // Header "Pick Cert" Dropdown & Pre-Mock Modal & Theme State
+  // Header "Pick Cert" Dropdown, Study Guide Deep-Link, Pre-Mock Modal & Theme State
   const [pickCertOpen, setPickCertOpen] = useState(false);
   const [preMockOpen, setPreMockOpen] = useState(false);
+  const [studyGuideTarget, setStudyGuideTarget] = useState({ deckId: null, viewMode: 'deck', nonce: 0 });
   const [darkSurface, setDarkSurface] = useState(() => {
     try {
       return localStorage.getItem('certprep_surface_theme') === 'dark';
@@ -164,6 +165,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
   const pickCertRef = useRef(null);
 
   useEffect(() => {
+    document.documentElement.classList.toggle('dark', darkSurface);
     try {
       localStorage.setItem('certprep_surface_theme', darkSurface ? 'dark' : 'light');
     } catch {
@@ -177,11 +179,18 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
         setPickCertOpen(false);
       }
     };
+    const handleEscape = (e) => {
+      if (e.key === 'Escape') setPickCertOpen(false);
+    };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    window.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('keydown', handleEscape);
+    };
   }, []);
 
-  // Goal Editor State (Logged-in sidebar)
+  // Goal Editor State (Logged-in readiness radar)
   const [editingGoal, setEditingGoal] = useState(false);
   const [goalCertId, setGoalCertId] = useState('ccdv-f');
   const [goalDate, setGoalDate] = useState('');
@@ -197,6 +206,8 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
   const [showGrid, setShowGrid] = useState(false);
   const [confirmFinish, setConfirmFinish] = useState(false);
   const [copiedScore, setCopiedScore] = useState(false);
+  const [isReviewingReport, setIsReviewingReport] = useState(false);
+  const [reviewBaseQuestions, setReviewBaseQuestions] = useState(null);
   const [quizFontSize, setQuizFontSize] = useState(() => {
     try {
       const saved = localStorage.getItem('certprep_quiz_font_size');
@@ -380,6 +391,8 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
     });
     setConfirmFinish(false);
     setCopiedScore(false);
+    setIsReviewingReport(false);
+    setReviewBaseQuestions(null);
     setMode('report');
   };
 
@@ -442,6 +455,13 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
         if (currentIndex < sessionQuestions.length - 1) {
           e.preventDefault();
           setCurrentIndex((i) => i + 1);
+        }
+      } else if (e.key === 'Enter' && mode === 'practice' && revealed[activeQ.id]) {
+        e.preventDefault();
+        if (currentIndex < sessionQuestions.length - 1) {
+          setCurrentIndex((i) => i + 1);
+        } else if (!isReviewingReport) {
+          completeSessionAndSave(sessionQuestions, answers, selectedCert);
         }
       } else if (e.key === 'ArrowLeft') {
         if (currentIndex > 0) {
@@ -546,6 +566,8 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
     setShowGrid(false);
     setConfirmFinish(false);
     setCopiedScore(false);
+    setIsReviewingReport(false);
+    setReviewBaseQuestions(null);
 
     if (chosenMode === 'exam') {
       const examSet = buildExamSet(allQuestions, selectedCert);
@@ -565,6 +587,14 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
 
     if (selectedCert?.id) bumpCertAttempt(selectedCert.id);
     setMode(chosenMode);
+  };
+
+  const openStudyGuideForCert = (certId, viewMode = 'deck') => {
+    if (!confirmLeaveActiveQuiz()) return;
+    setStudyGuideTarget({ deckId: certId || null, viewMode, nonce: Date.now() });
+    setSelectedCert(null);
+    setMode(null);
+    setActiveTab('guides');
   };
 
   const startSession = (chosenMode, overrideFilter = null) => {
@@ -923,7 +953,11 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
         </div>
       </header>
 
-      <main className="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-6 pb-14 flex-1 min-w-0">
+      <main
+        className={`max-w-7xl w-full mx-auto px-4 sm:px-6 pt-6 flex-1 min-w-0 ${
+          isQuizActive ? 'pb-24 sm:pb-14' : 'pb-14'
+        }`}
+      >
         {/* FULL-WIDTH WEBSITE CATALOG PORTAL */}
         {activeTab === 'certs' && !selectedCert && (
           <div className="space-y-6">
@@ -1082,25 +1116,105 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                   </div>
 
                   {user ? (
-                    <div className="grid grid-cols-3 gap-2">
-                      <div className="bg-emerald-900/50 border border-emerald-800 rounded-xl p-2.5 text-center">
-                        <p className="text-base sm:text-lg font-extrabold text-emerald-300">
-                          {aggregateStats.attempted > 0 ? `${overallAccuracy}%` : '—'}
-                        </p>
-                        <p className="text-[10px] text-emerald-100/80">Accuracy</p>
+                    <div className="space-y-2.5">
+                      <div className="grid grid-cols-3 gap-2">
+                        <div className="bg-emerald-900/50 border border-emerald-800 rounded-xl p-2.5 text-center">
+                          <p className="text-base sm:text-lg font-extrabold text-emerald-300">
+                            {aggregateStats.attempted > 0 ? `${overallAccuracy}%` : '—'}
+                          </p>
+                          <p className="text-[10px] text-emerald-100/80">Accuracy</p>
+                        </div>
+                        <div className="bg-emerald-900/50 border border-emerald-800 rounded-xl p-2.5 text-center">
+                          <p className="text-base sm:text-lg font-extrabold text-white">
+                            {dailyMetrics?.todayCount || 0}/{dailyMetrics?.dailyTarget || 15}
+                          </p>
+                          <p className="text-[10px] text-emerald-100/80">Practiced Today</p>
+                        </div>
+                        <div className="bg-emerald-900/50 border border-emerald-800 rounded-xl p-2.5 text-center">
+                          <p className="text-base sm:text-lg font-extrabold text-amber-300">
+                            {completedCerts.length}
+                          </p>
+                          <p className="text-[10px] text-emerald-100/80">Completed</p>
+                        </div>
                       </div>
-                      <div className="bg-emerald-900/50 border border-emerald-800 rounded-xl p-2.5 text-center">
-                        <p className="text-base sm:text-lg font-extrabold text-white">
-                          {dailyMetrics?.todayCount || 0}/{dailyMetrics?.dailyTarget || 15}
-                        </p>
-                        <p className="text-[10px] text-emerald-100/80">Practiced Today</p>
-                      </div>
-                      <div className="bg-emerald-900/50 border border-emerald-800 rounded-xl p-2.5 text-center">
-                        <p className="text-base sm:text-lg font-extrabold text-amber-300">
-                          {completedCerts.length}
-                        </p>
-                        <p className="text-[10px] text-emerald-100/80">Completed</p>
-                      </div>
+
+                      {editingGoal ? (
+                        <form
+                          onSubmit={handleSaveGoal}
+                          className="bg-[#040E0A] border border-emerald-800 rounded-xl p-3 space-y-2 text-[11px]"
+                        >
+                          <div className="grid grid-cols-2 gap-2">
+                            <select
+                              value={goalCertId}
+                              onChange={(e) => setGoalCertId(e.target.value)}
+                              aria-label="Target certification"
+                              className="bg-emerald-950 border border-emerald-800 rounded-lg px-2 py-1.5 text-white font-medium"
+                            >
+                              {catalog.map((c) => (
+                                <option key={c.id} value={c.id}>
+                                  {c.code}
+                                </option>
+                              ))}
+                            </select>
+                            <input
+                              type="number"
+                              min={5}
+                              max={100}
+                              value={goalDaily}
+                              onChange={(e) => setGoalDaily(e.target.value)}
+                              aria-label="Daily questions target"
+                              placeholder="Daily Qs"
+                              className="bg-emerald-950 border border-emerald-800 rounded-lg px-2 py-1.5 text-white"
+                            />
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <input
+                              type="date"
+                              value={goalDate}
+                              onChange={(e) => setGoalDate(e.target.value)}
+                              aria-label="Target exam date"
+                              className="flex-1 bg-emerald-950 border border-emerald-800 rounded-lg px-2 py-1.5 text-white"
+                            />
+                            <button
+                              type="submit"
+                              className="px-2.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold cursor-pointer"
+                            >
+                              Save
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setEditingGoal(false)}
+                              className="px-2 py-1.5 rounded-lg bg-emerald-900 text-emerald-200 hover:text-white cursor-pointer"
+                            >
+                              Cancel
+                            </button>
+                          </div>
+                        </form>
+                      ) : (
+                        <div className="flex items-center justify-between gap-2 text-[11px] text-emerald-200/90 bg-emerald-950/70 border border-emerald-800/80 rounded-xl px-3 py-2">
+                          <span className="flex items-center gap-1.5 truncate">
+                            <Calendar className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                            {targetCertObj ? (
+                              <span className="truncate">
+                                Goal: <strong className="text-white">{targetCertObj.code}</strong>
+                                {dailyMetrics?.daysLeft !== null &&
+                                  (dailyMetrics.daysLeft > 0
+                                    ? ` • ${dailyMetrics.daysLeft}d left`
+                                    : ' • Date passed')}
+                              </span>
+                            ) : (
+                              <span>Set exam date & daily goal</span>
+                            )}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setEditingGoal(true)}
+                            className="font-bold text-amber-300 hover:underline shrink-0 cursor-pointer"
+                          >
+                            {targetCertObj ? 'Edit' : 'Set Goal'}
+                          </button>
+                        </div>
+                      )}
                     </div>
                   ) : (
                     <div className="flex items-center justify-between text-[11px] text-emerald-200/90 pt-0.5">
@@ -1119,13 +1233,13 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
             </section>
 
             {/* Interactive Homepage Provider Menu Bar (Claude Certs, AWS Certs, Google Certs, etc.) */}
-            <section className="bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 shadow-xs space-y-3">
+            <section className="bg-white dark:bg-[#0B1F17] border border-slate-200/90 dark:border-emerald-800/80 rounded-2xl p-3.5 sm:p-4 shadow-xs space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-xs font-bold text-slate-800">
-                  <Compass className="w-4 h-4 text-emerald-700" />
+                <div className="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-white">
+                  <Compass className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
                   <span>Choose Your Certification Track</span>
                 </div>
-                <span className="text-[11px] text-slate-500">
+                <span className="text-[11px] text-slate-500 dark:text-emerald-200/75">
                   Click any provider menu to view its certifications
                 </span>
               </div>
@@ -1145,7 +1259,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                       className={`px-3.5 py-2 rounded-xl text-xs font-bold border whitespace-nowrap transition flex items-center gap-2 cursor-pointer ${
                         isActive
                           ? vendor.activePill
-                          : 'bg-slate-50/90 text-slate-700 border-slate-200 hover:bg-white hover:border-slate-300'
+                          : 'bg-slate-50/90 dark:bg-[#081711] text-slate-700 dark:text-emerald-100 border-slate-200 dark:border-emerald-800 hover:bg-white dark:hover:bg-emerald-950 hover:border-slate-300'
                       }`}
                     >
                       <span
@@ -1158,7 +1272,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                         className={`text-[10px] px-1.5 py-0.2 rounded-full font-extrabold ${
                           isActive
                             ? 'bg-black/20 text-white'
-                            : 'bg-slate-200/80 text-slate-700'
+                            : 'bg-slate-200/80 dark:bg-emerald-950 text-slate-700 dark:text-emerald-300'
                         }`}
                       >
                         {count}
@@ -1174,19 +1288,19 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
               {/* Left Desktop Sidebar */}
               <aside className="lg:col-span-3 min-w-0 space-y-4">
                 {/* Pre-Mock Baseline Diagnostic Card */}
-                <div className="bg-gradient-to-br from-amber-50 via-orange-50/70 to-amber-100/60 border border-amber-200/90 rounded-2xl p-4 shadow-xs space-y-2.5">
+                <div className="bg-gradient-to-br from-amber-50 via-orange-50/70 to-amber-100/60 dark:from-amber-950/60 dark:via-[#112419] dark:to-emerald-950/80 border border-amber-200/90 dark:border-amber-700/50 rounded-2xl p-4 shadow-xs space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-amber-900 flex items-center gap-1">
-                      <Sparkles className="w-3.5 h-3.5 text-amber-600" /> Knowledge Check
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-amber-900 dark:text-amber-300 flex items-center gap-1">
+                      <Sparkles className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" /> Knowledge Check
                     </span>
                     <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-950">
                       10 Questions
                     </span>
                   </div>
-                  <h3 className="font-extrabold text-sm text-slate-900 leading-snug">
+                  <h3 className="font-extrabold text-sm text-slate-900 dark:text-white leading-snug">
                     Certificate Pre-Mock Test
                   </h3>
-                  <p className="text-xs text-slate-700 leading-relaxed">
+                  <p className="text-xs text-slate-700 dark:text-emerald-100/85 leading-relaxed">
                     Pick any certificate name and answer <strong>10 domain-weighted questions</strong> to gauge your current readiness.
                   </p>
                   <button
@@ -1203,26 +1317,26 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                 {user && dailyMetrics ? (
                   <>
                     {/* Your Study Queue */}
-                    <div className="hidden lg:block bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-xs">
+                    <div className="hidden lg:block bg-white dark:bg-[#0B1F17] border border-slate-200/90 dark:border-emerald-800/80 rounded-2xl overflow-hidden shadow-xs">
                       <div className="bg-emerald-950 text-white px-4 py-2.5">
                         <h3 className="text-xs font-bold uppercase tracking-wider">
                           Your Study Queue
                         </h3>
                       </div>
                       <div className="p-4 space-y-2 text-xs">
-                        <div className="flex items-center justify-between py-1 border-b border-slate-100">
-                          <span className="text-slate-600">Questions Practiced</span>
-                          <span className="font-bold text-slate-900">
+                        <div className="flex items-center justify-between py-1 border-b border-slate-100 dark:border-emerald-900">
+                          <span className="text-slate-600 dark:text-emerald-200/80">Questions Practiced</span>
+                          <span className="font-bold text-slate-900 dark:text-white">
                             {aggregateStats.attempted}
                           </span>
                         </div>
-                        <div className="flex items-center justify-between py-1 border-b border-slate-100">
-                          <span className="text-slate-600">Mistakes to Review</span>
-                          <span className="font-bold text-rose-700">{aggregateStats.missed}</span>
+                        <div className="flex items-center justify-between py-1 border-b border-slate-100 dark:border-emerald-900">
+                          <span className="text-slate-600 dark:text-emerald-200/80">Mistakes to Review</span>
+                          <span className="font-bold text-rose-700 dark:text-rose-400">{aggregateStats.missed}</span>
                         </div>
                         <div className="flex items-center justify-between py-1">
-                          <span className="text-slate-600">Bookmarked Scenarios</span>
-                          <span className="font-bold text-amber-700">
+                          <span className="text-slate-600 dark:text-emerald-200/80">Bookmarked Scenarios</span>
+                          <span className="font-bold text-amber-700 dark:text-amber-300">
                             {aggregateStats.bookmarked}
                           </span>
                         </div>
@@ -1230,7 +1344,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                     </div>
 
                     {/* My Credentials */}
-                    <div className="hidden lg:block bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-xs">
+                    <div className="hidden lg:block bg-white dark:bg-[#0B1F17] border border-slate-200/90 dark:border-emerald-800/80 rounded-2xl overflow-hidden shadow-xs">
                       <div className="bg-emerald-950 text-white px-4 py-2.5 flex items-center justify-between">
                         <h3 className="text-xs font-bold uppercase tracking-wider">
                           My Credentials
@@ -1249,10 +1363,10 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                             {completedCerts.slice(0, 3).map((c) => (
                               <div
                                 key={c.id}
-                                className="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs space-y-1"
+                                className="p-2.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-xs space-y-1"
                               >
-                                <div className="flex items-center gap-1.5 text-emerald-900 font-semibold">
-                                  <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-emerald-700" />
+                                <div className="flex items-center gap-1.5 text-emerald-900 dark:text-emerald-100 font-semibold">
+                                  <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-emerald-700 dark:text-emerald-400" />
                                   <span className="truncate">{c.name}</span>
                                 </div>
                                 {c.credlyUrl && (
@@ -1260,7 +1374,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                                     href={c.credlyUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 text-[11px] text-emerald-700 hover:underline"
+                                    className="inline-flex items-center gap-1 text-[11px] text-emerald-700 dark:text-emerald-300 hover:underline"
                                   >
                                     Verify Credly <ExternalLink className="w-3 h-3" />
                                   </a>
@@ -1269,13 +1383,13 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                             ))}
                           </div>
                         ) : (
-                          <div className="text-xs text-slate-500 space-y-2">
+                          <div className="text-xs text-slate-500 dark:text-emerald-200/75 space-y-2">
                             <p className="leading-relaxed">
                               Showcase your passed exams and Credly badge links on your profile.
                             </p>
                             <button
                               onClick={() => setActiveTab('profile')}
-                              className="w-full py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-semibold transition"
+                              className="w-full py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950 hover:bg-emerald-100 dark:hover:bg-emerald-900 text-emerald-900 dark:text-emerald-100 border border-emerald-200 dark:border-emerald-800 font-semibold transition"
                             >
                               + Add Completed Cert
                             </button>
@@ -1285,28 +1399,28 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                     </div>
                   </>
                 ) : (
-                  <div className="hidden lg:block bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-xs">
+                  <div className="hidden lg:block bg-white dark:bg-[#0B1F17] border border-slate-200/90 dark:border-emerald-800/80 rounded-2xl overflow-hidden shadow-xs">
                     <div className="bg-emerald-950 text-white px-4 py-2.5">
                       <h3 className="text-xs font-bold uppercase tracking-wider">
                         4-Step Study Path
                       </h3>
                     </div>
                     <div className="p-4 space-y-3">
-                      <ul className="space-y-2 text-xs text-slate-600 leading-relaxed">
+                      <ul className="space-y-2 text-xs text-slate-600 dark:text-emerald-100/80 leading-relaxed">
                         <li>
-                          <strong className="text-slate-900">1. 10-Q Pre-Mock:</strong> Pick your
+                          <strong className="text-slate-900 dark:text-white">1. 10-Q Pre-Mock:</strong> Pick your
                           certificate and test your baseline readiness.
                         </li>
                         <li>
-                          <strong className="text-slate-900">2. Study Postcards:</strong> Flip 80+
+                          <strong className="text-slate-900 dark:text-white">2. Study Postcards:</strong> Flip 80+
                           concept slides with active-recall checks.
                         </li>
                         <li>
-                          <strong className="text-slate-900">3. Timed Simulation:</strong> Take
+                          <strong className="text-slate-900 dark:text-white">3. Timed Simulation:</strong> Take
                           blueprint-weighted mock exams.
                         </li>
                         <li>
-                          <strong className="text-slate-900">4. Share & Verify:</strong> Add your
+                          <strong className="text-slate-900 dark:text-white">4. Share & Verify:</strong> Add your
                           completed cert to the Testimonials wall.
                         </li>
                       </ul>
@@ -1325,19 +1439,19 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
               <div className="lg:col-span-9 min-w-0 space-y-3.5">
                 {/* Active Vendor Track Banner when a specific provider menu is clicked */}
                 {selectedVendor !== 'All' && (
-                  <div className="bg-white border border-slate-200 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 shadow-2xs">
+                  <div className="bg-white dark:bg-[#0B1F17] border border-slate-200 dark:border-emerald-800 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 shadow-2xs">
                     <div className="flex items-center gap-2.5 text-xs">
                       <span className={`w-2.5 h-2.5 rounded-full ${activeVendorMeta.dotColor}`} />
                       <div>
-                        <span className="font-extrabold text-slate-900">
+                        <span className="font-extrabold text-slate-900 dark:text-white">
                           {activeVendorMeta.label}
                         </span>
-                        <span className="text-slate-500 ml-2">{activeVendorMeta.shortDesc}</span>
+                        <span className="text-slate-500 dark:text-emerald-200/80 ml-2">{activeVendorMeta.shortDesc}</span>
                       </div>
                     </div>
                     <button
                       onClick={() => setSelectedVendor('All')}
-                      className="text-xs font-bold text-emerald-800 hover:underline shrink-0"
+                      className="text-xs font-bold text-emerald-800 dark:text-amber-300 hover:underline shrink-0"
                     >
                       Show All {catalog.length} Certs
                     </button>
@@ -1372,7 +1486,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                 </div>
 
                 {filteredCatalog.length === 0 ? (
-                  <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center text-xs text-slate-500">
+                  <div className="bg-white dark:bg-[#0B1F17] border border-slate-200 dark:border-emerald-800 rounded-2xl p-8 text-center text-xs text-slate-500 dark:text-emerald-200">
                     No certifications matched "{searchQuery}".
                   </div>
                 ) : (
@@ -1385,7 +1499,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                         <div
                           key={cert.id}
                           onClick={() => openBlueprint(cert)}
-                          className={`bg-white border border-slate-200/90 rounded-2xl overflow-hidden ${theme.hoverBorder} hover:shadow-md transition cursor-pointer flex flex-col justify-between group`}
+                          className={`bg-white dark:bg-[#0B1F17] border border-slate-200/90 dark:border-emerald-800/80 rounded-2xl overflow-hidden ${theme.hoverBorder} hover:shadow-md transition cursor-pointer flex flex-col justify-between group`}
                         >
                           <div>
                             {/* Vendor-Colored Accent Top Bar */}
@@ -1393,7 +1507,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
 
                             {/* Vendor-Tinted Card Header */}
                             <div
-                              className={`${theme.headerBg} border-b px-4 py-2.5 flex items-center justify-between gap-2`}
+                              className={`${theme.headerBg} border-b dark:border-emerald-900/50 px-4 py-2.5 flex items-center justify-between gap-2`}
                             >
                               <span
                                 className={`text-[11px] font-bold px-2.5 py-0.5 rounded-md whitespace-nowrap shrink-0 ${theme.badge}`}
@@ -1412,18 +1526,18 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                             </div>
 
                             <div className="p-4 pb-3">
-                              <h2 className="font-bold text-sm text-slate-900 group-hover:text-emerald-900 transition leading-snug mb-1.5">
+                              <h2 className="font-bold text-sm text-slate-900 dark:text-white group-hover:text-emerald-900 dark:group-hover:text-emerald-300 transition leading-snug mb-1.5">
                                 {cert.title}
                               </h2>
                               {cert.hashtag && (
-                                <p className="text-[11px] font-mono text-slate-500 mb-2.5">
+                                <p className="text-[11px] font-mono text-slate-500 dark:text-emerald-200/70 mb-2.5">
                                   {cert.hashtag}
                                 </p>
                               )}
 
                               {cert.blueprintVersion && (
                                 <div className="mb-2.5">
-                                  <span className="inline-block text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                                  <span className="inline-block text-[10px] font-semibold text-emerald-700 dark:text-emerald-200 bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 px-2 py-0.5 rounded-full">
                                     {cert.blueprintVersion}
                                   </span>
                                 </div>
@@ -1433,28 +1547,28 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                               {user && cardStats && (
                                 <div>
                                   <div className="flex items-center justify-between text-[11px] mb-1">
-                                    <span className="text-slate-600 font-medium">
+                                    <span className="text-slate-600 dark:text-emerald-200/80 font-medium">
                                       {cardStats.totalAttempted > 0
                                         ? `Mastery: ${cardStats.readiness}% (${cardStats.totalCorrect}/${cardStats.totalAttempted})`
                                         : 'Mastery: Not started'}
                                     </span>
                                     <div className="flex items-center gap-2">
                                       {cardStats.missedIds.length > 0 && (
-                                        <span className="text-rose-700 font-semibold">
+                                        <span className="text-rose-700 dark:text-rose-400 font-semibold">
                                           {cardStats.missedIds.length} missed
                                         </span>
                                       )}
                                       {cardStats.bookmarkedIds.length > 0 && (
-                                        <span className="text-amber-700 font-semibold">
+                                        <span className="text-amber-700 dark:text-amber-300 font-semibold">
                                           {cardStats.bookmarkedIds.length} saved
                                         </span>
                                       )}
                                     </div>
                                   </div>
-                                  <div className="w-full bg-slate-200/80 h-1.5 rounded-full overflow-hidden">
+                                  <div className="w-full bg-slate-200/80 dark:bg-emerald-950 h-1.5 rounded-full overflow-hidden">
                                     <div
                                       className={`h-full rounded-full transition-all ${
-                                        cardStats.readiness >= 70 ? 'bg-emerald-600' : 'bg-amber-500'
+                                        cardStats.readiness >= 70 ? 'bg-emerald-600 dark:bg-emerald-400' : 'bg-amber-500'
                                       }`}
                                       style={{ width: `${cardStats.readiness}%` }}
                                     />
@@ -1464,18 +1578,18 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                             </div>
                           </div>
 
-                          <div className="bg-slate-50/90 px-4 py-2.5 border-t border-slate-200/70 flex items-center justify-between gap-2 text-xs text-slate-600">
+                          <div className="bg-slate-50/90 dark:bg-[#081711] px-4 py-2.5 border-t border-slate-200/70 dark:border-emerald-900 flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-emerald-200/80">
                             <div className="flex items-center flex-wrap gap-1.5 min-w-0">
                               <span className="font-medium whitespace-nowrap">
                                 {cert.examQuestionCount} Qs • {cert.durationMinutes}m
                               </span>
                               {(certAttempts[cert.id] || 0) > 0 && (
-                                <span className="text-[10px] font-semibold text-emerald-800 bg-emerald-100/90 border border-emerald-200/80 px-2 py-0.5 rounded-full whitespace-nowrap">
+                                <span className="text-[10px] font-semibold text-emerald-800 dark:text-emerald-200 bg-emerald-100/90 dark:bg-emerald-950 border border-emerald-200/80 dark:border-emerald-800 px-2 py-0.5 rounded-full whitespace-nowrap">
                                   {certAttempts[cert.id].toLocaleString()} attempted
                                 </span>
                               )}
                             </div>
-                            <span className="text-emerald-800 font-bold flex items-center shrink-0 group-hover:translate-x-0.5 transition-transform">
+                            <span className="text-emerald-800 dark:text-emerald-300 font-bold flex items-center shrink-0 group-hover:translate-x-0.5 transition-transform">
                               Open Blueprint <ChevronRight className="w-4 h-4" />
                             </span>
                           </div>
@@ -1491,7 +1605,13 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
 
         {/* STUDY GUIDES POSTCARD STUDIO (Full max-w-7xl width) */}
         {activeTab === 'guides' && (
-          <StudyGuidesTab catalog={catalog} onSelectCert={openBlueprint} />
+          <StudyGuidesTab
+            catalog={catalog}
+            onSelectCert={openBlueprint}
+            initialDeckId={studyGuideTarget.deckId}
+            initialViewMode={studyGuideTarget.viewMode}
+            initialNonce={studyGuideTarget.nonce}
+          />
         )}
 
         {/* COMPARE & ROADMAPS TAB (Full max-w-7xl width) */}
@@ -1534,7 +1654,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
         {activeTab === 'certs' && selectedCert && (
           <div className="max-w-4xl mx-auto">
             {!mode && currentStats && (
-              <div className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-sm">
+              <div className="bg-white dark:bg-[#0B1F17] border border-slate-200/90 dark:border-emerald-800/80 rounded-2xl overflow-hidden shadow-sm">
                 {/* Rich Emerald Blueprint Top Banner */}
                 <div className="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 text-white p-5">
                   <div className="flex items-center justify-between mb-3">
@@ -1585,46 +1705,46 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                 </div>
 
                 <div className="p-5">
-                  <div className="grid grid-cols-3 gap-2 bg-slate-100/80 border border-slate-200 rounded-xl p-3 mb-4 text-center">
+                  <div className="grid grid-cols-3 gap-2 bg-slate-100/80 dark:bg-[#081711] border border-slate-200 dark:border-emerald-800 rounded-xl p-3 mb-4 text-center">
                     <div>
-                      <p className="text-[11px] text-slate-500">Duration</p>
-                      <p className="font-bold text-sm text-slate-900">
+                      <p className="text-[11px] text-slate-500 dark:text-emerald-200/75">Duration</p>
+                      <p className="font-bold text-sm text-slate-900 dark:text-white">
                         {selectedCert.durationMinutes} Mins
                       </p>
                     </div>
-                    <div className="border-x border-slate-200">
-                      <p className="text-[11px] text-slate-500">Exam Sitting</p>
-                      <p className="font-bold text-sm text-slate-900">
+                    <div className="border-x border-slate-200 dark:border-emerald-800">
+                      <p className="text-[11px] text-slate-500 dark:text-emerald-200/75">Exam Sitting</p>
+                      <p className="font-bold text-sm text-slate-900 dark:text-white">
                         {selectedCert.examQuestionCount} Qs
                       </p>
                     </div>
                     <div>
-                      <p className="text-[11px] text-slate-500">Pass Mark</p>
-                      <p className="font-bold text-sm text-emerald-800">
+                      <p className="text-[11px] text-slate-500 dark:text-emerald-200/75">Pass Mark</p>
+                      <p className="font-bold text-sm text-emerald-800 dark:text-emerald-300">
                         {selectedCert.passMarkDisplay}
                       </p>
                     </div>
                   </div>
 
-                  <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-5">
-                    <p className="text-xs font-semibold text-amber-950 mb-0.5">
+                  <div className="bg-amber-50 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-700/60 rounded-xl p-3 mb-5">
+                    <p className="text-xs font-semibold text-amber-950 dark:text-amber-200 mb-0.5">
                       Scoring Method: {selectedCert.scoringType}
                     </p>
-                    <p className="text-xs text-amber-900 leading-relaxed">
+                    <p className="text-xs text-amber-900 dark:text-amber-100/90 leading-relaxed">
                       {selectedCert.scoringNote}
                     </p>
                   </div>
 
                   {/* Domain Weightage + Per-Domain Mastery Breakdown */}
                   <div className="mb-6">
-                    <div className="flex items-center justify-between text-xs font-semibold text-slate-700 mb-2.5">
+                    <div className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-emerald-100 mb-2.5">
                       <span className="flex items-center gap-1.5">
-                        <Layers className="w-4 h-4 text-emerald-700" />
+                        <Layers className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
                         {user
                           ? 'Syllabus Weightage & Your Mastery'
                           : 'Syllabus Weightage & Question Split'}
                       </span>
-                      <span className="text-slate-400">{user ? 'Weight • Accuracy' : 'Est. Qs'}</span>
+                      <span className="text-slate-400 dark:text-emerald-300/70">{user ? 'Weight • Accuracy' : 'Est. Qs'}</span>
                     </div>
 
                     <div className="space-y-3">
@@ -1638,9 +1758,9 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                         return (
                           <div key={dom.name} className="text-xs">
                             <div className="flex justify-between items-center gap-2 mb-1">
-                              <span className="text-slate-800 font-medium">{dom.name}</span>
+                              <span className="text-slate-800 dark:text-emerald-50 font-medium">{dom.name}</span>
                               <div className="flex items-center gap-2 shrink-0">
-                                <span className="text-slate-500">
+                                <span className="text-slate-500 dark:text-emerald-200/80">
                                   {dom.weight}% (~{estQs} Qs)
                                 </span>
                                 {user &&
@@ -1659,14 +1779,14 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                                   ))}
                               </div>
                             </div>
-                            <div className="w-full bg-slate-200/70 h-1.5 rounded-full overflow-hidden">
+                            <div className="w-full bg-slate-200/70 dark:bg-emerald-950 h-1.5 rounded-full overflow-hidden">
                               <div
                                 className={`h-full rounded-full ${
                                   user && acc !== null && acc !== undefined
                                     ? acc >= 70
-                                      ? 'bg-emerald-600'
+                                      ? 'bg-emerald-600 dark:bg-emerald-400'
                                       : 'bg-amber-500'
-                                    : 'bg-emerald-700'
+                                    : 'bg-emerald-700 dark:bg-emerald-500'
                                 }`}
                                 style={{
                                   width: `${
@@ -1682,7 +1802,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                   </div>
 
                   {loadingQs ? (
-                    <p className="text-center text-xs text-slate-500 py-3">Loading question bank...</p>
+                    <p className="text-center text-xs text-slate-500 dark:text-emerald-200 py-3">Loading question bank...</p>
                   ) : allQuestions.length > 0 ? (
                     <div className="space-y-3">
                       {/* Smart-Drill Shortcut Pills (Logged-in users) */}
@@ -1724,15 +1844,15 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                         )}
 
                       {/* Practice Deck & Number of Questions Selectors */}
-                      <div className="grid sm:grid-cols-2 gap-2.5 bg-emerald-50/60 border border-emerald-200/80 rounded-xl p-3 text-xs">
+                      <div className="grid sm:grid-cols-2 gap-2.5 bg-emerald-50/60 dark:bg-[#081711] border border-emerald-200/80 dark:border-emerald-800 rounded-xl p-3 text-xs">
                         <div>
-                          <label className="block text-[11px] font-semibold text-emerald-950 mb-1">
+                          <label className="block text-[11px] font-semibold text-emerald-950 dark:text-emerald-200 mb-1">
                             Practice Topic / Deck
                           </label>
                           <select
                             value={practiceFilter}
                             onChange={(e) => setPracticeFilter(e.target.value)}
-                            className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-2 text-xs font-medium text-slate-800"
+                            className="w-full bg-white dark:bg-[#0B1F17] border border-slate-300 dark:border-emerald-800 rounded-lg px-2.5 py-2 text-xs font-medium text-slate-800 dark:text-emerald-50"
                           >
                             <option value="All">All Domains ({allQuestions.length} Qs)</option>
                             {user && (
@@ -1761,13 +1881,13 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                         </div>
 
                         <div>
-                          <label className="block text-[11px] font-semibold text-emerald-950 mb-1">
+                          <label className="block text-[11px] font-semibold text-emerald-950 dark:text-emerald-200 mb-1">
                             Number of Questions (Practice)
                           </label>
                           <select
                             value={practiceCount}
                             onChange={(e) => setPracticeCount(e.target.value)}
-                            className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-2 text-xs font-medium text-slate-800"
+                            className="w-full bg-white dark:bg-[#0B1F17] border border-slate-300 dark:border-emerald-800 rounded-lg px-2.5 py-2 text-xs font-medium text-slate-800 dark:text-emerald-50"
                           >
                             <option value="10">10 Questions (Quick Drill)</option>
                             <option value="20">20 Questions (Standard Set)</option>
@@ -1782,7 +1902,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                         <button
                           disabled={effectivePracticeCount === 0}
                           onClick={() => startSession('practice')}
-                          className="flex items-center justify-center gap-2 bg-white border-2 border-emerald-700 text-emerald-800 font-bold text-sm py-3 rounded-xl hover:bg-emerald-50 transition disabled:opacity-40"
+                          className="flex items-center justify-center gap-2 bg-white dark:bg-[#081711] border-2 border-emerald-700 dark:border-emerald-500 text-emerald-800 dark:text-emerald-200 font-bold text-sm py-3 rounded-xl hover:bg-emerald-50 dark:hover:bg-emerald-950 transition disabled:opacity-40"
                         >
                           <BookOpen className="w-4 h-4" /> Practice Mode ({effectivePracticeCount} Qs)
                         </button>
@@ -1793,6 +1913,28 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                           <Clock className="w-4 h-4" /> Timed Exam (
                           {Math.min(allQuestions.length, selectedCert.examQuestionCount)} Qs)
                         </button>
+                      </div>
+
+                      <div className="pt-1 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 dark:border-emerald-900 text-xs">
+                        <span className="text-slate-500 dark:text-emerald-200/75">
+                          Need a quick refresher before drilling?
+                        </span>
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => openStudyGuideForCert(selectedCert.id, 'deck')}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950 hover:bg-emerald-100 dark:hover:bg-emerald-900 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800 font-semibold transition cursor-pointer"
+                          >
+                            <BookOpenCheck className="w-3.5 h-3.5" /> Study Postcards
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => openStudyGuideForCert(selectedCert.id, 'recap')}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 dark:hover:bg-amber-900/60 text-amber-950 dark:text-amber-200 border border-amber-200 dark:border-amber-700/60 font-semibold transition cursor-pointer"
+                          >
+                            <Sparkles className="w-3.5 h-3.5 text-amber-600 dark:text-amber-300" /> 1-Min Cheat Sheet
+                          </button>
+                        </div>
                       </div>
                     </div>
                   ) : (
@@ -1832,175 +1974,116 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                 const qKey = getQuestionKey(q, currentIndex);
                 const isBookmarked = (currentStats?.bookmarkedIds || []).includes(qKey);
                 const answeredCount = Object.keys(answers).length;
+                const unansweredIndices = sessionQuestions
+                  .map((item, i) => (answers[item.id] === undefined ? i : -1))
+                  .filter((i) => i >= 0);
+                const flaggedIndices = sessionQuestions
+                  .map((item, i) => (flagged[item.id] ? i : -1))
+                  .filter((i) => i >= 0);
+                const nextUnansweredIdx =
+                  unansweredIndices.find((i) => i > currentIndex) ?? unansweredIndices[0];
+                const nextFlaggedIdx =
+                  flaggedIndices.find((i) => i > currentIndex) ?? flaggedIndices[0];
                 const progressPct = Math.round(
                   ((currentIndex + 1) / sessionQuestions.length) * 100
                 );
 
                 return (
-                  <div className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-sm">
+                  <div className="bg-white dark:bg-[#0B1F17] border border-slate-200/90 dark:border-emerald-800/80 rounded-2xl overflow-hidden shadow-sm">
                     {/* Top Progress Strip */}
-                    <div className="w-full bg-slate-200 h-1.5">
+                    <div className="w-full bg-slate-200 dark:bg-emerald-950 h-1.5">
                       <div
-                        className="bg-emerald-600 h-full transition-all"
+                        className="bg-emerald-600 dark:bg-emerald-400 h-full transition-all"
                         style={{ width: `${progressPct}%` }}
                       />
                     </div>
 
                     {/* Active Exam Title Header */}
-
-
                     {selectedCert && (
-
-
-                      <div className="px-5 py-2.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
-
-
+                      <div className="px-5 py-2.5 bg-slate-50 dark:bg-[#081711] border-b border-slate-200/80 dark:border-emerald-900 flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2 min-w-0">
-
-
                           <span className="inline-flex items-center px-2 py-0.5 rounded bg-emerald-700 text-white text-[11px] font-bold tracking-wide shrink-0">
-
-
                             {selectedCert.code}
-
-
                           </span>
-
-
-                          <span className="text-xs font-bold text-slate-900 truncate">
-
-
+                          <span className="text-xs font-bold text-slate-900 dark:text-white truncate">
                             {selectedCert.title}
-
-
                           </span>
-
-
                         </div>
-
-
-                        <span className="text-[11px] font-semibold text-slate-500 shrink-0">
-
-
-                          {mode === 'exam' ? 'Timed Mock Exam' : 'Practice Mode'}
-
-
+                        <span className="text-[11px] font-semibold text-slate-500 dark:text-emerald-300 shrink-0">
+                          {isReviewingReport
+                            ? 'Score Review'
+                            : mode === 'exam'
+                            ? 'Timed Mock Exam'
+                            : 'Practice Mode'}
                         </span>
-
-
                       </div>
-
-
                     )}
 
-
                     <div className="p-5 min-w-0">
-
-
                       {/* Top Session Bar with Midway Finish Test Button */}
-                      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100 text-xs">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100 dark:border-emerald-900 text-xs">
                         <div className="flex items-center gap-2">
-                          <span className="font-bold text-slate-900">
+                          <span className="font-bold text-slate-900 dark:text-white">
                             Q {currentIndex + 1} / {sessionQuestions.length}
                           </span>
                           <button
                             onClick={() => setShowGrid((g) => !g)}
-                            className="px-2 py-1 rounded border border-slate-200 text-slate-600 hover:bg-slate-50 flex items-center gap-1"
+                            className="px-2 py-1 rounded border border-slate-200 dark:border-emerald-800 text-slate-600 dark:text-emerald-200 hover:bg-slate-50 dark:hover:bg-emerald-950 flex items-center gap-1"
                           >
                             <Grid className="w-3.5 h-3.5" /> Map
+                            {flaggedIndices.length > 0 && (
+                              <span className="ml-0.5 px-1.5 rounded-full bg-amber-200 text-amber-950 text-[10px] font-bold">
+                                {flaggedIndices.length}
+                              </span>
+                            )}
                           </button>
                         </div>
 
                         <div className="flex items-center gap-2">
                           {mode === 'exam' && (
-                            <span className="font-mono font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-md flex items-center gap-1">
+                            <span
+                              className={`font-mono font-bold px-2.5 py-1 rounded-md border flex items-center gap-1 ${
+                                secondsLeft <= 300
+                                  ? 'bg-rose-600 text-white border-rose-700 animate-pulse'
+                                  : 'text-rose-700 dark:text-rose-200 bg-rose-50 dark:bg-rose-950/60 border-rose-200 dark:border-rose-800'
+                              }`}
+                            >
                               <Clock className="w-3.5 h-3.5" /> {formatTime(secondsLeft)}
                             </span>
                           )}
 
                           {/* Quiz Font Size Toggle (A- / A / A+) */}
-
-
                           <div
-
-
-                            className="inline-flex items-center rounded-md border border-slate-200 bg-slate-50 p-0.5 shrink-0"
-
-
+                            className="inline-flex items-center rounded-md border border-slate-200 dark:border-emerald-800 bg-slate-50 dark:bg-[#081711] p-0.5 shrink-0"
                             role="group"
-
-
                             aria-label="Quiz text size"
-
-
                           >
-
-
                             {[
-
-
                               { id: 'sm', label: 'A-', title: 'Compact text' },
-
-
                               { id: 'md', label: 'A', title: 'Default text' },
-
-
                               { id: 'lg', label: 'A+', title: 'Large text' },
-
-
                             ].map((sz) => (
-
-
                               <button
-
-
                                 key={sz.id}
-
-
                                 type="button"
-
-
                                 onClick={() => setQuizFontSize(sz.id)}
-
-
                                 title={sz.title}
-
-
                                 className={`px-1.5 py-0.5 rounded text-[11px] font-bold transition ${
-
-
                                   quizFontSize === sz.id
-
-
                                     ? 'bg-emerald-700 text-white'
-
-
-                                    : 'text-slate-600 hover:text-slate-900'
-
-
+                                    : 'text-slate-600 dark:text-emerald-200 hover:text-slate-900 dark:hover:text-white'
                                 }`}
-
-
                               >
-
-
                                 {sz.label}
-
-
                               </button>
-
-
                             ))}
-
-
                           </div>
-
 
                           <button onClick={() => toggleBookmark(selectedCert.id, q, currentIndex)}
                             className={`p-1.5 rounded-md border transition ${
                               isBookmarked
                                 ? 'bg-amber-50 border-amber-300 text-amber-700'
-                                : 'border-slate-200 text-slate-400 hover:text-slate-700'
+                                : 'border-slate-200 dark:border-emerald-800 text-slate-400 hover:text-slate-700 dark:hover:text-white'
                             }`}
                             title={
                               isBookmarked
@@ -2018,45 +2101,72 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                             className={`p-1.5 rounded-md border transition ${
                               flagged[q.id]
                                 ? 'bg-amber-50 border-amber-300 text-amber-700'
-                                : 'border-slate-200 text-slate-400 hover:text-slate-700'
+                                : 'border-slate-200 dark:border-emerald-800 text-slate-400 hover:text-slate-700 dark:hover:text-white'
                             }`}
                             title="Flag in current session (Shortcut: F)"
                           >
                             <Flag className="w-3.5 h-3.5" />
                           </button>
 
-                          {/* Midway Finish Test Button */}
-                          <button
-                            onClick={() => {
-                              if (answeredCount === sessionQuestions.length) {
-                                completeSessionAndSave(sessionQuestions, answers, selectedCert);
-                              } else {
-                                setConfirmFinish(true);
-                              }
-                            }}
-                            className="px-2.5 py-1.5 rounded-lg bg-emerald-950 hover:bg-emerald-900 text-white font-semibold flex items-center gap-1 transition"
-                            title="End test now and view your score"
-                          >
-                            <CheckSquare className="w-3.5 h-3.5" />
-                            <span>Finish Test</span>
-                          </button>
+                          {/* Midway Finish Test or Return to Score Report Button */}
+                          {isReviewingReport ? (
+                            <button
+                              onClick={() => {
+                                if (reviewBaseQuestions) {
+                                  setSessionQuestions(reviewBaseQuestions);
+                                  setReviewBaseQuestions(null);
+                                }
+                                setIsReviewingReport(false);
+                                setMode('report');
+                              }}
+                              className="px-2.5 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white font-semibold flex items-center gap-1 transition"
+                            >
+                              <ArrowLeft className="w-3.5 h-3.5" />
+                              <span>Back to Report</span>
+                            </button>
+                          ) : (
+                            <button
+                              onClick={() => {
+                                if (answeredCount === sessionQuestions.length && flaggedIndices.length === 0) {
+                                  completeSessionAndSave(sessionQuestions, answers, selectedCert);
+                                } else {
+                                  setConfirmFinish(true);
+                                }
+                              }}
+                              className="px-2.5 py-1.5 rounded-lg bg-emerald-950 hover:bg-emerald-900 text-white font-semibold flex items-center gap-1 transition"
+                              title="End test now and view your score"
+                            >
+                              <CheckSquare className="w-3.5 h-3.5" />
+                              <span>Finish Test</span>
+                            </button>
+                          )}
                         </div>
                       </div>
 
-                      {/* Inline Confirmation Banner for Midway Finish */}
+                      {/* Inline Confirmation Banner for Midway Finish / Flag Review */}
                       {confirmFinish && (
-                        <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-4 flex flex-wrap items-center justify-between gap-2 text-xs">
-                          <span className="text-amber-950 font-medium">
-                            Finish test early? You have answered{' '}
-                            <strong>
-                              {answeredCount} of {sessionQuestions.length}
-                            </strong>{' '}
-                            questions.
+                        <div className="bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-700/60 rounded-xl p-3 mb-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+                          <span className="text-amber-950 dark:text-amber-100 font-medium">
+                            {answeredCount < sessionQuestions.length
+                              ? `Finish test early? You have answered ${answeredCount} of ${sessionQuestions.length} questions`
+                              : `All ${sessionQuestions.length} questions answered`}
+                            {flaggedIndices.length > 0 ? ` • ${flaggedIndices.length} flagged for review` : ''}.
                           </span>
-                          <div className="flex items-center gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
+                            {flaggedIndices.length > 0 && (
+                              <button
+                                onClick={() => {
+                                  setCurrentIndex(flaggedIndices[0]);
+                                  setConfirmFinish(false);
+                                }}
+                                className="px-2.5 py-1 rounded-lg bg-amber-200 text-amber-950 font-semibold hover:bg-amber-300"
+                              >
+                                Review Flagged ({flaggedIndices.length})
+                              </button>
+                            )}
                             <button
                               onClick={() => setConfirmFinish(false)}
-                              className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 font-medium hover:bg-slate-50"
+                              className="px-2.5 py-1 rounded-lg bg-white dark:bg-[#081711] border border-slate-200 dark:border-emerald-800 text-slate-700 dark:text-emerald-100 font-medium hover:bg-slate-50"
                             >
                               Continue Test
                             </button>
@@ -2073,40 +2183,75 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                       )}
 
                       {showGrid && (
-                        <div className="grid grid-cols-10 gap-1.5 p-3 mb-4 bg-slate-50 border border-slate-200 rounded-xl">
-                          {sessionQuestions.map((item, idx) => {
-                            const isAnswered = Boolean(answers[item.id]);
-                            const isFlag = Boolean(flagged[item.id]);
-                            const isCurr = idx === currentIndex;
-                            return (
-                              <button
-                                key={item.id}
-                                onClick={() => {
-                                  setCurrentIndex(idx);
-                                  setShowGrid(false);
-                                }}
-                                className={`h-7 rounded text-[11px] font-semibold border transition ${
-                                  isCurr
-                                    ? 'ring-2 ring-emerald-700 border-emerald-700 bg-white'
-                                    : isFlag
-                                    ? 'bg-amber-100 border-amber-400 text-amber-900'
-                                    : isAnswered
-                                    ? 'bg-emerald-700 text-white border-emerald-700'
-                                    : 'bg-white border-slate-200 text-slate-600'
-                                }`}
-                              >
-                                {idx + 1}
-                              </button>
-                            );
-                          })}
+                        <div className="p-3 mb-4 bg-slate-50 dark:bg-[#081711] border border-slate-200 dark:border-emerald-800 rounded-xl space-y-2.5">
+                          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                            <span className="text-slate-600 dark:text-emerald-200/80 font-medium">
+                              Answered {answeredCount}/{sessionQuestions.length}
+                              {flaggedIndices.length > 0 ? ` • ${flaggedIndices.length} flagged` : ''}
+                            </span>
+                            <div className="flex items-center gap-1.5">
+                              {unansweredIndices.length > 0 && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setCurrentIndex(nextUnansweredIdx);
+                                    setShowGrid(false);
+                                  }}
+                                  className="px-2 py-1 rounded-md bg-white dark:bg-[#0B1F17] border border-slate-300 dark:border-emerald-800 text-slate-700 dark:text-emerald-100 font-semibold hover:border-emerald-500"
+                                >
+                                  Next Unanswered ({unansweredIndices.length})
+                                </button>
+                              )}
+                              {flaggedIndices.length > 0 && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setCurrentIndex(nextFlaggedIdx);
+                                    setShowGrid(false);
+                                  }}
+                                  className="px-2 py-1 rounded-md bg-amber-100 border border-amber-300 text-amber-950 font-semibold hover:bg-amber-200"
+                                >
+                                  Next Flagged ({flaggedIndices.length})
+                                </button>
+                              )}
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-10 gap-1.5">
+                            {sessionQuestions.map((item, idx) => {
+                              const isAnswered = Boolean(answers[item.id]);
+                              const isFlag = Boolean(flagged[item.id]);
+                              const isCurr = idx === currentIndex;
+                              return (
+                                <button
+                                  key={item.id}
+                                  onClick={() => {
+                                    setCurrentIndex(idx);
+                                    setShowGrid(false);
+                                  }}
+                                  className={`h-7 rounded text-[11px] font-semibold border transition ${
+                                    isCurr
+                                      ? 'ring-2 ring-emerald-700 dark:ring-emerald-400 border-emerald-700 bg-white dark:bg-[#0B1F17] dark:text-white'
+                                      : isFlag
+                                      ? 'bg-amber-100 border-amber-400 text-amber-900'
+                                      : isAnswered
+                                      ? 'bg-emerald-700 text-white border-emerald-700'
+                                      : 'bg-white dark:bg-[#0B1F17] border-slate-200 dark:border-emerald-900 text-slate-600 dark:text-emerald-200'
+                                  }`}
+                                >
+                                  {idx + 1}
+                                </button>
+                              );
+                            })}
+                          </div>
                         </div>
                       )}
 
-                      <span className="inline-block text-[11px] font-semibold bg-emerald-50 text-emerald-900 border border-emerald-200/80 px-2.5 py-0.5 rounded mb-3">
+                      <span className="inline-block text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200 border border-emerald-200/80 dark:border-emerald-800 px-2.5 py-0.5 rounded mb-3">
                         {q.domain}
                       </span>
 
-                      <p className={`${quizFontSize === 'lg' ? 'text-base sm:text-lg' : quizFontSize === 'sm' ? 'text-xs sm:text-sm' : 'text-sm sm:text-base'} font-medium text-slate-900 leading-relaxed mb-5 min-w-0 break-words`}>
+                      <p className={`${quizFontSize === 'lg' ? 'text-base sm:text-lg' : quizFontSize === 'sm' ? 'text-xs sm:text-sm' : 'text-sm sm:text-base'} font-medium text-slate-900 dark:text-white leading-relaxed mb-5 min-w-0 break-words`}>
                         {q.question}
                       </p>
 
@@ -2122,15 +2267,15 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                           const isCorrect = correctList.includes(optId);
 
                           let cardStyle =
-                            'border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/30 bg-white';
+                            'border-slate-200 dark:border-emerald-800 hover:border-emerald-500 hover:bg-emerald-50/30 dark:hover:bg-emerald-950 bg-white dark:bg-[#081711] dark:text-emerald-50';
                           if (isRevealed) {
                             if (isCorrect)
-                              cardStyle = 'border-emerald-600 bg-emerald-50/80 text-emerald-950';
+                              cardStyle = 'border-emerald-600 bg-emerald-50/80 dark:bg-emerald-950 text-emerald-950 dark:text-emerald-100';
                             else if (isSelected)
-                              cardStyle = 'border-rose-400 bg-rose-50/80 text-rose-950';
-                            else cardStyle = 'border-slate-200 opacity-60';
+                              cardStyle = 'border-rose-400 bg-rose-50/80 dark:bg-rose-950/50 text-rose-950 dark:text-rose-100';
+                            else cardStyle = 'border-slate-200 dark:border-emerald-900 opacity-60 dark:bg-[#081711] dark:text-emerald-200';
                           } else if (isSelected) {
-                            cardStyle = 'border-emerald-700 bg-emerald-50/70';
+                            cardStyle = 'border-emerald-700 bg-emerald-50/70 dark:bg-emerald-950/80 dark:border-emerald-400 dark:text-white';
                           }
 
                           return (
@@ -2142,10 +2287,10 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                               <span className="font-bold shrink-0 mt-0.5">{optId}.</span>
                               <span className="flex-1 min-w-0 break-words">{optText}</span>
                               {isRevealed && isCorrect && (
-                                <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+                                <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
                               )}
                               {isRevealed && isSelected && !isCorrect && (
-                                <XCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                                <XCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
                               )}
                             </button>
                           );
@@ -2153,14 +2298,14 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                       </div>
 
                       {isRevealed && (
-                        <div className={`bg-slate-50 border border-slate-200 rounded-xl p-4 mb-5 ${quizFontSize === 'lg' ? 'text-sm' : 'text-xs'} space-y-2`}>
-                          <p className="font-bold text-emerald-800">
+                        <div className={`bg-slate-50 dark:bg-[#081711] border border-slate-200 dark:border-emerald-800 rounded-xl p-4 mb-5 ${quizFontSize === 'lg' ? 'text-sm' : 'text-xs'} space-y-2`}>
+                          <p className="font-bold text-emerald-800 dark:text-emerald-300">
                             Why {(Array.isArray(q.correctAnswers) ? q.correctAnswers : []).join(', ')} is correct:
                           </p>
-                          <p className="text-slate-700 leading-relaxed break-words">{q.explanation || ''}</p>
+                          <p className="text-slate-700 dark:text-emerald-100/90 leading-relaxed break-words">{q.explanation || ''}</p>
                           {q.wrongOptionNotes && (
-                            <div className="pt-2 border-t border-slate-200/80 space-y-1 text-slate-600">
-                              <p className="font-semibold text-slate-700">Why other options fail:</p>
+                            <div className="pt-2 border-t border-slate-200/80 dark:border-emerald-900 space-y-1 text-slate-600 dark:text-emerald-200/80">
+                              <p className="font-semibold text-slate-700 dark:text-emerald-100">Why other options fail:</p>
                               {Object.entries(q.wrongOptionNotes).map(([key, note]) => (
                                 <p key={key}>
                                   <strong>{key}:</strong> {note}
@@ -2171,27 +2316,35 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                         </div>
                       )}
 
-                      <div className="flex items-center justify-between pt-3 border-t border-slate-100">
+                      <div className="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-emerald-900">
                         <button
                           disabled={currentIndex === 0}
                           onClick={() => setCurrentIndex((i) => i - 1)}
-                          className="px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium disabled:opacity-40 flex items-center gap-1 hover:bg-slate-50"
+                          className="px-3 py-2 rounded-lg border border-slate-200 dark:border-emerald-800 text-xs font-medium dark:text-emerald-100 disabled:opacity-40 flex items-center gap-1 hover:bg-slate-50 dark:hover:bg-emerald-950"
                         >
                           <ChevronLeft className="w-4 h-4" /> Prev
                         </button>
 
-                        <span className="hidden sm:flex items-center gap-1.5 text-[11px] text-slate-400">
+                        <span className="hidden sm:flex items-center gap-1.5 text-[11px] text-slate-400 dark:text-emerald-300/70">
                           <Keyboard className="w-3.5 h-3.5" />
                           Keys:{' '}
-                          <kbd className="px-1 py-0.2 bg-slate-100 rounded border border-slate-200">
+                          <kbd className="px-1 py-0.2 bg-slate-100 dark:bg-emerald-950 rounded border border-slate-200 dark:border-emerald-800">
                             A–D
                           </kbd>{' '}
                           Answer •{' '}
-                          <kbd className="px-1 py-0.2 bg-slate-100 rounded border border-slate-200">
+                          <kbd className="px-1 py-0.2 bg-slate-100 dark:bg-emerald-950 rounded border border-slate-200 dark:border-emerald-800">
                             ←/→
                           </kbd>{' '}
                           Nav •{' '}
-                          <kbd className="px-1 py-0.2 bg-slate-100 rounded border border-slate-200">
+                          {mode === 'practice' && (
+                            <>
+                              <kbd className="px-1 py-0.2 bg-slate-100 dark:bg-emerald-950 rounded border border-slate-200 dark:border-emerald-800">
+                                Enter
+                              </kbd>{' '}
+                              Next •{' '}
+                            </>
+                          )}
+                          <kbd className="px-1 py-0.2 bg-slate-100 dark:bg-emerald-950 rounded border border-slate-200 dark:border-emerald-800">
                             S
                           </kbd>{' '}
                           Save
@@ -2203,6 +2356,20 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                             className="px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold flex items-center gap-1"
                           >
                             Next <ChevronRight className="w-4 h-4" />
+                          </button>
+                        ) : isReviewingReport ? (
+                          <button
+                            onClick={() => {
+                              if (reviewBaseQuestions) {
+                                setSessionQuestions(reviewBaseQuestions);
+                                setReviewBaseQuestions(null);
+                              }
+                              setIsReviewingReport(false);
+                              setMode('report');
+                            }}
+                            className="px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold"
+                          >
+                            Back to Report
                           </button>
                         ) : (
                           <button
@@ -2226,9 +2393,12 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
             {mode === 'report' &&
               (() => {
                 const report = computeReport();
+                const wrongQuestions = sessionQuestions.filter(
+                  (q) => !(Array.isArray(q?.correctAnswers) && q.correctAnswers.includes(answers[q.id]))
+                );
                 return (
-                  <div className="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-sm">
-                    <div className="text-center pb-5 mb-5 border-b border-slate-100">
+                  <div className="bg-white dark:bg-[#0B1F17] border border-slate-200/90 dark:border-emerald-800/80 rounded-2xl p-5 shadow-sm">
+                    <div className="text-center pb-5 mb-5 border-b border-slate-100 dark:border-emerald-900">
                       <span
                         className={`inline-block text-xs font-bold px-3 py-1 rounded-full mb-2 ${
                           report.passed
@@ -2238,12 +2408,12 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                       >
                         {report.passed ? 'BENCHMARK PASSED' : 'NEEDS MORE PRACTICE'}
                       </span>
-                      <h2 className="text-2xl font-extrabold text-slate-900">
+                      <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white">
                         {report.scaledEstimate ? `Est. ${report.scaledEstimate} ` : ''}(
                         {report.pct}% • {report.correct}/
                         {report.attempted > 0 ? report.attempted : report.total} answered)
                       </h2>
-                      <p className="text-xs text-slate-500 mt-1">
+                      <p className="text-xs text-slate-500 dark:text-emerald-200/80 mt-1">
                         Attempted {report.attempted} of {report.total} questions • Target Pass Mark:{' '}
                         {selectedCert.passMarkDisplay}
                       </p>
@@ -2251,11 +2421,11 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                       <div className="mt-3">
                         <button
                           onClick={() => handleCopyScorecard(report)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 text-xs font-semibold transition"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950 hover:bg-emerald-100 dark:hover:bg-emerald-900 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800 text-xs font-semibold transition"
                         >
                           {copiedScore ? (
                             <>
-                              <Check className="w-3.5 h-3.5 text-emerald-700" />
+                              <Check className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
                               <span>Copied Scorecard!</span>
                             </>
                           ) : (
@@ -2268,7 +2438,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                       </div>
                     </div>
 
-                    <h3 className="text-xs font-bold text-slate-700 mb-3">Domain-Wise Accuracy</h3>
+                    <h3 className="text-xs font-bold text-slate-700 dark:text-emerald-100 mb-3">Domain-Wise Accuracy</h3>
                     <div className="space-y-3 mb-6">
                       {Object.entries(report.domainStats).map(([domName, st]) => {
                         const denom = st.attempted > 0 ? st.attempted : st.total;
@@ -2276,15 +2446,15 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                         return (
                           <div key={domName} className="text-xs">
                             <div className="flex justify-between mb-1">
-                              <span className="text-slate-700 font-medium">{domName}</span>
-                              <span className="font-semibold">
+                              <span className="text-slate-700 dark:text-emerald-100 font-medium">{domName}</span>
+                              <span className="font-semibold dark:text-white">
                                 {st.correct}/{denom} ({dPct}%)
                               </span>
                             </div>
-                            <div className="w-full bg-slate-200/70 h-2 rounded-full overflow-hidden">
+                            <div className="w-full bg-slate-200/70 dark:bg-emerald-950 h-2 rounded-full overflow-hidden">
                               <div
                                 className={`h-full rounded-full ${
-                                  dPct >= 70 ? 'bg-emerald-600' : 'bg-amber-500'
+                                  dPct >= 70 ? 'bg-emerald-600 dark:bg-emerald-400' : 'bg-amber-500'
                                 }`}
                                 style={{ width: `${dPct}%` }}
                               />
@@ -2294,13 +2464,32 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                       })}
                     </div>
 
-                    <div className="flex flex-col sm:flex-row gap-2.5">
+                    <div className="flex flex-col sm:flex-row flex-wrap gap-2.5">
                       <button
                         onClick={() => setMode(null)}
-                        className="flex-1 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                        className="flex-1 py-2.5 px-3 rounded-xl border border-slate-300 dark:border-emerald-800 text-xs font-semibold text-slate-700 dark:text-emerald-100 hover:bg-slate-50 dark:hover:bg-emerald-950"
                       >
                         Back to Blueprint
                       </button>
+                      {wrongQuestions.length > 0 && (
+                        <button
+                          onClick={() => {
+                            const allRevealed = {};
+                            wrongQuestions.forEach((q) => {
+                              allRevealed[q.id] = true;
+                            });
+                            setReviewBaseQuestions(sessionQuestions);
+                            setSessionQuestions(wrongQuestions);
+                            setRevealed(allRevealed);
+                            setCurrentIndex(0);
+                            setIsReviewingReport(true);
+                            setMode('practice');
+                          }}
+                          className="flex-1 py-2.5 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5"
+                        >
+                          <XCircle className="w-3.5 h-3.5" /> Review Wrong Only ({wrongQuestions.length})
+                        </button>
+                      )}
                       <button
                         onClick={() => {
                           const allRevealed = {};
@@ -2309,16 +2498,17 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                           });
                           setRevealed(allRevealed);
                           setCurrentIndex(0);
+                          setIsReviewingReport(true);
                           setMode('practice');
                         }}
-                        className="flex-1 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold flex items-center justify-center gap-1.5"
+                        className="flex-1 py-2.5 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold flex items-center justify-center gap-1.5"
                       >
                         <RotateCcw className="w-3.5 h-3.5" /> Review Explanations
                       </button>
                       {currentStats?.missedIds.length > 0 && (
                         <button
                           onClick={() => startSession('practice', 'MISSED')}
-                          className="flex-1 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-semibold flex items-center justify-center gap-1.5"
+                          className="flex-1 py-2.5 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-semibold flex items-center justify-center gap-1.5"
                         >
                           <Sparkles className="w-3.5 h-3.5 text-amber-700" /> Drill Mistakes (
                           {currentStats.missedIds.length})
@@ -2338,11 +2528,13 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
         onClose={() => setPreMockOpen(false)}
         catalog={catalog}
         onSelectCert={openBlueprint}
+        onOpenGuides={(certId) => openStudyGuideForCert(certId, 'recap')}
       />
 
       <FooterPolicies />
       <FeedbackWidget
         user={user}
+        compact={isQuizActive}
         pageContext={
           selectedCert
             ? `${selectedCert.id}${mode ? `/${mode}` : ''}`

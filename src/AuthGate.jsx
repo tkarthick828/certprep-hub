@@ -54,6 +54,19 @@ export default function AuthGate({ supabase, children }) {
     }
   }, [session, pendingAction]);
 
+  // Close auth modal on Escape
+  useEffect(() => {
+    if (!authModalOpen) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setAuthModalOpen(false);
+        setPendingAction(null);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [authModalOpen]);
+
   const requireAuth = (callback = null) => {
     if (session?.user) {
       if (typeof callback === 'function') callback();
@@ -140,7 +153,7 @@ export default function AuthGate({ supabase, children }) {
   const renderAuthCard = (isModal = false) => (
     <div
       onClick={(e) => e.stopPropagation()}
-      className="relative max-w-md w-full mx-auto bg-white border border-stone-200 rounded-2xl shadow-lg p-6 space-y-5"
+      className="relative max-w-md w-full mx-auto bg-white dark:bg-[#0B1F17] border border-stone-200 dark:border-emerald-800 rounded-2xl shadow-lg p-6 space-y-5 text-stone-900 dark:text-emerald-50"
     >
       {isModal && (
         <button
@@ -160,7 +173,7 @@ export default function AuthGate({ supabase, children }) {
         <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-100 mb-1">
           <ShieldCheck className="w-6 h-6" />
         </div>
-        <h2 className="text-xl font-bold text-stone-900">Sign in to AI Mock Certs</h2>
+        <h2 className="text-xl font-bold text-stone-900 dark:text-white">Sign in to AI Mock Certs</h2>
         <p className="text-xs text-stone-500">
           Save your domain mastery progress, review missed questions, and participate in the forum.
         </p>

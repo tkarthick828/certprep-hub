@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { MessageSquarePlus, X, Send, CheckCircle2, AlertCircle } from 'lucide-react';
 import { supabase } from './supabaseClient';
 
 const CATEGORIES = ['Bug Report', 'Question Fix', 'Feature Request', 'General'];
 
-export default function FeedbackWidget({ user, pageContext = '' }) {
+export default function FeedbackWidget({ user, pageContext = '', compact = false }) {
   const [open, setOpen] = useState(false);
   const [category, setCategory] = useState('Bug Report');
   const [message, setMessage] = useState('');
@@ -12,6 +12,15 @@ export default function FeedbackWidget({ user, pageContext = '' }) {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -57,7 +66,11 @@ export default function FeedbackWidget({ user, pageContext = '' }) {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+    <div
+      className={`fixed right-4 sm:right-5 z-50 flex flex-col items-end transition-all ${
+        compact ? 'bottom-3 sm:bottom-5' : 'bottom-5'
+      }`}
+    >
       {open && (
         <div
           role="dialog"

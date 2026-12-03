@@ -192,14 +192,14 @@ export default function ForumTab({ catalog, currentUser = null, requireAuth }) {
   return (
     <div className="space-y-4">
       {/* Header Bar */}
-      <div className="bg-white border border-stone-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-white dark:bg-[#0B1F17] border border-stone-200 dark:border-emerald-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-100">
+          <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-100 dark:border-emerald-800">
             <MessageSquare className="w-4 h-4" />
           </div>
           <div>
-            <h2 className="font-bold text-sm text-stone-900">Certification Hashtag Guidance</h2>
-            <p className="text-[11px] text-stone-500">
+            <h2 className="font-bold text-sm text-stone-900 dark:text-white">Certification Hashtag Guidance</h2>
+            <p className="text-[11px] text-stone-500 dark:text-emerald-200/80">
               Share #Passed debriefs, study notes & verified Credly experiences
             </p>
           </div>
@@ -212,7 +212,7 @@ export default function ForumTab({ catalog, currentUser = null, requireAuth }) {
             className={`px-3 py-1.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition ${
               verifiedOnly
                 ? 'bg-emerald-700 text-white border-emerald-700'
-                : 'bg-stone-50 text-stone-700 border-stone-200 hover:border-emerald-400'
+                : 'bg-stone-50 dark:bg-[#081711] text-stone-700 dark:text-emerald-100 border-stone-200 dark:border-emerald-800 hover:border-emerald-400'
             }`}
           >
             <ShieldCheck className="w-3.5 h-3.5" />
@@ -237,7 +237,7 @@ export default function ForumTab({ catalog, currentUser = null, requireAuth }) {
           className={`px-3 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap transition ${
             selectedTag === 'All'
               ? 'bg-emerald-700 text-white border-emerald-700'
-              : 'bg-white text-stone-600 border-stone-200 hover:border-emerald-400'
+              : 'bg-white dark:bg-[#0B1F17] text-stone-600 dark:text-emerald-200 border-stone-200 dark:border-emerald-800 hover:border-emerald-400'
           }`}
         >
           All Hashtags
@@ -249,7 +249,7 @@ export default function ForumTab({ catalog, currentUser = null, requireAuth }) {
             className={`px-3 py-1.5 rounded-full text-xs font-mono border whitespace-nowrap transition ${
               selectedTag === c.hashtag
                 ? 'bg-emerald-700 text-white border-emerald-700'
-                : 'bg-white text-emerald-800 border-stone-200 hover:border-emerald-400'
+                : 'bg-white dark:bg-[#0B1F17] text-emerald-800 dark:text-emerald-300 border-stone-200 dark:border-emerald-800 hover:border-emerald-400'
             }`}
           >
             {c.hashtag}
@@ -328,9 +328,9 @@ export default function ForumTab({ catalog, currentUser = null, requireAuth }) {
 
       {/* Feed */}
       {loading ? (
-        <p className="text-center text-xs text-stone-500 py-6">Loading community posts...</p>
+        <p className="text-center text-xs text-stone-500 dark:text-emerald-200 py-6">Loading community posts...</p>
       ) : displayedPosts.length === 0 ? (
-        <div className="bg-white border border-stone-200 rounded-2xl p-6 text-center text-xs text-slate-500">
+        <div className="bg-white dark:bg-[#0B1F17] border border-stone-200 dark:border-emerald-800 rounded-2xl p-6 text-center text-xs text-slate-500 dark:text-emerald-200">
           No {verifiedOnly ? 'verified alumni ' : ''}posts for <strong>{selectedTag}</strong> yet.
         </div>
       ) : (
@@ -352,7 +352,7 @@ export default function ForumTab({ catalog, currentUser = null, requireAuth }) {
             return (
               <div
                 key={post.id}
-                className="bg-white border border-stone-200 rounded-2xl p-4 space-y-2.5"
+                className="bg-white dark:bg-[#0B1F17] border border-stone-200 dark:border-emerald-800 rounded-2xl p-4 space-y-2.5"
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
@@ -374,15 +374,15 @@ export default function ForumTab({ catalog, currentUser = null, requireAuth }) {
                   )}
                 </div>
 
-                <h3 className="font-bold text-sm text-stone-900">{post.title}</h3>
-                <p className="text-xs text-stone-700 leading-relaxed whitespace-pre-line">
+                <h3 className="font-bold text-sm text-stone-900 dark:text-white">{post.title}</h3>
+                <p className="text-xs text-stone-700 dark:text-emerald-100/90 leading-relaxed whitespace-pre-line">
                   {post.body}
                 </p>
 
-                <div className="pt-2.5 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+                <div className="pt-2.5 border-t border-stone-100 dark:border-emerald-900 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-emerald-200/75">
                   <div className="flex flex-wrap items-center gap-2">
                     <span>
-                      By <strong className="text-stone-800">{post.author_name}</strong> •{' '}
+                      By <strong className="text-stone-800 dark:text-white">{post.author_name}</strong> •{' '}
                       {new Date(post.created_at).toLocaleDateString()}
                     </span>
 

@@ -124,7 +124,7 @@ export default function AddTestimonialBox({
   };
 
   return (
-    <div className="mb-5 bg-gradient-to-r from-emerald-50 via-teal-50/70 to-amber-50/60 border border-emerald-200 rounded-2xl p-4 sm:p-5 shadow-2xs">
+    <div className="mb-5 bg-gradient-to-r from-emerald-50 via-teal-50/70 to-amber-50/60 dark:from-[#0B231A] dark:via-[#0B1F17] dark:to-emerald-950/80 border border-emerald-200 dark:border-emerald-800 rounded-2xl p-4 sm:p-5 shadow-2xs">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-start gap-3">
           <div className="bg-emerald-800 text-amber-300 p-2 rounded-xl shrink-0 mt-0.5">
@@ -132,12 +132,12 @@ export default function AddTestimonialBox({
           </div>
           <div>
             <div className="flex items-center gap-1.5">
-              <h3 className="text-xs sm:text-sm font-extrabold text-slate-900">
+              <h3 className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">
                 Completed a Certification? Add It to Testimonials
               </h3>
-              <ShieldCheck className="w-4 h-4 text-emerald-700" />
+              <ShieldCheck className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
             </div>
-            <p className="text-xs text-slate-600 mt-0.5">
+            <p className="text-xs text-slate-600 dark:text-emerald-100/80 mt-0.5">
               {completedCerts.length > 0
                 ? `You have ${completedCerts.length} completed certification(s) on file—feature your pass story on the Testimonials tab.`
                 : 'Log your passed certification and publish a verified candidate testimonial for upcoming test-takers.'}

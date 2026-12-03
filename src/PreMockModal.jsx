@@ -64,7 +64,7 @@ function getProviderPill(provider) {
   }
 }
 
-export default function PreMockModal({ isOpen, onClose, catalog, onSelectCert }) {
+export default function PreMockModal({ isOpen, onClose, catalog, onSelectCert, onOpenGuides }) {
   const [step, setStep] = useState('select'); // 'select' | 'quiz' | 'result'
   const [chosenCert, setChosenCert] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -81,6 +81,15 @@ export default function PreMockModal({ isOpen, onClose, catalog, onSelectCert })
       setAnswers({});
     }
   }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -156,8 +165,14 @@ export default function PreMockModal({ isOpen, onClose, catalog, onSelectCert })
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
-      <div className="bg-white border border-slate-200 rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl my-auto">
+    <div
+      onClick={onClose}
+      className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="bg-white dark:bg-[#0B1F17] border border-slate-200 dark:border-emerald-800 rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl my-auto text-slate-900 dark:text-emerald-50"
+      >
         {/* Top Modal Header */}
         <div className="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 text-white px-5 py-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
@@ -192,14 +207,14 @@ export default function PreMockModal({ isOpen, onClose, catalog, onSelectCert })
           <div className="p-5 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
+                <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
                   Step 1: Select the Certificate You Want to Test
                 </h3>
-                <p className="text-xs text-slate-600">
+                <p className="text-xs text-slate-600 dark:text-emerald-200/80">
                   We will pull 10 blueprint-weighted scenario questions from your chosen exam bank.
                 </p>
               </div>
-              <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200">
+              <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800">
                 No Sign-In Required
               </span>
             </div>
@@ -207,7 +222,7 @@ export default function PreMockModal({ isOpen, onClose, catalog, onSelectCert })
             {loading ? (
               <div className="py-10 text-center space-y-2">
                 <div className="w-8 h-8 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin mx-auto" />
-                <p className="text-xs font-semibold text-slate-700">
+                <p className="text-xs font-semibold text-slate-700 dark:text-emerald-100">
                   Preparing your 10-question diagnostic...
                 </p>
               </div>
@@ -218,7 +233,7 @@ export default function PreMockModal({ isOpen, onClose, catalog, onSelectCert })
                     key={cert.id}
                     type="button"
                     onClick={() => startCertDiagnostic(cert)}
-                    className="text-left bg-slate-50/70 hover:bg-emerald-50/70 border border-slate-200 hover:border-emerald-500 rounded-xl p-3.5 transition flex flex-col justify-between gap-2.5 group cursor-pointer"
+                    className="text-left bg-slate-50/70 dark:bg-[#081711] hover:bg-emerald-50/70 dark:hover:bg-emerald-950 border border-slate-200 dark:border-emerald-800 hover:border-emerald-500 rounded-xl p-3.5 transition flex flex-col justify-between gap-2.5 group cursor-pointer"
                   >
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between gap-1.5">
@@ -230,12 +245,12 @@ export default function PreMockModal({ isOpen, onClose, catalog, onSelectCert })
                           {cert.provider} • {cert.code}
                         </span>
                       </div>
-                      <p className="text-xs font-bold text-slate-900 group-hover:text-emerald-950 leading-snug">
+                      <p className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-emerald-950 dark:group-hover:text-emerald-300 leading-snug">
                         {cert.title}
                       </p>
                     </div>
 
-                    <div className="pt-2 border-t border-slate-200/80 flex items-center justify-between text-[11px] font-bold text-emerald-800">
+                    <div className="pt-2 border-t border-slate-200/80 dark:border-emerald-900 flex items-center justify-between text-[11px] font-bold text-emerald-800 dark:text-emerald-300">
                       <span>10-Q Pre-Mock</span>
                       <span className="inline-flex items-center gap-0.5 group-hover:translate-x-0.5 transition-transform">
                         Start <PlayCircle className="w-3.5 h-3.5" />
@@ -278,22 +293,22 @@ export default function PreMockModal({ isOpen, onClose, catalog, onSelectCert })
                       <button
                         type="button"
                         onClick={() => setStep('select')}
-                        className="text-slate-500 hover:text-emerald-800 font-semibold inline-flex items-center gap-1"
+                        className="text-slate-500 dark:text-emerald-300 hover:text-emerald-800 dark:hover:text-white font-semibold inline-flex items-center gap-1"
                       >
                         <ArrowLeft className="w-3.5 h-3.5" /> Change Cert
                       </button>
-                      <span className="text-slate-300">|</span>
-                      <span className="font-extrabold text-slate-900">
+                      <span className="text-slate-300 dark:text-emerald-800">|</span>
+                      <span className="font-extrabold text-slate-900 dark:text-white">
                         Question {currentIndex + 1} of {questions.length}
                       </span>
                     </div>
 
-                    <span className="text-[11px] font-semibold bg-emerald-50 text-emerald-900 border border-emerald-200 px-2.5 py-0.5 rounded">
+                    <span className="text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800 px-2.5 py-0.5 rounded">
                       {activeQ.domain}
                     </span>
                   </div>
 
-                  <p className="text-sm font-semibold text-slate-900 leading-relaxed">
+                  <p className="text-sm font-semibold text-slate-900 dark:text-white leading-relaxed">
                     {activeQ.question}
                   </p>
 
@@ -313,14 +328,14 @@ export default function PreMockModal({ isOpen, onClose, catalog, onSelectCert })
                       const isCorrect = correctList.includes(optId);
 
                       let cardStyle =
-                        'border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/40 bg-white';
+                        'border-slate-200 dark:border-emerald-800 hover:border-emerald-500 hover:bg-emerald-50/40 dark:hover:bg-emerald-950 bg-white dark:bg-[#081711] dark:text-emerald-50';
                       if (isAnswered) {
                         if (isCorrect) {
-                          cardStyle = 'border-emerald-600 bg-emerald-50 text-emerald-950';
+                          cardStyle = 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950 text-emerald-950 dark:text-emerald-100';
                         } else if (isSelected) {
-                          cardStyle = 'border-rose-400 bg-rose-50 text-rose-950';
+                          cardStyle = 'border-rose-400 bg-rose-50 dark:bg-rose-950/50 text-rose-950 dark:text-rose-100';
                         } else {
-                          cardStyle = 'border-slate-200 opacity-60';
+                          cardStyle = 'border-slate-200 dark:border-emerald-900 opacity-60 dark:bg-[#081711] dark:text-emerald-200';
                         }
                       }
 
@@ -344,8 +359,8 @@ export default function PreMockModal({ isOpen, onClose, catalog, onSelectCert })
                   </div>
 
                   {isAnswered && (
-                    <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs space-y-1">
-                      <p className="font-bold text-emerald-800">
+                    <div className="bg-slate-50 dark:bg-[#081711] border border-slate-200 dark:border-emerald-800 rounded-xl p-3.5 text-xs space-y-1">
+                      <p className="font-bold text-emerald-800 dark:text-emerald-300">
                         Correct Answer:{' '}
                         {(Array.isArray(activeQ.correctAnswers)
                           ? activeQ.correctAnswers
@@ -354,20 +369,20 @@ export default function PreMockModal({ isOpen, onClose, catalog, onSelectCert })
                           : []
                         ).join(', ')}
                       </p>
-                      <p className="text-slate-700 leading-relaxed">{activeQ.explanation}</p>
+                      <p className="text-slate-700 dark:text-emerald-100/90 leading-relaxed">{activeQ.explanation}</p>
                     </div>
                   )}
 
-                  <div className="flex items-center justify-between pt-3 border-t border-slate-100">
+                  <div className="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-emerald-900">
                     <button
                       disabled={currentIndex === 0}
                       onClick={() => setCurrentIndex((i) => i - 1)}
-                      className="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 flex items-center gap-1"
+                      className="px-3 py-2 rounded-xl border border-slate-200 dark:border-emerald-800 text-xs font-semibold text-slate-700 dark:text-emerald-100 hover:bg-slate-50 dark:hover:bg-emerald-950 disabled:opacity-40 flex items-center gap-1"
                     >
                       <ChevronLeft className="w-4 h-4" /> Prev
                     </button>
 
-                    <span className="text-[11px] text-slate-500">
+                    <span className="text-[11px] text-slate-500 dark:text-emerald-200/70">
                       {answeredCount} / {questions.length} answered
                     </span>
 
@@ -478,15 +493,28 @@ export default function PreMockModal({ isOpen, onClose, catalog, onSelectCert })
                   </p>
                 </div>
 
-                <button
-                  onClick={() => {
-                    onClose();
-                    onSelectCert(chosenCert);
-                  }}
-                  className="px-4 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition"
-                >
-                  Open {chosenCert.code} Blueprint <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  {typeof onOpenGuides === 'function' && (
+                    <button
+                      onClick={() => {
+                        onClose();
+                        onOpenGuides(chosenCert.id);
+                      }}
+                      className="px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#0B1F17] border border-amber-300 dark:border-emerald-700 hover:bg-amber-100 dark:hover:bg-emerald-950 text-amber-950 dark:text-emerald-100 text-xs font-bold transition"
+                    >
+                      1-Min Cheat Sheet
+                    </button>
+                  )}
+                  <button
+                    onClick={() => {
+                      onClose();
+                      onSelectCert(chosenCert);
+                    }}
+                    className="px-4 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition"
+                  >
+                    Open {chosenCert.code} Blueprint <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               </div>
             </div>
           );

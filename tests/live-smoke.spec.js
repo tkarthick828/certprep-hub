@@ -108,4 +108,28 @@ test.describe('AI Mock Certs Live Verification', () => {
     await expect(page.getByText(/Why .* is correct:/i)).toBeVisible();
     expect(pageErrors).toEqual([]);
   });
+
+  test('9. Dark mode toggle, Blueprint Study Guide deep-link, and Escape modal close work cleanly', async ({ page }) => {
+    const pageErrors = [];
+    page.on('pageerror', (err) => pageErrors.push(err.message));
+
+    await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
+
+    // Toggle Midnight Forest dark mode and verify html.dark class
+    await page.getByRole('button', { name: /Toggle dark or light canvas/i }).click();
+    await expect(page.locator('html')).toHaveClass(/dark/);
+
+    // Open Pre-Mock modal and close via Escape
+    await page.getByRole('button', { name: /Pre-Mock Test \(10 Qs\)/i }).click();
+    await expect(page.getByText(/Step 1: Select the Certificate/i)).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByText(/Step 1: Select the Certificate/i)).toBeHidden();
+
+    // Blueprint -> 1-Min Cheat Sheet deep link opens matching deck
+    await page.getByText(/AWS Certified Solutions Architect/i).first().click();
+    await page.getByRole('button', { name: /1-Min Cheat Sheet/i }).click();
+    await expect(page.getByText(/60-Second Exam-Day Cheat Sheet — SAA-C03/i)).toBeVisible();
+
+    expect(pageErrors).toEqual([]);
+  });
 });

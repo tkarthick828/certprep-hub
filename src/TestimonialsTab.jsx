@@ -409,9 +409,9 @@ export default function TestimonialsTab({
       )}
 
       {/* Provider Filter Strip */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
+      <div className="bg-white dark:bg-[#0B1F17] border border-slate-200 dark:border-emerald-800 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
         <div className="flex items-center gap-2 overflow-x-auto max-w-full pb-1 sm:pb-0">
-          <Filter className="w-4 h-4 text-emerald-700 shrink-0" />
+          <Filter className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
           {VENDOR_FILTERS.map((f) => {
             const count =
               f.key === 'All'
@@ -423,8 +423,8 @@ export default function TestimonialsTab({
                 onClick={() => setSelectedProvider(f.key)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer ${
                   selectedProvider === f.key
-                    ? 'bg-emerald-900 text-white'
-                    : 'bg-slate-50 text-slate-700 hover:bg-emerald-50'
+                    ? 'bg-emerald-900 dark:bg-emerald-500 text-white dark:text-emerald-950'
+                    : 'bg-slate-50 dark:bg-[#081711] text-slate-700 dark:text-emerald-100 hover:bg-emerald-50 dark:hover:bg-emerald-950'
                 }`}
               >
                 {f.label} ({count})
@@ -435,7 +435,7 @@ export default function TestimonialsTab({
 
         <button
           onClick={onOpenForum}
-          className="text-xs font-bold text-emerald-800 hover:underline inline-flex items-center gap-1"
+          className="text-xs font-bold text-emerald-800 dark:text-amber-300 hover:underline inline-flex items-center gap-1"
         >
           <BookOpenCheck className="w-3.5 h-3.5" /> Read Full Exam Debriefs in Guidance Forum →
         </button>
@@ -443,21 +443,21 @@ export default function TestimonialsTab({
 
       {/* Testimonials Content */}
       {loading ? (
-        <div className="bg-white border border-slate-200 rounded-2xl p-10 text-center text-xs text-slate-500">
+        <div className="bg-white dark:bg-[#0B1F17] border border-slate-200 dark:border-emerald-800 rounded-2xl p-10 text-center text-xs text-slate-500 dark:text-emerald-200">
           Loading verified candidate testimonials...
         </div>
       ) : filteredList.length === 0 ? (
-        <div className="bg-white border border-slate-200 rounded-2xl p-8 sm:p-10 text-center space-y-4">
-          <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center mx-auto">
+        <div className="bg-white dark:bg-[#0B1F17] border border-slate-200 dark:border-emerald-800 rounded-2xl p-8 sm:p-10 text-center space-y-4">
+          <div className="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 flex items-center justify-center mx-auto">
             <Sparkles className="w-6 h-6" />
           </div>
           <div className="space-y-1.5 max-w-lg mx-auto">
-            <h2 className="text-base sm:text-lg font-extrabold text-slate-900">
+            <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
               {selectedProvider === 'All'
                 ? 'Be Among the First Verified Graduates on This Wall'
                 : `No Verified ${selectedProvider} Testimonials Yet`}
             </h2>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-xs text-slate-600 dark:text-emerald-100/80 leading-relaxed">
               We only publish real testimonials submitted by users who have passed their certification exams. Passed an exam recently? Add your verified pass story now.
             </p>
           </div>
@@ -490,7 +490,7 @@ export default function TestimonialsTab({
             return (
               <article
                 key={item.id}
-                className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs hover:border-emerald-400 hover:shadow-md transition flex flex-col justify-between space-y-4"
+                className="bg-white dark:bg-[#0B1F17] border border-slate-200 dark:border-emerald-800 rounded-2xl p-5 shadow-xs hover:border-emerald-400 hover:shadow-md transition flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
@@ -509,27 +509,27 @@ export default function TestimonialsTab({
                   </div>
 
                   <div>
-                    <Quote className="w-4 h-4 text-emerald-600/35 mb-1" />
-                    <p className="text-xs text-slate-700 leading-relaxed">"{item.quote}"</p>
+                    <Quote className="w-4 h-4 text-emerald-600/35 dark:text-emerald-400/40 mb-1" />
+                    <p className="text-xs text-slate-700 dark:text-emerald-100/90 leading-relaxed">"{item.quote}"</p>
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                <div className="pt-3 border-t border-slate-100 dark:border-emerald-900 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div className="w-9 h-9 rounded-full bg-emerald-800 text-white font-extrabold text-xs flex items-center justify-center shrink-0">
                       {initials}
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-1">
-                        <p className="text-xs font-bold text-slate-900 truncate">
+                        <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
                           {item.authorName}
                         </p>
                         <ShieldCheck
-                          className="w-3.5 h-3.5 text-emerald-600 shrink-0"
+                          className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0"
                           title="Verified Certificate Holder"
                         />
                       </div>
-                      <p className="text-[11px] text-slate-500 truncate">{item.roleTitle}</p>
+                      <p className="text-[11px] text-slate-500 dark:text-emerald-200/75 truncate">{item.roleTitle}</p>
                     </div>
                   </div>
 

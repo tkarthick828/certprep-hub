@@ -214,36 +214,36 @@ export default function CompareTab({ catalog, onSelectCert }) {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="bg-white border border-stone-200 rounded-2xl p-5 sm:p-6 shadow-xs">
-        <div className="flex items-center gap-2 text-emerald-800 text-xs font-semibold mb-1.5">
+      <div className="bg-white dark:bg-[#0B1F17] border border-stone-200 dark:border-emerald-800 rounded-2xl p-5 sm:p-6 shadow-xs">
+        <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-300 text-xs font-semibold mb-1.5">
           <Compass className="w-4 h-4" />
           <span>Certification Roadmaps & Side-by-Side Matrix</span>
         </div>
-        <h2 className="text-lg sm:text-xl font-bold text-stone-900">
+        <h2 className="text-lg sm:text-xl font-bold text-stone-900 dark:text-white">
           Compare Certifications & Plan Your Learning Path
         </h2>
-        <p className="text-xs text-stone-600 mt-1 leading-relaxed">
-          Not sure whether to take <strong>CCDV-F or CCA-F</strong>, or <strong>SAA-C03 vs. DVA-C03</strong>? Compare exam scope, difficulty, and recommended career sequences below.
+        <p className="text-xs text-stone-600 dark:text-emerald-100/80 mt-1 leading-relaxed">
+          Not sure whether to take <strong>CCDV-F or CCAR-F</strong>, or <strong>SAA-C03 vs. DVA-C03</strong>? Compare exam scope, difficulty, and recommended career sequences below.
         </p>
       </div>
 
       {/* Section 1: Role-Based Career Roadmaps */}
       <section className="space-y-3">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-stone-500 px-1">
+        <h3 className="text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-emerald-300/80 px-1">
           Recommended Role Roadmaps
         </h3>
         <div className="grid md:grid-cols-3 gap-4">
           {CAREER_PATHS.map((path) => (
             <div
               key={path.id}
-              className="bg-white border border-stone-200 rounded-2xl p-4 shadow-xs flex flex-col justify-between space-y-4"
+              className="bg-white dark:bg-[#0B1F17] border border-stone-200 dark:border-emerald-800 rounded-2xl p-4 shadow-xs flex flex-col justify-between space-y-4"
             >
               <div className="space-y-1.5">
                 <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200/80 px-2 py-0.5 rounded-full">
                   <Sparkles className="w-3 h-3 text-amber-600" /> Career Track
                 </span>
-                <h4 className="font-bold text-sm text-stone-900">{path.title}</h4>
-                <p className="text-xs text-stone-500 leading-relaxed">{path.subtitle}</p>
+                <h4 className="font-bold text-sm text-stone-900 dark:text-white">{path.title}</h4>
+                <p className="text-xs text-stone-500 dark:text-emerald-200/75 leading-relaxed">{path.subtitle}</p>
               </div>
 
               <div className="space-y-2">
@@ -251,12 +251,12 @@ export default function CompareTab({ catalog, onSelectCert }) {
                   <button
                     key={step.code}
                     onClick={() => openExamById(step.certId)}
-                    className="w-full text-left p-2.5 rounded-xl bg-stone-50 hover:bg-emerald-50/80 border border-stone-200/80 hover:border-emerald-300 transition flex items-center justify-between gap-2 text-xs group"
+                    className="w-full text-left p-2.5 rounded-xl bg-stone-50 dark:bg-[#081711] hover:bg-emerald-50/80 dark:hover:bg-emerald-900/50 border border-stone-200/80 dark:border-emerald-900 hover:border-emerald-300 transition flex items-center justify-between gap-2 text-xs group"
                   >
-                    <span className="font-medium text-stone-800 group-hover:text-emerald-900">
+                    <span className="font-medium text-stone-800 dark:text-emerald-100 group-hover:text-emerald-900 dark:group-hover:text-white">
                       {step.label}
                     </span>
-                    <ArrowRight className="w-3.5 h-3.5 text-stone-400 group-hover:text-emerald-700 shrink-0" />
+                    <ArrowRight className="w-3.5 h-3.5 text-stone-400 group-hover:text-emerald-700 dark:group-hover:text-emerald-300 shrink-0" />
                   </button>
                 ))}
               </div>
@@ -266,11 +266,11 @@ export default function CompareTab({ catalog, onSelectCert }) {
       </section>
 
       {/* Section 2: Side-by-Side Comparison Matrix */}
-      <section className="bg-white border border-stone-200 rounded-2xl p-5 shadow-xs space-y-4">
+      <section className="bg-white dark:bg-[#0B1F17] border border-stone-200 dark:border-emerald-800 rounded-2xl p-5 shadow-xs space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Scale className="w-4 h-4 text-emerald-700" />
-            <h3 className="font-bold text-sm text-stone-900">
+            <Scale className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+            <h3 className="font-bold text-sm text-stone-900 dark:text-white">
               Head-to-Head Exam Comparison Matrix
             </h3>
           </div>
@@ -283,7 +283,7 @@ export default function CompareTab({ catalog, onSelectCert }) {
                 className={`px-3 py-1.5 rounded-full text-xs font-medium border transition ${
                   preset === f.id
                     ? 'bg-emerald-700 text-white border-emerald-700'
-                    : 'bg-stone-50 text-stone-600 border-stone-200 hover:border-emerald-400'
+                    : 'bg-stone-50 dark:bg-[#081711] text-stone-600 dark:text-emerald-200 border-stone-200 dark:border-emerald-800 hover:border-emerald-400'
                 }`}
               >
                 {f.label}
@@ -295,7 +295,7 @@ export default function CompareTab({ catalog, onSelectCert }) {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="border-b border-stone-200 bg-stone-50 text-[11px] uppercase tracking-wider text-stone-500">
+              <tr className="border-b border-stone-200 dark:border-emerald-800 bg-stone-50 dark:bg-[#081711] text-[11px] uppercase tracking-wider text-stone-500 dark:text-emerald-300">
                 <th className="py-2.5 px-3 font-bold">Exam</th>
                 <th className="py-2.5 px-3 font-bold">Level</th>
                 <th className="py-2.5 px-3 font-bold">Core Technical Focus</th>
@@ -305,37 +305,37 @@ export default function CompareTab({ catalog, onSelectCert }) {
                 <th className="py-2.5 px-3 font-bold text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100">
+            <tbody className="divide-y divide-stone-100 dark:divide-emerald-900">
               {rows.map((row) => (
-                <tr key={row.id} className="hover:bg-stone-50/70 transition align-top">
+                <tr key={row.id} className="hover:bg-stone-50/70 dark:hover:bg-emerald-950/50 transition align-top">
                   <td className="py-3 px-3 whitespace-nowrap">
-                    <span className="font-mono font-bold text-emerald-800 block">
+                    <span className="font-mono font-bold text-emerald-800 dark:text-emerald-300 block">
                       {row.code}
                     </span>
-                    <span className="text-[11px] text-stone-500">{row.provider}</span>
+                    <span className="text-[11px] text-stone-500 dark:text-emerald-200/70">{row.provider}</span>
                   </td>
-                  <td className="py-3 px-3 whitespace-nowrap text-stone-700 font-medium">
+                  <td className="py-3 px-3 whitespace-nowrap text-stone-700 dark:text-emerald-100 font-medium">
                     {row.level}
                   </td>
-                  <td className="py-3 px-3 text-stone-700 leading-relaxed min-w-[200px]">
+                  <td className="py-3 px-3 text-stone-700 dark:text-emerald-100/90 leading-relaxed min-w-[200px]">
                     {row.focus}
                   </td>
-                  <td className="py-3 px-3 whitespace-nowrap text-stone-700">
+                  <td className="py-3 px-3 whitespace-nowrap text-stone-700 dark:text-emerald-100">
                     <span className="block font-medium">{row.format}</span>
-                    <span className="text-[11px] text-emerald-700 flex items-center gap-1 mt-0.5">
+                    <span className="text-[11px] text-emerald-700 dark:text-emerald-400 flex items-center gap-1 mt-0.5">
                       <CheckCircle2 className="w-3 h-3" /> {row.passMark}
                     </span>
                   </td>
-                  <td className="py-3 px-3 whitespace-nowrap font-semibold text-stone-800">
+                  <td className="py-3 px-3 whitespace-nowrap font-semibold text-stone-800 dark:text-amber-300">
                     {row.estFee}
                   </td>
-                  <td className="py-3 px-3 text-stone-600 leading-relaxed min-w-[180px]">
+                  <td className="py-3 px-3 text-stone-600 dark:text-emerald-200/80 leading-relaxed min-w-[180px]">
                     {row.bestFor}
                   </td>
                   <td className="py-3 px-3 whitespace-nowrap text-right">
                     <button
                       onClick={() => openExamById(row.id)}
-                      className="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-700 text-emerald-800 hover:text-white border border-emerald-200 font-semibold transition"
+                      className="px-2.5 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950 hover:bg-emerald-700 text-emerald-800 dark:text-emerald-200 hover:text-white border border-emerald-200 dark:border-emerald-800 font-semibold transition"
                     >
                       Blueprint
                     </button>

@@ -162,14 +162,14 @@ export default function ProfileTab({ user, catalog = [], onRequireAuth }) {
   return (
     <div className="space-y-6">
       {/* Profile Header Summary */}
-      <div className="bg-white border border-stone-200 rounded-2xl p-5 shadow-xs flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-white dark:bg-[#0B1F17] border border-stone-200 dark:border-emerald-800 rounded-2xl p-5 shadow-xs flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
           <div className="w-12 h-12 rounded-2xl bg-emerald-700 text-white font-bold text-lg flex items-center justify-center">
             {(fullName || user.email || 'U')[0].toUpperCase()}
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="font-bold text-base text-stone-900">
+              <h2 className="font-bold text-base text-stone-900 dark:text-white">
                 {fullName || user.email?.split('@')[0]}
               </h2>
               {completedCerts.length > 0 && (
@@ -199,9 +199,9 @@ export default function ProfileTab({ user, catalog = [], onRequireAuth }) {
       </div>
 
       {/* Section 1: Completed Certifications & Credly Badges */}
-      <div className="bg-white border border-stone-200 rounded-2xl p-5 shadow-xs space-y-4">
+      <div className="bg-white dark:bg-[#0B1F17] border border-stone-200 dark:border-emerald-800 rounded-2xl p-5 shadow-xs space-y-4">
         <div>
-          <h3 className="font-bold text-sm text-stone-900 flex items-center gap-1.5">
+        <h3 className="font-bold text-sm text-stone-900 dark:text-white flex items-center gap-1.5">
             <Award className="w-4 h-4 text-emerald-700" /> Completed Certifications & Credly Badges
           </h3>
           <p className="text-xs text-stone-500 mt-0.5">
@@ -355,10 +355,10 @@ export default function ProfileTab({ user, catalog = [], onRequireAuth }) {
       {/* Section 2: Public Profile & Links */}
       <form
         onSubmit={handleSaveProfile}
-        className="bg-white border border-stone-200 rounded-2xl p-5 shadow-xs space-y-4"
+        className="bg-white dark:bg-[#0B1F17] border border-stone-200 dark:border-emerald-800 rounded-2xl p-5 shadow-xs space-y-4"
       >
         <div>
-          <h3 className="font-bold text-sm text-stone-900 flex items-center gap-1.5">
+        <h3 className="font-bold text-sm text-stone-900 dark:text-white flex items-center gap-1.5">
             <User className="w-4 h-4 text-emerald-700" /> Public Profile & Social Links
           </h3>
           <p className="text-xs text-stone-500 mt-0.5">
@@ -447,10 +447,10 @@ export default function ProfileTab({ user, catalog = [], onRequireAuth }) {
       {/* Section 3: Change / Set Account Password */}
       <form
         onSubmit={handleChangePassword}
-        className="bg-white border border-stone-200 rounded-2xl p-5 shadow-xs space-y-4"
+        className="bg-white dark:bg-[#0B1F17] border border-stone-200 dark:border-emerald-800 rounded-2xl p-5 shadow-xs space-y-4"
       >
         <div>
-          <h3 className="font-bold text-sm text-stone-900 flex items-center gap-1.5">
+        <h3 className="font-bold text-sm text-stone-900 dark:text-white flex items-center gap-1.5">
             <Lock className="w-4 h-4 text-emerald-700" /> Password & Security
           </h3>
           <p className="text-xs text-stone-500 mt-0.5">

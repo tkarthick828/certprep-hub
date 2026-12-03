@@ -1,5 +1,5 @@
 import VisitorCounter from './VisitorCounter';
-import React, { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Shield, FileText, Info, Mail, X } from 'lucide-react';
 
 const POLICY_CONTENT = {
@@ -46,6 +46,15 @@ const POLICY_CONTENT = {
 export default function FooterPolicies() {
   const [activePolicy, setActivePolicy] = useState(null);
   const currentYear = new Date().getFullYear();
+
+  useEffect(() => {
+    if (!activePolicy) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setActivePolicy(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [activePolicy]);
 
   return (
     <>
@@ -103,24 +112,24 @@ export default function FooterPolicies() {
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="bg-white border border-slate-200 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 text-slate-800"
+              className="bg-white dark:bg-[#0B1F17] border border-slate-200 dark:border-emerald-800 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 text-slate-800 dark:text-emerald-50"
             >
-              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                <div className="flex items-center gap-2 font-extrabold text-sm text-emerald-950">
-                  <Icon className="w-4 h-4 text-emerald-700" />
+              <div className="flex items-center justify-between border-b border-slate-100 dark:border-emerald-900 pb-3">
+                <div className="flex items-center gap-2 font-extrabold text-sm text-emerald-950 dark:text-white">
+                  <Icon className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
                   <span>{policy.title}</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setActivePolicy(null)}
-                  className="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+                  className="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-emerald-900 transition cursor-pointer"
                   aria-label="Close policy dialog"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
-              <div className="space-y-2.5 text-xs text-slate-600 leading-relaxed">
+              <div className="space-y-2.5 text-xs text-slate-600 dark:text-emerald-100/85 leading-relaxed">
                 {policy.body.map((para, idx) => (
                   <p key={idx}>{para}</p>
                 ))}
