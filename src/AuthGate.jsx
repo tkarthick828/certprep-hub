@@ -1,5 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { ShieldCheck, Mail, Lock, User, AlertCircle, CheckCircle2, X } from 'lucide-react';
+import { Capacitor } from '@capacitor/core';
+import { App as CapApp } from '@capacitor/app';
+import { Browser } from '@capacitor/browser';
+
+const NATIVE_REDIRECT_URL = 'com.aimockcerts.app://auth-callback';
 
 // false = public website front door (recommended for AdSense) with login required to take tests or post
 // true  = lock the entire site behind a full-screen login wall
@@ -45,6 +50,48 @@ export default function AuthGate({ supabase, children }) {
     return () => subscription.unsubscribe();
   }, [supabase]);
 
+  // Complete Supabase OAuth redirects returning via custom Android URL scheme
+  useEffect(() => {
+    if (!supabase || !Capacitor.isNativePlatform()) return undefined;
+    let cancelled = false;
+    let handle = null;
+
+    CapApp.addListener('appUrlOpen', async ({ url }) => {
+      if (!url || !url.startsWith(NATIVE_REDIRECT_URL)) return;
+      try {
+        const parsed = new URL(url);
+        const code = parsed.searchParams.get('code');
+        const hashParams = new URLSearchParams((parsed.hash || '').replace(/^#/, ''));
+        const accessToken = hashParams.get('access_token');
+        const refreshToken = hashParams.get('refresh_token');
+
+        if (code) {
+          await supabase.auth.exchangeCodeForSession(code);
+        } else if (accessToken && refreshToken) {
+          await supabase.auth.setSession({
+            access_token: accessToken,
+            refresh_token: refreshToken,
+          });
+        }
+      } catch (err) {
+        setErrorMsg(err?.message || 'Sign-in callback failed.');
+      } finally {
+        await Browser.close().catch(() => {});
+      }
+    }).then((listener) => {
+      if (cancelled) {
+        listener.remove();
+      } else {
+        handle = listener;
+      }
+    });
+
+    return () => {
+      cancelled = true;
+      handle?.remove();
+    };
+  }, [supabase]);
+
   // Run any queued action (like starting a quiz) immediately after login completes
   useEffect(() => {
     if (session?.user && pendingAction) {
@@ -81,27 +128,38 @@ export default function AuthGate({ supabase, children }) {
     return false;
   };
 
-  const handleGoogleSSO = async () => {
+  const handleOAuthProvider = async (provider) => {
     if (!supabase) return;
     setErrorMsg('');
     setInfoMsg('');
+
+    if (Capacitor.isNativePlatform()) {
+      const { data, error } = await supabase.auth.signInWithOAuth({
+        provider,
+        options: {
+          redirectTo: NATIVE_REDIRECT_URL,
+          skipBrowserRedirect: true,
+        },
+      });
+      if (error) {
+        setErrorMsg(error.message);
+        return;
+      }
+      if (data?.url) {
+        await Browser.open({ url: data.url });
+      }
+      return;
+    }
+
     const { error } = await supabase.auth.signInWithOAuth({
-      provider: 'google',
+      provider,
       options: { redirectTo: window.location.origin },
     });
     if (error) setErrorMsg(error.message);
   };
 
-  const handleLinkedInSSO = async () => {
-    if (!supabase) return;
-    setErrorMsg('');
-    setInfoMsg('');
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: 'linkedin_oidc',
-      options: { redirectTo: window.location.origin },
-    });
-    if (error) setErrorMsg(error.message);
-  };
+  const handleGoogleSSO = () => handleOAuthProvider('google');
+  const handleLinkedInSSO = () => handleOAuthProvider('linkedin_oidc');
 
   const handleEmailAuth = async (e) => {
     e.preventDefault();
@@ -113,7 +171,9 @@ export default function AuthGate({ supabase, children }) {
     try {
       if (mode === 'reset') {
         const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-          redirectTo: window.location.origin,
+          redirectTo: Capacitor.isNativePlatform()
+            ? 'https://aimockcerts.com'
+            : window.location.origin,
         });
         if (error) throw error;
         setInfoMsg('Password reset link sent. Check your inbox.');

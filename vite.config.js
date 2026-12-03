@@ -21,11 +21,16 @@ function adsenseMetaPlugin(adsenseId) {
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
+  const isCapacitorBuild =
+    env.VITE_CAPACITOR_BUILD === 'true' || process.env.VITE_CAPACITOR_BUILD === 'true';
+
   return {
     plugins: [
       react(),
       tailwindcss(),
-      adsenseMetaPlugin(env.VITE_ADSENSE_CLIENT_ID || process.env.VITE_ADSENSE_CLIENT_ID),
+      adsenseMetaPlugin(
+        isCapacitorBuild ? '' : env.VITE_ADSENSE_CLIENT_ID || process.env.VITE_ADSENSE_CLIENT_ID
+      ),
     ],
   };
 });

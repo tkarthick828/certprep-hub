@@ -11,6 +11,8 @@ import {
   Compass, Sun, Moon, Globe2, MessageSquareQuote, FilePlus2
 } from 'lucide-react';
 import { supabase } from './supabaseClient';
+import { Capacitor } from '@capacitor/core';
+import { App as CapApp } from '@capacitor/app';
 import FeedbackWidget from './FeedbackWidget';
 import AuthGate from './AuthGate';
 import ForumTab from './ForumTab';
@@ -323,6 +325,66 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
       'You have an active quiz in progress. Leave now and discard your current session?'
     );
   };
+
+  const androidBackHandlerRef = useRef(null);
+  androidBackHandlerRef.current = () => {
+    if (requestCertOpen) {
+      setRequestCertOpen(false);
+      return;
+    }
+    if (preMockOpen) {
+      setPreMockOpen(false);
+      return;
+    }
+    if (pickCertOpen) {
+      setPickCertOpen(false);
+      return;
+    }
+    if (confirmFinish) {
+      setConfirmFinish(false);
+      return;
+    }
+    if (showGrid) {
+      setShowGrid(false);
+      return;
+    }
+    if (selectedCert && mode) {
+      if (confirmLeaveActiveQuiz()) {
+        setMode(null);
+      }
+      return;
+    }
+    if (selectedCert) {
+      setSelectedCert(null);
+      return;
+    }
+    if (activeTab !== 'certs') {
+      setActiveTab('certs');
+      return;
+    }
+    CapApp.exitApp();
+  };
+
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return undefined;
+    let cancelled = false;
+    let handle = null;
+
+    CapApp.addListener('backButton', () => {
+      androidBackHandlerRef.current?.();
+    }).then((listener) => {
+      if (cancelled) {
+        listener.remove();
+      } else {
+        handle = listener;
+      }
+    });
+
+    return () => {
+      cancelled = true;
+      handle?.remove();
+    };
+  }, []);
 
   useEffect(() => {
     if (!isQuizActive) return undefined;

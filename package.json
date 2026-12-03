@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "node scripts/build-seo.js && vite build",
+    "build:android": "node scripts/build-android-web.mjs",
+    "cap:sync": "node scripts/build-android-web.mjs && npx cap sync android",
     "lint": "eslint .",
     "preview": "vite preview"
   },

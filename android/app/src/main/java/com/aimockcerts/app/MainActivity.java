@@ -1,4 +1,4 @@
-package com.certprephub.app;
+package com.aimockcerts.app;
 
 import com.getcapacitor.BridgeActivity;
 
