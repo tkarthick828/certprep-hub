@@ -67,7 +67,7 @@ test.describe('AI Mock Certs Live Verification', () => {
     await page.getByRole('button', { name: /Guidance Forum/i }).click();
     await expect(page.getByText(/Certification Hashtag Guidance/i)).toBeVisible();
 
-    await page.getByRole('button', { name: /Privacy Policy/i }).click();
+    await page.getByRole('link', { name: /Privacy Policy/i }).click();
     await expect(page.getByText(/1\. Information We Collect:/i)).toBeVisible();
   });
 
@@ -185,5 +185,24 @@ test.describe('AI Mock Certs Live Verification', () => {
 
     await expect(dialog.getByRole('button', { name: /Upvote CKA/i })).toBeVisible();
     expect(pageErrors).toEqual([]);
+  });
+
+  test('11. Static policy URLs, ads.txt, sitemap, and enriched exam SEO pages serve HTTP 200', async ({ request }) => {
+    for (const policyPath of ['/about/', '/privacy/', '/terms/', '/contact/', '/ads.txt', '/sitemap.xml']) {
+      const res = await request.get(`${LIVE_URL}${policyPath}`);
+      expect(res.ok(), `Failed GET ${policyPath}`).toBeTruthy();
+    }
+
+    const privacyHtml = await (await request.get(`${LIVE_URL}/privacy/`)).text();
+    expect(privacyHtml).toContain('admin@aimockcerts.com');
+    expect(privacyHtml).toContain('Google AdSense');
+
+    const examHtml = await (await request.get(`${LIVE_URL}/exams/saa-c03/`)).text();
+    expect(examHtml).toContain('Sample SAA-C03 Practice Scenarios');
+    expect(examHtml).toContain('Official Syllabus Domains');
+
+    const sitemap = await (await request.get(`${LIVE_URL}/sitemap.xml`)).text();
+    expect(sitemap).toContain('https://aimockcerts.com/privacy/');
+    expect(sitemap).toContain('https://aimockcerts.com/about/');
   });
 });

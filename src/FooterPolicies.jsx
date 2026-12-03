@@ -1,10 +1,11 @@
 import VisitorCounter from './VisitorCounter';
 import { useState, useEffect } from 'react';
-import { Shield, FileText, Info, Mail, X } from 'lucide-react';
+import { Shield, FileText, Info, Mail, X, ExternalLink } from 'lucide-react';
 
 const POLICY_CONTENT = {
   about: {
     title: 'About AI Mock Certs',
+    path: '/about/',
     icon: Info,
     body: [
       'AI Mock Certs (aimockcerts.com) is an independent certification preparation platform built for cloud engineers, AI developers, solution architects, and security practitioners.',
@@ -14,16 +15,18 @@ const POLICY_CONTENT = {
   },
   privacy: {
     title: 'Privacy Policy',
+    path: '/privacy/',
     icon: Shield,
     body: [
       'Effective Date: December 2026 • Domain: https://aimockcerts.com',
       '1. Information We Collect: You can browse exam blueprints, take 10-question pre-mock tests, and review study guides without creating an account. If you choose to sign in via Google OAuth or email authentication (powered by Supabase), we store your basic profile identifier, practice accuracy history, bookmarked questions, and optional study goals to sync your progress across devices.',
-      '2. Analytics, Cookies & Advertising: We use local browser storage for theme and session preferences, and may display Google AdSense advertisements to keep core practice banks free. Third-party vendors, including Google, use cookies to serve ads based on prior visits to this or other websites. You may opt out of personalized advertising via Google Ads Settings.',
-      '3. Data Retention & Deletion: We do not sell your personal information. You can reset your exam progress anytime inside the app or request complete account deletion by contacting support@aimockcerts.com.',
+      '2. Analytics, Cookies & Google AdSense: We use browser localStorage for theme and session preferences, and display or may display Google AdSense advertisements to keep core practice banks free. Third-party vendors, including Google, use cookies to serve ads based on prior visits to this or other websites. You may opt out of personalized advertising via Google My Ad Center (myadcenter.google.com) or aboutads.info.',
+      '3. Data Retention, GDPR/CCPA & Deletion: We do not sell your personal information. You can reset your exam progress anytime inside the app or request complete account deletion by contacting admin@aimockcerts.com.',
     ],
   },
   terms: {
     title: 'Terms of Use',
+    path: '/terms/',
     icon: FileText,
     body: [
       '1. Educational Purpose: All practice scenarios, timed simulations, scaled score estimates, and study postcards on AI Mock Certs (aimockcerts.com) are original educational materials created to help candidates master official exam objectives.',
@@ -33,15 +36,23 @@ const POLICY_CONTENT = {
   },
   contact: {
     title: 'Contact & Blueprint Corrections',
+    path: '/contact/',
     icon: Mail,
     body: [
       'Have a question about an exam blueprint update, a scenario explanation, or your account on AI Mock Certs?',
-      'Email: support@aimockcerts.com',
+      'Email: admin@aimockcerts.com',
       'Website: https://aimockcerts.com',
       'If an official vendor updates exam domain weightages or objectives, include the exam code (e.g., CCDV-F, CCAR-F, SAA-C03) in your message so our automated pipeline and review team can verify it promptly.',
     ],
   },
 };
+
+const POLICY_LINKS = [
+  { key: 'about', label: 'About', href: '/about/' },
+  { key: 'privacy', label: 'Privacy Policy', href: '/privacy/' },
+  { key: 'terms', label: 'Terms of Use', href: '/terms/' },
+  { key: 'contact', label: 'Contact', href: '/contact/' },
+];
 
 export default function FooterPolicies() {
   const [activePolicy, setActivePolicy] = useState(null);
@@ -69,36 +80,23 @@ export default function FooterPolicies() {
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 font-medium">
-            <button
-              type="button"
-              onClick={() => setActivePolicy('about')}
-              className="hover:text-amber-300 transition cursor-pointer"
-            >
-              About
-            </button>
-            <button
-              type="button"
-              onClick={() => setActivePolicy('privacy')}
-              className="hover:text-amber-300 transition cursor-pointer"
-            >
-              Privacy Policy
-            </button>
-            <button
-              type="button"
-              onClick={() => setActivePolicy('terms')}
-              className="hover:text-amber-300 transition cursor-pointer"
-            >
-              Terms of Use
-            </button>
-            <button
-              type="button"
-              onClick={() => setActivePolicy('contact')}
-              className="hover:text-amber-300 transition cursor-pointer"
-            >
-              Contact
-            </button>
-          </div>
+          <nav aria-label="Legal and site policies" className="flex flex-wrap items-center justify-center gap-4 font-medium">
+            {POLICY_LINKS.map((item) => (
+              <a
+                key={item.key}
+                href={item.href}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                    e.preventDefault();
+                    setActivePolicy(item.key);
+                  }
+                }}
+                className="hover:text-amber-300 transition cursor-pointer"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
         </div>
       </footer>
 
@@ -135,7 +133,14 @@ export default function FooterPolicies() {
                 ))}
               </div>
 
-              <div className="pt-2 flex justify-end">
+              <div className="pt-2 flex items-center justify-between gap-3">
+                <a
+                  href={policy.path}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 dark:text-amber-300 hover:underline"
+                >
+                  <span>Open Full Page</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
                 <button
                   type="button"
                   onClick={() => setActivePolicy(null)}
