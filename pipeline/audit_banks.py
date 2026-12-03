@@ -25,6 +25,7 @@ def audit_all() -> None:
         seen_stems = set()
         answer_dist = Counter()
         domain_counts = Counter()
+        longest_is_correct = 0
         errors = []
 
         if data.get("examId") != exam_id:
@@ -48,7 +49,20 @@ def audit_all() -> None:
                 domain_counts[dom] += 1
 
             opts = q.get("options", [])
-            opt_ids = [o.get("id") for o in opts]
+            if len(opts) != 4:
+                errors.append(f"{qid}: Expected 4 options, got {len(opts)}")
+                continue
+
+            if all(isinstance(o, dict) for o in opts):
+                opt_ids = [o.get("id") for o in opts]
+                opt_lens = [len(str(o.get("text", "")).strip()) for o in opts]
+            elif all(isinstance(o, str) for o in opts):
+                opt_ids = ["A", "B", "C", "D"]
+                opt_lens = [len(o.strip()) for o in opts]
+            else:
+                errors.append(f"{qid}: Mixed or invalid option types")
+                continue
+
             if opt_ids != ["A", "B", "C", "D"]:
                 errors.append(f"{qid}: Options must be A, B, C, D (got {opt_ids})")
 
@@ -57,18 +71,24 @@ def audit_all() -> None:
                 errors.append(f"{qid}: Invalid correctAnswers {correct}")
             else:
                 answer_dist[correct[0]] += 1
+                ans_idx = opt_ids.index(correct[0])
+                if opt_lens[ans_idx] == max(opt_lens):
+                    longest_is_correct += 1
 
             notes = q.get("wrongOptionNotes", {})
             expected_wrong = [oid for oid in opt_ids if oid not in correct]
             if sorted(notes.keys()) != sorted(expected_wrong):
                 errors.append(f"{qid}: wrongOptionNotes keys {list(notes.keys())} != {expected_wrong}")
 
+        longest_pct = round((longest_is_correct / len(questions)) * 100, 1) if questions else 0
         print(f"\n=== AUDIT: {exam['title']} ({exam['code']}) — {len(questions)} Qs ===")
-        print(f"Answer Distribution: {dict(sorted(answer_dist.items()))}")
+        print(f"Answer Distribution: {dict(sorted(answer_dist.items()))} | Longest=Ans: {longest_pct}%")
         for d_name, target_w in valid_domains.items():
             actual_c = domain_counts[d_name]
             actual_pct = round((actual_c / len(questions)) * 100, 1) if questions else 0
             print(f"  - {d_name}: {actual_c} Qs ({actual_pct}% vs target {target_w}%)")
+            if actual_c == 0:
+                errors.append(f"Domain '{d_name}' has 0 questions")
 
         if errors:
             total_errors += len(errors)

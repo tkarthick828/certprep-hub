@@ -1302,6 +1302,132 @@ const STUDY_DECKS = [
       },
     ],
   },
+  {
+    id: 'ccao-f',
+    code: 'CCAO-F',
+    provider: 'Anthropic',
+    title: 'Claude Certified AI Operations – Foundations',
+    topics: [
+      {
+        id: 'ccao-01',
+        domain: 'Production Deployment & Scaling',
+        title: 'Rate-Limit Tiers, Token Buckets & Exponential Backoff',
+        definition:
+          'Anthropic enforces separate Requests Per Minute (RPM), Input Tokens Per Minute (ITPM), and Output Tokens Per Minute (OTPM) limits that require jittered exponential backoff and Retry-After handling.',
+        characteristics: [
+          'Always honor the HTTP 429 retry-after response header before issuing retries.',
+          'Add random jitter to exponential backoff to prevent thundering-herd retry spikes across worker pods.',
+          'Route non-interactive overnight workloads to the Message Batches API to bypass synchronous RPM caps at 50% cost.',
+        ],
+        examTip: '429 errors can trigger on ITPM even when RPM is well below your account limit.',
+        quickCheck: {
+          question: 'Which header tells your client exactly how long to wait after an HTTP 429 rate-limit response?',
+          answer: 'The retry-after HTTP response header.',
+        },
+      },
+      {
+        id: 'ccao-02',
+        domain: 'Observability & FinOps',
+        title: 'Prompt Cache Hit Ratios & Token Cost Attribution',
+        definition:
+          'Production FinOps pipelines track cache_creation_input_tokens vs. cache_read_input_tokens per tenant and workload to keep unit inference costs predictable.',
+        characteristics: [
+          'Cache reads cost 90% less than base input tokens, while cache writes cost 25% more on initial creation.',
+          'Monitor cache_read_input_tokens / total_input_tokens; drops below 70% usually indicate dynamic timestamps leaking into static prefixes.',
+          'Attach tenant/service metadata tags at the API gateway layer for chargeback reporting.',
+        ],
+        examTip: 'Putting a dynamic timestamp inside the system prompt busts the cache on every single turn.',
+        quickCheck: {
+          question: 'What is the most common cause of sudden cache_read_input_tokens dropping to zero?',
+          answer: 'Injecting a dynamic variable (such as current timestamp or request ID) before the cache_control breakpoint.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'ccdv-p',
+    code: 'CCDV-P',
+    provider: 'Anthropic',
+    title: 'Claude Certified Developer – Professional',
+    topics: [
+      {
+        id: 'ccdvp-01',
+        domain: 'Advanced Agentic Execution',
+        title: 'Parallel Tool Calling & Deterministic Schema Enforcement',
+        definition:
+          'When Claude emits multiple tool_use blocks in a single assistant turn, the client must execute them concurrently and return all corresponding tool_result blocks in a single subsequent user message.',
+        characteristics: [
+          'Every tool_use_id in the assistant turn must have a matching tool_result block in the very next user message.',
+          'Set is_error: true on individual tool_result blocks so Claude can self-correct without aborting the session.',
+          'Use strict JSON schema definitions on critical tools to guarantee valid parameter types at decode time.',
+        ],
+        examTip: 'Omitting even one tool_result ID from a parallel batch causes an immediate 400 validation error.',
+        quickCheck: {
+          question: 'How must you return results when Claude invokes three tools in a single assistant turn?',
+          answer: 'In a single user message containing three tool_result blocks matching each tool_use_id.',
+        },
+      },
+      {
+        id: 'ccdvp-02',
+        domain: 'Reasoning & Context Engineering',
+        title: 'Extended Thinking Budgets & Multi-Turn Signature Preservation',
+        definition:
+          'Extended thinking allocates a dedicated thinking token budget before final answer generation, requiring opaque thinking blocks to be preserved unmodified across tool-use turns.',
+        characteristics: [
+          'In multi-turn tool-use loops, pass the assistant turn’s thinking blocks (with cryptographic signatures) back intact.',
+          'Set budget_tokens proportional to task complexity while keeping max_tokens strictly greater than budget_tokens.',
+          'Avoid force-selecting a specific tool (tool_choice: {"type": "tool"}) when extended thinking is enabled.',
+        ],
+        examTip: 'Stripping thinking blocks during an active tool-use loop degrades reasoning continuity and breaks signature validation.',
+        quickCheck: {
+          question: 'What happens if you strip thinking blocks from assistant history mid-way through a tool-use loop?',
+          answer: 'The API rejects or degrades multi-step reasoning because signed thinking blocks must remain intact until the turn completes.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'ccar-p',
+    code: 'CCAR-P',
+    provider: 'Anthropic',
+    title: 'Claude Certified Architect – Professional',
+    topics: [
+      {
+        id: 'ccarp-01',
+        domain: 'Enterprise Multi-Agent Topologies',
+        title: 'Coordinator-Subagent Isolation & Bounded Blast Radius',
+        definition:
+          'Enterprise multi-agent systems isolate high-privilege or noisy tool execution inside ephemeral subagents so the coordinator context stays compact, auditable, and immune to cross-tenant bleed.',
+        characteristics: [
+          'Pass only distilled task specifications and scoped tool manifests to each subagent.',
+          'Persist immutable state checkpoints externally (Postgres/S3) rather than relying on unbounded conversation memory.',
+          'Enforce deterministic pre/post-execution hooks for PII redaction and policy compliance outside the LLM loop.',
+        ],
+        examTip: 'Never rely solely on prompt instructions to enforce tenant isolation or destructive-action approvals.',
+        quickCheck: {
+          question: 'Why should destructive database mutations be gated by deterministic hooks rather than system prompt rules?',
+          answer: 'Deterministic hooks enforce hard programmatic boundaries that cannot be bypassed by prompt injection or model drift.',
+        },
+      },
+      {
+        id: 'ccarp-02',
+        domain: 'Governance, Resilience & Hybrid Cloud',
+        title: 'Multi-Region Failover Across Bedrock, Vertex & Direct API',
+        definition:
+          'Mission-critical Claude architectures abstract model invocation behind an inference gateway supporting cross-region and cross-provider failover with unified telemetry.',
+        characteristics: [
+          'Normalize request/response payloads and token accounting across Anthropic API, AWS Bedrock, and Google Vertex AI.',
+          'Trigger circuit-breaker failover on sustained 429/503 spikes or p95 latency SLA breaches.',
+          'Keep zero-data-retention (ZDR) and regional residency controls aligned across primary and failover endpoints.',
+        ],
+        examTip: 'Prompt cache prefixes are scoped per provider/region—account for cold-cache warm-up during failover.',
+        quickCheck: {
+          question: 'What happens to Anthropic prompt cache hits immediately after failing over from primary region to secondary region?',
+          answer: 'Cache prefixes miss on the first request in the secondary region until the warm cache is populated there.',
+        },
+      },
+    ],
+  },
 ];
 
 export default function StudyGuidesTab({ catalog, onSelectCert }) {

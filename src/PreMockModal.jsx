@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import {
   Sparkles, X, CheckCircle2, XCircle, ChevronRight,
   ChevronLeft, RotateCcw, Award, Target, ArrowRight,
-  Clock, Layers, PlayCircle, ArrowLeft
+  Layers, PlayCircle, ArrowLeft
 } from 'lucide-react';
 
 function shuffle(items) {
@@ -128,7 +128,12 @@ export default function PreMockModal({ isOpen, onClose, catalog, onSelectCert })
     }
 
     questions.forEach((q) => {
-      const right = Boolean(answers[q.id] && q.correctAnswers.includes(answers[q.id]));
+      const correctList = Array.isArray(q.correctAnswers)
+        ? q.correctAnswers
+        : q.answer
+        ? [q.answer]
+        : [];
+      const right = Boolean(answers[q.id] && correctList.includes(answers[q.id]));
       if (right) correct += 1;
       if (!domainMap[q.domain]) {
         domainMap[q.domain] = { total: 0, correct: 0 };
@@ -293,11 +298,19 @@ export default function PreMockModal({ isOpen, onClose, catalog, onSelectCert })
                   </p>
 
                   <div className="space-y-2.5">
-                    {activeQ.options.map((opt, optIdx) => {
-                      const optId = typeof opt === 'string' ? String.fromCharCode(65 + optIdx) : opt.id;
-                      const optText = typeof opt === 'string' ? opt : opt.text;
+                    {(Array.isArray(activeQ.options) ? activeQ.options : []).map((opt, optIdx) => {
+                      const isObj = opt && typeof opt === 'object';
+                      const optId = isObj && opt.id ? String(opt.id) : String.fromCharCode(65 + optIdx);
+                      const optText = isObj
+                        ? String(opt.text ?? opt.label ?? opt.value ?? '')
+                        : String(opt ?? '');
+                      const correctList = Array.isArray(activeQ.correctAnswers)
+                        ? activeQ.correctAnswers
+                        : activeQ.answer
+                        ? [activeQ.answer]
+                        : [];
                       const isSelected = userChoice === optId;
-                      const isCorrect = activeQ.correctAnswers.includes(optId);
+                      const isCorrect = correctList.includes(optId);
 
                       let cardStyle =
                         'border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/40 bg-white';
@@ -333,7 +346,13 @@ export default function PreMockModal({ isOpen, onClose, catalog, onSelectCert })
                   {isAnswered && (
                     <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs space-y-1">
                       <p className="font-bold text-emerald-800">
-                        Correct Answer: {activeQ.correctAnswers.join(', ')}
+                        Correct Answer:{' '}
+                        {(Array.isArray(activeQ.correctAnswers)
+                          ? activeQ.correctAnswers
+                          : activeQ.answer
+                          ? [activeQ.answer]
+                          : []
+                        ).join(', ')}
                       </p>
                       <p className="text-slate-700 leading-relaxed">{activeQ.explanation}</p>
                     </div>

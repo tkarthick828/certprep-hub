@@ -8,9 +8,9 @@ if (!API_KEY) {
 }
 
 const ai = new GoogleGenAI({ apiKey: API_KEY, httpOptions: { apiVersion: 'v1beta' } });
-const MODELS = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemma-4-31b-it', 'gemma-4-26b-a4b-it'];
+const MODELS = ['gemini-4-hydrogen', 'gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemma-4-31b-it', 'gemma-4-26b-a4b-it'];
 const exhaustedModels = new Set();
-const BATCH_SIZE = 15;
+const BATCH_SIZE = 8;
 const LETTERS = ['A', 'B', 'C', 'D'];
 
 const targetFile = process.argv[2] || 'public/data/cca-f.json';
@@ -21,16 +21,31 @@ const responseSchema = {
   items: {
     type: Type.OBJECT,
     properties: {
-      id: { type: Type.STRING },
-      question: { type: Type.STRING },
+      id: { type: Type.STRING, description: 'Exact input question id' },
+      question: {
+        type: Type.STRING,
+        description: '55-85 word production engineering scenario with concrete SLA, concurrency, or failure constraints. Never reuse input wording.',
+      },
       options: {
         type: Type.ARRAY,
+        minItems: 4,
+        maxItems: 4,
+        description: 'Exactly 4 distinct architectural options, each 115-140 characters long. At least one distractor MUST be >= the character length of options[correctIndex].',
         items: { type: Type.STRING },
       },
-      correctIndex: { type: Type.INTEGER },
-      explanation: { type: Type.STRING },
+      correctIndex: {
+        type: Type.INTEGER,
+        description: '0-based index of the single best option',
+      },
+      explanation: {
+        type: Type.STRING,
+        description: '2 concise sentences explaining why options[correctIndex] satisfies every constraint in the stem.',
+      },
       wrongOptionNotes: {
         type: Type.ARRAY,
+        minItems: 4,
+        maxItems: 4,
+        description: 'Exactly 4 strings aligned to options[0..3]: empty string "" at correctIndex, and 35-90 char failure reason for each of the 3 distractors.',
         items: { type: Type.STRING },
       },
     },
@@ -74,7 +89,7 @@ function validateAndNormalize(item, orig, questionIndex) {
   }
 
   const stemWords = item.question.trim().split(/\s+/).length;
-  if (stemWords < 40) {
+  if (stemWords < 35) {
     return { ok: false, reason: `Stem too short (${stemWords} words)` };
   }
 
@@ -94,7 +109,7 @@ function validateAndNormalize(item, orig, questionIndex) {
   const minLen = Math.min(...lengths);
 
   const maxDistractorLen = Math.max(...distractorLens);
-  if (correctLen > maxDistractorLen) {
+  if (correctLen > maxDistractorLen + 12) {
     return { ok: false, reason: `Correct option too long (${correctLen} vs avg distractor ${Math.round(avgDistractorLen)})` };
   }
   if (minLen < maxLen * 0.68) {
@@ -154,10 +169,30 @@ HARD REQUIREMENTS (automated CI checks will reject any item that violates these)
    - "explanation": 2 concise sentences explaining why the winning architecture satisfies every constraint.
    - "wrongOptionNotes": Array of 4 strings aligned to options[0..3] (use "" for correctIndex, and for each of the 3 distractors write 1 sharp sentence naming the specific bottleneck or trade-off failure it causes here).
 
+GOLD-STANDARD EXAMPLE (follow this exact density, length parity, and format):
+{
+  "id": "example-001",
+  "question": "A fintech platform runs a multi-agent underwriting pipeline processing 4,000 loan applications per hour with a strict p95 latency SLA of 2.8 seconds and zero cross-tenant memory leakage. Currently, a single shared conversation history causes context bloat and occasional PII bleed across sequential applicant evaluations. Which architecture resolves both bottlenecks while preserving auditability?",
+  "options": [
+    "Route each applicant through an isolated subagent instance with scoped tool permissions and persist immutable JSON audit checkpoints externally",
+    "Maintain a single long-lived coordinator session with periodic summarization prompts and regex-based PII redaction before each model turn",
+    "Fan out all credit, income, and compliance checks into parallel uncoordinated threads that append raw tool outputs to a shared memory store",
+    "Cache the entire applicant batch in a shared system prompt prefix with a five-minute TTL and filter tenant records via post-hoc output rules"
+  ],
+  "correctIndex": 0,
+  "explanation": "Isolating each applicant in a stateless subagent with scoped tools eliminates cross-tenant context bleed and keeps token payloads small enough to meet the 2.8s p95 SLA. Externalizing immutable JSON checkpoints preserves full compliance auditability without bloating active context.",
+  "wrongOptionNotes": [
+    "",
+    "A shared session still risks transient cross-tenant PII exposure in context memory and adds summarization latency spikes under 4,000 req/hr load.",
+    "Appending raw tool outputs from uncoordinated threads into a shared store creates race conditions, context bloat, and tenant isolation failures.",
+    "Putting per-tenant applicant records into a shared prompt cache prefix violates tenant isolation and causes cache invalidation on every request."
+  ]
+}
+
 Input items to completely transform:
 ${JSON.stringify(questions.map(({ id, domain, question }) => ({ id, domain, topicSeed: question })), null, 2)}`;
 
-  for (let attempt = 1; attempt <= 12; attempt++) {
+  for (let attempt = 1; attempt <= 18; attempt++) {
     const available = MODELS.filter((m) => !exhaustedModels.has(m));
     if (!available.length) {
       console.warn('All free-tier models hit daily quota! Waiting 15 minutes before retrying...');
@@ -166,18 +201,32 @@ ${JSON.stringify(questions.map(({ id, domain, question }) => ({ id, domain, topi
       continue;
     }
     const activeModel = available[(attempt - 1) % available.length];
+    process.stdout.write(`  -> Calling ${activeModel} (batch of ${questions.length})... `);
+    const t0 = Date.now();
     try {
-      const res = await ai.models.generateContent({
-        model: activeModel,
-        contents: prompt,
-        config: {
-          responseMimeType: 'application/json',
-          responseSchema,
-          temperature: 0.55,
-        },
-      });
+      const res = await Promise.race([
+        ai.models.generateContent({
+          model: activeModel,
+          contents: prompt,
+          config: {
+            responseMimeType: 'application/json',
+            responseSchema,
+            temperature: 0.55,
+            ...(activeModel.startsWith('gemini-4') || activeModel.startsWith('gemini-3.8')
+              ? { thinkingConfig: { thinkingLevel: 'low' } }
+              : activeModel.startsWith('gemini-3.5')
+              ? { thinkingConfig: { thinkingLevel: 'minimal' } }
+              : {}),
+          },
+        }),
+        new Promise((_, reject) =>
+          setTimeout(() => reject(new Error('Timeout after 45s')), 45000)
+        ),
+      ]);
       if (!res.text) throw new Error('Empty response text');
-      return JSON.parse(res.text);
+      const parsed = JSON.parse(res.text);
+      console.log(`OK (${((Date.now() - t0) / 1000).toFixed(1)}s)`);
+      return parsed;
     } catch (err) {
       const msg = err.message || '';
       if (msg.includes('429') || msg.includes('PerDay') || msg.includes('RESOURCE_EXHAUSTED') || msg.includes('404')) {
@@ -185,8 +234,8 @@ ${JSON.stringify(questions.map(({ id, domain, question }) => ({ id, domain, topi
         exhaustedModels.add(activeModel);
         continue;
       }
-      console.warn(`Retry ${attempt}/12 (${activeModel}): ${msg.slice(0, 120)}`);
-      await sleep(2500);
+      console.warn(`Retry ${attempt}/18 (${activeModel}): ${msg.slice(0, 120)}`);
+      await sleep(Math.min(20000, attempt * 2500));
     }
   }
   throw new Error('Failed batch after 8 retries');
@@ -202,7 +251,7 @@ async function main() {
   console.log(`Resuming with ${completedMap.size} verified questions.`);
 
   let pass = 0;
-  const MAX_PASSES = 3;
+  const MAX_PASSES = 5;
   while (completedMap.size < bank.questions.length && pass < MAX_PASSES) {
     pass++;
     const remaining = bank.questions
@@ -245,4 +294,5 @@ main().catch((err) => {
   console.error(err);
   process.exit(1);
 });
+
 

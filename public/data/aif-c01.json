@@ -1,5 +1,5 @@
 {
-  "examId": "aws-aif-c01",
+  "examId": "aif-c01",
   "questions": [
     {
       "id": "aif-c01-0001",
@@ -2223,7 +2223,7 @@
     },
     {
       "id": "aif-c01-0112",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A financial firm must deploy an LLM on AWS to process sensitive customer data. Compliance requires that data remain isolated from the model provider's training pipeline and that no customer text is logged or retained by the provider. The solution must ensure that the model operates within a secure, private network boundary while maintaining high performance. Which architectural approach best satisfies these strict data isolation and compliance requirements for the firm's sensitive financial records?",
       "options": [
         "Host an open-source LLM on Amazon SageMaker within a private VPC, ensuring all data remains within the firm's controlled environment.",
@@ -2243,7 +2243,7 @@
     },
     {
       "id": "aif-c01-0113",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A premier healthcare provider is designing an enterprise generative AI application on AWS to summarize unstructured clinician notes for physicians. Security audits reveal that clinical staff frequently inject unredacted personally identifiable information and protected health information into prompt payloads. To maintain strict HIPAA compliance and prevent sensitive data exposure before payloads reach the foundational LLM, which AWS security service should be integrated into your API Gateway invocation pipeline?",
       "options": [
         "Integrate Amazon Comprehend Medical to automatically detect and redact sensitive healthcare data.",
@@ -2263,7 +2263,7 @@
     },
     {
       "id": "aif-c01-0114",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A financial firm trains SageMaker models on sensitive data. The compliance team requires that all training volumes and model artifacts be encrypted at rest using customer-managed keys (CMKs). The team must ensure that the KMS key policy allows the SageMaker service principal to perform cryptographic operations without exposing the underlying data to AWS-managed infrastructure. How should this be architected?",
       "options": [
         "Configure the SageMaker training job with an AWS KMS key ARN and update the key policy to permit the SageMaker service principal to use the CMK.",
@@ -2283,7 +2283,7 @@
     },
     {
       "id": "aif-c01-0115",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "An enterprise chatbot requires robust protection against prompt injection and toxic output. The architecture must evaluate user inputs and model responses against predefined safety policies before returning them to the end user. The solution must support multi-tenant isolation and allow for granular tuning of content thresholds. Which AWS feature provides this integrated, policy-driven safety layer?",
       "options": [
         "Utilize AWS WAF with custom regex rules to inspect incoming user prompts for injection patterns before forwarding requests to the LLM.",
@@ -2303,7 +2303,7 @@
     },
     {
       "id": "aif-c01-0116",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A data science organization needs to restrict SageMaker Studio usage to specific instance types to manage costs and security. The administrator must ensure that users cannot provision large GPU instances for unauthorized compute tasks. The solution must be scalable and automatically enforced across all new user profiles within the SageMaker domain. What is the most effective policy mechanism?",
       "options": [
         "Apply an IAM Service Control Policy (SCP) that denies the sagemaker:CreateApp action if the instance type is not in the approved whitelist.",
@@ -2323,7 +2323,7 @@
     },
     {
       "id": "aif-c01-0117",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A federal agency requires centralized, immutable logging for all AI training and inference activity. Logs must be aggregated into a hardened security account, protected from deletion, and audited for compliance. The solution must ensure that logs cannot be tampered with by any user, including administrators of the source accounts. Which combination of services is required?",
       "options": [
         "Configure Amazon CloudWatch Logs with cross-account subscription filters and enable log stream encryption using a restricted KMS master key.",
@@ -2343,7 +2343,7 @@
     },
     {
       "id": "aif-c01-0118",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "An e-commerce platform uses Bedrock to summarize reviews. The security team is concerned about prompt injection attacks that could leak system prompts. The solution must proactively prevent malicious inputs from reaching the LLM, ensuring that the model only processes intended review content. What is the most effective architectural strategy to mitigate this risk?",
       "options": [
         "Implement a prompt wrapper that utilizes Bedrock Guardrails to enforce input validation and block known prompt injection attack vectors.",
@@ -2363,7 +2363,7 @@
     },
     {
       "id": "aif-c01-0119",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "An AI firm mandates strict data exfiltration controls for proprietary model training on SageMaker. Compliance requires preventing SSH access, blocking local weight downloads, and ensuring all data stays within the VPC. The solution must support distributed training across multiple instances while strictly enforcing network isolation. Which configuration best satisfies these rigorous security requirements for the training infrastructure?",
       "options": [
         "Disable direct internet access, attach the training job to a private VPC subnet, and apply a restrictive IAM policy denying s3:GetObject on weights.",
@@ -2383,7 +2383,7 @@
     },
     {
       "id": "aif-c01-0120",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A retail firm deploys a recommendation engine that processes sensitive customer purchase data. The CISO requires a continuous, automated security assessment of the AI infrastructure, specifically to detect unintended data exposure, misconfigured S3 buckets, and unauthorized changes to the model's access policies. Which service should the architect implement to provide continuous security monitoring and automated remediation of these AI-specific infrastructure risks?",
       "options": [
         "Use AWS CloudTrail to log all API calls and set up an Amazon EventBridge rule that alerts the security team to any detected S3 bucket changes.",
@@ -2403,7 +2403,7 @@
     },
     {
       "id": "aif-c01-0121",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A global enterprise manages 50+ AWS accounts with diverse AI workloads. Governance mandates that business units only deploy approved foundation models and enforce strict S3 public access blocks globally. The solution must provide automated, proactive prevention across the organization rather than reactive auditing. Which architectural pattern should the platform engineering team implement to enforce these guardrails consistently while maintaining the ability to scale across all current and future accounts?",
       "options": [
         "Implement AWS CloudFormation StackSets to push IAM boundary policies that explicitly deny unauthorized model invocation requests.",
@@ -2423,7 +2423,7 @@
     },
     {
       "id": "aif-c01-0122",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A legal firm requires a high-fidelity audit trail for all Amazon Bedrock interactions. The system must capture the full prompt, model response, user identity, source IP, and high-precision timestamps for regulatory compliance. The solution must ensure audit logs are immutable and stored in a centralized, queryable location. Which architecture ensures non-repudiation and complete visibility into the AI lifecycle while minimizing latency overhead for the production contract analysis application?",
       "options": [
         "Implement a custom API Gateway wrapper that logs request metadata to Amazon DynamoDB and writes full payloads to an encrypted S3 bucket.",
@@ -2443,7 +2443,7 @@
     },
     {
       "id": "aif-c01-0123",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A machine learning team must share a large, sensitive dataset stored in S3 with an external partner for collaborative training. The dataset contains proprietary financial metrics that must not be exposed to unauthorized parties, and the team needs to audit access to these files. What is the most secure and scalable method to grant this access while ensuring the data remains protected and access is strictly controlled?",
       "options": [
         "Use S3 Access Points with restricted VPC policies and require the external partner to assume a cross-account IAM role to access the data.",
@@ -2463,7 +2463,7 @@
     },
     {
       "id": "aif-c01-0124",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A high-throughput generative AI service on ECS handles multi-tenant sensitive data via Bedrock. You must enforce strict resource isolation and granular access control to ensure the application container cannot access unauthorized S3 buckets or unrelated model endpoints. Which configuration pattern satisfies the principle of least privilege while ensuring the ECS service maintains operational scalability for high-concurrency inference requests?",
       "options": [
         "Hardcode AWS access keys within the container environment variables to bypass IAM overhead and ensure immediate authentication for the inference.",
@@ -2483,7 +2483,7 @@
     },
     {
       "id": "aif-c01-0125",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A multinational enterprise deploys AI assistants across multiple regions. Compliance requires that all user-submitted data and generated outputs remain within the geographic boundary of the deployment region to satisfy strict data residency laws. The architect must ensure that no cross-region data transfer occurs during the model inference process. Which architectural strategy ensures that all AI processing stays within the region of origin while maintaining high availability for the global application?",
       "options": [
         "Configure regional S3 buckets for data storage and use cross-region replication only for non-sensitive metadata and configuration files.",
@@ -2503,7 +2503,7 @@
     },
     {
       "id": "aif-c01-0126",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "Your ML operations team manages petabyte-scale training datasets in S3. A compliance audit requires proof that training data remains immutable and tamper-proof throughout the model lifecycle. You must implement a solution that prevents any user, including root, from modifying or deleting existing data blocks while maintaining high availability for distributed training jobs. Which architectural strategy provides the necessary integrity and compliance verification?",
       "options": [
         "Utilize S3 cross-region replication to maintain a secondary copy of the data, providing redundancy if the primary dataset is maliciously altered.",
@@ -2523,7 +2523,7 @@
     },
     {
       "id": "aif-c01-0127",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A customer support application uses Bedrock to query internal knowledge bases. The compliance team prohibits sending PII to foundation models. You need an architecture that intercepts incoming user prompts, redacts sensitive entities like SSNs and credit cards, and ensures only sanitized tokens reach the model provider. The solution must maintain sub-100ms latency while ensuring no PII leaks into the model's context window during the inference lifecycle.",
       "options": [
         "Deploy a pre-processing Lambda function using Amazon Comprehend PII detection to sanitize prompts before they are forwarded to the Bedrock API.",
@@ -2543,7 +2543,7 @@
     },
     {
       "id": "aif-c01-0128",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A team is fine-tuning a model on SageMaker using a dataset in an S3 bucket. A third-party vendor requires temporary access to this data. The security policy mandates that access must be cryptographically protected, strictly time-bound, and avoid the use of long-term IAM credentials. The architect must ensure the vendor can only access the specific training files required and that all access attempts are logged for security reporting and forensic analysis.",
       "options": [
         "Create an IAM role in the enterprise account with a trust policy for the vendor's account and attach a scoped-down S3 access policy.",
@@ -2563,7 +2563,7 @@
     },
     {
       "id": "aif-c01-0129",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "Your organization requires continuous auditing of generative AI interactions to detect prompt injection, data exfiltration, and toxic content. You need a centralized, automated system that evaluates every request and response against security policies without introducing significant latency. The solution must provide actionable logs and alerts for the governance board. Which AWS service and feature combination provides the most robust, scalable, and automated monitoring for these specific AI security requirements?",
       "options": [
         "Integrate Amazon Bedrock Guardrails with CloudWatch Logs and EventBridge to monitor, block, and alert on policy violations in real-time.",
@@ -8963,7 +8963,7 @@
     },
     {
       "id": "aif-c01-0449",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "An ed-tech firm deploys an AI tutor on Bedrock with high elasticity requirements. The system must adhere to strict regional data residency and maintain a monthly budget cap of $5,000. Traffic spikes occur during exam weeks, while overnight usage drops to near zero. Which architectural pattern ensures cost-efficiency and compliance during these volatile cycles?",
       "options": [
         "Deploy On-Demand Bedrock APIs with VPC Endpoints and SCPs to enforce regional isolation, allowing usage-based scaling to eliminate idle resource costs.",
@@ -8983,7 +8983,7 @@
     },
     {
       "id": "aif-c01-0450",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A logistics firm processes sensitive documents using SageMaker real-time endpoints. The security team mandates that inference data must never leave the VPC, and the finance team demands zero idle billing. Given the need for consistent low-latency inference, which architecture balances these stringent security and cost-optimization requirements?",
       "options": [
         "Configure SageMaker Batch Transform jobs with VPC-enabled processing containers to ensure data isolation while paying only for compute duration.",
@@ -9003,7 +9003,7 @@
     },
     {
       "id": "aif-c01-0451",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A financial startup uses Bedrock for sentiment analysis. The budget is tightly capped, and the security team requires strict IAM-based access control and isolation from public internet exfiltration. The system must handle variable load while ensuring that only authorized services can invoke the model. What is the most robust architecture for this scenario?",
       "options": [
         "Use Bedrock Provisioned Throughput with private link connectivity to ensure dedicated capacity and prevent unauthorized access via IAM roles.",
@@ -9023,7 +9023,7 @@
     },
     {
       "id": "aif-c01-0452",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "An enterprise summarizes thousands of quarterly reports daily using Amazon Bedrock. The workload is non-urgent, with a 24-hour completion window. To minimize operational costs while maximizing throughput for these batch processing tasks, which architectural pattern should the solutions architect implement to leverage the most cost-effective inference capacity?",
       "options": [
         "Utilize Amazon Bedrock provisioned throughput for a fixed duration to handle the entire batch volume at a discounted rate.",
@@ -9043,7 +9043,7 @@
     },
     {
       "id": "aif-c01-0453",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A digital agency runs an image generation app on SageMaker with predictable morning traffic spikes. The architecture must maintain strict IAM governance and data security, ensuring that compute resources scale dynamically to meet demand while minimizing costs during off-peak hours. The solution must prevent over-provisioning while ensuring that scaling events do not introduce security vulnerabilities or violate the principle of least privilege during automated resource lifecycle management.",
       "options": [
         "Configure SageMaker Inference Replicas with Multi-Model Endpoints and target tracking scaling policies based on custom invocation metrics.",
@@ -9063,7 +9063,7 @@
     },
     {
       "id": "aif-c01-0454",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "An insurance company uses Amazon Bedrock for risk-assessment but must filter PII from prompts to comply with data privacy policies. The security team demands that this filtering occurs before the data reaches the foundation model. To maintain compliance and optimize costs by avoiding charges for processing sensitive data, where should the filtering mechanism be implemented?",
       "options": [
         "Deploy an Amazon Bedrock Guardrail to intercept prompts, performing PII redaction natively before the data is processed by the foundation model.",
@@ -9083,7 +9083,7 @@
     },
     {
       "id": "aif-c01-0455",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A media company fine-tunes models on SageMaker. The training jobs must adhere to strict data governance policies, and the finance team has set a hard budget limit. Given the need to balance security and cost, which strategy optimizes the fine-tuning process while maintaining data integrity?",
       "options": [
         "Configure SageMaker distributed training with managed spot instances, using KMS-encrypted data pipelines to ensure security and cost optimization.",
@@ -9103,7 +9103,7 @@
     },
     {
       "id": "aif-c01-0456",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "An AI startup is building a multilingual support assistant using Amazon Bedrock. They face high token usage costs from verbose prompts and require protection against prompt injection attacks. Which architectural solution effectively controls both token consumption and security risks while ensuring a high-quality user experience for the support assistant?",
       "options": [
         "Utilize Amazon SageMaker Clarify to monitor for prompt injection and implement a client-side token counter to truncate overly verbose queries.",
@@ -9123,7 +9123,7 @@
     },
     {
       "id": "aif-c01-0457",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A firm processes sensitive clinical data using SageMaker Processing jobs that run intermittently. To meet HIPAA requirements, all data must be encrypted at rest and in transit, and the environment must minimize costs during idle periods. Which configuration strategy optimizes for both security compliance and cost-efficiency while ensuring the infrastructure remains ready for sporadic, high-compliance workloads?",
       "options": [
         "Configure SageMaker Serverless Inference to handle the processing jobs, ensuring automatic scaling and built-in encryption at rest.",
@@ -9143,7 +9143,7 @@
     },
     {
       "id": "aif-c01-0458",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "An enterprise team building a document summarization tool must avoid third-party model endpoints for strict data sovereignty. They require predictable costs despite variable document lengths and high throughput. Which deployment architecture ensures model weights remain within the VPC perimeter while providing the necessary cost-predictability for production workloads?",
       "options": [
         "Utilize Amazon Bedrock with provisioned throughput, enabling cross-account IAM roles to restrict data access to specific internal organizational units.",
@@ -9163,7 +9163,7 @@
     },
     {
       "id": "aif-c01-0459",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A financial firm deploys a SageMaker loan model requiring strict auditability of every inference. Compliance mandates that input features, model versioning, and prediction outputs be immutable and traceable for regulatory review. Given an infrastructure budget constraint, which architecture ensures full auditability while optimizing inference costs across high-throughput production cycles?",
       "options": [
         "Implement SageMaker Real-Time Endpoints with Data Capture enabled, routing prediction metadata to S3 buckets protected by object-level locks.",
@@ -9183,7 +9183,7 @@
     },
     {
       "id": "aif-c01-0460",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A global retailer uses Amazon Bedrock for dynamic product descriptions, facing volatile seasonal traffic. The CFO mandates strict cost containment to prevent budget overruns, while the CISO requires robust guardrails against prompt injection. You must architect a solution that enforces hard token limits per tenant and prevents unauthorized model access, ensuring operational costs remain predictable even during massive traffic surges without degrading the security posture of the underlying generative AI infrastructure.",
       "options": [
         "Configure an SQS-based buffer layer with a custom controller that dynamically scales Bedrock On-Demand capacity based on real-time token metrics.",
@@ -9203,7 +9203,7 @@
     },
     {
       "id": "aif-c01-0461",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A legal firm processes sensitive contracts via Amazon Bedrock, requiring strict data residency and encryption. Compliance mandates encryption at rest using CMKs and transit encryption, while finance demands cost optimization during low-utilization periods. You must design an architecture that maintains high security for PII while ensuring the system scales down to near-zero costs when legal document throughput is idle, without violating the firm's stringent data privacy and encryption requirements for sensitive legal artifacts.",
       "options": [
         "Configure a private link to Bedrock with S3 bucket policies enforcing TLS 1.3 and KMS-managed encryption keys for all stored legal documentation.",
@@ -9223,7 +9223,7 @@
     },
     {
       "id": "aif-c01-0462",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "An AI team trains proprietary models on SageMaker, requiring cost reduction during development and absolute data security for S3-resident training sets. You must architect a solution that secures S3 data against unauthorized interception during training while minimizing compute costs. The solution must support encrypted data access, prevent egress to public networks, and leverage cost-effective instance types for non-production workloads without compromising the integrity or confidentiality of the sensitive intellectual property contained within the training datasets.",
       "options": [
         "Configure SageMaker with dedicated instances and S3 access via public endpoints, using TLS 1.2 and IAM policies to secure training data transfers.",
@@ -9243,7 +9243,7 @@
     },
     {
       "id": "aif-c01-0463",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A corporation deploying generative AI across business units requires strict cost allocation tagging and security auditing for all Bedrock API calls. The governance board demands visibility into which unit consumes which resources. How should the architect implement these controls to ensure compliance and financial accountability across the entire organization?",
       "options": [
         "Use a single shared account for all Bedrock calls, relying on IAM policy conditions to tag requests and CloudWatch metrics for cost allocation.",
@@ -9263,7 +9263,7 @@
     },
     {
       "id": "aif-c01-0464",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "An enterprise Bedrock deployment operates in us-east-1 and us-west-2. The SRE team requires a DR strategy with minimal RTO and cost efficiency. Given the high cost of maintaining active-active model deployments, which multi-region pattern provides the best balance of fast recovery and resource utilization for a foundation model application that must remain available during a regional outage?",
       "options": [
         "Implement an active-passive configuration with a warm standby model endpoint, using Route 53 health checks to trigger automated traffic failover.",
@@ -9283,7 +9283,7 @@
     },
     {
       "id": "aif-c01-0465",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A global fintech firm requires sub-500ms failover for SageMaker real-time endpoints across two regions. The architecture must ensure that regional endpoint health checks are decoupled from client-side logic while maintaining strict adherence to regional data residency laws. Given that SageMaker endpoints are region-specific resources, which configuration pattern provides the most robust automated traffic redirection without violating residency constraints or introducing significant latency overhead during a primary region failure?",
       "options": [
         "Implement Route 53 Application Recovery Controller with regional readiness checks and DNS failover to maintain strict cross-region traffic control.",
@@ -9303,7 +9303,7 @@
     },
     {
       "id": "aif-c01-0466",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A multinational enterprise uses Amazon Bedrock for compliance auditing, requiring high availability across two regions. The CISO mandates that no PII or audit logs can cross regional boundaries during normal operation or failover scenarios. How should the team architect the Bedrock invocation layer to ensure service continuity during a regional partition while strictly enforcing the data residency mandate for all model inputs and the associated audit logging infrastructure?",
       "options": [
         "Configure Bedrock cross-region replication for all model invocations to ensure that logs are available in both regions for immediate recovery access.",
@@ -9323,7 +9323,7 @@
     },
     {
       "id": "aif-c01-0467",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "An AI platform uses SageMaker asynchronous inference to process large documents, requiring a 4-hour RPO for unprocessed payloads during a regional outage. The current design uses S3 for input storage. To guarantee durability and enable seamless recovery, how should the team architect the cross-region replication of these payloads while ensuring the secondary region can immediately consume the pending tasks without manual intervention or data loss during the failover event?",
       "options": [
         "Enable S3 Cross-Region Replication with S3 Lifecycle policies to move data to the secondary region and trigger an EventBridge rule for processing.",
@@ -9343,7 +9343,7 @@
     },
     {
       "id": "aif-c01-0468",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "An enterprise generative AI platform requires a multi-region disaster recovery strategy for Amazon Bedrock-based conversational metadata. The architecture must guarantee an RPO of zero for user profile state and maintain an RTO under 60 seconds for inference service resumption. The system handles 5,000 requests per second across two regions. Which architectural pattern ensures strict consistency for user state while meeting the rapid failover requirement for the inference layer?",
       "options": [
         "Utilize Amazon Aurora Global Database with synchronous replication across regions and configure Route 53 failover records for traffic steering.",
@@ -9363,7 +9363,7 @@
     },
     {
       "id": "aif-c01-0469",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A distributed training pipeline on SageMaker needs multi-region resilience for long-running jobs. Checkpoints are stored in S3, and the team must ensure that if a primary region fails, training resumes in a secondary region with minimal wasted compute. Which design pattern optimizes checkpoint recovery and cross-region synchronization for massive model training?",
       "options": [
         "Utilize S3 Multi-Region Access Points with synchronous replication and manual trigger scripts to restart SageMaker training jobs.",
@@ -9383,7 +9383,7 @@
     },
     {
       "id": "aif-c01-0470",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A financial fraud-detection system uses SageMaker endpoints in two regions. Risk management requires automatic failover if error rates exceed 5% in the primary region, while strictly prohibiting cross-border data transfer. How should the team configure health monitoring and routing to ensure that the failover mechanism is compliant and only triggered by genuine endpoint degradation, avoiding false positives caused by transient network issues or localized latency spikes?",
       "options": [
         "Use Route 53 health checks with CloudWatch alarms on the 5xx error rate to trigger automated DNS failover to the secondary region's endpoint.",
@@ -9403,7 +9403,7 @@
     },
     {
       "id": "aif-c01-0471",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "An enterprise deploying LLMs via Amazon Bedrock requires a disaster recovery strategy that maintains strict encryption using customer-managed KMS keys. Because KMS keys are region-specific, how must the team configure the multi-region resilience plan to ensure that the secondary region can decrypt the data and process model invocations if the primary region becomes unavailable, while maintaining the CISO's requirement for end-to-end encryption and strict key management?",
       "options": [
         "Use separate regional KMS keys and configure the Bedrock application to use the appropriate key based on the active region during the failover event.",
@@ -9423,7 +9423,7 @@
     },
     {
       "id": "aif-c01-0472",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A media company uses Bedrock for a content creation suite, employing DynamoDB Global Tables and multi-region routing. During a simulated failover, active chat sessions are lost, despite the database being synchronized. The engineering team realizes that session state is not just in the database but also in the application layer. What architectural element is missing that would allow the application to reconstruct the chat session context immediately after the regional failover occurs?",
       "options": [
         "Configure an Application Load Balancer with session stickiness enabled, ensuring that the user's session is pinned to a specific regional node.",
@@ -9443,7 +9443,7 @@
     },
     {
       "id": "aif-c01-0473",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A high-frequency insurance inference pipeline on SageMaker requires sub-second failover within a region and a robust cross-region disaster recovery posture. The system must maintain stateful session persistence during regional outages while ensuring zero-downtime traffic rerouting. Given the requirement for both intra-region high availability and cross-region resilience, which architectural pattern ensures the most reliable recovery while minimizing latency overhead during standard production operations?",
       "options": [
         "Implement SageMaker serverless inference with regional load balancing and replicate model weights to secondary regions via lifecycle rules.",
@@ -9463,7 +9463,7 @@
     },
     {
       "id": "aif-c01-0474",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "An enterprise auditor discovers that Bedrock custom model weights exist only in us-east-1, while inference endpoints are active in both us-east-1 and us-west-2. The organization mandates a 15-minute RTO for regional failover. If us-east-1 suffers a total outage, what is the primary operational risk regarding the current model deployment strategy, and how does it specifically impact the ability to maintain the mandated recovery time objective?",
       "options": [
         "Increased latency for us-west-2 users as traffic is routed to us-east-1, leading to intermittent timeouts that violate the service agreement.",
@@ -9483,7 +9483,7 @@
     },
     {
       "id": "aif-c01-0475",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A logistics firm uses edge-connected inference processors that sync logs to a central SageMaker/Bedrock pipeline. Following network restoration, the system must ingest thousands of queued inference logs without overwhelming the regional ingestion API or violating throughput quotas. Which architectural pattern effectively reconciles these disconnected logs while ensuring the primary region remains stable and responsive to real-time incoming traffic during the recovery phase?",
       "options": [
         "Implement an SQS-buffered ingestion pattern with a throttled Lambda consumer that flattens and batch-writes logs into the regional data lake.",
@@ -9503,7 +9503,7 @@
     },
     {
       "id": "aif-c01-0476",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A fintech company requires a cross-region DR architecture for a SageMaker batch transform pipeline processing millions of nightly records. If the primary region fails mid-job, the system must resume processing with minimal data duplication. You must design a pattern that handles state tracking of processed records across regions. The solution must ensure that the secondary region can identify which records were already transformed to prevent redundant compute and ensure data integrity during the failover process.",
       "options": [
         "Configure a message queue with visibility timeouts to track record processing and trigger SageMaker jobs in the secondary region upon failure detection.",
@@ -9523,7 +9523,7 @@
     },
     {
       "id": "aif-c01-0477",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A mission-critical AI agent requires an RTO under 5 seconds and strict prevention of split-brain data corruption during failover. The architecture must maintain consistent chat history across two regions. Which design pattern ensures the lowest possible RTO while guaranteeing strong consistency for user state during a regional failover event?",
       "options": [
         "Utilize Amazon S3 with cross-region replication and Route 53 failover routing to maintain consistent state for the AI agent.",
@@ -9543,7 +9543,7 @@
     },
     {
       "id": "aif-c01-0478",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A healthcare firm uses SageMaker for PHI inference. During a cross-region DR failover, diagnostic logs containing raw PHI were intercepted in transit between the primary and secondary regions. The architecture must ensure all inter-region telemetry remains encrypted using customer-managed keys (CMK) and never traverses public endpoints or unencrypted logging buffers. Which architectural pattern ensures persistent encryption of telemetry across regional boundaries while maintaining strict compliance with healthcare data residency requirements?",
       "options": [
         "Utilize SageMaker model monitor with log streaming to an encrypted Kinesis stream and enforce VPC-only traffic via a centralized security account.",
@@ -9563,7 +9563,7 @@
     },
     {
       "id": "aif-c01-0479",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A defense contractor utilizes Amazon Bedrock for sensitive document analysis. Regulatory mandates strictly prohibit the service provider from retaining any input prompts or model outputs for training or improvement cycles. The architecture must guarantee zero-retention at the service provider level while maintaining high-throughput inference capabilities. Which configuration effectively satisfies these stringent data sovereignty and non-retention requirements for all foundation model invocations within the AWS environment?",
       "options": [
         "Enable the Bedrock data protection policy to opt-out of model training and ensure all requests are signed with an IAM role using an explicit deny.",
@@ -9583,7 +9583,7 @@
     },
     {
       "id": "aif-c01-0480",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "An enterprise runs automated evaluation pipelines for proprietary Bedrock models. The security policy mandates that all evaluation artifacts, including inference results and generated reports, must reside within the originating AWS account to prevent data exfiltration. The architect must verify the default storage behavior for these pipelines to ensure compliance with data residency and export restrictions. Where are these evaluation artifacts stored by default during and after the pipeline execution?",
       "options": [
         "Generated reports and raw inference results are stored in an S3 bucket within the user's account that is specified during the job configuration.",
@@ -9603,7 +9603,7 @@
     },
     {
       "id": "aif-c01-0481",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A global fintech firm uses Amazon Bedrock for customer support. To meet strict regulatory mandates, the CISO requires real-time filtering of malicious prompt injections and hate speech, with every blocked interaction archived for forensic audit. The solution must provide granular visibility into policy violations without introducing significant latency to the inference pipeline. Which architecture best satisfies the requirement for automated enforcement and centralized compliance logging for all blocked Bedrock requests?",
       "options": [
         "Enable Bedrock Guardrails with CloudWatch Logs streaming to a dedicated S3 audit bucket via a Kinesis Data Firehose delivery stream instance.",
@@ -9623,7 +9623,7 @@
     },
     {
       "id": "aif-c01-0482",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A healthcare provider is scaling a SageMaker clinical model training pipeline. The compliance framework dictates that all data at rest—including training datasets in S3, intermediate processing artifacts, and model weights—must be encrypted using customer-managed keys that provide full auditability and revocation control. The architecture must ensure that the SageMaker service assumes an IAM role with explicit permissions to decrypt and encrypt data using the specified customer-managed KMS keys.",
       "options": [
         "Apply SageMaker default encryption settings using AWS-owned keys to ensure all training volumes and S3 outputs are protected by default policies.",
@@ -9643,7 +9643,7 @@
     },
     {
       "id": "aif-c01-0483",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "An enterprise deploys Amazon Bedrock across multiple business units. The CISO mandates that unauthorized IAM principals must be blocked from invoking high-capability models, regardless of their general Bedrock access permissions. The solution must be highly scalable and centrally managed to prevent configuration drift. Which preventative control provides the most robust and granular enforcement to restrict model-specific access across the entire organization while maintaining operational agility?",
       "options": [
         "Utilize an AWS Lambda authorizer on the API Gateway fronting the Bedrock requests to validate model access before forwarding the inference call.",
@@ -9663,7 +9663,7 @@
     },
     {
       "id": "aif-c01-0484",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A fintech firm uses Bedrock Knowledge Bases for document processing. The datasets contain sensitive PII that must be scrubbed before ingestion into the vector database. The architecture must ensure that PII is removed automatically during the ingestion pipeline to maintain compliance. The solution must be integrated directly into the data flow to ensure no raw sensitive data is ever stored in the vector index, while minimizing the impact on the overall embedding latency and throughput.",
       "options": [
         "Enable native Bedrock Knowledge Base PII filtering configurations to automatically scrub documents during the data source synchronization process.",
@@ -9683,7 +9683,7 @@
     },
     {
       "id": "aif-c01-0485",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "An AI startup processes sensitive biometric data via SageMaker real-time endpoints. The security architect must prevent data exfiltration while allowing the endpoint to communicate with required AWS services. The architecture must restrict outbound connectivity to only authorized endpoints and ensure all traffic remains within the AWS network. How should the VPC environment be configured to achieve this while maintaining strict compliance with data exfiltration prevention standards for the inference workload?",
       "options": [
         "Configure the endpoint within a public subnet and use a strict AWS WAF policy to filter all outbound traffic to authorized external domains.",
@@ -9703,7 +9703,7 @@
     },
     {
       "id": "aif-c01-0486",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A machine learning team is collaborating with a third-party vendor to fine-tune a model on SageMaker. Policy forbids sharing raw S3 buckets containing training data. The vendor requires access to the dataset for model training, but the data must never leave the enterprise's controlled environment. The solution must allow the vendor to perform training without direct access to the source data, ensuring the intellectual property remains fully protected throughout the entire fine-tuning lifecycle.",
       "options": [
         "Use AWS Clean Rooms to allow the vendor to run training jobs on encrypted datasets without gaining direct access to the raw underlying S3 files.",
@@ -9723,7 +9723,7 @@
     },
     {
       "id": "aif-c01-0487",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "An enterprise audit reveals governance drift in Bedrock deployments across multiple AWS accounts. Developers are configuring models with varying security parameters, creating non-compliance risks. The security board mandates a centralized mechanism to enforce standard guardrails and prevent unapproved model configurations across the entire organization. The solution must be automated, non-bypassable, and provide a single source of truth for the organization's AI security policy, covering all accounts within the AWS Organization.",
       "options": [
         "Utilize AWS Control Tower to implement a custom guardrail blueprint that prevents the modification of Bedrock model settings in all accounts.",
@@ -9743,7 +9743,7 @@
     },
     {
       "id": "aif-c01-0488",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A financial firm uses Amazon Bedrock for customer service. Risk management requires real-time inspection of all user prompts and model responses for toxicity, with immediate alerts for any violations. The architecture must minimize latency while ensuring comprehensive coverage of all inbound and outbound traffic. Which combination of services provides the most effective, low-latency mechanism to perform content filtering and security alerting for generative AI interactions in a production environment?",
       "options": [
         "Integrate Amazon Bedrock with AWS WAF using custom rules to inspect payload content and trigger Amazon SNS alerts for toxic pattern matches.",
@@ -9763,7 +9763,7 @@
     },
     {
       "id": "aif-c01-0489",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A research team is fine-tuning models on Amazon Bedrock using sensitive datasets stored in Amazon S3. The multi-week pipeline requires absolute integrity for training artifacts, preventing any modification or accidental deletion by automated scripts or human operators. Latency is not a factor, but regulatory compliance mandates non-repudiation and lifecycle protection for all training data. Which architecture provides the most robust, immutable protection for these high-value datasets during the entire model lifecycle?",
       "options": [
         "Configure S3 Versioning with cross-region replication to maintain redundant copies that can be restored if the primary dataset is modified by mistake.",
@@ -9783,7 +9783,7 @@
     },
     {
       "id": "aif-c01-0490",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A global media firm deploys a generative AI platform on AWS requiring granular auditability for every Bedrock API request. Compliance mandates that logs must capture the specific identity of the internal employee triggering each prompt for forensic analysis. The solution must scale to handle 500 requests per second while ensuring that logs are immutable and stored in a centralized, cross-account security audit bucket for long-term retention and automated threat detection.",
       "options": [
         "Integrate AWS X-Ray with Bedrock to capture user-level metadata in trace segments and forward logs to a centralized CloudWatch Logs stream for analysis.",
@@ -9803,7 +9803,7 @@
     },
     {
       "id": "aif-c01-0491",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "An enterprise AI Center of Excellence requires a centralized governance framework to track compliance and security posture for all SageMaker and Bedrock deployments. The board mandates that no model can reach production without a documented security review. The solution must automatically monitor resource configurations, flag non-compliant AI assets, and provide a unified dashboard for evidence collection across multiple AWS accounts to satisfy internal audit requirements.",
       "options": [
         "Use AWS Audit Manager to map AI resource configurations to compliance frameworks and automatically collect evidence for SageMaker and Bedrock deployments.",
@@ -9823,7 +9823,7 @@
     },
     {
       "id": "aif-c01-0492",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A financial firm's RAG application uses Bedrock and OpenSearch Serverless. Users are currently accessing unauthorized documents via the RAG pipeline. The architecture must enforce strict document-level access control, ensuring the model only retrieves context from documents the end-user is explicitly permitted to view. The solution must maintain sub-100ms retrieval latency and handle dynamic permission updates as user roles change within the firm's central identity provider.",
       "options": [
         "Implement attribute-based access control (ABAC) in OpenSearch by tagging documents with security labels and filtering queries based on user identity tokens.",
@@ -9843,7 +9843,7 @@
     },
     {
       "id": "aif-c01-0493",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "An engineering team is deploying an open-source LLM on a SageMaker real-time endpoint. The security architect requires a hardened container runtime to prevent container escape and root access on the underlying host. The solution must ensure that the model container operates with minimal privileges while maintaining compatibility with the SageMaker inference stack and ensuring that the model weights are encrypted at rest and in transit during the inference lifecycle.",
       "options": [
         "Configure the SageMaker container to run as a non-root user and use a read-only root filesystem to prevent unauthorized modifications during execution.",
@@ -9863,7 +9863,7 @@
     },
     {
       "id": "aif-c01-0494",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "An internal customer support assistant using Amazon Bedrock is leaking raw PII, such as social security numbers, into CloudWatch logs. Security operations requires immediate remediation that masks PII before it reaches the logging layer, without degrading model inference capabilities. The solution must be transparent to the end-user application and ensure that no sensitive data is persisted in plaintext. Which architectural approach effectively masks PII while maintaining the integrity of the inference response?",
       "options": [
         "Implement a custom redaction script within the application code to scrub sensitive patterns from the response before writing to CloudWatch logs.",
@@ -9883,7 +9883,7 @@
     },
     {
       "id": "aif-c01-0495",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A financial firm's SageMaker training jobs store temporary evaluation artifacts on default EBS volumes, which are unencrypted. Compliance mandates that all intermediate training data and model artifacts must be encrypted at rest using customer-managed keys (CMKs). The solution must ensure that all data written to the temporary storage during the training process is encrypted and that the encryption keys are rotated and audited according to the firm's strict security policy.",
       "options": [
         "Enable default EBS encryption at the AWS account level to ensure all volumes created by SageMaker training jobs are automatically encrypted with the account key.",
@@ -9903,7 +9903,7 @@
     },
     {
       "id": "aif-c01-0496",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "An enterprise team deploying a Bedrock chatbot must ensure that no user session data or prompt history is stored by the model provider for training or improvement purposes. The solution must provide cryptographic proof or service-level guarantees that data is ephemeral and used solely for the inference request. The architecture must satisfy strict data residency and privacy requirements while maintaining high availability and low latency for the internal chatbot deployment.",
       "options": [
         "Enable the 'Opt-out of model training' setting in the Bedrock console or via API for all models used by the application to ensure zero data retention.",
@@ -9923,7 +9923,7 @@
     },
     {
       "id": "aif-c01-0497",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A healthcare startup uses SageMaker real-time endpoints for PHI processing. A scan identified that payloads are traversing the public internet. The architecture must ensure all inference traffic remains strictly within the AWS private network, utilizing VPC endpoints to maintain compliance with HIPAA requirements. Which architectural pattern ensures that all SageMaker endpoint invocations are private, encrypted, and isolated from the public internet while supporting high-concurrency real-time inference?",
       "options": [
         "Configure an Interface VPC Endpoint for SageMaker Runtime and enforce a VPC endpoint policy that restricts access to the specific model endpoint.",
@@ -9943,7 +9943,7 @@
     },
     {
       "id": "aif-c01-0498",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "An AI governance board mandates that all Bedrock fine-tuning jobs must be traceable to specific business units for cost allocation and accountability. The solution must ensure that every fine-tuning job is tagged with the appropriate metadata at the time of creation and that these tags are immutable for audit purposes. Which feature should administrators implement to satisfy this governance requirement while ensuring that cost tracking is accurate and fully integrated with AWS billing?",
       "options": [
         "Configure an AWS Config rule that monitors fine-tuning job creation and automatically appends the business unit tag to the resource metadata.",
@@ -9963,7 +9963,7 @@
     },
     {
       "id": "aif-c01-0499",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A global bank needs a centralized, tamper-proof audit trail for all Bedrock foundation model invocations across 200 AWS accounts. The solution must capture the identity of the caller, the prompt content, and the precise timestamp to satisfy regulatory compliance. The architecture must minimize latency for the inference pipeline while ensuring that audit logs are aggregated into a single, immutable security account for long-term forensic analysis.",
       "options": [
         "Implement a Bedrock-native event bus that triggers a Lambda function to record every request identity and timestamp into a central DynamoDB table.",
@@ -9983,7 +9983,7 @@
     },
     {
       "id": "aif-c01-0500",
-      "domain": "Security, Compliance, and Governance for AI",
+      "domain": "Security, Compliance, and Governance for AI Solutions",
       "question": "A SageMaker pipeline processes sensitive financial data requiring encryption of all intermediate artifacts. Compliance mandates that a Customer Managed Key (CMK) in AWS KMS must be used for all S3 writes. How should the pipeline be configured to ensure strict adherence to this encryption policy while maintaining automated workflow execution?",
       "options": [
         "Configure SageMaker execution roles with explicit KMS decrypt/encrypt permissions and define the CMK ARN in the pipeline definition.",

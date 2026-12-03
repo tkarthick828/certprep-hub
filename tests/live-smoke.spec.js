@@ -11,7 +11,7 @@ test.describe('AI Mock Certs Live Verification', () => {
 
     await expect(page.getByText('AI Mock Certs').first()).toBeVisible();
     await expect(
-      page.getByRole('heading', { name: /Practise until you pass\./i })
+      page.getByRole('heading', { name: /Practice until you pass\./i })
     ).toBeVisible();
     await expect(page.getByText(/Showing 12 certification tracks/i)).toBeVisible();
 

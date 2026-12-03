@@ -431,10 +431,12 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
       const optionMap = { a: 0, '1': 0, b: 1, '2': 1, c: 2, '3': 2, d: 3, '4': 3 };
 
       if (key in optionMap) {
-        const opt = activeQ.options?.[optionMap[key]];
+        const optIdx = optionMap[key];
+        const opt = activeQ.options?.[optIdx];
         if (opt) {
           e.preventDefault();
-          handleSelectOption(activeQ, opt.id);
+          const optId = opt && typeof opt === 'object' && opt.id ? String(opt.id) : String.fromCharCode(65 + optIdx);
+          handleSelectOption(activeQ, optId);
         }
       } else if (e.key === 'ArrowRight') {
         if (currentIndex < sessionQuestions.length - 1) {

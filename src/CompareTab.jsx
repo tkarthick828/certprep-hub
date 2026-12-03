@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import {
   Scale, Compass, ArrowRight, CheckCircle2, Sparkles
 } from 'lucide-react';
@@ -10,9 +10,12 @@ const CAREER_PATHS = [
     subtitle: 'Build production LLM applications, prompt caching pipelines, and multi-agent MCP workflows.',
     steps: [
       { code: 'AIF-C01', certId: 'aif-c01', label: '1. Foundation: GenAI & RAG Concepts' },
-      { code: 'CCDV-F', certId: 'ccdv-f', label: '2. Core API: Tool Use, Batches & Caching' },
-      { code: 'CCA-F', certId: 'cca-f', label: '3. Architecture: Subagents, Hooks & MCP' },
-      { code: 'GH-300', certId: 'gh-300', label: '4. Velocity: AI-Assisted IDE Engineering' },
+      { code: 'CCAO-F', certId: 'ccao-f', label: '2. Operations: Claude Prompting & Governance' },
+      { code: 'CCDV-F', certId: 'ccdv-f', label: '3. Core API: Tool Use, Batches & Caching' },
+      { code: 'CCDV-P', certId: 'ccdv-p', label: '4. Production: Agent Fleet, Eval & Guardrails' },
+      { code: 'CCAR-F', certId: 'cca-f', label: '5. Architecture: Subagents, Hooks & MCP' },
+      { code: 'CCAR-P', certId: 'ccar-p', label: '6. Enterprise: Multi-Region & Lifecycle' },
+      { code: 'GH-300', certId: 'gh-300', label: '7. Velocity: AI-Assisted IDE Engineering' },
     ],
   },
   {
@@ -40,20 +43,44 @@ const CAREER_PATHS = [
 
 const COMPARISON_DATA = [
   {
+    id: 'ccao-f',
+    code: 'CCAO-F',
+    provider: 'Anthropic',
+    group: 'claude',
+    level: 'Foundations / Associate',
+    focus: 'Output evaluation, workflow integration, responsible use, prompting & context selection',
+    format: '70 Qs • 120 mins',
+    passMark: '720 / 1000',
+    estFee: '$99',
+    bestFor: 'AI practitioners, analysts & product builders deploying Claude workflows',
+  },
+  {
     id: 'ccdv-f',
     code: 'CCDV-F',
     provider: 'Anthropic',
     group: 'claude',
     level: 'Foundations / Developer',
-    focus: 'Messages API, prompt caching, tool_choice, Message Batches, extended thinking',
-    format: '53 Qs • 120 mins',
-    passMark: '70% (~700/1000)',
+    focus: 'Messages API, prompt caching, tool_choice, Message Batches, MCP & Claude Code',
+    format: '70 Qs • 120 mins',
+    passMark: '720 / 1000',
     estFee: '$99',
     bestFor: 'Backend & AI engineers building production Claude API apps',
   },
   {
+    id: 'ccdv-p',
+    code: 'CCDV-P',
+    provider: 'Anthropic',
+    group: 'claude',
+    level: 'Professional / Developer',
+    focus: 'Production reliability, agent orchestration, observability, eval engineering & guardrails',
+    format: '70 Qs • 120 mins',
+    passMark: '720 / 1000',
+    estFee: '$199',
+    bestFor: 'Senior AI engineers operating high-throughput Claude agent systems',
+  },
+  {
     id: 'cca-f',
-    code: 'CCA-F',
+    code: 'CCAR-F',
     provider: 'Anthropic',
     group: 'claude',
     level: 'Foundations / Architect',
@@ -62,6 +89,18 @@ const COMPARISON_DATA = [
     passMark: '720 / 1000',
     estFee: '$99',
     bestFor: 'Tech leads & architects designing autonomous agentic workflows',
+  },
+  {
+    id: 'ccar-p',
+    code: 'CCAR-P',
+    provider: 'Anthropic',
+    group: 'claude',
+    level: 'Professional / Architect',
+    focus: 'Enterprise integration, solution architecture, risk governance & operational enablement',
+    format: '70 Qs • 120 mins',
+    passMark: '720 / 1000',
+    estFee: '$199',
+    bestFor: 'Principal & enterprise architects governing org-wide Claude platforms',
   },
   {
     id: 'aif-c01',
@@ -114,11 +153,11 @@ const COMPARISON_DATA = [
   {
     id: 'az-900',
     code: 'AZ-900',
-    provider: 'Microsoft',
+    provider: 'Microsoft Azure',
     group: 'multicloud',
     level: 'Fundamentals',
     focus: 'Cloud models, Azure governance hierarchy, Availability Zones, Entra ID, CapEx/OpEx',
-    format: '45 Qs • 45 mins',
+    format: '40 Qs • 45 mins',
     passMark: '700 / 1000',
     estFee: '$99',
     bestFor: 'First-time cloud learners & professionals validating Azure basics',
@@ -131,7 +170,7 @@ const COMPARISON_DATA = [
     level: 'Associate',
     focus: 'gcloud CLI, IAM resource hierarchy, global VPCs, Cloud Run & GKE Autopilot operations',
     format: '50 Qs • 120 mins',
-    passMark: '70% Pass',
+    passMark: '~70% (Pass/Fail)',
     estFee: '$125',
     bestFor: 'Cloud engineers deploying & monitoring workloads on Google Cloud',
   },
@@ -150,10 +189,11 @@ const COMPARISON_DATA = [
 ];
 
 const PRESET_FILTERS = [
-  { id: 'all', label: 'All 9 Certifications' },
-  { id: 'claude', label: 'Claude & AI (CCDV-F vs CCA-F vs AIF-C01)' },
+  { id: 'all', label: 'All 12 Certifications' },
+  { id: 'claude', label: 'Claude & AI (7 Tracks)' },
   { id: 'aws', label: 'AWS Associate (SAA-C03 vs DVA-C03)' },
   { id: 'multicloud', label: 'Multi-Cloud (AZ-900 vs GCP-ACE)' },
+  { id: 'security', label: 'Security (SY0-701)' },
 ];
 
 export default function CompareTab({ catalog, onSelectCert }) {
