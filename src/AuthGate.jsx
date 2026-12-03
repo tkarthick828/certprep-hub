@@ -5,6 +5,7 @@ import { App as CapApp } from '@capacitor/app';
 import { Browser } from '@capacitor/browser';
 
 const NATIVE_REDIRECT_URL = 'com.aimockcerts.app://auth-callback';
+const PENDING_EMAIL_OPTIN_KEY = 'certprep_pending_email_opt_in';
 
 // false = public website front door (recommended for AdSense) with login required to take tests or post
 // true  = lock the entire site behind a full-screen login wall
@@ -20,7 +21,7 @@ export default function AuthGate({ supabase, children }) {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [emailUpdatesOptIn, setEmailUpdatesOptIn] = useState(false);
+  const [emailUpdatesOptIn, setEmailUpdatesOptIn] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [infoMsg, setInfoMsg] = useState('');
@@ -31,9 +32,31 @@ export default function AuthGate({ supabase, children }) {
       return;
     }
 
+    const syncPendingOAuthOptIn = (activeSession) => {
+      if (!activeSession?.user) return;
+      try {
+        const pending = localStorage.getItem(PENDING_EMAIL_OPTIN_KEY);
+        if (pending === null) return;
+        localStorage.removeItem(PENDING_EMAIL_OPTIN_KEY);
+        // Respect any explicit preference already saved by a returning user
+        if (activeSession.user.user_metadata?.email_updates_opt_in !== undefined) return;
+        supabase.auth
+          .updateUser({
+            data: {
+              email_updates_opt_in: pending === 'true',
+              email_updates_updated_at: new Date().toISOString(),
+            },
+          })
+          .catch(() => {});
+      } catch {
+        // Ignore storage errors
+      }
+    };
+
     supabase.auth.getSession().then(({ data }) => {
       setSession(data?.session ?? null);
       setCheckingAuth(false);
+      syncPendingOAuthOptIn(data?.session);
     });
 
     const {
@@ -42,6 +65,7 @@ export default function AuthGate({ supabase, children }) {
       setSession(nextSession);
       setCheckingAuth(false);
       if (nextSession?.user) {
+        syncPendingOAuthOptIn(nextSession);
         setAuthModalOpen(false);
         setErrorMsg('');
         setInfoMsg('');
@@ -133,6 +157,12 @@ export default function AuthGate({ supabase, children }) {
     if (!supabase) return;
     setErrorMsg('');
     setInfoMsg('');
+
+    try {
+      localStorage.setItem(PENDING_EMAIL_OPTIN_KEY, emailUpdatesOptIn ? 'true' : 'false');
+    } catch {
+      // Ignore storage errors
+    }
 
     if (Capacitor.isNativePlatform()) {
       const { data, error } = await supabase.auth.signInWithOAuth({
@@ -285,6 +315,20 @@ export default function AuthGate({ supabase, children }) {
         Continue with LinkedIn
       </button>
 
+      {mode !== 'reset' && (
+        <label className="flex items-start gap-2.5 p-3 rounded-xl bg-stone-50 dark:bg-[#081711] border border-stone-200 dark:border-emerald-800/80 text-xs text-stone-700 dark:text-emerald-100/90 cursor-pointer">
+          <input
+            type="checkbox"
+            checked={emailUpdatesOptIn}
+            onChange={(e) => setEmailUpdatesOptIn(e.target.checked)}
+            className="mt-0.5 w-4 h-4 rounded border-stone-300 text-emerald-700 focus:ring-emerald-600 cursor-pointer"
+          />
+          <span className="leading-snug">
+            Email me occasional updates on new study cards, 1-min cheat sheets, and exam Q&amp;As (opt out anytime in Profile).
+          </span>
+        </label>
+      )}
+
       <div className="relative flex items-center justify-center">
         <div className="border-t border-stone-200 w-full" />
         <span className="bg-white px-3 text-[11px] uppercase tracking-wider text-stone-400">
@@ -402,20 +446,6 @@ export default function AuthGate({ supabase, children }) {
               />
             </div>
           </div>
-        )}
-
-        {mode === 'signup' && (
-          <label className="flex items-start gap-2.5 p-3 rounded-xl bg-stone-50 dark:bg-[#081711] border border-stone-200 dark:border-emerald-800/80 text-xs text-stone-700 dark:text-emerald-100/90 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={emailUpdatesOptIn}
-              onChange={(e) => setEmailUpdatesOptIn(e.target.checked)}
-              className="mt-0.5 w-4 h-4 rounded border-stone-300 text-emerald-700 focus:ring-emerald-600 cursor-pointer"
-            />
-            <span className="leading-snug">
-              Email me occasional updates when new study cards, 1-min cheat sheets, or exam Q&amp;As launch (opt out anytime in Profile).
-            </span>
-          </label>
         )}
 
         <button
