@@ -1,3 +1,1 @@
-# Google AdSense ads.txt for https://aimockcerts.com
-# Set VITE_ADSENSE_CLIENT_ID=ca-pub-XXXXXXXXXXXXXXXX (e.g., in .env.production) and run npm run build to generate your live entry:
-# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+google.com, pub-6257167506307460, DIRECT, f08c47fec0942fa0

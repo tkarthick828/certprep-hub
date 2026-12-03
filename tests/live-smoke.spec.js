@@ -193,9 +193,17 @@ test.describe('AI Mock Certs Live Verification', () => {
       expect(res.ok(), `Failed GET ${policyPath}`).toBeTruthy();
     }
 
+    const adsTxt = await (await request.get(`${LIVE_URL}/ads.txt`)).text();
+    expect(adsTxt).toContain('google.com, pub-6257167506307460, DIRECT, f08c47fec0942fa0');
+
+    const homeHtml = await (await request.get(`${LIVE_URL}/`)).text();
+    expect(homeHtml).toContain('google-adsense-account');
+    expect(homeHtml).toContain('ca-pub-6257167506307460');
+
     const privacyHtml = await (await request.get(`${LIVE_URL}/privacy/`)).text();
     expect(privacyHtml).toContain('admin@aimockcerts.com');
     expect(privacyHtml).toContain('Google AdSense');
+    expect(privacyHtml).toContain('ca-pub-6257167506307460');
 
     const examHtml = await (await request.get(`${LIVE_URL}/exams/saa-c03/`)).text();
     expect(examHtml).toContain('Sample SAA-C03 Practice Scenarios');
