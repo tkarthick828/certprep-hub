@@ -250,7 +250,7 @@ export default function AuthGate({ supabase, children }) {
   const renderAuthCard = (isModal = false) => (
     <div
       onClick={(e) => e.stopPropagation()}
-      className="relative max-w-md w-full mx-auto bg-white dark:bg-[#0B1F17] border border-stone-200 dark:border-emerald-800 rounded-2xl shadow-lg p-6 space-y-5 text-stone-900 dark:text-emerald-50"
+      className="relative max-w-md w-full mx-auto my-auto max-h-[90vh] overflow-y-auto bg-white dark:bg-[#0B1F17] border border-stone-200 dark:border-emerald-800 rounded-2xl shadow-lg p-4 sm:p-5 space-y-2.5 text-stone-900 dark:text-emerald-50"
     >
       {isModal && (
         <button
@@ -259,20 +259,22 @@ export default function AuthGate({ supabase, children }) {
             setAuthModalOpen(false);
             setPendingAction(null);
           }}
-          className="absolute right-4 top-4 p-1.5 rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-100"
+          className="absolute right-3.5 top-3.5 p-1.5 rounded-lg text-stone-400 hover:text-stone-700 dark:hover:text-white hover:bg-stone-100 dark:hover:bg-emerald-900"
           aria-label="Close sign-in dialog"
         >
           <X className="w-4 h-4" />
         </button>
       )}
 
-      <div className="text-center space-y-1.5">
-        <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-100 mb-1">
-          <ShieldCheck className="w-6 h-6" />
+      <div className="text-center space-y-1 pr-4">
+        <div className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-100 dark:border-emerald-800">
+          <ShieldCheck className="w-5 h-5" />
         </div>
-        <h2 className="text-xl font-bold text-stone-900 dark:text-white">Sign in to AI Mock Certs</h2>
-        <p className="text-xs text-stone-500">
-          Save your domain mastery progress, review missed questions, and participate in the forum.
+        <h2 className="text-lg font-bold text-stone-900 dark:text-white leading-tight">
+          Sign in to AI Mock Certs
+        </h2>
+        <p className="text-[11px] text-stone-500 dark:text-emerald-200/75 leading-snug">
+          Save domain mastery, review missed questions &amp; join the forum.
         </p>
       </div>
 
@@ -280,9 +282,9 @@ export default function AuthGate({ supabase, children }) {
       <button
         type="button"
         onClick={handleGoogleSSO}
-        className="w-full flex items-center justify-center gap-2.5 bg-white hover:bg-stone-50 text-stone-800 font-semibold text-sm border border-stone-300 rounded-xl py-2.5 px-4 transition"
+        className="w-full flex items-center justify-center gap-2 bg-white hover:bg-stone-50 text-stone-800 font-semibold text-xs sm:text-sm border border-stone-300 rounded-xl py-2 px-3.5 transition cursor-pointer"
       >
-        <svg className="w-4 h-4" viewBox="0 0 24 24">
+        <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
           <path
             fill="#4285F4"
             d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
@@ -300,45 +302,45 @@ export default function AuthGate({ supabase, children }) {
             d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
           />
         </svg>
-                Continue with Google
+        Continue with Google
       </button>
 
       {/* LinkedIn OIDC SSO Button */}
       <button
         type="button"
         onClick={handleLinkedInSSO}
-        className="w-full flex items-center justify-center gap-2.5 bg-[#0A66C2] hover:bg-[#004182] text-white font-semibold text-sm rounded-xl py-2.5 px-4 transition"
+        className="w-full flex items-center justify-center gap-2 bg-[#0A66C2] hover:bg-[#004182] text-white font-semibold text-xs sm:text-sm rounded-xl py-2 px-3.5 transition cursor-pointer"
       >
-        <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+        <svg className="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
         </svg>
         Continue with LinkedIn
       </button>
 
       {mode !== 'reset' && (
-        <label className="flex items-start gap-2.5 p-3 rounded-xl bg-stone-50 dark:bg-[#081711] border border-stone-200 dark:border-emerald-800/80 text-xs text-stone-700 dark:text-emerald-100/90 cursor-pointer">
+        <label className="flex items-start gap-2 p-2 rounded-xl bg-stone-50 dark:bg-[#081711] border border-stone-200 dark:border-emerald-800/80 text-[11px] text-stone-700 dark:text-emerald-100/90 cursor-pointer">
           <input
             type="checkbox"
             checked={emailUpdatesOptIn}
             onChange={(e) => setEmailUpdatesOptIn(e.target.checked)}
-            className="mt-0.5 w-4 h-4 rounded border-stone-300 text-emerald-700 focus:ring-emerald-600 cursor-pointer"
+            className="mt-0.5 w-3.5 h-3.5 rounded border-stone-300 text-emerald-700 focus:ring-emerald-600 cursor-pointer shrink-0"
           />
-          <span className="leading-snug">
-            Email me occasional updates on new study cards, 1-min cheat sheets, and exam Q&amp;As (opt out anytime in Profile).
+          <span className="leading-tight">
+            Email updates on new study cards, cheat sheets &amp; Q&amp;As (opt out anytime).
           </span>
         </label>
       )}
 
       <div className="relative flex items-center justify-center">
-        <div className="border-t border-stone-200 w-full" />
-        <span className="bg-white px-3 text-[11px] uppercase tracking-wider text-stone-400">
+        <div className="border-t border-stone-200 dark:border-emerald-800 w-full" />
+        <span className="bg-white dark:bg-[#0B1F17] px-2.5 text-[10px] uppercase tracking-wider text-stone-400 shrink-0">
           or with email
         </span>
-        <div className="border-t border-stone-200 w-full" />
+        <div className="border-t border-stone-200 dark:border-emerald-800 w-full" />
       </div>
 
       {mode !== 'reset' && (
-        <div className="grid grid-cols-2 bg-stone-100 p-1 rounded-xl text-xs font-semibold">
+        <div className="grid grid-cols-2 bg-stone-100 dark:bg-[#081711] p-1 rounded-xl text-xs font-semibold">
           <button
             type="button"
             onClick={() => {
@@ -346,8 +348,10 @@ export default function AuthGate({ supabase, children }) {
               setErrorMsg('');
               setInfoMsg('');
             }}
-            className={`py-1.5 rounded-lg transition ${
-              mode === 'signin' ? 'bg-white text-stone-900 shadow-xs' : 'text-stone-500'
+            className={`py-1 rounded-lg transition cursor-pointer ${
+              mode === 'signin'
+                ? 'bg-white dark:bg-emerald-900 text-stone-900 dark:text-white shadow-xs'
+                : 'text-stone-500 dark:text-emerald-200/75'
             }`}
           >
             Sign In
@@ -359,8 +363,10 @@ export default function AuthGate({ supabase, children }) {
               setErrorMsg('');
               setInfoMsg('');
             }}
-            className={`py-1.5 rounded-lg transition ${
-              mode === 'signup' ? 'bg-white text-stone-900 shadow-xs' : 'text-stone-500'
+            className={`py-1 rounded-lg transition cursor-pointer ${
+              mode === 'signup'
+                ? 'bg-white dark:bg-emerald-900 text-stone-900 dark:text-white shadow-xs'
+                : 'text-stone-500 dark:text-emerald-200/75'
             }`}
           >
             Create Account
@@ -369,56 +375,62 @@ export default function AuthGate({ supabase, children }) {
       )}
 
       {errorMsg && (
-        <div className="flex items-start gap-2 text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-3">
+        <div className="flex items-start gap-2 text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-2.5">
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
           <span>{errorMsg}</span>
         </div>
       )}
 
       {infoMsg && (
-        <div className="flex items-start gap-2 text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+        <div className="flex items-start gap-2 text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl p-2.5">
           <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
           <span>{infoMsg}</span>
         </div>
       )}
 
-      <form onSubmit={handleEmailAuth} className="space-y-3">
+      <form onSubmit={handleEmailAuth} className="space-y-2">
         {mode === 'signup' && (
           <div>
-            <label className="block text-xs font-medium text-stone-700 mb-1">Full Name</label>
+            <label className="block text-[11px] font-medium text-stone-700 dark:text-emerald-100 mb-0.5">
+              Full Name
+            </label>
             <div className="relative">
-              <User className="w-4 h-4 text-stone-400 absolute left-3 top-2.5" />
+              <User className="w-4 h-4 text-stone-400 absolute left-3 top-2" />
               <input
                 type="text"
                 required
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Your name"
-                className="w-full pl-9 pr-3 py-2 text-sm border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                className="w-full pl-9 pr-3 py-1.5 text-sm bg-white dark:bg-[#081711] text-stone-900 dark:text-white border border-stone-300 dark:border-emerald-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600"
               />
             </div>
           </div>
         )}
 
         <div>
-          <label className="block text-xs font-medium text-stone-700 mb-1">Email Address</label>
+          <label className="block text-[11px] font-medium text-stone-700 dark:text-emerald-100 mb-0.5">
+            Email Address
+          </label>
           <div className="relative">
-            <Mail className="w-4 h-4 text-stone-400 absolute left-3 top-2.5" />
+            <Mail className="w-4 h-4 text-stone-400 absolute left-3 top-2" />
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full pl-9 pr-3 py-2 text-sm border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              className="w-full pl-9 pr-3 py-1.5 text-sm bg-white dark:bg-[#081711] text-stone-900 dark:text-white border border-stone-300 dark:border-emerald-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600"
             />
           </div>
         </div>
 
         {mode !== 'reset' && (
           <div>
-            <div className="flex items-center justify-between mb-1">
-              <label className="block text-xs font-medium text-stone-700">Password</label>
+            <div className="flex items-center justify-between mb-0.5">
+              <label className="block text-[11px] font-medium text-stone-700 dark:text-emerald-100">
+                Password
+              </label>
               {mode === 'signin' && (
                 <button
                   type="button"
@@ -427,14 +439,14 @@ export default function AuthGate({ supabase, children }) {
                     setErrorMsg('');
                     setInfoMsg('');
                   }}
-                  className="text-[11px] text-emerald-700 hover:underline font-medium"
+                  className="text-[11px] text-emerald-700 dark:text-amber-300 hover:underline font-medium"
                 >
                   Forgot password?
                 </button>
               )}
             </div>
             <div className="relative">
-              <Lock className="w-4 h-4 text-stone-400 absolute left-3 top-2.5" />
+              <Lock className="w-4 h-4 text-stone-400 absolute left-3 top-2" />
               <input
                 type="password"
                 required
@@ -442,7 +454,7 @@ export default function AuthGate({ supabase, children }) {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="At least 6 characters"
-                className="w-full pl-9 pr-3 py-2 text-sm border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                className="w-full pl-9 pr-3 py-1.5 text-sm bg-white dark:bg-[#081711] text-stone-900 dark:text-white border border-stone-300 dark:border-emerald-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600"
               />
             </div>
           </div>
@@ -451,7 +463,7 @@ export default function AuthGate({ supabase, children }) {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white font-semibold text-sm py-2.5 rounded-xl transition"
+          className="w-full bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white font-semibold text-sm py-2 rounded-xl transition cursor-pointer"
         >
           {submitting
             ? 'Please wait...'
@@ -466,7 +478,7 @@ export default function AuthGate({ supabase, children }) {
           <button
             type="button"
             onClick={() => setMode('signin')}
-            className="w-full text-xs text-stone-500 hover:text-stone-800 pt-1"
+            className="w-full text-xs text-stone-500 hover:text-stone-800 dark:text-emerald-200 pt-1"
           >
             Back to Sign In
           </button>
@@ -507,7 +519,7 @@ export default function AuthGate({ supabase, children }) {
             setAuthModalOpen(false);
             setPendingAction(null);
           }}
-          className="fixed inset-0 z-50 bg-stone-900/55 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-stone-900/55 backdrop-blur-xs overflow-y-auto flex items-start sm:items-center justify-center p-3 sm:p-4"
         >
           {renderAuthCard(true)}
         </div>

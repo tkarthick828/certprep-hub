@@ -252,4 +252,112 @@ test.describe('AI Mock Certs Live Verification', () => {
     await expect(page.getByText(/Platform Benchmark & Curriculum Highlights/i)).toBeVisible();
     expect(pageErrors).toEqual([]);
   });
+
+  test('13. Auth Create Account modal submit button stays inside viewport at 1280x720 and 375x812', async ({ page }) => {
+    for (const vp of [
+      { width: 1280, height: 720 },
+      { width: 375, height: 812 },
+    ]) {
+      await page.setViewportSize(vp);
+      await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
+      await page.getByRole('button', { name: /^Sign In$/i }).first().click();
+      await page.getByRole('button', { name: /^Create Account$/i }).click();
+
+      const submitBtn = page.getByRole('button', { name: /Create Free Account/i });
+      await expect(submitBtn).toBeVisible();
+      const box = await submitBtn.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box.y + box.height).toBeLessThanOrEqual(vp.height);
+    }
+  });
+
+  test('14. Mobile viewport (375x812) has zero overflow and collapsible mobile nav menu works', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
+
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    expect(overflow).toBeFalsy();
+
+    await expect(page.getByRole('button', { name: /Toggle dark or light canvas/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /^Sign In$/i }).first()).toBeVisible();
+
+    const menuBtn = page.getByRole('button', { name: /Toggle navigation menu/i });
+    await expect(menuBtn).toBeVisible();
+    await menuBtn.click();
+
+    const drawer = page.getByTestId('mobile-nav-drawer');
+    await expect(drawer).toBeVisible();
+    await expect(drawer.getByRole('button', { name: /^Study Guides$/i })).toBeVisible();
+    await expect(drawer.getByRole('button', { name: /^Compare$/i })).toBeVisible();
+    await drawer.getByRole('button', { name: /^Compare$/i }).click();
+    await expect(page.getByText(/Recommended Role Roadmaps/i)).toBeVisible();
+  });
+
+  test('15. Search shows instant hero dropdown without scrolling and globe rotates actively', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
+
+    const searchInput = page.getByPlaceholder(/Search exam code or title/i);
+    await searchInput.fill('SF-AGENT');
+    const dropdown = page.getByTestId('hero-search-results');
+    await expect(dropdown).toBeVisible();
+    await expect(dropdown.getByText(/Salesforce Certified Agentforce Specialist/i)).toBeVisible();
+
+    const box = await dropdown.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box.y).toBeLessThan(812);
+
+    const globeBox = page.locator('[data-globe-rotation]');
+    await expect(globeBox).toBeVisible();
+    const rot1 = Number(await globeBox.getAttribute('data-globe-rotation'));
+    await page.waitForTimeout(450);
+    const rot2 = Number(await globeBox.getAttribute('data-globe-rotation'));
+    expect(rot2).not.toBe(rot1);
+  });
+
+  test('16. Logged-out users see zero "attempted" badges even with pre-populated localStorage', async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem(
+        'certprep_progress_guest',
+        JSON.stringify({ exams: { 'ccdv-f': { domainStats: { Tools: { attempted: 3, correct: 2 } }, missedIds: ['1'], bookmarkedIds: [] } } })
+      );
+      localStorage.setItem(
+        'aimockcerts_progress_old_user',
+        JSON.stringify({ exams: { 'saa-c03': { domainStats: { Security: { attempted: 5, correct: 4 } }, missedIds: [], bookmarkedIds: [] } } })
+      );
+    });
+    await page.route('**/rest/v1/cert_stats**', async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify([{ cert_id: 'ccdv-f', attempts: 14 }, { cert_id: 'saa-c03', attempts: 9 }]),
+      });
+    });
+
+    await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
+    await expect(page.getByText(/Showing 16 certification tracks/i)).toBeVisible();
+    await expect(page.locator('#catalog-section').getByText(/\battempted\b/i)).toHaveCount(0);
+    await expect(page.locator('#catalog-section').getByText(/Mastery:/i)).toHaveCount(0);
+  });
+
+  test('17. Global Candidate Tracks card displays all 8 vendors summing to 16 and filters catalog', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
+
+    const card = page.getByTestId('global-tracks-card');
+    await expect(card).toBeVisible();
+
+    const buttons = card.locator('button');
+    await expect(buttons).toHaveCount(8);
+
+    const texts = await buttons.allInnerTexts();
+    const totalCount = texts.reduce((sum, txt) => {
+      const m = txt.match(/(\d+)\s+Cert/i);
+      return sum + (m ? Number(m[1]) : 0);
+    }, 0);
+    expect(totalCount).toBe(16);
+
+    await card.getByRole('button', { name: /Salesforce/i }).click();
+    await expect(page.getByText(/Showing 2 certification tracks/i)).toBeVisible();
+  });
 });

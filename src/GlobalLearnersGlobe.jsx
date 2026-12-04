@@ -1,6 +1,6 @@
-﻿import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import createGlobe from 'cobe';
-import { Globe2 } from 'lucide-react';
+import { Globe2, Pause, Play } from 'lucide-react';
 import { supabase } from './supabaseClient';
 
 const COUNTRY_COORDS = {
@@ -23,6 +23,16 @@ const COUNTRY_COORDS = {
   ID: { name: 'Indonesia', lat: -0.7893, lng: 113.9213 },
 };
 
+// Dot-matrix continent hints for crisp 2D fallback rendering
+const SVG_LAND_DOTS = [
+  { lat: 48, lng: -105 }, { lat: 38, lng: -96 }, { lat: 30, lng: -84 }, { lat: 54, lng: -115 },
+  { lat: -10, lng: -58 }, { lat: -24, lng: -60 }, { lat: 5, lng: -68 },
+  { lat: 52, lng: 8 }, { lat: 46, lng: 2 }, { lat: 55, lng: 22 }, { lat: 42, lng: 14 },
+  { lat: 24, lng: 18 }, { lat: 8, lng: 22 }, { lat: -18, lng: 24 },
+  { lat: 26, lng: 76 }, { lat: 16, lng: 79 }, { lat: 34, lng: 105 }, { lat: 54, lng: 92 },
+  { lat: 36, lng: 138 }, { lat: 2, lng: 104 }, { lat: -25, lng: 134 }, { lat: -30, lng: 145 },
+];
+
 function detectLocalCountry() {
   try {
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
@@ -33,14 +43,39 @@ function detectLocalCountry() {
     if (tz.includes('Singapore')) return 'SG';
     if (tz.includes('Tokyo')) return 'JP';
     if (tz.includes('Sydney') || tz.includes('Melbourne')) return 'AU';
-  } catch {}
+  } catch {
+    // Ignore Intl errors
+  }
   return 'IN';
+}
+
+function isHardwareWebGLSupported() {
+  try {
+    const testCanvas = document.createElement('canvas');
+    const gl = testCanvas.getContext('webgl') || testCanvas.getContext('experimental-webgl');
+    if (!gl) return false;
+    const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
+    if (debugInfo) {
+      const renderer = String(gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL) || '');
+      if (/swiftshader|llvmpipe|software|microsoft basic render|mesa offscreen/i.test(renderer)) {
+        return false;
+      }
+    }
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export default function GlobalLearnersGlobe() {
   const canvasRef = useRef(null);
+  const pausedRef = useRef(false);
   const [countries, setCountries] = useState([]);
-  const [webglReady, setWebglReady] = useState(true);
+  const [webglReady, setWebglReady] = useState(() => isHardwareWebGLSupported());
+  const [isPaused, setIsPaused] = useState(false);
+  const [rotDeg, setRotDeg] = useState(25);
+
+  pausedRef.current = isPaused;
 
   useEffect(() => {
     let cancelled = false;
@@ -61,7 +96,9 @@ export default function GlobalLearnersGlobe() {
             return;
           }
         }
-      } catch {}
+      } catch {
+        // Fallback below
+      }
 
       // 2. Try Supabase directly (works both locally and in production)
       if (supabase) {
@@ -80,7 +117,9 @@ export default function GlobalLearnersGlobe() {
             setCountries(data);
             return;
           }
-        } catch {}
+        } catch {
+          // Fallback below
+        }
       }
 
       // 3. Fallback when offline/unconfigured: show current live session only (1)
@@ -90,21 +129,46 @@ export default function GlobalLearnersGlobe() {
     }
 
     syncGeoVisits();
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
+  // Continuous rotation timer/RAF regardless of OS prefers-reduced-motion (unless user explicitly pauses)
   useEffect(() => {
+    if (webglReady) return undefined;
+    let animId = null;
+    let lastTime = performance.now();
+
+    const step = (now) => {
+      const dt = Math.min(80, now - lastTime);
+      lastTime = now;
+      if (!pausedRef.current) {
+        setRotDeg((prev) => (prev + dt * 0.025) % 360);
+      }
+      animId = requestAnimationFrame(step);
+    };
+    animId = requestAnimationFrame(step);
+
+    // Secondary interval backup in case background throttling delays RAF
+    const backupTimer = setInterval(() => {
+      if (!pausedRef.current) {
+        setRotDeg((prev) => (prev + 1.2) % 360);
+      }
+    }, 80);
+
+    return () => {
+      if (animId) cancelAnimationFrame(animId);
+      clearInterval(backupTimer);
+    };
+  }, [webglReady]);
+
+  useEffect(() => {
+    if (!webglReady) return undefined;
     const canvas = canvasRef.current;
     if (!canvas) return undefined;
 
-    try {
-      const testCanvas = document.createElement('canvas');
-      const gl = testCanvas.getContext('webgl') || testCanvas.getContext('experimental-webgl');
-      if (!gl) {
-        setWebglReady(false);
-        return undefined;
-      }
-    } catch {
+    if (!isHardwareWebGLSupported()) {
       setWebglReady(false);
       return undefined;
     }
@@ -143,8 +207,14 @@ export default function GlobalLearnersGlobe() {
         markers,
       });
 
-      const animate = () => {
-        phi += 0.004;
+      let lastTs = performance.now();
+      const animate = (ts) => {
+        const dt = Math.min(80, ts - lastTs);
+        lastTs = ts;
+        if (!pausedRef.current) {
+          phi += (dt / 1000) * 0.35;
+          setRotDeg(Math.round(((phi * 180) / Math.PI) % 360));
+        }
         if (globe && typeof globe.update === 'function') {
           globe.update({ phi, width: width * 2, height: width * 2 });
         }
@@ -160,42 +230,135 @@ export default function GlobalLearnersGlobe() {
       if (globe) globe.destroy();
       window.removeEventListener('resize', onResize);
     };
-  }, [countries]);
+  }, [countries, webglReady]);
 
   const totalLearners = countries.reduce((sum, c) => sum + (c.visit_count || 0), 0);
 
+  // Project lat/lng onto 2D circle (center 80,80 radius 64) at current rotation angle
+  const projectPoint = (lat, lng, r = 64) => {
+    const phi = ((lng + rotDeg) * Math.PI) / 180;
+    const theta = (lat * Math.PI) / 180;
+    const tilt = 0.28;
+    const x0 = Math.cos(theta) * Math.sin(phi);
+    const y0 = Math.sin(theta);
+    const z0 = Math.cos(theta) * Math.cos(phi);
+    const yRot = y0 * Math.cos(tilt) - z0 * Math.sin(tilt);
+    const zRot = y0 * Math.sin(tilt) + z0 * Math.cos(tilt);
+    return {
+      x: 80 + r * x0,
+      y: 80 - r * yRot,
+      visible: zRot > -0.08,
+      depth: Math.max(0.2, Math.min(1, (zRot + 0.15) / 1.15)),
+    };
+  };
+
+  const activePins = (countries.length > 0 ? countries : [{ country_code: detectLocalCountry(), visit_count: 1 }])
+    .filter((c) => COUNTRY_COORDS[c.country_code])
+    .map((c) => ({
+      ...c,
+      ...COUNTRY_COORDS[c.country_code],
+      proj: projectPoint(COUNTRY_COORDS[c.country_code].lat, COUNTRY_COORDS[c.country_code].lng),
+    }));
+
+  const meridianOffsets = [0, 36, 72, 108, 144].map((deg) => {
+    const rad = (((deg + rotDeg) % 180) * Math.PI) / 180;
+    return Math.abs(Math.cos(rad)) * 66;
+  });
+
   return (
     <div className="bg-emerald-950 text-white border border-emerald-900 rounded-2xl overflow-hidden shadow-xs">
-      <div className="px-4 py-2.5 border-b border-emerald-900/90 flex items-center justify-between">
-        <div className="flex items-center gap-1.5">
-          <Globe2 className="w-3.5 h-3.5 text-amber-300" />
-          <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-100">Learners by Country</h3>
+      <div className="px-4 py-2.5 border-b border-emerald-900/90 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5 min-w-0">
+          <Globe2 className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+          <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-100 truncate">
+            Learners by Country
+          </h3>
         </div>
-        {countries.length > 0 && (
-          <span className="text-[10px] font-mono text-emerald-300 bg-emerald-900/80 px-2 py-0.5 rounded-full">
-            {totalLearners.toLocaleString()} {'\u2022'} {countries.length} {countries.length === 1 ? 'country' : 'countries'}
-          </span>
-        )}
+        <div className="flex items-center gap-1.5 shrink-0">
+          {countries.length > 0 && (
+            <span className="text-[10px] font-mono text-emerald-300 bg-emerald-900/80 px-2 py-0.5 rounded-full">
+              {totalLearners.toLocaleString()} {'\u2022'} {countries.length} {countries.length === 1 ? 'country' : 'countries'}
+            </span>
+          )}
+          <button
+            type="button"
+            onClick={() => setIsPaused((p) => !p)}
+            aria-label={isPaused ? 'Resume globe rotation' : 'Pause globe rotation'}
+            title={isPaused ? 'Resume globe rotation' : 'Pause globe rotation'}
+            className="p-1 rounded-md bg-emerald-900/80 hover:bg-emerald-800 border border-emerald-800 text-emerald-200 hover:text-amber-300 transition cursor-pointer"
+          >
+            {isPaused ? <Play className="w-3 h-3" /> : <Pause className="w-3 h-3" />}
+          </button>
+        </div>
       </div>
       <div className="p-3.5 flex flex-col items-center">
-        <div className="w-40 h-40 relative flex items-center justify-center">
+        <div
+          className="w-40 h-40 relative flex items-center justify-center"
+          data-globe-mode={webglReady ? 'webgl' : 'svg-fallback'}
+          data-globe-rotation={Math.round(rotDeg)}
+        >
           {webglReady ? (
             <canvas ref={canvasRef} className="w-full h-full block rounded-full" />
           ) : (
-            <svg viewBox="0 0 160 160" className="w-full h-full">
+            <svg viewBox="0 0 160 160" className="w-full h-full" aria-label="Interactive rotating learners globe">
               <defs>
-                <radialGradient id="globeGrad" cx="40%" cy="35%" r="65%">
-                  <stop offset="0%" stopColor="#10b981" stopOpacity="0.35" />
-                  <stop offset="70%" stopColor="#064e3b" stopOpacity="0.85" />
+                <radialGradient id="globeGrad" cx="38%" cy="32%" r="68%">
+                  <stop offset="0%" stopColor="#10b981" stopOpacity="0.4" />
+                  <stop offset="68%" stopColor="#064e3b" stopOpacity="0.9" />
                   <stop offset="100%" stopColor="#022c22" stopOpacity="1" />
                 </radialGradient>
               </defs>
-              <circle cx="80" cy="80" r="68" fill="url(#globeGrad)" stroke="#34d399" strokeOpacity="0.45" strokeWidth="1.5" />
-              <ellipse cx="80" cy="80" rx="68" ry="24" fill="none" stroke="#34d399" strokeOpacity="0.25" strokeWidth="1" />
-              <ellipse cx="80" cy="80" rx="68" ry="48" fill="none" stroke="#34d399" strokeOpacity="0.2" strokeWidth="1" />
-              <ellipse cx="80" cy="80" rx="26" ry="68" fill="none" stroke="#34d399" strokeOpacity="0.25" strokeWidth="1" />
-              <ellipse cx="80" cy="80" rx="52" ry="68" fill="none" stroke="#34d399" strokeOpacity="0.2" strokeWidth="1" />
-              <circle cx="108" cy="76" r="4.5" fill="#fbbf24" />
+              <circle cx="80" cy="80" r="66" fill="url(#globeGrad)" stroke="#34d399" strokeOpacity="0.5" strokeWidth="1.5" />
+              <ellipse cx="80" cy="80" rx="66" ry="22" fill="none" stroke="#34d399" strokeOpacity="0.22" strokeWidth="1" />
+              <ellipse cx="80" cy="80" rx="66" ry="44" fill="none" stroke="#34d399" strokeOpacity="0.18" strokeWidth="1" />
+              {meridianOffsets.map((rx, idx) => (
+                <ellipse
+                  key={idx}
+                  cx="80"
+                  cy="80"
+                  rx={Math.max(2, rx)}
+                  ry="66"
+                  fill="none"
+                  stroke="#34d399"
+                  strokeOpacity="0.24"
+                  strokeWidth="1"
+                />
+              ))}
+              {SVG_LAND_DOTS.map((dot, idx) => {
+                const p = projectPoint(dot.lat, dot.lng, 62);
+                if (!p.visible) return null;
+                return (
+                  <circle
+                    key={idx}
+                    cx={p.x}
+                    cy={p.y}
+                    r={1.7}
+                    fill="#34d399"
+                    fillOpacity={0.35 + p.depth * 0.45}
+                  />
+                );
+              })}
+              {activePins.map((pin) => {
+                if (!pin.proj.visible) return null;
+                return (
+                  <g key={pin.country_code}>
+                    <circle
+                      cx={pin.proj.x}
+                      cy={pin.proj.y}
+                      r={6.5}
+                      fill="#fbbf24"
+                      fillOpacity={0.22 * pin.proj.depth}
+                    />
+                    <circle
+                      cx={pin.proj.x}
+                      cy={pin.proj.y}
+                      r={3.5}
+                      fill="#fbbf24"
+                      fillOpacity={0.75 + 0.25 * pin.proj.depth}
+                    />
+                  </g>
+                );
+              })}
             </svg>
           )}
         </div>
@@ -217,4 +380,3 @@ export default function GlobalLearnersGlobe() {
     </div>
   );
 }
-

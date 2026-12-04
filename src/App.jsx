@@ -8,7 +8,7 @@ import {
   BookOpenCheck, CheckSquare, User, Search,
   ShieldCheck, ExternalLink, Flame, Calendar,
   Share2, Check, Keyboard, Scale, PlayCircle,
-  Compass, Sun, Moon, Globe2, MessageSquareQuote, FilePlus2
+  Compass, Sun, Moon, Globe2, MessageSquareQuote, FilePlus2, Menu, X
 } from 'lucide-react';
 import { supabase } from './supabaseClient';
 import { Capacitor } from '@capacitor/core';
@@ -184,8 +184,10 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
   const [practiceCount, setPracticeCount] = useState('10'); // '10' | '20' | '30' | '50' | 'ALL'
   const [loadingQs, setLoadingQs] = useState(false);
 
-  // Header "Pick Cert" Dropdown, Study Guide Deep-Link, Modals & Theme State
+  // Header "Pick Cert" Dropdown, Mobile Menu, Study Guide Deep-Link, Modals & Theme State
   const [pickCertOpen, setPickCertOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [searchDropdownOpen, setSearchDropdownOpen] = useState(false);
   const [preMockOpen, setPreMockOpen] = useState(false);
   const [requestCertOpen, setRequestCertOpen] = useState(false);
   const [requestCertSeed, setRequestCertSeed] = useState('');
@@ -199,6 +201,15 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
   });
 
   const pickCertRef = useRef(null);
+  const searchBoxRef = useRef(null);
+  const catalogSectionRef = useRef(null);
+
+  const scrollToCatalog = () => {
+    setTimeout(() => {
+      const el = catalogSectionRef.current || document.getElementById('catalog-section');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 40);
+  };
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', darkSurface);
@@ -214,9 +225,16 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
       if (pickCertRef.current && !pickCertRef.current.contains(e.target)) {
         setPickCertOpen(false);
       }
+      if (searchBoxRef.current && !searchBoxRef.current.contains(e.target)) {
+        setSearchDropdownOpen(false);
+      }
     };
     const handleEscape = (e) => {
-      if (e.key === 'Escape') setPickCertOpen(false);
+      if (e.key === 'Escape') {
+        setPickCertOpen(false);
+        setSearchDropdownOpen(false);
+        setMobileMenuOpen(false);
+      }
     };
     document.addEventListener('mousedown', handleClickOutside);
     window.addEventListener('keydown', handleEscape);
@@ -281,10 +299,17 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
     }
   }, [dailyMetrics?.goal?.certId, dailyMetrics?.goal?.examDate, dailyMetrics?.goal?.dailyTarget]);
 
-  // Automatically leave My Profile if the user signs out
+  // Clear active user-scoped quiz/goal state and leave My Profile on sign-out
   useEffect(() => {
-    if (!user && activeTab === 'profile') {
-      setActiveTab('certs');
+    if (!user) {
+      setEditingGoal(false);
+      setAnswers({});
+      setRevealed({});
+      setFlagged({});
+      setSessionQuestions([]);
+      if (activeTab === 'profile') {
+        setActiveTab('certs');
+      }
     }
   }, [user, activeTab]);
 
@@ -750,6 +775,51 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
   const activeVendorMeta =
     vendorMenus.find((v) => v.key === selectedVendor) || vendorMenus[0];
 
+  const TRACK_RADAR_VENDORS = [
+    { provider: 'Anthropic', label: 'Claude AI', colorClass: 'text-orange-300', hoverClass: 'hover:border-orange-400' },
+    { provider: 'AWS', label: 'AWS Cloud', colorClass: 'text-amber-300', hoverClass: 'hover:border-amber-400' },
+    { provider: 'Salesforce', label: 'Salesforce', colorClass: 'text-cyan-300', hoverClass: 'hover:border-cyan-400' },
+    { provider: 'Microsoft Azure', label: 'Microsoft Azure', colorClass: 'text-indigo-300', hoverClass: 'hover:border-indigo-400' },
+    { provider: 'Databricks', label: 'Databricks', colorClass: 'text-red-300', hoverClass: 'hover:border-red-400' },
+    { provider: 'Google Cloud', label: 'Google GCP', colorClass: 'text-sky-300', hoverClass: 'hover:border-sky-400' },
+    { provider: 'GitHub', label: 'GitHub Copilot', colorClass: 'text-slate-200', hoverClass: 'hover:border-slate-400' },
+    { provider: 'CompTIA', label: 'Security+', colorClass: 'text-rose-300', hoverClass: 'hover:border-rose-400' },
+  ];
+
+  const globalVendorStats = (() => {
+    const counts = {};
+    catalog.forEach((c) => {
+      if (c?.provider) counts[c.provider] = (counts[c.provider] || 0) + 1;
+    });
+    const rows = TRACK_RADAR_VENDORS
+      .filter((v) => (counts[v.provider] || 0) > 0)
+      .map((v) => ({ ...v, count: counts[v.provider] }));
+    Object.keys(counts).forEach((p) => {
+      if (!TRACK_RADAR_VENDORS.some((v) => v.provider === p)) {
+        rows.push({
+          provider: p,
+          label: p,
+          count: counts[p],
+          colorClass: 'text-emerald-300',
+          hoverClass: 'hover:border-emerald-400',
+        });
+      }
+    });
+    return rows;
+  })();
+
+  const searchMatches = searchQuery.trim()
+    ? catalog.filter((c) => {
+        const q = searchQuery.trim().toLowerCase();
+        return (
+          c.title.toLowerCase().includes(q) ||
+          c.code.toLowerCase().includes(q) ||
+          c.provider.toLowerCase().includes(q) ||
+          (c.hashtag || '').toLowerCase().includes(q)
+        );
+      })
+    : [];
+
   // Aggregate Readiness Across All Catalog Exams (used only when logged in)
   const aggregateStats = user
     ? catalog.reduce(
@@ -865,11 +935,11 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
         darkSurface ? 'bg-[#071510] text-slate-900' : 'bg-[#F4F7F5] text-slate-900'
       }`}
     >
-      {/* Architectural Deep Forest Navigation Bar (AMC Monogram + Pick Cert Dropdown + Links + Pre-Mock CTA) */}
+      {/* Architectural Deep Forest Navigation Bar (AMC Monogram + Pick Cert Dropdown + Compact Mobile Drawer) */}
       <header className="sticky top-0 z-30 bg-[#05120D]/95 backdrop-blur-md text-white border-b border-emerald-900/80 px-4 sm:px-6 py-2.5 shadow-sm">
-        <div className="max-w-7xl mx-auto flex flex-wrap lg:flex-nowrap items-center justify-between gap-2.5">
-          {/* Left: AMC Monogram + Brand + Quick Pick Cert Dropdown */}
-          <div className="flex items-center gap-3 min-w-0">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
+          {/* Left: AMC Monogram + Brand + Quick Pick Cert Dropdown (Desktop) */}
+          <div className="flex items-center gap-2.5 min-w-0">
             <div
               onClick={() => {
                 if (!confirmLeaveActiveQuiz()) return;
@@ -877,19 +947,20 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                 setMode(null);
                 setSelectedVendor('All');
                 setActiveTab('certs');
+                setMobileMenuOpen(false);
               }}
-              className="flex items-center gap-2.5 cursor-pointer shrink-0"
+              className="flex items-center gap-2 cursor-pointer shrink-0"
             >
               <div className="bg-emerald-400 text-emerald-950 px-2 py-1 rounded-lg font-mono font-black text-xs tracking-tighter shadow-xs">
                 AMC
               </div>
-              <span className="font-extrabold text-sm sm:text-base text-white tracking-tight">
+              <span className="font-extrabold text-sm sm:text-base text-white tracking-tight whitespace-nowrap">
                 AI Mock Certs
               </span>
             </div>
 
-            {/* Pick Cert Quick-Jump Dropdown */}
-            <div ref={pickCertRef} className="relative">
+            {/* Pick Cert Quick-Jump Dropdown (Desktop >= md) */}
+            <div ref={pickCertRef} className="relative hidden md:block">
               <button
                 type="button"
                 onClick={() => setPickCertOpen((o) => !o)}
@@ -928,8 +999,8 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
           </div>
 
           {/* Center & Right Navigation */}
-          <div className="flex items-center gap-2 max-w-full min-w-0">
-            <nav className="flex flex-wrap lg:flex-nowrap items-center gap-0.5 max-w-full min-w-0 bg-emerald-950/90 border border-emerald-900 p-1 rounded-xl text-[11px] xl:text-xs font-medium">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <nav className="hidden md:flex items-center gap-0.5 bg-emerald-950/90 border border-emerald-900 p-1 rounded-xl text-[11px] xl:text-xs font-medium">
               <button
                 onClick={() => {
                   if (!confirmLeaveActiveQuiz()) return;
@@ -953,8 +1024,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                 className={navTabClass('guides')}
               >
                 <BookOpenCheck className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Study Guides</span>
-                <span className="sm:hidden">Guides</span>
+                <span>Study Guides</span>
               </button>
 
               <button
@@ -967,7 +1037,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                 className={navTabClass('compare')}
               >
                 <Scale className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Compare</span>
+                <span>Compare</span>
               </button>
 
               <button
@@ -980,7 +1050,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                 className={navTabClass('testimonials')}
               >
                 <MessageSquareQuote className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Testimonials</span>
+                <span>Testimonials</span>
               </button>
 
               <button
@@ -993,22 +1063,21 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                 className={navTabClass('forum')}
               >
                 <Hash className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Guidance Forum</span>
-                <span className="sm:hidden">Forum</span>
+                <span>Guidance Forum</span>
               </button>
 
               {user && (
                 <button
                   onClick={() => {
                     if (!confirmLeaveActiveQuiz()) return;
-                  setActiveTab('profile');
+                    setActiveTab('profile');
                     setSelectedCert(null);
                     setMode(null);
                   }}
                   className={navTabClass('profile')}
                 >
                   <User className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">My Profile</span>
+                  <span>My Profile</span>
                   {completedCerts.length > 0 && (
                     <span
                       className={`ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
@@ -1036,13 +1105,14 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
             </button>
 
             {user ? (
-              <div className="flex items-center gap-2 pl-2 border-l border-emerald-800 text-xs shrink-0">
+              <div className="flex items-center gap-1.5 sm:gap-2 pl-1.5 sm:pl-2 border-l border-emerald-800 text-xs shrink-0">
                 <button
                   onClick={() => {
                     if (!confirmLeaveActiveQuiz()) return;
-                  setActiveTab('profile');
+                    setActiveTab('profile');
                     setSelectedCert(null);
                     setMode(null);
+                    setMobileMenuOpen(false);
                   }}
                   className="hidden 2xl:inline font-medium text-emerald-100 hover:text-white max-w-[100px] truncate focus:outline-none"
                   title={displayName}
@@ -1051,7 +1121,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                 </button>
                 <button
                   onClick={signOut}
-                  className="px-2.5 py-1.5 rounded-lg bg-emerald-950 border border-emerald-800 text-emerald-100 hover:bg-emerald-900 hover:text-white flex items-center gap-1 font-medium whitespace-nowrap transition focus:outline-none"
+                  className="px-2 sm:px-2.5 py-1.5 rounded-lg bg-emerald-950 border border-emerald-800 text-emerald-100 hover:bg-emerald-900 hover:text-white flex items-center gap-1 font-medium whitespace-nowrap transition focus:outline-none cursor-pointer"
                   title="Sign out"
                 >
                   <LogOut className="w-3.5 h-3.5" />
@@ -1061,14 +1131,159 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
             ) : (
               <button
                 onClick={() => requireAuth()}
-                className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold flex items-center gap-1.5 whitespace-nowrap transition shrink-0 focus:outline-none cursor-pointer"
+                className="px-2.5 sm:px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold flex items-center gap-1.5 whitespace-nowrap transition shrink-0 focus:outline-none cursor-pointer"
               >
                 <LogIn className="w-3.5 h-3.5" />
                 <span>Sign In</span>
               </button>
             )}
+
+            {/* Mobile Hamburger Menu Button (< md) */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((o) => !o)}
+              aria-label="Toggle navigation menu"
+              aria-expanded={mobileMenuOpen}
+              className="md:hidden p-1.5 rounded-lg bg-emerald-950 border border-emerald-800 text-emerald-100 hover:text-white hover:border-emerald-600 transition shrink-0 cursor-pointer"
+            >
+              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            </button>
           </div>
         </div>
+
+        {/* Clean Collapsible Mobile Navigation Drawer (< md) */}
+        {mobileMenuOpen && (
+          <div
+            data-testid="mobile-nav-drawer"
+            className="md:hidden max-w-7xl mx-auto mt-2.5 pt-2.5 border-t border-emerald-900/90 space-y-2.5 text-xs"
+          >
+            <div className="grid grid-cols-2 gap-1.5">
+              <button
+                type="button"
+                onClick={() => {
+                  if (!confirmLeaveActiveQuiz()) return;
+                  setActiveTab('certs');
+                  setSelectedCert(null);
+                  setMode(null);
+                  setMobileMenuOpen(false);
+                }}
+                className={navTabClass('certs')}
+              >
+                <Award className="w-3.5 h-3.5 shrink-0" />
+                <span>Tracks</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  if (!confirmLeaveActiveQuiz()) return;
+                  setActiveTab('guides');
+                  setSelectedCert(null);
+                  setMode(null);
+                  setMobileMenuOpen(false);
+                }}
+                className={navTabClass('guides')}
+              >
+                <BookOpenCheck className="w-3.5 h-3.5 shrink-0" />
+                <span>Study Guides</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  if (!confirmLeaveActiveQuiz()) return;
+                  setActiveTab('compare');
+                  setSelectedCert(null);
+                  setMode(null);
+                  setMobileMenuOpen(false);
+                }}
+                className={navTabClass('compare')}
+              >
+                <Scale className="w-3.5 h-3.5 shrink-0" />
+                <span>Compare</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  if (!confirmLeaveActiveQuiz()) return;
+                  setActiveTab('testimonials');
+                  setSelectedCert(null);
+                  setMode(null);
+                  setMobileMenuOpen(false);
+                }}
+                className={navTabClass('testimonials')}
+              >
+                <MessageSquareQuote className="w-3.5 h-3.5 shrink-0" />
+                <span>Testimonials</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  if (!confirmLeaveActiveQuiz()) return;
+                  setActiveTab('forum');
+                  setSelectedCert(null);
+                  setMode(null);
+                  setMobileMenuOpen(false);
+                }}
+                className={navTabClass('forum')}
+              >
+                <Hash className="w-3.5 h-3.5 shrink-0" />
+                <span>Guidance Forum</span>
+              </button>
+              {user && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!confirmLeaveActiveQuiz()) return;
+                    setActiveTab('profile');
+                    setSelectedCert(null);
+                    setMode(null);
+                    setMobileMenuOpen(false);
+                  }}
+                  className={navTabClass('profile')}
+                >
+                  <User className="w-3.5 h-3.5 shrink-0" />
+                  <span>My Profile</span>
+                </button>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <select
+                aria-label="Jump directly to exam blueprint"
+                value=""
+                onChange={(e) => {
+                  const chosen = catalog.find((c) => c.id === e.target.value);
+                  if (chosen) {
+                    openBlueprint(chosen);
+                    setMobileMenuOpen(false);
+                  }
+                }}
+                className="flex-1 min-w-[150px] bg-emerald-950 border border-emerald-800 rounded-lg px-2.5 py-1.5 text-emerald-100 text-xs font-medium"
+              >
+                <option value="" disabled>
+                  Pick Cert Blueprint...
+                </option>
+                {catalog.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.code} · {c.title}
+                  </option>
+                ))}
+              </select>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setRequestCertSeed(searchQuery.trim());
+                  setRequestCertOpen(true);
+                  setMobileMenuOpen(false);
+                }}
+                className="px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-emerald-50 font-bold inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <FilePlus2 className="w-3.5 h-3.5 text-amber-300" />
+                <span>Request Cert</span>
+              </button>
+            </div>
+          </div>
+        )}
       </header>
 
       <main
@@ -1080,34 +1295,31 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
         {activeTab === 'certs' && !selectedCert && (
           <div className="space-y-6">
             {/* Editorial Midnight-Forest Hero Banner with Angled Study Deck Backdrop & Global Radar */}
-            <section className="relative overflow-hidden bg-gradient-to-br from-[#05140E] via-[#09241A] to-[#061B15] text-white rounded-3xl p-6 sm:p-9 shadow-xl border border-emerald-800/80">
-              {/* Subtle Angled Background Study Preview Cards (Depth Texture) */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none hidden lg:grid grid-cols-3 gap-4 absolute inset-0 px-12 py-6 opacity-[0.07] -rotate-3 scale-105 select-none"
-              >
-                <div className="border border-emerald-300 rounded-2xl p-4 space-y-2 bg-emerald-950">
-                  <div className="text-[10px] font-mono text-amber-300">CCDV-F • PROMPT CACHING</div>
-                  <div className="text-xs font-bold">Static Tools → System → Documents → History</div>
-                  <div className="text-[11px]">Minimum 1,024 tokens for Sonnet/Opus cache breakpoints.</div>
+            <section className="relative bg-gradient-to-br from-[#05140E] via-[#09241A] to-[#061B15] text-white rounded-3xl p-6 sm:p-9 shadow-xl border border-emerald-800/80">
+              {/* Isolated Overflow-Hidden Backdrop Layer (so floating search dropdown is never clipped) */}
+              <div className="pointer-events-none absolute inset-0 rounded-3xl overflow-hidden" aria-hidden="true">
+                <div className="hidden lg:grid grid-cols-3 gap-4 absolute inset-0 px-12 py-6 opacity-[0.07] -rotate-3 scale-105 select-none">
+                  <div className="border border-emerald-300 rounded-2xl p-4 space-y-2 bg-emerald-950">
+                    <div className="text-[10px] font-mono text-amber-300">CCDV-F • PROMPT CACHING</div>
+                    <div className="text-xs font-bold">Static Tools → System → Documents → History</div>
+                    <div className="text-[11px]">Minimum 1,024 tokens for Sonnet/Opus cache breakpoints.</div>
+                  </div>
+                  <div className="border border-emerald-300 rounded-2xl p-4 space-y-2 bg-emerald-950 translate-y-6">
+                    <div className="text-[10px] font-mono text-amber-300">SAA-C03 • VPC ENDPOINTS</div>
+                    <div className="text-xs font-bold">Gateway Endpoint for S3 & DynamoDB</div>
+                    <div className="text-[11px]">Eliminates NAT Gateway per-GB charges for private subnets.</div>
+                  </div>
+                  <div className="border border-emerald-300 rounded-2xl p-4 space-y-2 bg-emerald-950">
+                    <div className="text-[10px] font-mono text-amber-300">SY0-701 • ZERO TRUST</div>
+                    <div className="text-xs font-bold">Control Plane (PE/PA) vs Data Plane (PEP)</div>
+                    <div className="text-[11px]">Verify identity, device posture, and least privilege per session.</div>
+                  </div>
                 </div>
-                <div className="border border-emerald-300 rounded-2xl p-4 space-y-2 bg-emerald-950 translate-y-6">
-                  <div className="text-[10px] font-mono text-amber-300">SAA-C03 • VPC ENDPOINTS</div>
-                  <div className="text-xs font-bold">Gateway Endpoint for S3 & DynamoDB</div>
-                  <div className="text-[11px]">Eliminates NAT Gateway per-GB charges for private subnets.</div>
-                </div>
-                <div className="border border-emerald-300 rounded-2xl p-4 space-y-2 bg-emerald-950">
-                  <div className="text-[10px] font-mono text-amber-300">SY0-701 • ZERO TRUST</div>
-                  <div className="text-xs font-bold">Control Plane (PE/PA) vs Data Plane (PEP)</div>
-                  <div className="text-[11px]">Verify identity, device posture, and least privilege per session.</div>
-                </div>
+                <div className="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-emerald-400/15 blur-3xl" />
+                <div className="absolute -bottom-28 right-1/4 w-80 h-80 rounded-full bg-amber-400/10 blur-3xl" />
               </div>
 
-              {/* Ambient Emerald & Amber Glows */}
-              <div className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-emerald-400/15 blur-3xl" />
-              <div className="pointer-events-none absolute -bottom-28 right-1/4 w-80 h-80 rounded-full bg-amber-400/10 blur-3xl" />
-
-              <div className="relative grid lg:grid-cols-12 gap-7 items-center">
+              <div className="relative z-10 grid lg:grid-cols-12 gap-7 items-center">
                 {/* Left Editorial Typography & Actions (7 cols) */}
                 <div className="lg:col-span-7 min-w-0 space-y-4">
                   <div className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-widest px-3 py-1 rounded-md bg-emerald-950/90 text-emerald-300 border border-emerald-800">
@@ -1130,16 +1342,109 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
 
                   {/* Search + 10-Question Pre-Mock + Request Certificate CTA Row */}
                   <div className="pt-1 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5">
-                    <div className="relative flex-1 min-w-[230px] max-w-md">
+                    <form
+                      ref={searchBoxRef}
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        setSearchDropdownOpen(false);
+                        scrollToCatalog();
+                      }}
+                      className="relative flex-1 min-w-[230px] max-w-md z-30"
+                    >
                       <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
                       <input
                         type="text"
                         value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        placeholder="Search exam code or title (e.g., CCDV-F, CCAO-F, SAA-C03)..."
-                        className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm bg-white text-slate-900 placeholder-slate-400 border border-emerald-700 rounded-xl shadow-xs focus:outline-none focus:ring-2 focus:ring-amber-300"
+                        onFocus={() => {
+                          if (searchQuery.trim().length > 0) setSearchDropdownOpen(true);
+                        }}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setSearchQuery(val);
+                          setSearchDropdownOpen(val.trim().length > 0);
+                        }}
+                        placeholder="Search exam code or title (e.g., CCDV-F, SF-AGENT, AZ-104)..."
+                        className="w-full pl-10 pr-8 py-2.5 text-xs sm:text-sm bg-white text-slate-900 placeholder-slate-400 border border-emerald-700 rounded-xl shadow-xs focus:outline-none focus:ring-2 focus:ring-amber-300"
                       />
-                    </div>
+                      {searchQuery && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSearchQuery('');
+                            setSearchDropdownOpen(false);
+                          }}
+                          aria-label="Clear search query"
+                          className="absolute right-2.5 top-2.5 p-0.5 rounded text-slate-400 hover:text-slate-700 cursor-pointer"
+                        >
+                          <X className="w-4 h-4" />
+                        </button>
+                      )}
+
+                      {searchQuery.trim().length > 0 && searchDropdownOpen && (
+                        <div
+                          data-testid="hero-search-results"
+                          className="mt-1.5 lg:absolute lg:left-0 lg:right-0 lg:top-full bg-white dark:bg-[#071912] border border-emerald-200 dark:border-emerald-700 rounded-xl shadow-2xl overflow-hidden text-slate-900 dark:text-white z-40"
+                        >
+                          {searchMatches.length === 0 ? (
+                            <div className="p-3.5 text-xs space-y-2">
+                              <p className="text-slate-600 dark:text-emerald-200/80">
+                                No matching certification for &ldquo;{searchQuery.trim()}&rdquo;.
+                              </p>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setRequestCertSeed(searchQuery.trim());
+                                  setRequestCertOpen(true);
+                                  setSearchDropdownOpen(false);
+                                }}
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs cursor-pointer"
+                              >
+                                <FilePlus2 className="w-3.5 h-3.5 text-amber-300" />
+                                <span>Request Certificate</span>
+                              </button>
+                            </div>
+                          ) : (
+                            <div>
+                              <div className="max-h-60 overflow-y-auto divide-y divide-slate-100 dark:divide-emerald-900/70">
+                                {searchMatches.slice(0, 6).map((cert) => (
+                                  <button
+                                    key={cert.id}
+                                    type="button"
+                                    onClick={() => {
+                                      setSearchDropdownOpen(false);
+                                      openBlueprint(cert);
+                                    }}
+                                    className="w-full text-left px-3 py-2.5 hover:bg-emerald-50 dark:hover:bg-emerald-900/60 flex items-center justify-between gap-2.5 transition cursor-pointer"
+                                  >
+                                    <div className="min-w-0">
+                                      <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                                        {cert.title}
+                                      </p>
+                                      <p className="text-[10px] text-slate-500 dark:text-emerald-300/80 truncate">
+                                        {cert.provider} • {cert.examQuestionCount} Qs • {cert.durationMinutes}m
+                                      </p>
+                                    </div>
+                                    <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-900 text-amber-300 shrink-0">
+                                      {cert.code}
+                                    </span>
+                                  </button>
+                                ))}
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setSearchDropdownOpen(false);
+                                  scrollToCatalog();
+                                }}
+                                className="w-full px-3 py-2 bg-emerald-50 dark:bg-emerald-950/90 border-t border-emerald-100 dark:border-emerald-800 text-[11px] font-bold text-emerald-800 dark:text-amber-300 hover:underline text-center cursor-pointer"
+                              >
+                                View {searchMatches.length} {searchMatches.length === 1 ? 'match' : 'matches'} in catalog ↓
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </form>
 
                     <div className="flex flex-wrap items-center gap-2">
                       <button
@@ -1203,8 +1508,11 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                     )}
                   </div>
 
-                  {/* Dot-Matrix Styled Track Nodes */}
-                  <div className="relative rounded-xl bg-[#040E0A] border border-emerald-900/90 p-3.5 overflow-hidden">
+                  {/* Dynamic All-Vendor Track Radar Grid */}
+                  <div
+                    data-testid="global-tracks-card"
+                    className="relative rounded-xl bg-[#040E0A] border border-emerald-900/90 p-3.5 overflow-hidden"
+                  >
                     <div
                       aria-hidden="true"
                       className="absolute inset-0 opacity-25"
@@ -1215,38 +1523,22 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                       }}
                     />
                     <div className="relative grid grid-cols-2 gap-2 text-[11px] font-mono">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedVendor('Anthropic')}
-                        className="text-left px-2.5 py-1.5 rounded-lg bg-emerald-950/90 border border-emerald-800 hover:border-orange-400 flex items-center justify-between transition cursor-pointer"
-                      >
-                        <span className="text-orange-300 font-bold">Claude AI</span>
-                        <span className="text-white font-extrabold">5 Certs</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setSelectedVendor('AWS')}
-                        className="text-left px-2.5 py-1.5 rounded-lg bg-emerald-950/90 border border-emerald-800 hover:border-amber-400 flex items-center justify-between transition cursor-pointer"
-                      >
-                        <span className="text-amber-300 font-bold">AWS Cloud</span>
-                        <span className="text-white font-extrabold">3 Certs</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setSelectedVendor('Google Cloud')}
-                        className="text-left px-2.5 py-1.5 rounded-lg bg-emerald-950/90 border border-emerald-800 hover:border-sky-400 flex items-center justify-between transition cursor-pointer"
-                      >
-                        <span className="text-sky-300 font-bold">Google GCP</span>
-                        <span className="text-white font-extrabold">1 Cert</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setSelectedVendor('CompTIA')}
-                        className="text-left px-2.5 py-1.5 rounded-lg bg-emerald-950/90 border border-emerald-800 hover:border-rose-400 flex items-center justify-between transition cursor-pointer"
-                      >
-                        <span className="text-rose-300 font-bold">Security+</span>
-                        <span className="text-white font-extrabold">1 Cert</span>
-                      </button>
+                      {globalVendorStats.map((item) => (
+                        <button
+                          key={item.provider}
+                          type="button"
+                          onClick={() => {
+                            setSelectedVendor(item.provider);
+                            scrollToCatalog();
+                          }}
+                          className={`text-left px-2.5 py-1.5 rounded-lg bg-emerald-950/90 border border-emerald-800 ${item.hoverClass} flex items-center justify-between gap-1.5 transition cursor-pointer`}
+                        >
+                          <span className={`${item.colorClass} font-bold truncate`}>{item.label}</span>
+                          <span className="text-white font-extrabold shrink-0">
+                            {item.count} {item.count === 1 ? 'Cert' : 'Certs'}
+                          </span>
+                        </button>
+                      ))}
                     </div>
                   </div>
 
@@ -1547,7 +1839,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                           certificate and test your baseline readiness.
                         </li>
                         <li>
-                          <strong className="text-slate-900 dark:text-white">2. Study Postcards:</strong> Flip 80+
+                          <strong className="text-slate-900 dark:text-white">2. Study Postcards:</strong> Flip 151
                           concept slides with active-recall checks.
                         </li>
                         <li>
@@ -1571,7 +1863,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
               </aside>
 
               {/* Main 3-Column Certification Grid */}
-              <div className="lg:col-span-9 min-w-0 space-y-3.5">
+              <div id="catalog-section" ref={catalogSectionRef} className="lg:col-span-9 min-w-0 space-y-3.5 scroll-mt-20">
                 {/* Active Vendor Track Banner when a specific provider menu is clicked */}
                 {selectedVendor !== 'All' && (
                   <div className="bg-white dark:bg-[#0B1F17] border border-slate-200 dark:border-emerald-800 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 shadow-2xs">
@@ -1757,7 +2049,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                               <span className="font-medium whitespace-nowrap">
                                 {cert.examQuestionCount} Qs • {cert.durationMinutes}m
                               </span>
-                              {(certAttempts[cert.id] || 0) > 0 && (
+                              {Boolean(user) && (certAttempts[cert.id] || 0) > 0 && (
                                 <span className="text-[10px] font-semibold text-emerald-800 dark:text-emerald-200 bg-emerald-100/90 dark:bg-emerald-950 border border-emerald-200/80 dark:border-emerald-800 px-2 py-0.5 rounded-full whitespace-nowrap">
                                   {certAttempts[cert.id].toLocaleString()} attempted
                                 </span>
@@ -1784,7 +2076,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                         Don&apos;t see your target certification track?
                       </p>
                       <p className="text-[11px] text-slate-500 dark:text-emerald-200/75">
-                        Request a new exam or upvote community requests (e.g., AZ-104, CKA, CISSP).
+                        Request a new exam or upvote community requests (e.g., AWS-MLS, CKA, CISSP).
                       </p>
                     </div>
                   </div>

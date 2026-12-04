@@ -107,11 +107,11 @@ export default function FooterPolicies() {
         return (
           <div
             onClick={() => setActivePolicy(null)}
-            className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs overflow-y-auto flex items-start sm:items-center justify-center p-4"
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="bg-white dark:bg-[#0B1F17] border border-slate-200 dark:border-emerald-800 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 text-slate-800 dark:text-emerald-50"
+              className="bg-white dark:bg-[#0B1F17] border border-slate-200 dark:border-emerald-800 rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto my-auto p-5 sm:p-6 shadow-2xl space-y-4 text-slate-800 dark:text-emerald-50"
             >
               <div className="flex items-center justify-between border-b border-slate-100 dark:border-emerald-900 pb-3">
                 <div className="flex items-center gap-2 font-extrabold text-sm text-emerald-950 dark:text-white">

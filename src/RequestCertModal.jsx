@@ -447,7 +447,7 @@ export default function RequestCertModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs overflow-y-auto flex items-start sm:items-center justify-center p-3 sm:p-5"
       role="dialog"
       aria-modal="true"
       aria-label="Request a Certification"
@@ -455,7 +455,7 @@ export default function RequestCertModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-4xl bg-white dark:bg-[#0B1F17] border border-slate-200 dark:border-emerald-800 rounded-3xl shadow-2xl overflow-hidden my-auto text-slate-900 dark:text-white">
+      <div className="w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-white dark:bg-[#0B1F17] border border-slate-200 dark:border-emerald-800 rounded-3xl shadow-2xl my-auto text-slate-900 dark:text-white">
         {/* Top Modal Header */}
         <div className="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 text-white px-5 sm:px-6 py-4 flex items-center justify-between gap-4 border-b border-emerald-800">
           <div className="flex items-center gap-3 min-w-0">

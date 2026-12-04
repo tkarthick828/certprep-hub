@@ -105,15 +105,24 @@ export function getQuestionKey(question, fallbackIndex = 0) {
 
 export function useStudyProgress(user, supabaseClient = null) {
   const userId = typeof user === 'string' ? user : user?.id;
-  const storageKey = userId ? `certprep_progress_${userId}` : 'certprep_progress_guest';
+  const storageKey = userId ? `aimockcerts_progress_${userId}` : null;
+  const legacyStorageKey = userId ? `certprep_progress_${userId}` : null;
   const [progress, setProgress] = useState(EMPTY_ROOT);
   const syncTimerRef = useRef(null);
 
-  // Load local progress & merge cloud progress when logged in
+  // Load user-scoped progress when signed in; clear immediately when logged out
   useEffect(() => {
+    if (!storageKey) {
+      if (syncTimerRef.current) clearTimeout(syncTimerRef.current);
+      setProgress(EMPTY_ROOT);
+      return;
+    }
+
     let localParsed = EMPTY_ROOT;
     try {
-      const saved = localStorage.getItem(storageKey);
+      const saved =
+        localStorage.getItem(storageKey) ??
+        (legacyStorageKey ? localStorage.getItem(legacyStorageKey) : null);
       if (saved) localParsed = normalizeProgressData(JSON.parse(saved));
     } catch {
       localParsed = EMPTY_ROOT;
@@ -131,7 +140,7 @@ export function useStudyProgress(user, supabaseClient = null) {
     } else {
       setProgress(localParsed);
     }
-  }, [storageKey, userId]);
+  }, [storageKey, legacyStorageKey, userId]);
 
   const scheduleCloudSync = useCallback(
     (nextData) => {
@@ -148,6 +157,7 @@ export function useStudyProgress(user, supabaseClient = null) {
 
   const updateStorage = useCallback(
     (updater) => {
+      if (!storageKey) return;
       setProgress((prev) => {
         const next = updater(prev);
         try {
