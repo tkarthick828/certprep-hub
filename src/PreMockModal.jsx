@@ -49,6 +49,10 @@ function getProviderPill(provider) {
   switch (provider) {
     case 'Anthropic':
       return 'bg-orange-100 text-orange-900 border-orange-200';
+    case 'Salesforce':
+      return 'bg-cyan-100 text-cyan-900 border-cyan-200';
+    case 'Databricks':
+      return 'bg-red-100 text-red-900 border-red-200';
     case 'AWS':
       return 'bg-amber-100 text-amber-950 border-amber-200';
     case 'Google Cloud':

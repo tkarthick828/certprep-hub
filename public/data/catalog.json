@@ -470,5 +470,173 @@
         "weight": 20
       }
     ]
+  },
+  {
+    "id": "sf-agentforce",
+    "provider": "Salesforce",
+    "code": "SF-AGENT",
+    "hashtag": "#AgentforceSpecialist",
+    "title": "Salesforce Certified Agentforce Specialist",
+    "examQuestionCount": 60,
+    "durationMinutes": 105,
+    "passMarkDisplay": "72%",
+    "scoringType": "Percentage (Minimum 72%)",
+    "scoringNote": "60 scored multiple-choice questions (+ up to 5 unscored pretest items) in 105 minutes. Minimum passing score is 72%.",
+    "blueprintVersion": "v1.0 • 2026 Official Exam Guide",
+    "lastVerifiedDate": "2026-12-03",
+    "officialSourceUrl": "https://trailhead.salesforce.com/en/credentials/agentforcespecialist",
+    "domains": [
+      {
+        "name": "AI Agents",
+        "weight": 35
+      },
+      {
+        "name": "Prompt Engineering",
+        "weight": 20
+      },
+      {
+        "name": "Data 360 Fundamentals",
+        "weight": 20
+      },
+      {
+        "name": "Testing, Deployment, and Maintenance",
+        "weight": 10
+      },
+      {
+        "name": "Governance and Observability",
+        "weight": 10
+      },
+      {
+        "name": "Multi-Agent Orchestration",
+        "weight": 5
+      }
+    ]
+  },
+  {
+    "id": "az-104",
+    "provider": "Microsoft Azure",
+    "code": "AZ-104",
+    "hashtag": "#AzureAdminAZ104",
+    "title": "Microsoft Certified: Azure Administrator Associate",
+    "examQuestionCount": 55,
+    "durationMinutes": 100,
+    "passMarkDisplay": "700 / 1000",
+    "scoringType": "Scaled (100–1000)",
+    "scoringNote": "40–60 scenario questions including case studies and multi-select items in 100 minutes. Scaled score of 700 / 1000 required to pass.",
+    "blueprintVersion": "v1.0 • 2026 Study Guide",
+    "lastVerifiedDate": "2026-12-03",
+    "officialSourceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/exams/az-104/",
+    "domains": [
+      {
+        "name": "Manage Azure identities and governance",
+        "weight": 25
+      },
+      {
+        "name": "Implement and manage storage",
+        "weight": 15
+      },
+      {
+        "name": "Deploy and manage Azure compute resources",
+        "weight": 25
+      },
+      {
+        "name": "Implement and manage virtual networking",
+        "weight": 20
+      },
+      {
+        "name": "Monitor and maintain Azure resources",
+        "weight": 15
+      }
+    ]
+  },
+  {
+    "id": "sf-admin",
+    "provider": "Salesforce",
+    "code": "SF-ADMIN",
+    "hashtag": "#SalesforceAdmin",
+    "title": "Salesforce Certified Platform Administrator",
+    "examQuestionCount": 60,
+    "durationMinutes": 105,
+    "passMarkDisplay": "68%",
+    "scoringType": "Percentage (Minimum 68%)",
+    "scoringNote": "60 scored multiple-choice/multiple-select questions (+ up to 5 unscored pretest items) in 105 minutes. Passing score is 68%.",
+    "blueprintVersion": "v1.0 • 2026 Exam Guide",
+    "lastVerifiedDate": "2026-12-03",
+    "officialSourceUrl": "https://trailhead.salesforce.com/en/credentials/administrator",
+    "domains": [
+      {
+        "name": "Data and Analytics Management",
+        "weight": 17
+      },
+      {
+        "name": "Configuration and Setup",
+        "weight": 15
+      },
+      {
+        "name": "Object Manager and Lightning App Builder",
+        "weight": 15
+      },
+      {
+        "name": "Automation",
+        "weight": 15
+      },
+      {
+        "name": "Sales and Marketing Applications",
+        "weight": 10
+      },
+      {
+        "name": "Service and Support Applications",
+        "weight": 10
+      },
+      {
+        "name": "Productivity and Collaboration",
+        "weight": 10
+      },
+      {
+        "name": "Agentforce",
+        "weight": 8
+      }
+    ]
+  },
+  {
+    "id": "db-genai",
+    "provider": "Databricks",
+    "code": "DB-GENAI",
+    "hashtag": "#DatabricksGenAI",
+    "title": "Databricks Certified Generative AI Engineer Associate",
+    "examQuestionCount": 45,
+    "durationMinutes": 90,
+    "passMarkDisplay": "~70% (Pass/Fail)",
+    "scoringType": "Pass / Fail",
+    "scoringNote": "45 scored questions (+ up to 10 unscored items) in 90 minutes. Unofficial passing threshold ~70%.",
+    "blueprintVersion": "v1.0 • 2026 Exam Guide",
+    "lastVerifiedDate": "2026-12-03",
+    "officialSourceUrl": "https://www.databricks.com/learn/certification/generative-ai-engineer-associate",
+    "domains": [
+      {
+        "name": "Application Development",
+        "weight": 30
+      },
+      {
+        "name": "Assembling and Deploying Applications",
+        "weight": 22
+      },
+      {
+        "name": "Design Applications",
+        "weight": 14
+      },
+      {
+        "name": "Data Preparation",
+        "weight": 14
+      },
+      {
+        "name": "Evaluation and Monitoring",
+        "weight": 12
+      },
+      {
+        "name": "Governance",
+        "weight": 8
+      }
+    ]
   }
 ]

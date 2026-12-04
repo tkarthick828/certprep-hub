@@ -31,7 +31,7 @@ const VENDOR_MENUS = [
   {
     key: 'All',
     label: 'All Certs',
-    shortDesc: 'Full 12-exam Cloud, AI & Security catalog',
+    shortDesc: 'Full 16-exam Cloud, AI, Salesforce, Databricks & Security catalog',
     activePill: 'bg-emerald-800 text-white border-emerald-700 shadow-xs',
     dotColor: 'bg-emerald-500',
   },
@@ -43,6 +43,13 @@ const VENDOR_MENUS = [
     dotColor: 'bg-orange-500',
   },
   {
+    key: 'Salesforce',
+    label: 'Salesforce Certs',
+    shortDesc: 'Agentforce Specialist (SF-AGENT) & Platform Administrator (SF-ADMIN) AI + CRM scenarios',
+    activePill: 'bg-cyan-600 text-white border-cyan-600 shadow-xs',
+    dotColor: 'bg-cyan-500',
+  },
+  {
     key: 'AWS',
     label: 'AWS Certs',
     shortDesc: 'Solutions Architect (SAA-C03), Developer (DVA-C03) & AI Practitioner (AIF-C01)',
@@ -50,18 +57,25 @@ const VENDOR_MENUS = [
     dotColor: 'bg-amber-500',
   },
   {
+    key: 'Microsoft Azure',
+    label: 'Azure Certs',
+    shortDesc: 'Azure Administrator Associate (AZ-104) & Azure Fundamentals (AZ-900)',
+    activePill: 'bg-indigo-600 text-white border-indigo-600 shadow-xs',
+    dotColor: 'bg-indigo-500',
+  },
+  {
+    key: 'Databricks',
+    label: 'Databricks Certs',
+    shortDesc: 'Databricks Generative AI Engineer Associate (DB-GENAI) RAG, MLflow & Unity Catalog',
+    activePill: 'bg-red-600 text-white border-red-600 shadow-xs',
+    dotColor: 'bg-red-500',
+  },
+  {
     key: 'Google Cloud',
     label: 'Google Certs',
     shortDesc: 'Google Cloud Associate Cloud Engineer (GCP-ACE) infrastructure & IAM scenarios',
     activePill: 'bg-sky-600 text-white border-sky-600 shadow-xs',
     dotColor: 'bg-sky-500',
-  },
-  {
-    key: 'Microsoft Azure',
-    label: 'Azure Certs',
-    shortDesc: 'Microsoft Azure Fundamentals (AZ-900) governance, Entra ID & redundancy',
-    activePill: 'bg-indigo-600 text-white border-indigo-600 shadow-xs',
-    dotColor: 'bg-indigo-500',
   },
   {
     key: 'GitHub',
@@ -88,6 +102,22 @@ function getVendorCardTheme(provider) {
         badge: 'bg-orange-600 text-white',
         hashtag: 'text-orange-900/80',
         hoverBorder: 'hover:border-orange-500',
+      };
+    case 'Salesforce':
+      return {
+        topBar: 'from-cyan-500 via-sky-500 to-cyan-600',
+        headerBg: 'bg-cyan-50/80 border-cyan-100',
+        badge: 'bg-cyan-600 text-white',
+        hashtag: 'text-cyan-950/75',
+        hoverBorder: 'hover:border-cyan-500',
+      };
+    case 'Databricks':
+      return {
+        topBar: 'from-red-600 via-orange-600 to-red-600',
+        headerBg: 'bg-red-50/80 border-red-100',
+        badge: 'bg-red-600 text-white',
+        hashtag: 'text-red-950/75',
+        hoverBorder: 'hover:border-red-500',
       };
     case 'AWS':
     case 'Amazon Web Services':
@@ -1058,7 +1088,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                 {/* Left Editorial Typography & Actions (7 cols) */}
                 <div className="lg:col-span-7 min-w-0 space-y-4">
                   <div className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-widest px-3 py-1 rounded-md bg-emerald-950/90 text-emerald-300 border border-emerald-800">
-                    <span>SCENARIO EXAM SIMULATOR • STUDY POSTCARDS • {catalog.length || 12} TRACKS</span>
+                    <span>SCENARIO EXAM SIMULATOR • STUDY POSTCARDS • {catalog.length || 16} TRACKS</span>
                   </div>
 
                   <div className="space-y-1.5">
@@ -1067,12 +1097,12 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                       <span className="text-emerald-400">you pass.</span>
                     </h1>
                     <p className="text-sm sm:text-base font-bold text-emerald-100/95">
-                      Master Cloud, AI & Security Certifications with Scenario Practice
+                      Master Cloud, AI, Salesforce & Security Certifications with Scenario Practice
                     </p>
                   </div>
 
                   <p className="text-xs sm:text-sm text-emerald-200/80 leading-relaxed max-w-xl">
-                    Sit blueprint-weighted timed exams, flip 80+ interactive concept postcards, and benchmark your baseline in 10 questions before booking your exam.
+                    Sit blueprint-weighted timed exams, flip 140+ interactive concept postcards, and benchmark your baseline in 10 questions before booking your exam.
                   </p>
 
                   {/* Search + 10-Question Pre-Mock + Request Certificate CTA Row */}
@@ -1116,14 +1146,14 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                   <div className="pt-1 inline-flex flex-wrap items-center gap-3 bg-emerald-950/90 border border-emerald-800/90 rounded-2xl px-4 py-2.5 text-xs">
                     <div className="pr-3 border-r border-emerald-800">
                       <span className="font-extrabold text-sm text-white block leading-none">
-                        {catalog.length || 12} Tracks
+                        {catalog.length || 16} Tracks
                       </span>
                       <span className="text-[9px] font-mono uppercase tracking-wider text-emerald-400">
-                        Dec 7 Blueprints
+                        2026 Blueprints
                       </span>
                     </div>
                     <div className="font-mono text-[11px] text-emerald-200/90 tracking-wide">
-                      CCAO-F • CCDV-F • CCDV-P • CCAR-F • CCAR-P • SAA-C03 • DVA-C03 • AZ-900 • GCP-ACE • AIF-C01 • GH-300 • SY0-701
+                      CCAO-F • CCDV-F • CCDV-P • CCAR-F • CCAR-P • SF-AGENT • SF-ADMIN • AZ-104 • DB-GENAI • SAA-C03 • DVA-C03 • AZ-900 • GCP-ACE • AIF-C01 • GH-300 • SY0-701
                     </div>
                   </div>
                 </div>

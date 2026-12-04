@@ -11,9 +11,11 @@ const STORAGE_KEY = 'certprep_verified_testimonials_v1';
 const VENDOR_FILTERS = [
   { key: 'All', label: 'All Testimonials' },
   { key: 'Anthropic', label: 'Claude Certs' },
+  { key: 'Salesforce', label: 'Salesforce Certs' },
   { key: 'AWS', label: 'AWS Certs' },
   { key: 'Google Cloud', label: 'Google Certs' },
   { key: 'Microsoft Azure', label: 'Azure Certs' },
+  { key: 'Databricks', label: 'Databricks Certs' },
   { key: 'GitHub', label: 'GitHub Certs' },
   { key: 'CompTIA', label: 'Security Certs' },
 ];
@@ -22,6 +24,10 @@ function getBadgeStyle(provider) {
   switch (provider) {
     case 'Anthropic':
       return 'bg-orange-50 text-orange-800 border-orange-200';
+    case 'Salesforce':
+      return 'bg-cyan-50 text-cyan-900 border-cyan-200';
+    case 'Databricks':
+      return 'bg-red-50 text-red-900 border-red-200';
     case 'AWS':
       return 'bg-amber-50 text-amber-900 border-amber-200';
     case 'Google Cloud':
@@ -592,15 +598,15 @@ export default function TestimonialsTab({
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                 <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#081711] border border-slate-200/80 dark:border-emerald-800/80">
                   <div className="text-lg sm:text-xl font-black text-emerald-800 dark:text-emerald-300">
-                    {catalog.length || 12} Tracks
+                    {catalog.length || 16} Tracks
                   </div>
                   <div className="text-[11px] font-semibold text-slate-600 dark:text-emerald-200/80">
-                    Anthropic, AWS, GCP, Azure, GitHub &amp; Security+
+                    Claude, Salesforce, Azure, AWS, Databricks, GCP &amp; Security+
                   </div>
                 </div>
                 <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#081711] border border-slate-200/80 dark:border-emerald-800/80">
                   <div className="text-lg sm:text-xl font-black text-emerald-800 dark:text-emerald-300">
-                    6,000+ Qs
+                    8,000+ Qs
                   </div>
                   <div className="text-[11px] font-semibold text-slate-600 dark:text-emerald-200/80">
                     Audited scenarios with distractor rationales

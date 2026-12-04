@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 const LIVE_URL = process.env.LIVE_URL || 'http://localhost:5173';
 
 test.describe('AI Mock Certs Live Verification', () => {
-  test('1. Homepage loads hero, 12 certifications, and zero runtime errors', async ({ page }) => {
+  test('1. Homepage loads hero, 16 certifications, and zero runtime errors', async ({ page }) => {
     const pageErrors = [];
     page.on('pageerror', (err) => pageErrors.push(err.message));
 
@@ -13,16 +13,16 @@ test.describe('AI Mock Certs Live Verification', () => {
     await expect(
       page.getByRole('heading', { name: /Practice until you pass\./i })
     ).toBeVisible();
-    await expect(page.getByText(/Showing 12 certification tracks/i)).toBeVisible();
+    await expect(page.getByText(/Showing 16 certification tracks/i)).toBeVisible();
 
     expect(pageErrors).toEqual([]);
   });
 
-  test('2. All 12 certification JSON banks return HTTP 200 with valid questions', async ({ request }) => {
+  test('2. All 16 certification JSON banks return HTTP 200 with valid questions', async ({ request }) => {
     const catalogRes = await request.get(`${LIVE_URL}/data/catalog.json`);
     expect(catalogRes.ok()).toBeTruthy();
     const catalog = await catalogRes.json();
-    expect(catalog.length).toBe(12);
+    expect(catalog.length).toBe(16);
 
     for (const cert of catalog) {
       const bankRes = await request.get(`${LIVE_URL}/data/${cert.id}.json`);
@@ -213,14 +213,20 @@ test.describe('AI Mock Certs Live Verification', () => {
     expect(examHtml).toContain('Sample SAA-C03 Practice Scenarios');
     expect(examHtml).toContain('Official Syllabus Domains');
 
+    for (const newSlug of ['/exams/sf-agentforce/', '/exams/az-104/', '/exams/sf-admin/', '/exams/db-genai/']) {
+      const r = await request.get(`${LIVE_URL}${newSlug}`);
+      expect(r.ok(), `Missing SEO page ${newSlug}`).toBeTruthy();
+    }
+
     const sitemap = await (await request.get(`${LIVE_URL}/sitemap.xml`)).text();
     expect(sitemap).toContain('https://aimockcerts.com/privacy/');
     expect(sitemap).toContain('https://aimockcerts.com/about/');
+    expect(sitemap).toContain('https://aimockcerts.com/exams/sf-agentforce/');
 
     const recapsRes = await request.get(`${LIVE_URL}/data/recaps.json`);
     expect(recapsRes.ok()).toBeTruthy();
     const recaps = await recapsRes.json();
-    expect(Object.keys(recaps).length).toBe(12);
+    expect(Object.keys(recaps).length).toBe(16);
     for (const key of Object.keys(recaps)) {
       expect(recaps[key].numbersToMemorize?.length).toBeGreaterThanOrEqual(4);
       expect(recaps[key].preExamChecklist?.length).toBeGreaterThanOrEqual(3);

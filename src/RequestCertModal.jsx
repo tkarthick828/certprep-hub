@@ -19,6 +19,8 @@ const PROVIDER_OPTIONS = [
   'AWS',
   'Microsoft Azure',
   'Google Cloud',
+  'Salesforce',
+  'Databricks',
   'Anthropic',
   'CompTIA',
   'GitHub',

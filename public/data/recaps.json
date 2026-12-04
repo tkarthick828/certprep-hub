@@ -838,5 +838,285 @@
       "Double-check ALE/SLE/ARO arithmetic carefully.",
       "Match protocol ports (636 LDAPS, 88 Kerberos, 445 SMB, 3389 RDP, 161/162 SNMP)."
     ]
+  },
+  "sf-agentforce": {
+    "code": "SF-AGENT",
+    "title": "Salesforce Certified Agentforce Specialist",
+    "examSnapshot": {
+      "questions": 60,
+      "durationMinutes": 105,
+      "passMark": "72%",
+      "pacingTip": "~1.75 mins/question (AI Agents 35% + Prompt Eng 20% + Data 360 20% = 75% of exam weight)"
+    },
+    "seconds0to20": [
+      "Atlas Reasoning Engine Loop: Interprets user intent -> matches Topic classification -> plans sequential/parallel Actions (Flows, Apex Invocable Methods, Prompt Templates, APIs) -> validates output.",
+      "Topics vs Actions: Topics define scope, classification description, and instruction guardrails; Actions execute concrete Salesforce mutations or lookups bound to that Topic.",
+      "Prompt Builder Types: Sales Email, Field Generation (populate record fields via Lightning), Flex (custom multi-object flows/Apex inputs), Record Summary.",
+      "Data 360 (Data Cloud) Grounding: Ingest unstructured PDFs/knowledge -> chunk & vectorize into Search Index -> create Retriever -> bind Retriever to Prompt Template for RAG without code.",
+      "Einstein Trust Layer: Zero Data Retention (ZDR) with LLM partners, PII Data Masking before prompt transmission, Toxicity Scoring, and Audit Trail logging in Data Cloud."
+    ],
+    "seconds20to40": [
+      "Trap: Writing an Apex custom HTTP callout when a native Flow Action, Prompt Template, or Data Cloud Retriever solves it declaratively.",
+      "Trap: Giving ambiguous overlapping Topic Classification Descriptions -> causes the Atlas Reasoning Engine to route utterances to the wrong Topic.",
+      "Trap: Expecting Prompt Builder to inject live Salesforce records without assigning the correct Merge Fields, Data Cloud Retriever, or Record Snapshot access.",
+      "Trap: Deploying Agentforce Agents without running Agentforce Testing Center batch utterances (missing topic/action matching & toxic/hallucinated regressions).",
+      "Trap: Ignoring user permission boundaries — Agentforce respects the Running User's CRUD/FLS & Sharing Rules unless an Agent User profile explicitly overrides scope."
+    ],
+    "seconds40to60": [
+      "Testing Center Workflow: Author CSV/UI test cases validating Expected Topic, Expected Action Sequence, and Expected Output before migrating from Sandbox via Change Sets/DevOps Center.",
+      "Agent Types: Agentforce Service Agent (external customer channels, Web/Messaging, runs as dedicated Agent User) vs Agentforce (Employee Default inside CRM UI honoring logged-in user perms).",
+      "Flex Templates win whenever a prompt combines unrelated CRM objects or custom API payloads outside Sales Email / single Field Generation.",
+      "Grounding Accuracy: Improve low-relevance RAG citations by tuning Search Index chunking & metadata filters rather than lengthening prompt prose.",
+      "Multi-Agent Orchestration: Delegate specialized tasks cleanly across sub-agents via A2A / defined orchestration contracts with clear handoff criteria."
+    ],
+    "numbersToMemorize": [
+      { "value": "72%", "label": "Minimum passing score (60 scored Qs + 5 unscored, 105 mins)" },
+      { "value": "35% + 20%", "label": "Top two domains: AI Agents (35%) + Prompt Eng & Data 360 (20% each)" },
+      { "value": "ZDR Trust", "label": "Einstein Trust Layer Zero Data Retention guarantees no LLM model training" },
+      { "value": "Flex Template", "label": "Choose Flex Prompt Template for multi-object or custom Flow/Apex inputs" },
+      { "value": "Testing Ctr", "label": "Batch-validate Topic & Action selection in Agentforce Testing Center pre-deploy" }
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "Need an autonomous chat agent on public website answering order FAQs and creating Cases 24/7",
+        "choice": "Deploy Agentforce Service Agent with dedicated least-privilege Agent User + Data 360 Retriever"
+      },
+      {
+        "scenario": "Sales rep clicks Sparkle icon on Opportunity Description field to draft deal summary inline",
+        "choice": "Configure Field Generation Prompt Template bound to Lightning Record Page field"
+      },
+      {
+        "scenario": "Need a prompt merging custom Opportunity products, recent Support Cases, and external ERP JSON",
+        "choice": "Build a Flex Prompt Template populated via Record-Triggered Flow or Invocable Apex"
+      },
+      {
+        "scenario": "RAG answers miss key clauses buried inside 200-page PDF warranty manuals in Data Cloud",
+        "choice": "Tune Search Index chunking/hybrid search filters in Data 360 & verify Retriever bindings"
+      },
+      {
+        "scenario": "Legal requires assurance that customer SSNs/emails never hit external LLM weights or logs",
+        "choice": "Verify Einstein Trust Layer PII Masking + Zero Data Retention (ZDR) + Audit Data"
+      },
+      {
+        "scenario": "Agent occasionally skips creating a follow-up Task even though Flow Action exists",
+        "choice": "Refine Topic Instructions with explicit execution rules & add Testing Center assertion cases"
+      }
+    ],
+    "preExamChecklist": [
+      "Know Topic (classification + instructions) vs Action (Flow / Apex / Prompt Template) clearly.",
+      "Match all 4 Prompt Builder types: Sales Email, Field Generation, Flex, Record Summary.",
+      "Distinguish Service Agent (Agent User perms) vs Employee Agent (logged-in user CRUD/FLS).",
+      "Always pair Data 360 unstructured PDFs with Search Index + Retriever."
+    ]
+  },
+  "az-104": {
+    "code": "AZ-104",
+    "title": "Microsoft Certified: Azure Administrator Associate",
+    "examSnapshot": {
+      "questions": 55,
+      "durationMinutes": 100,
+      "passMark": "700 / 1000",
+      "pacingTip": "~1.8 mins/question (Identities 25% + Compute 25% + Networking 20% = 70%; watch Case Studies & RBAC scope traps)"
+    },
+    "seconds0to20": [
+      "Identity & Governance (25%): Microsoft Entra ID roles manage directory objects (users/groups/SSPR); Azure RBAC roles manage ARM resources (Subscription -> Resource Group -> Resource).",
+      "Storage Security (15%): Shared Access Signatures (SAS) give time/IP/protocol-scoped access (prefer User Delegation SAS backed by Entra ID over Storage Account keys); Private Endpoint disables public internet.",
+      "Compute (25%): Availability Zones (3 separate datacenters, 99.99% VM SLA); VMSS autoscales VMs; Azure Container Apps/ACI/AKS; Bicep/ARM idempotent declarative IaC.",
+      "Virtual Networking (20%): Subnets inside same VNet communicate via default system routes; restrict via NSG/ASG priorities (100–4096, lowest number wins); VNet Peering links VNets non-transitively.",
+      "Monitoring & DR (15%): Azure Monitor + Log Analytics (KQL queries) + Action Groups (alerts); Azure Backup = file/VM snapshots; Azure Site Recovery (ASR) = cross-region failover DR."
+    ],
+    "seconds20to40": [
+      "Trap: Deleting default VNet system routes to block East-West subnet traffic -> impossible; apply an explicit NSG Deny rule or UDR NextHop None.",
+      "Trap: Confusing Service Endpoint (routes over Azure backbone keeping public storage IP) vs Private Endpoint (assigns private VNet IP so public network access can be disabled completely).",
+      "Trap: Creating a Standard Storage Account with Premium LRS expecting Azure Files NFS/Blob tiering -> check storage account kind (`StorageV2` vs `BlockBlobStorage` vs `FileStorage`).",
+      "Trap: Putting a VM into an Availability Set expecting protection against an entire datacenter power outage -> use Availability ZONES across separate physical buildings.",
+      "Trap: Assuming VNet Peering A <-> B <-> C allows A to reach C natively -> VNet Peering is NON-transitive (requires Gateway Transit or NVA/Firewall hub UDR)."
+    ],
+    "seconds40to60": [
+      "Load Balancer vs App Gateway: Azure Load Balancer = L4 TCP/UDP (Standard SKU requires NSG allow rules!); Application Gateway = L7 HTTP/HTTPS path/host routing + WAF.",
+      "NSG Rule Precedence: Lower priority number executes FIRST (e.g., Deny at 150 beats Allow at 200); inbound & outbound evaluated separately; stateful return traffic auto-allowed.",
+      "Custom Script Extension / cloud-init automates post-boot VM provisioning; Managed Identities remove hardcoded storage/Key Vault secrets from VMs and App Services.",
+      "Azure Policy Deny/Modify effects enforce allowed regions/SKUs across Subscriptions regardless of RBAC Contributor access.",
+      "Backup vs ASR: Accidental file deletion / RPO hours? Azure Backup Recovery Services Vault. Full region outage automated VM failover? Azure Site Recovery."
+    ],
+    "numbersToMemorize": [
+      { "value": "700 / 1000", "label": "Scaled passing score (40–60 Qs incl. case studies in 100 mins)" },
+      { "value": "100–4096", "label": "Valid custom NSG rule priority range (lowest number wins first)" },
+      { "value": "99.99% SLA", "label": "VM uptime SLA when 2+ VMs span separate Availability Zones (vs 99.95% AvSet)" },
+      { "value": "5,000 IP/hub", "label": "Non-transitive VNet Peering rule: A->B + B->C does NOT connect A->C" },
+      { "value": "User Del SAS", "label": "Most secure Blob SAS type (signed by Microsoft Entra ID, not shared keys)" }
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "Security requires Storage Account accessible ONLY via private VNet IP with public access disabled",
+        "choice": "Configure Azure Private Endpoint linked to privatelink.blob.core.windows.net DNS zone"
+      },
+      {
+        "scenario": "Block traffic between FrontendSubnet and BackendSubnet inside the same VNet",
+        "choice": "Create an explicit Deny NSG rule (lower priority than AllowVnetInBound) attached to subnets"
+      },
+      {
+        "scenario": "Hub VNet A peers with Spoke B and Spoke C; Spoke B must inspect traffic from Spoke C via hub firewall",
+        "choice": "Enable Gateway Transit/forwarding on peerings + attach User Defined Route (UDR NextHop VirtualAppliance)"
+      },
+      {
+        "scenario": "Dev team accidentally deletes test resources; prevent Owner from deleting Prod SQL server",
+        "choice": "Apply a CanNotDelete Resource Lock on the production Resource Group or SQL resource"
+      },
+      {
+        "scenario": "VMs in East US must fail over automatically to Central US within 15 minutes during region outage",
+        "choice": "Replicate VMs with Azure Site Recovery (ASR) into Central US Recovery Services Vault"
+      },
+      {
+        "scenario": "Grant helpdesk engineer ability to reset passwords ONLY for Billing Entra group without touching VMs",
+        "choice": "Assign Entra ID Password Administrator / scoped Administrative Unit (NOT ARM RBAC)"
+      }
+    ],
+    "preExamChecklist": [
+      "Separate Microsoft Entra ID roles (identity objects) from Azure RBAC (ARM infrastructure).",
+      "Always verify NSG priority numbers (lowest wins!) and subnet vs NIC NSG interactions.",
+      "Know Private Endpoint vs Service Endpoint vs Storage Firewall IP allowlists.",
+      "Watch Case Study locked tabs—you cannot return once you submit a Case Study section."
+    ]
+  },
+  "sf-admin": {
+    "code": "SF-ADMIN",
+    "title": "Salesforce Certified Platform Administrator",
+    "examSnapshot": {
+      "questions": 60,
+      "durationMinutes": 105,
+      "passMark": "68%",
+      "pacingTip": "~1.75 mins/question (Data & Analytics 17% + Config 15% + Objects 15% + Flows Automation 15% + Agentforce 8%)"
+    },
+    "seconds0to20": [
+      "Security Model (Who Sees What): Org-Wide Defaults (OWD — most restrictive baseline) -> opens UP via Role Hierarchy, Sharing Rules, Manual Sharing & Teams. NEVER use Profiles/Perm Sets to hide records!",
+      "Profiles vs Permission Sets: Profiles hold baseline login hours, IP ranges, page layouts & default apps; Permission Sets & Permission Set Groups grant additive object CRUD, FLS & user permissions.",
+      "Automation Rule: Salesforce Flow ONLY (Record-Triggered Before-Save for fast same-record field updates; After-Save for related records/emails/async; Screen Flow for guided UI). Avoid Workflow Rules/Process Builder.",
+      "Data & Analytics (17%): Master Summary vs Matrix vs Joined Reports, Dynamic Dashboards, Bucket Fields, Data Import Wizard (<50k records, standard/custom objects) vs Data Loader (up to 5M records, CLI/upsert).",
+      "Object & Relationships: Master-Detail (parent controls sharing/delete cascade, enables Roll-Up Summary) vs Lookup (loose coupling, independent owner/security); Junction Object uses 2 Master-Detail fields (M:N)."
+    ],
+    "seconds20to40": [
+      "Trap: Setting OWD to Public Read Only when only 5 managers should view records -> always set OWD to the MOST restrictive baseline (Private) and grant access upward via Role Hierarchy/Sharing Rules.",
+      "Trap: Using After-Save Flow when simply updating a field on the triggering record -> Before-Save Fast Field Updates execute 10x faster without extra DML!",
+      "Trap: Picking Data Import Wizard for deleting records, migrating >50,000 rows, or loading Opportunities/Assets -> requires Data Loader!",
+      "Trap: Giving users Edit permission on a record expecting they can edit a read-only field -> Field-Level Security (FLS) ALWAYS overrides Page Layout & Sharing access.",
+      "Trap: Ignoring the 8% Agentforce section -> know how Agentforce permissions, Prompt Builder Templates, and Copilot/Agent Topics integrate with admin security."
+    ],
+    "seconds40to60": [
+      "Validation Rules fire ONLY when the formula evaluates to TRUE (block bad saves!); Duplicate Rules + Matching Rules detect & block/alert on duplicate Contacts/Leads.",
+      "Lead Conversion automatically creates Account + Contact + optional Opportunity (mapped via custom Lead field mapping).",
+      "Service Cloud Core: Web-to-Case (up to 5,000/day), Email-to-Case, Assignment Rules (who owns new case), Auto-Response Rules, Escalation Rules (SLA timeout reassignment).",
+      "Dynamic Forms allow field-level conditional visibility directly inside Lightning Record Pages without creating 10 separate Page Layouts & Record Types.",
+      "Agentforce Admin Controls: Assign Agentforce permission sets cleanly, ground Prompt Templates with trusted CRM fields, and respect OWD/FLS."
+    ],
+    "numbersToMemorize": [
+      { "value": "68% (~41/60)", "label": "Passing threshold on 60 scored questions in 105 minutes" },
+      { "value": "50k vs 5M", "label": "Data Import Wizard max = 50,000 rows (no delete); Data Loader = up to 5M rows" },
+      { "value": "1 -> Many", "label": "Only Master-Detail unlocks declarative Roll-Up Summary fields on Parent" },
+      { "value": "Before-Save", "label": "Fastest Record-Triggered Flow mode for updating fields on the saving record" },
+      { "value": "8% Agentforce", "label": "New 2026 domain testing Agentforce admin permissions, Topics & Prompt Templates" }
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "Only the record owner & their manager should view Cases, except Finance needs read access to Closed Cases",
+        "choice": "Set Case OWD = Private -> Role Hierarchy covers manager -> Criteria-Based Sharing Rule for Finance"
+      },
+      {
+        "scenario": "Delete 120,000 outdated Lead records and load 85,000 Opportunities nightly via CSV",
+        "choice": "Use Data Loader (supports >50k rows, Opportunities, and Delete operations)"
+      },
+      {
+        "scenario": "Automatically update Priority = High on an Account record before saving when AnnualRevenue > $1M",
+        "choice": "Create a Before-Save Record-Triggered Flow (Fast Field Updates)"
+      },
+      {
+        "scenario": "Hide SSN field completely from Support reps across Reports, API, UI, and Search (but editable by HR)",
+        "choice": "Restrict SSN via Field-Level Security (Profile/Permission Set) — never Page Layout alone"
+      },
+      {
+        "scenario": "Summarize total active Project Hours on an Account without writing Apex triggers",
+        "choice": "Use Master-Detail relationship + declarative Roll-Up Summary field on Account"
+      },
+      {
+        "scenario": "Show/hide 4 fields dynamically on Lightning Opportunity page based on Stage without maintaining 6 layouts",
+        "choice": "Migrate Lightning Record Page to Dynamic Forms with Component Visibility filters"
+      }
+    ],
+    "preExamChecklist": [
+      "Remember Security order: Org-Wide Defaults (lock down) -> Role Hierarchy / Sharing Rules (open up); Permission Sets (extend features).",
+      "Check Flow Trigger timing: Before-Save (same record) vs After-Save (child/other records/emails).",
+      "Verify Data Import Wizard (<50k, no delete, no Opportunity import) vs Data Loader.",
+      "Review Agentforce admin basics: permission sets, Prompt Builder grounding, Topic security."
+    ]
+  },
+  "db-genai": {
+    "code": "DB-GENAI",
+    "title": "Databricks Certified Generative AI Engineer Associate",
+    "examSnapshot": {
+      "questions": 45,
+      "durationMinutes": 90,
+      "passMark": "~70% (Pass/Fail)",
+      "pacingTip": "2.0 mins/question (Application Dev 30% + Assembling & Deploying 22% = 52%; focus on Vector Search, MLflow, Model Serving & Unity Catalog)"
+    },
+    "seconds0to20": [
+      "Data Preparation (14%): Extract unstructured PDFs -> overlap-aware semantic/token chunking -> store source text in Delta Lake table with Change Data Feed (CDF) enabled for Vector Search auto-sync.",
+      "Mosaic AI Vector Search Types: Delta Sync Index (automatically updates embeddings/indexes from Delta table via CDF — Managed or Self-Managed embeddings) vs Direct Vector Access Index (push vectors via REST/SDK).",
+      "Application Development (30%): Compose RAG & multi-step tool/agent chains (LangChain / LlamaIndex / Mosaic AI Agent Framework), log chain code cleanly using MLflow Models from Code (no pickle issues!).",
+      "Assembling & Deploying (22%): Register versioned GenAI chains in Unity Catalog (`catalog.schema.model`) and deploy to Databricks Model Serving endpoints (Pay-per-token Foundation Model APIs vs Provisioned Throughput).",
+      "Evaluation & Monitoring (12%): Run `mlflow.evaluate()` with Mosaic AI Agent Evaluation (LLM-as-a-Judge checks for groundedness, relevance, context sufficiency, safety) + Inference Tables monitoring."
+    ],
+    "seconds20to40": [
+      "Trap: Enabling Delta Sync Vector Search Index on a Delta table WITHOUT enabling Change Data Feed (`delta.enableChangeDataFeed = true`) -> index creation/sync fails!",
+      "Trap: Using `cloudpickle` serialization for complex Python/LangChain RAG agents -> breaks across cluster restarts; use MLflow Models from Code (`python_model=\"chain.py\"`).",
+      "Trap: Storing Model Serving embeddings endpoints or LLM versions only in Workspace Model Registry instead of Unity Catalog -> loses lineage, cross-workspace sharing & governance!",
+      "Trap: Picking huge 3,000-token chunks in RAG -> drops retrieval precision and pushes irrelevant noise into LLM context windows.",
+      "Trap: Buying Provisioned Throughput Model Serving for erratic sporadic internal testing -> use Pay-per-token Foundation Model APIs (reserve Provisioned Throughput for steady SLAs / fine-tuned weights)."
+    ],
+    "seconds40to60": [
+      "Unity Catalog Governance (8%): Single unified RBAC, PII masking/row filters on source Delta tables, registered AI functions/tools (`UC Functions`), and complete lineage from raw PDF -> Delta -> Vector Index -> Endpoint.",
+      "Guardrails & Trust: Enable Mosaic AI Gateway (rate limits, PII masking, fallback routing, payload logging via Inference Tables) in front of external/foundation LLMs.",
+      "Chunking Matching Rule: Must use the **EXACT SAME embedding model** at both Vector Index creation time AND query inference time!",
+      "Context Length vs Top-K: Tune `num_results` (k) + hybrid keyword/semantic search + reranking (FlashRank/Cohere) before scaling model size.",
+      "Inference Tables log live Model Serving requests/responses directly to a Unity Catalog Delta table for continuous online MLflow evaluation."
+    ],
+    "numbersToMemorize": [
+      { "value": "45 Qs / 90m", "label": "Official scored format (+ up to 10 unscored; ~70% pass benchmark)" },
+      { "value": "52% core", "label": "Application Development (30%) + Assembling & Deploying Apps (22%)" },
+      { "value": "enableCDF", "label": "Required Delta table property (`enableChangeDataFeed = true`) for Delta Sync" },
+      { "value": "Same Embed", "label": "Indexing & retrieval queries MUST use the exact same embedding model" },
+      { "value": "Unity Cat", "label": "Use Unity Catalog (NOT legacy workspace registry) for models, tools & lineage" }
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "Delta table gets updated hourly with new support docs; Vector Search index must sync automatically",
+        "choice": "Create a Delta Sync Vector Search Index with Change Data Feed enabled (Triggered or Continuous)"
+      },
+      {
+        "scenario": "LangChain RAG pipeline fails deserialization when deployed to Databricks Model Serving container",
+        "choice": "Log the agent using MLflow Models from Code (`mlflow.pyfunc.log_model` referencing script file)"
+      },
+      {
+        "scenario": "Need automated RAG hallucination & retrieval-relevance metrics across 200 golden test queries",
+        "choice": "Run `mlflow.evaluate()` with Mosaic AI Agent Evaluation LLM judges"
+      },
+      {
+        "scenario": "Enterprise requires rate limiting, payload audit logs, and unified routing across OpenAI & Llama endpoints",
+        "choice": "Deploy Mosaic AI Gateway endpoints paired with Unity Catalog Inference Tables"
+      },
+      {
+        "scenario": "Custom fine-tuned 70B Llama model needs guaranteed sub-second production latency under steady traffic",
+        "choice": "Deploy via Databricks Model Serving with Provisioned Throughput"
+      },
+      {
+        "scenario": "Governance asks who queried RAG endpoints and which Delta tables trained/grounded the model",
+        "choice": "Register tables, UC Functions, and GenAI models inside Unity Catalog + query Inference Tables"
+      }
+    ],
+    "preExamChecklist": [
+      "Remember Delta Sync Vector Index REQUIRES Change Data Feed (`enableChangeDataFeed = true`).",
+      "Prefer MLflow Models from Code + Unity Catalog Model Registry for production GenAI.",
+      "Know Pay-per-token vs Provisioned Throughput vs External Model endpoints via AI Gateway.",
+      "Review `mlflow.evaluate()` groundedness/retrieval metrics and Inference Table logging."
+    ]
   }
 }
