@@ -11,7 +11,7 @@
     "scoringType": "Scaled (100\u20131000)",
     "scoringNote": "70 total questions (60 scored + 10 unscored pretest items) in 120 minutes. Scaled score from 100 to 1,000 with a passing mark of 720.",
     "blueprintVersion": "v1.1 \u2022 Updated for Dec 7, 2026 Blueprint",
-    "lastVerifiedDate": "2026-11-29",
+    "lastVerifiedDate": "2026-12-01",
     "officialSourceUrl": "https://www.pearsonvue.com/us/en/anthropic.html",
     "domains": [
       {
@@ -52,7 +52,7 @@
     "scoringType": "Scaled (100\u20131000)",
     "scoringNote": "70 total questions (60 scored + 10 unscored pretest items) in 120 minutes. Scaled score from 100 to 1,000 with a passing mark of 720.",
     "blueprintVersion": "v1.1 \u2022 Updated for Dec 7, 2026 Blueprint",
-    "lastVerifiedDate": "2026-11-29",
+    "lastVerifiedDate": "2026-12-01",
     "officialSourceUrl": "https://www.pearsonvue.com/us/en/anthropic.html",
     "domains": [
       {
@@ -101,7 +101,7 @@
     "scoringType": "Scaled (100\u20131000)",
     "scoringNote": "70 total questions (60 scored + 10 unscored pretest items) in 120 minutes. Scaled score from 100 to 1,000 with a passing mark of 720.",
     "blueprintVersion": "v1.0 \u2022 Latest Dec 2026 Blueprint",
-    "lastVerifiedDate": "2026-11-29",
+    "lastVerifiedDate": "2026-12-01",
     "officialSourceUrl": "https://www.pearsonvue.com/us/en/anthropic.html",
     "domains": [
       {
@@ -150,7 +150,7 @@
     "scoringType": "Scaled (100\u20131000)",
     "scoringNote": "60 scenario-based multiple-choice questions in 120 minutes. Scaled score from 100 to 1,000 with a passing mark of 720.",
     "blueprintVersion": "v1.1 \u2022 Verified Current for Dec 7, 2026",
-    "lastVerifiedDate": "2026-11-29",
+    "lastVerifiedDate": "2026-12-01",
     "officialSourceUrl": "https://www.pearsonvue.com/us/en/anthropic.html",
     "domains": [
       {
@@ -187,7 +187,7 @@
     "scoringType": "Scaled (100\u20131000)",
     "scoringNote": "70 total questions (60 scored + 10 unscored pretest items) in 120 minutes. Scaled score from 100 to 1,000 with a passing mark of 720.",
     "blueprintVersion": "v1.1 \u2022 Updated for Dec 7, 2026 Blueprint",
-    "lastVerifiedDate": "2026-11-29",
+    "lastVerifiedDate": "2026-12-01",
     "officialSourceUrl": "https://www.pearsonvue.com/us/en/anthropic.html",
     "domains": [
       {
@@ -232,7 +232,7 @@
     "scoringType": "Scaled (100\u20131000)",
     "scoringNote": "65 questions (50 scored + 15 unscored) in 130 minutes. Compensatory scaled scoring from 100 to 1,000; 720 required to pass.",
     "blueprintVersion": "Current Official Blueprint \u2022 Verified Dec 2026",
-    "lastVerifiedDate": "2026-11-29",
+    "lastVerifiedDate": "2026-12-01",
     "officialSourceUrl": "https://aws.amazon.com/certification/certified-solutions-architect-associate/",
     "domains": [
       {
@@ -265,7 +265,7 @@
     "scoringType": "Scaled (100\u20131000)",
     "scoringNote": "65 questions (50 scored + 15 unscored) in 130 minutes. Compensatory scaled scoring from 100 to 1,000; 720 required to pass.",
     "blueprintVersion": "Current Official Blueprint \u2022 Verified Dec 2026",
-    "lastVerifiedDate": "2026-11-29",
+    "lastVerifiedDate": "2026-12-01",
     "officialSourceUrl": "https://aws.amazon.com/certification/certified-developer-associate/",
     "domains": [
       {
@@ -298,7 +298,7 @@
     "scoringType": "Scaled (100\u20131000)",
     "scoringNote": "65 questions (50 scored + 15 unscored) in 90 minutes. Foundational scaled scoring from 100 to 1,000; 700 required to pass.",
     "blueprintVersion": "Current Official Blueprint \u2022 Verified Dec 2026",
-    "lastVerifiedDate": "2026-11-29",
+    "lastVerifiedDate": "2026-12-01",
     "officialSourceUrl": "https://aws.amazon.com/certification/certified-ai-practitioner/",
     "domains": [
       {
@@ -335,7 +335,7 @@
     "scoringType": "Pass / Fail",
     "scoringNote": "50 multiple-choice and multiple-select questions in 120 minutes. Google Cloud issues a Pass/Fail result without a numeric score.",
     "blueprintVersion": "Current Official Blueprint \u2022 Verified Dec 2026",
-    "lastVerifiedDate": "2026-11-29",
+    "lastVerifiedDate": "2026-12-01",
     "officialSourceUrl": "https://cloud.google.com/learn/certification/cloud-engineer",
     "domains": [
       {
@@ -372,7 +372,7 @@
     "scoringType": "Scaled (100\u20131000)",
     "scoringNote": "40\u201360 questions in 45 minutes. Scaled score out of 1,000 with 700 required to pass.",
     "blueprintVersion": "Current Official Blueprint \u2022 Verified Dec 2026",
-    "lastVerifiedDate": "2026-11-29",
+    "lastVerifiedDate": "2026-12-01",
     "officialSourceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/",
     "domains": [
       {
@@ -401,7 +401,7 @@
     "scoringType": "Scaled (100\u20131000)",
     "scoringNote": "50 multiple-choice and scenario questions in 100 minutes. Scaled score out of 1,000 with 700 required to pass.",
     "blueprintVersion": "Current Official Blueprint \u2022 Verified Dec 2026",
-    "lastVerifiedDate": "2026-11-29",
+    "lastVerifiedDate": "2026-12-01",
     "officialSourceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/github-copilot/",
     "domains": [
       {
@@ -446,7 +446,7 @@
     "scoringType": "Scaled (100\u2013900)",
     "scoringNote": "Up to 90 multiple-choice and performance-based questions in 90 minutes. Scaled score from 100 to 900; 750 required to pass.",
     "blueprintVersion": "Current Official Blueprint \u2022 Verified Dec 2026",
-    "lastVerifiedDate": "2026-11-29",
+    "lastVerifiedDate": "2026-12-01",
     "officialSourceUrl": "https://www.comptia.org/certifications/security",
     "domains": [
       {
