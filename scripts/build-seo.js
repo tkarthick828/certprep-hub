@@ -155,6 +155,7 @@ ${adsenseTags ? `${adsenseTags}\n` : ''}${extraHead}
       </div>
       <div class="footer-links">
         <a href="${SITE_URL}/">Home</a>
+        <a href="${SITE_URL}/guides/ai-certification-mock-exams/">AI Mock Exams Guide</a>
         <a href="${SITE_URL}/about/">About</a>
         <a href="${SITE_URL}/privacy/">Privacy Policy</a>
         <a href="${SITE_URL}/terms/">Terms of Use</a>
@@ -396,7 +397,7 @@ const policyPages = [
   {
     slug: 'about',
     title: `About ${BRAND_NAME} | Independent Cloud, AI & Security Exam Prep`,
-    description: `Learn about ${BRAND_NAME} (aimockcerts.com), our 12 certification exam tracks, editorial review workflow, and independent educational mission.`,
+    description: `Learn about ${BRAND_NAME} (aimockcerts.com), our ${catalog.length} certification exam tracks, editorial review workflow, and independent educational mission.`,
     mainHtml: `
       <article class="card">
         <h1>About ${BRAND_NAME}</h1>
@@ -525,7 +526,7 @@ const policyPages = [
       <article class="card">
         <h1>Contact &amp; Blueprint Corrections</h1>
         <p>
-          We actively maintain accuracy across all 12 certification tracks. If an official vendor updates exam objectives, domain weights, or service behaviors,
+          We actively maintain accuracy across all ${catalog.length} certification tracks. If an official vendor updates exam objectives, domain weights, or service behaviors,
           or if you need assistance with your account, reach out anytime.
         </p>
 
@@ -568,6 +569,131 @@ for (const page of policyPages) {
   fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf-8');
 }
 
+// 2b. Generate flagship informational AEO/GEO guide page (/guides/ai-certification-mock-exams/)
+const guideSlug = 'guides/ai-certification-mock-exams';
+const guideUrl = `${SITE_URL}/${guideSlug}/`;
+const totalStudyCards = STUDY_DECKS.reduce((sum, d) => sum + (d.topics?.length || 0), 0);
+const guideCatalogRows = catalog
+  .map(
+    (c) =>
+      `<tr><td><a href="${SITE_URL}/exams/${encodeURIComponent(c.id)}/"><strong>${escapeHtml(c.code)}</strong></a></td><td>${escapeHtml(c.provider)}</td><td>${escapeHtml(c.title)}</td><td>${escapeHtml(c.examQuestionCount)} Qs · ${escapeHtml(c.durationMinutes)} mins</td><td>${escapeHtml(c.passMarkDisplay)}</td></tr>`
+  )
+  .join('\n          ');
+
+const guideArticleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'AI & Cloud Certification Mock Exams Platform Guide (2026)',
+  description: `How AI Mock Certs provides free blueprint-weighted mock exams, distractor rationales, ${totalStudyCards} study flashcards, and 60-second cheat sheets across ${catalog.length} AI, Cloud, Data & Security tracks.`,
+  dateModified: latestSiteDate,
+  author: { '@type': 'Organization', name: BRAND_NAME, url: SITE_URL },
+  publisher: { '@type': 'Organization', name: BRAND_NAME, url: SITE_URL },
+  mainEntityOfPage: guideUrl,
+};
+
+const guideFaqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'What makes AI Mock Certs different from generic AI-generated quiz sites?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `Every ${BRAND_NAME} exam bank contains ~500 scenarios distributed proportionally to official vendor domain weightings, includes explanations for every incorrect option, and passes automated option-length parity checks so longer options do not give away correct answers.`,
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Which AI certifications can I practice for free on AI Mock Certs?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `You can practice free for Anthropic Claude (CCAO-F, CCDV-F, CCDV-P, CCAR-F, CCAR-P), Salesforce Agentforce Specialist (SF-AGENT), Databricks Generative AI Engineer Associate (DB-GENAI), AWS Certified AI Practitioner (AIF-C01), GitHub Copilot (GH-300), plus AWS, Azure, Google Cloud, Salesforce Admin, and CompTIA Security+.`,
+      },
+    },
+  ],
+};
+
+const guideHtml = renderStaticShell({
+  title: `AI & Cloud Certification Mock Exams Guide (${catalog.length} Free Tracks) | ${BRAND_NAME}`,
+  description: `Compare free AI, Cloud & Security certification mock exam tracks on ${BRAND_NAME} (aimockcerts.com): blueprint domain weightings, Practice Mode wrong-option rationales, ${totalStudyCards} flashcards & 1-min cheat sheets.`,
+  canonicalUrl: guideUrl,
+  extraHead: `    <script type="application/ld+json">${JSON.stringify(guideArticleSchema)}</script>\n    <script type="application/ld+json">${JSON.stringify(guideFaqSchema)}</script>\n`,
+  mainHtml: `
+      <article class="card">
+        <div class="badge">2026 Platform &amp; Exam Prep Guide</div>
+        <h1>Free AI, Cloud &amp; Security Certification Mock Exams (${catalog.length} Tracks)</h1>
+        <p>
+          <strong>${BRAND_NAME}</strong> (<a href="${SITE_URL}/">${SITE_URL}</a>) provides free, full-length certification mock exams built to official blueprint percentages across
+          Anthropic Claude, Salesforce Agentforce, Databricks GenAI, Microsoft Azure, AWS, Google Cloud, GitHub Copilot, and CompTIA Security+.
+          Candidates can launch <strong>Practice Mode</strong>, <strong>Timed Exam Simulations</strong>, a <strong>10-Question Pre-Mock</strong>, <strong>${totalStudyCards} Study Flashcards</strong>, and <strong>1-Minute Cheat Sheets</strong> with zero paywalls.
+        </p>
+
+        <h2>How ${BRAND_NAME} Audits Question Banks for Real Exam Readiness</h2>
+        <ul>
+          <li><strong>Strict Official Blueprint Weighting:</strong> Stratified question sampling matches vendor domain percentages across ~500 scenarios per exam.</li>
+          <li><strong>Per-Distractor Rationales:</strong> Every explanation shows why the right architecture works and why options A–D fail in production scenarios.</li>
+          <li><strong>Option-Length Parity &amp; Answer Balance:</strong> Automated checks enforce ~25% A/B/C/D answer distribution and prevent longest-option test giveaways.</li>
+          <li><strong>Web &amp; Offline Android Companion:</strong> Progress syncs optionally via Google OAuth or email on Web and Android.</li>
+        </ul>
+
+        <h2>All ${catalog.length} Supported AI, Cloud &amp; Security Mock Exam Tracks</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Provider</th>
+              <th>Certification Title</th>
+              <th>Format</th>
+              <th>Pass Mark</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${guideCatalogRows}
+          </tbody>
+        </table>
+
+        <div class="actions">
+          <a class="btn-primary" href="${SITE_URL}/">Explore Interactive Simulator</a>
+          <a class="btn-secondary" href="${SITE_URL}/?premock=1">Start Free 10-Q Pre-Mock</a>
+        </div>
+      </article>
+  `,
+});
+
+const guideDir = path.join(publicDir, 'guides', 'ai-certification-mock-exams');
+fs.mkdirSync(guideDir, { recursive: true });
+fs.writeFileSync(path.join(guideDir, 'index.html'), guideHtml, 'utf-8');
+
+// 2c. Generate public/llms.txt for AI crawlers and search overviews
+const llmsTxt = [
+  `# ${BRAND_NAME} (aimockcerts.com)`,
+  ``,
+  `> Free, independent certification practice platform offering 8,000+ original scenario-based questions, domain-weighted timed mock exams, per-option distractor explanations, ${totalStudyCards} study flashcards, and 60-second exam-day cheat sheets across ${catalog.length} AI, Cloud, Data & Security certifications — no paywalls.`,
+  ``,
+  `## Core Platform Capabilities`,
+  `- Free 10-question baseline pre-mock diagnostic without signup`,
+  `- Stratified timed mock exams weighted to official vendor blueprint percentages (~500 scenarios per track)`,
+  `- Practice Mode with immediate answer explanations and wrong-option rationales for all distractors`,
+  `- Interactive Study Guides (${totalStudyCards} flashcards + 1-minute exam-day cheat sheets)`,
+  `- Automated bank quality audits (~25% A/B/C/D answer distribution and option-length parity checks)`,
+  `- Web app (${SITE_URL}/) and Android companion APK with live data sync`,
+  ``,
+  `## Key Pages`,
+  `- Home Simulator: ${SITE_URL}/`,
+  `- 2026 Prep Platform Guide: ${guideUrl}`,
+  `- About Editorial Workflow: ${SITE_URL}/about/`,
+  ``,
+  `## Supported Certification Tracks (${catalog.length})`,
+  ...catalog.map(
+    (c) =>
+      `- [${c.code}: ${c.title}](${SITE_URL}/exams/${encodeURIComponent(c.id)}/) — ${c.provider} (${c.examQuestionCount} Qs, ${c.durationMinutes} mins, pass ${c.passMarkDisplay})`
+  ),
+  ``,
+].join('\n');
+
+fs.writeFileSync(path.join(publicDir, 'llms.txt'), llmsTxt, 'utf-8');
+
 // 3. Generate public/ads.txt (live publisher record when VITE_ADSENSE_CLIENT_ID is set; safe commented guide otherwise)
 const adsTxtContent = ADSENSE_CLIENT_ID
   ? `google.com, ${ADSENSE_CLIENT_ID.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0\n`
@@ -578,6 +704,7 @@ fs.writeFileSync(path.join(publicDir, 'ads.txt'), adsTxtContent, 'utf-8');
 // 4. Generate public/sitemap.xml (Home + Policy pages + All Exam landing pages)
 const urlEntries = [
   `  <url>\n    <loc>${SITE_URL}/</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>`,
+  `  <url>\n    <loc>${guideUrl}</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>`,
   ...policyPages.map(
     (p) =>
       `  <url>\n    <loc>${SITE_URL}/${p.slug}/</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>`

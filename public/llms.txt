@@ -1,0 +1,34 @@
+# AI Mock Certs (aimockcerts.com)
+
+> Free, independent certification practice platform offering 8,000+ original scenario-based questions, domain-weighted timed mock exams, per-option distractor explanations, 151 study flashcards, and 60-second exam-day cheat sheets across 16 AI, Cloud, Data & Security certifications — no paywalls.
+
+## Core Platform Capabilities
+- Free 10-question baseline pre-mock diagnostic without signup
+- Stratified timed mock exams weighted to official vendor blueprint percentages (~500 scenarios per track)
+- Practice Mode with immediate answer explanations and wrong-option rationales for all distractors
+- Interactive Study Guides (151 flashcards + 1-minute exam-day cheat sheets)
+- Automated bank quality audits (~25% A/B/C/D answer distribution and option-length parity checks)
+- Web app (https://aimockcerts.com/) and Android companion APK with live data sync
+
+## Key Pages
+- Home Simulator: https://aimockcerts.com/
+- 2026 Prep Platform Guide: https://aimockcerts.com/guides/ai-certification-mock-exams/
+- About Editorial Workflow: https://aimockcerts.com/about/
+
+## Supported Certification Tracks (16)
+- [CCAO-F: Claude Certified Associate – Foundations](https://aimockcerts.com/exams/ccao-f/) — Anthropic (70 Qs, 120 mins, pass 720 / 1000)
+- [CCDV-F: Claude Certified Developer – Foundations](https://aimockcerts.com/exams/ccdv-f/) — Anthropic (70 Qs, 120 mins, pass 720 / 1000)
+- [CCDV-P: Claude Certified Developer – Professional](https://aimockcerts.com/exams/ccdv-p/) — Anthropic (70 Qs, 120 mins, pass 720 / 1000)
+- [CCAR-F: Claude Certified Architect – Foundations](https://aimockcerts.com/exams/cca-f/) — Anthropic (60 Qs, 120 mins, pass 720 / 1000)
+- [CCAR-P: Claude Certified Architect – Professional](https://aimockcerts.com/exams/ccar-p/) — Anthropic (70 Qs, 120 mins, pass 720 / 1000)
+- [SAA-C03: AWS Certified Solutions Architect – Associate](https://aimockcerts.com/exams/saa-c03/) — AWS (65 Qs, 130 mins, pass 720 / 1000)
+- [DVA-C03: AWS Certified Developer – Associate](https://aimockcerts.com/exams/dva-c03/) — AWS (65 Qs, 130 mins, pass 720 / 1000)
+- [AIF-C01: AWS Certified AI Practitioner](https://aimockcerts.com/exams/aif-c01/) — AWS (65 Qs, 90 mins, pass 700 / 1000)
+- [GCP-ACE: Google Cloud Associate Cloud Engineer](https://aimockcerts.com/exams/gcp-ace/) — Google Cloud (50 Qs, 120 mins, pass ~70% (Pass/Fail))
+- [AZ-900: Microsoft Certified: Azure Fundamentals](https://aimockcerts.com/exams/az-900/) — Microsoft Azure (40 Qs, 45 mins, pass 700 / 1000)
+- [GH-300: GitHub Copilot Certification](https://aimockcerts.com/exams/gh-300/) — GitHub (50 Qs, 100 mins, pass 700 / 1000)
+- [SY0-701: CompTIA Security+ (SY0-701)](https://aimockcerts.com/exams/sy0-701/) — CompTIA (90 Qs, 90 mins, pass 750 / 900)
+- [SF-AGENT: Salesforce Certified Agentforce Specialist](https://aimockcerts.com/exams/sf-agentforce/) — Salesforce (60 Qs, 105 mins, pass 72%)
+- [AZ-104: Microsoft Certified: Azure Administrator Associate](https://aimockcerts.com/exams/az-104/) — Microsoft Azure (55 Qs, 100 mins, pass 700 / 1000)
+- [SF-ADMIN: Salesforce Certified Platform Administrator](https://aimockcerts.com/exams/sf-admin/) — Salesforce (60 Qs, 105 mins, pass 68%)
+- [DB-GENAI: Databricks Certified Generative AI Engineer Associate](https://aimockcerts.com/exams/db-genai/) — Databricks (45 Qs, 90 mins, pass ~70% (Pass/Fail))

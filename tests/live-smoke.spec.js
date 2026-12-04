@@ -191,7 +191,7 @@ test.describe('AI Mock Certs Live Verification', () => {
   });
 
   test('11. Static policy URLs, ads.txt, sitemap, and enriched exam SEO pages serve HTTP 200', async ({ request }) => {
-    for (const policyPath of ['/about/', '/privacy/', '/terms/', '/contact/', '/ads.txt', '/sitemap.xml']) {
+    for (const policyPath of ['/about/', '/privacy/', '/terms/', '/contact/', '/guides/ai-certification-mock-exams/', '/llms.txt', '/ads.txt', '/sitemap.xml']) {
       const res = await request.get(`${LIVE_URL}${policyPath}`);
       expect(res.ok(), `Failed GET ${policyPath}`).toBeTruthy();
     }
@@ -199,9 +199,15 @@ test.describe('AI Mock Certs Live Verification', () => {
     const adsTxt = await (await request.get(`${LIVE_URL}/ads.txt`)).text();
     expect(adsTxt).toContain('google.com, pub-6257167506307460, DIRECT, f08c47fec0942fa0');
 
+    const llmsTxt = await (await request.get(`${LIVE_URL}/llms.txt`)).text();
+    expect(llmsTxt).toContain('AI Mock Certs (aimockcerts.com)');
+    expect(llmsTxt).toContain('/guides/ai-certification-mock-exams/');
+
     const homeHtml = await (await request.get(`${LIVE_URL}/`)).text();
     expect(homeHtml).toContain('google-adsense-account');
     expect(homeHtml).toContain('ca-pub-6257167506307460');
+    expect(homeHtml).toContain('EducationalOrganization');
+    expect(homeHtml).toContain('FAQPage');
 
     const privacyHtml = await (await request.get(`${LIVE_URL}/privacy/`)).text();
     expect(privacyHtml).toContain('admin@aimockcerts.com');
@@ -221,6 +227,7 @@ test.describe('AI Mock Certs Live Verification', () => {
     const sitemap = await (await request.get(`${LIVE_URL}/sitemap.xml`)).text();
     expect(sitemap).toContain('https://aimockcerts.com/privacy/');
     expect(sitemap).toContain('https://aimockcerts.com/about/');
+    expect(sitemap).toContain('https://aimockcerts.com/guides/ai-certification-mock-exams/');
     expect(sitemap).toContain('https://aimockcerts.com/exams/sf-agentforce/');
 
     const recapsRes = await request.get(`${LIVE_URL}/data/recaps.json`);
