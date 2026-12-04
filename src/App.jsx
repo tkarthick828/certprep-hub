@@ -13,6 +13,7 @@ import {
 import { supabase } from './supabaseClient';
 import { Capacitor } from '@capacitor/core';
 import { App as CapApp } from '@capacitor/app';
+import { fetchLiveManifest, fetchLiveQuestionBank } from './dataClient';
 import FeedbackWidget from './FeedbackWidget';
 import AuthGate from './AuthGate';
 import ForumTab from './ForumTab';
@@ -288,10 +289,21 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
   }, [user, activeTab]);
 
   useEffect(() => {
-    fetch('/data/catalog.json')
-      .then((res) => res.json())
-      .then((data) => setCatalog(data))
+    let cancelled = false;
+    fetchLiveManifest('data/catalog.json', (fresh) => {
+      if (!cancelled && Array.isArray(fresh) && fresh.length > 0) {
+        setCatalog(fresh);
+      }
+    })
+      .then((initial) => {
+        if (!cancelled && Array.isArray(initial) && initial.length > 0) {
+          setCatalog(initial);
+        }
+      })
       .catch((err) => console.error('Failed to load catalog:', err));
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   // Deep-link support for /?cert=<id> and /?premock=1 from SEO landing pages
@@ -585,9 +597,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
     setConfirmFinish(false);
     setLoadingQs(true);
     try {
-      const res = await fetch(`/data/${cert.id}.json`);
-      if (!res.ok) throw new Error('Not generated yet');
-      const data = await res.json();
+      const data = await fetchLiveQuestionBank(cert.id);
       setAllQuestions(data.questions || []);
     } catch {
       setAllQuestions([]);
@@ -724,8 +734,21 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
     return matchesVendor && matchesSearch;
   });
 
+  const vendorMenus = [
+    ...VENDOR_MENUS,
+    ...Array.from(new Set(catalog.map((c) => c.provider).filter(Boolean)))
+      .filter((p) => !VENDOR_MENUS.some((v) => v.key === p))
+      .map((p) => ({
+        key: p,
+        label: `${p} Certs`,
+        shortDesc: `${p} certification preparation tracks and domain scenarios`,
+        activePill: 'bg-teal-700 text-white border-teal-700 shadow-xs',
+        dotColor: 'bg-teal-500',
+      })),
+  ];
+
   const activeVendorMeta =
-    VENDOR_MENUS.find((v) => v.key === selectedVendor) || VENDOR_MENUS[0];
+    vendorMenus.find((v) => v.key === selectedVendor) || vendorMenus[0];
 
   // Aggregate Readiness Across All Catalog Exams (used only when logged in)
   const aggregateStats = user
@@ -1153,7 +1176,9 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                       </span>
                     </div>
                     <div className="font-mono text-[11px] text-emerald-200/90 tracking-wide">
-                      CCAO-F • CCDV-F • CCDV-P • CCAR-F • CCAR-P • SF-AGENT • SF-ADMIN • AZ-104 • DB-GENAI • SAA-C03 • DVA-C03 • AZ-900 • GCP-ACE • AIF-C01 • GH-300 • SY0-701
+                      {catalog.length > 0
+                        ? catalog.map((c) => c.code).join(' • ')
+                        : 'CCAO-F • CCDV-F • CCDV-P • CCAR-F • CCAR-P • SF-AGENT • SF-ADMIN • AZ-104 • DB-GENAI • SAA-C03 • DVA-C03 • AZ-900 • GCP-ACE • AIF-C01 • GH-300 • SY0-701'}
                     </div>
                   </div>
                 </div>
@@ -1355,7 +1380,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
               </div>
 
               <div className="flex gap-2 overflow-x-auto pb-1 max-w-full">
-                {VENDOR_MENUS.map((vendor) => {
+                {vendorMenus.map((vendor) => {
                   const count =
                     vendor.key === 'All'
                       ? catalog.length

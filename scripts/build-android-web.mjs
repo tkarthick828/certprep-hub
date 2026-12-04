@@ -1,6 +1,14 @@
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { STUDY_DECKS } from '../src/studyDecksData.js';
+
+// Keep live manifest JSON in sync for Capacitor remote updates
+fs.writeFileSync(
+  path.join(process.cwd(), 'public', 'data', 'study-decks.json'),
+  JSON.stringify(STUDY_DECKS),
+  'utf-8'
+);
 
 // Build Vite bundle for Capacitor Android with AdSense disabled so WebView stays policy-safe
 execSync('npx vite build', {

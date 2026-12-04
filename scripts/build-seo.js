@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { STUDY_DECKS } from '../src/studyDecksData.js';
 
 const SITE_URL = 'https://aimockcerts.com';
 const BRAND_NAME = 'AI Mock Certs';
@@ -595,6 +596,12 @@ const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 ${urlEntries.join('\n')}
 </urlset>
 `;
+
+fs.writeFileSync(
+  path.join(publicDir, 'data', 'study-decks.json'),
+  JSON.stringify(STUDY_DECKS),
+  'utf-8'
+);
 
 fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapXml, 'utf-8');
 

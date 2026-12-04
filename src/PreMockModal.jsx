@@ -4,6 +4,7 @@ import {
   ChevronLeft, RotateCcw, Award, Target, ArrowRight,
   Layers, PlayCircle, ArrowLeft
 } from 'lucide-react';
+import { fetchLiveQuestionBank } from './dataClient';
 
 function shuffle(items) {
   const arr = [...items];
@@ -104,9 +105,7 @@ export default function PreMockModal({ isOpen, onClose, catalog, onSelectCert, o
     setAnswers({});
 
     try {
-      const res = await fetch(`/data/${cert.id}.json`);
-      if (!res.ok) throw new Error('Question bank not available');
-      const data = await res.json();
+      const data = await fetchLiveQuestionBank(cert.id);
       const bank = Array.isArray(data.questions) ? data.questions : [];
       const selectedTen = buildTenQuestionDiagnostic(bank, cert);
       setQuestions(selectedTen);

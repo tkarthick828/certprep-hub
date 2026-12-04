@@ -6,6 +6,7 @@ import {
   Zap, Clock, Shuffle, AlertTriangle, Hash, ListChecks, Printer
 } from 'lucide-react';
 import { STUDY_DECKS } from './studyDecksData';
+import { fetchLiveManifest } from './dataClient';
 
 export default function StudyGuidesTab({
   catalog,
@@ -14,6 +15,7 @@ export default function StudyGuidesTab({
   initialViewMode = 'deck',
   initialNonce = 0,
 }) {
+  const [studyDecks, setStudyDecks] = useState(STUDY_DECKS);
   const [selectedId, setSelectedId] = useState(
     initialDeckId && STUDY_DECKS.some((d) => d.id === initialDeckId) ? initialDeckId : STUDY_DECKS[0].id
   );
@@ -25,10 +27,20 @@ export default function StudyGuidesTab({
   const [recapsMap, setRecapsMap] = useState({});
 
   useEffect(() => {
-    fetch('/data/recaps.json')
-      .then((r) => (r.ok ? r.json() : {}))
-      .then((d) => setRecapsMap(d || {}))
-      .catch(() => {});
+    let cancelled = false;
+    fetchLiveManifest('data/recaps.json', (fresh) => {
+      if (!cancelled && fresh && typeof fresh === 'object') setRecapsMap(fresh);
+    }).then((initial) => {
+      if (!cancelled && initial && typeof initial === 'object') setRecapsMap(initial);
+    });
+    fetchLiveManifest('data/study-decks.json', (fresh) => {
+      if (!cancelled && Array.isArray(fresh) && fresh.length > 0) setStudyDecks(fresh);
+    }).then((initial) => {
+      if (!cancelled && Array.isArray(initial) && initial.length > 0) setStudyDecks(initial);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const [filterMode, setFilterMode] = useState('all'); // 'all' | 'unreviewed'
@@ -43,7 +55,7 @@ export default function StudyGuidesTab({
 
   useEffect(() => {
     if (!initialNonce) return;
-    if (initialDeckId && STUDY_DECKS.some((d) => d.id === initialDeckId)) {
+    if (initialDeckId && studyDecks.some((d) => d.id === initialDeckId)) {
       setSelectedId(initialDeckId);
       setDomainFilter('All');
       setShuffledIds(null);
@@ -53,7 +65,7 @@ export default function StudyGuidesTab({
     if (initialViewMode) {
       setViewMode(initialViewMode);
     }
-  }, [initialNonce, initialDeckId, initialViewMode]);
+  }, [initialNonce, initialDeckId, initialViewMode, studyDecks]);
 
   useEffect(() => {
     try {
@@ -63,7 +75,7 @@ export default function StudyGuidesTab({
     }
   }, [reviewedIds]);
 
-  const activeDeck = STUDY_DECKS.find((d) => d.id === selectedId) || STUDY_DECKS[0];
+  const activeDeck = studyDecks.find((d) => d.id === selectedId) || studyDecks[0];
   const deckDomains = Array.from(new Set(activeDeck.topics.map((t) => t.domain)));
 
   const baseTopics = shuffledIds
@@ -219,7 +231,7 @@ export default function StudyGuidesTab({
 
       {/* Certification Deck Selector Strip */}
       <div className="flex gap-2 overflow-x-auto pb-1">
-        {STUDY_DECKS.map((deck) => {
+        {studyDecks.map((deck) => {
           const doneCount = deck.topics.filter((t) => reviewedIds.has(t.id)).length;
           const isSelected = deck.id === activeDeck.id;
           return (
