@@ -117,17 +117,31 @@ function renderStaticShell({ title, description, canonicalUrl, extraHead = '', m
     <title>${escapeHtml(title)}</title>
     <meta name="description" content="${escapeHtml(description)}" />
     <meta name="robots" content="index, follow" />
+    <meta name="author" content="AI Mock Certs" />
+    <meta name="theme-color" content="#05140E" />
     <link rel="canonical" href="${canonicalUrl}" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/favicon-48x48.png" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/logo-192.png" sizes="192x192" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="${BRAND_NAME}" />
     <meta property="og:title" content="${escapeHtml(title)}" />
     <meta property="og:description" content="${escapeHtml(description)}" />
     <meta property="og:url" content="${canonicalUrl}" />
+    <meta property="og:image" content="${SITE_URL}/og-image.png" />
+    <meta property="og:image:secure_url" content="${SITE_URL}/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(title)}" />
     <meta name="twitter:description" content="${escapeHtml(description)}" />
+    <meta name="twitter:image" content="${SITE_URL}/og-image.png" />
 ${adsenseTags ? `${adsenseTags}\n` : ''}${extraHead}
     <style>${BASE_CSS}</style>
   </head>

@@ -3,7 +3,7 @@ import {
   BookOpenCheck, ChevronLeft, ChevronRight, ArrowRight,
   Check, RotateCcw, Layers, Sparkles, FlipHorizontal,
   LayoutGrid, Presentation, Lightbulb, HelpCircle, CheckCircle2,
-  Zap, Clock, Shuffle, AlertTriangle, Hash, ListChecks, Printer
+  Zap, Clock, Shuffle, AlertTriangle, Hash, ListChecks
 } from 'lucide-react';
 import { STUDY_DECKS } from './studyDecksData';
 import { fetchLiveManifest } from './dataClient';
@@ -427,13 +427,6 @@ export default function StudyGuidesTab({
                       <span className="text-[11px] font-mono bg-emerald-900 text-amber-300 border border-emerald-700 px-2.5 py-0.5 rounded-full">
                         Rapid Pre-Exam Scan
                       </span>
-                      <button
-                        type="button"
-                        onClick={() => window.print()}
-                        className="text-[11px] font-bold bg-white/10 hover:bg-white/20 text-white border border-white/20 px-2.5 py-1 rounded-lg inline-flex items-center gap-1 transition cursor-pointer"
-                      >
-                        <Printer className="w-3 h-3" /> Print / PDF
-                      </button>
                     </div>
                   </div>
 
