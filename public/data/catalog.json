@@ -232,7 +232,7 @@
     "scoringType": "Scaled (100\u20131000)",
     "scoringNote": "65 questions (50 scored + 15 unscored) in 130 minutes. Compensatory scaled scoring from 100 to 1,000; 720 required to pass.",
     "blueprintVersion": "Current Official Blueprint \u2022 Verified Dec 2026",
-    "lastVerifiedDate": "2026-11-29",
+    "lastVerifiedDate": "2026-12-08",
     "officialSourceUrl": "https://aws.amazon.com/certification/certified-solutions-architect-associate/",
     "domains": [
       {
@@ -265,7 +265,7 @@
     "scoringType": "Scaled (100\u20131000)",
     "scoringNote": "65 questions (50 scored + 15 unscored) in 130 minutes. Compensatory scaled scoring from 100 to 1,000; 720 required to pass.",
     "blueprintVersion": "Current Official Blueprint \u2022 Verified Dec 2026",
-    "lastVerifiedDate": "2026-11-29",
+    "lastVerifiedDate": "2026-12-08",
     "officialSourceUrl": "https://aws.amazon.com/certification/certified-developer-associate/",
     "domains": [
       {
@@ -298,7 +298,7 @@
     "scoringType": "Scaled (100\u20131000)",
     "scoringNote": "65 questions (50 scored + 15 unscored) in 90 minutes. Foundational scaled scoring from 100 to 1,000; 700 required to pass.",
     "blueprintVersion": "Current Official Blueprint \u2022 Verified Dec 2026",
-    "lastVerifiedDate": "2026-11-29",
+    "lastVerifiedDate": "2026-12-08",
     "officialSourceUrl": "https://aws.amazon.com/certification/certified-ai-practitioner/",
     "domains": [
       {
@@ -335,7 +335,7 @@
     "scoringType": "Pass / Fail",
     "scoringNote": "50 multiple-choice and multiple-select questions in 120 minutes. Google Cloud issues a Pass/Fail result without a numeric score.",
     "blueprintVersion": "Current Official Blueprint \u2022 Verified Dec 2026",
-    "lastVerifiedDate": "2026-11-29",
+    "lastVerifiedDate": "2026-12-08",
     "officialSourceUrl": "https://cloud.google.com/learn/certification/cloud-engineer",
     "domains": [
       {
@@ -372,7 +372,7 @@
     "scoringType": "Scaled (100\u20131000)",
     "scoringNote": "40\u201360 questions in 45 minutes. Scaled score out of 1,000 with 700 required to pass.",
     "blueprintVersion": "Current Official Blueprint \u2022 Verified Dec 2026",
-    "lastVerifiedDate": "2026-11-29",
+    "lastVerifiedDate": "2026-12-08",
     "officialSourceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/",
     "domains": [
       {
@@ -401,7 +401,7 @@
     "scoringType": "Scaled (100\u20131000)",
     "scoringNote": "50 multiple-choice and scenario questions in 100 minutes. Scaled score out of 1,000 with 700 required to pass.",
     "blueprintVersion": "Current Official Blueprint \u2022 Verified Dec 2026",
-    "lastVerifiedDate": "2026-11-29",
+    "lastVerifiedDate": "2026-12-08",
     "officialSourceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/github-copilot/",
     "domains": [
       {
@@ -446,7 +446,7 @@
     "scoringType": "Scaled (100\u2013900)",
     "scoringNote": "Up to 90 multiple-choice and performance-based questions in 90 minutes. Scaled score from 100 to 900; 750 required to pass.",
     "blueprintVersion": "Current Official Blueprint \u2022 Verified Dec 2026",
-    "lastVerifiedDate": "2026-11-29",
+    "lastVerifiedDate": "2026-12-08",
     "officialSourceUrl": "https://www.comptia.org/certifications/security",
     "domains": [
       {
@@ -482,8 +482,8 @@
     "passMarkDisplay": "72%",
     "scoringType": "Percentage (Minimum 72%)",
     "scoringNote": "60 scored multiple-choice questions (+ up to 5 unscored pretest items) in 105 minutes. Minimum passing score is 72%.",
-    "blueprintVersion": "v1.0 • 2026 Official Exam Guide",
-    "lastVerifiedDate": "2026-12-03",
+    "blueprintVersion": "v1.0 \u2022 2026 Official Exam Guide",
+    "lastVerifiedDate": "2026-12-08",
     "officialSourceUrl": "https://trailhead.salesforce.com/en/credentials/agentforcespecialist",
     "domains": [
       {
@@ -521,10 +521,10 @@
     "examQuestionCount": 55,
     "durationMinutes": 100,
     "passMarkDisplay": "700 / 1000",
-    "scoringType": "Scaled (100–1000)",
-    "scoringNote": "40–60 scenario questions including case studies and multi-select items in 100 minutes. Scaled score of 700 / 1000 required to pass.",
-    "blueprintVersion": "v1.0 • 2026 Study Guide",
-    "lastVerifiedDate": "2026-12-03",
+    "scoringType": "Scaled (100\u20131000)",
+    "scoringNote": "40\u201360 scenario questions including case studies and multi-select items in 100 minutes. Scaled score of 700 / 1000 required to pass.",
+    "blueprintVersion": "v1.0 \u2022 2026 Study Guide",
+    "lastVerifiedDate": "2026-12-08",
     "officialSourceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/exams/az-104/",
     "domains": [
       {
@@ -560,8 +560,8 @@
     "passMarkDisplay": "68%",
     "scoringType": "Percentage (Minimum 68%)",
     "scoringNote": "60 scored multiple-choice/multiple-select questions (+ up to 5 unscored pretest items) in 105 minutes. Passing score is 68%.",
-    "blueprintVersion": "v1.0 • 2026 Exam Guide",
-    "lastVerifiedDate": "2026-12-03",
+    "blueprintVersion": "v1.0 \u2022 2026 Exam Guide",
+    "lastVerifiedDate": "2026-12-08",
     "officialSourceUrl": "https://trailhead.salesforce.com/en/credentials/administrator",
     "domains": [
       {
@@ -609,7 +609,7 @@
     "passMarkDisplay": "~70% (Pass/Fail)",
     "scoringType": "Pass / Fail",
     "scoringNote": "45 scored questions (+ up to 10 unscored items) in 90 minutes. Unofficial passing threshold ~70%.",
-    "blueprintVersion": "v1.0 • 2026 Exam Guide",
+    "blueprintVersion": "v1.0 \u2022 2026 Exam Guide",
     "lastVerifiedDate": "2026-12-03",
     "officialSourceUrl": "https://www.databricks.com/learn/certification/generative-ai-engineer-associate",
     "domains": [
