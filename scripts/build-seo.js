@@ -252,8 +252,8 @@ for (const cert of catalog) {
     ? cert.lastVerifiedDate
     : latestSiteDate;
 
-  const title = `${cert.title} (${cert.code}) Practice Tests & Blueprint | ${BRAND_NAME}`;
-  const description = `Practice ${cert.code} (${cert.provider} - ${cert.title}) with domain-weighted mock exams, timed simulations, sample scenarios, and study guides on ${BRAND_NAME}. ${cert.examQuestionCount} questions, ${cert.durationMinutes} mins, pass mark ${cert.passMarkDisplay}.`;
+  const title = `Free ${cert.code} Practice Test & Study Guide (2026 Blueprint) — ${cert.title} | ${BRAND_NAME}`;
+  const description = `Free ${cert.code} Practice Test & Study Guide (2026 Blueprint) — ${questionCount}+ Scenario Questions, Traps & Tricks & No Paywall. ${cert.title} (${cert.provider}): ${cert.examQuestionCount} exam Qs, ${cert.durationMinutes} mins, pass mark ${cert.passMarkDisplay}.`;
 
   const domainTableRows = Array.isArray(cert.domains)
     ? cert.domains
