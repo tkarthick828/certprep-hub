@@ -206,7 +206,7 @@ export default function StudyGuidesTab({
 
         <div className="flex flex-wrap items-center gap-2.5">
           {/* View Mode Switcher: Slide Deck vs. Postcard Grid vs. 1-Min Cheat Sheet */}
-          <div className="flex bg-emerald-950/70 border border-emerald-700 p-1 rounded-xl text-xs font-semibold">
+          <div className="flex flex-wrap gap-1 w-full sm:w-auto bg-emerald-950/70 border border-emerald-700 p-1 rounded-xl text-xs font-semibold">
             <button
               type="button"
               onClick={() => setViewMode('deck')}
