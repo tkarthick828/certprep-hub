@@ -232,7 +232,7 @@ export default function GlobalLearnersGlobe() {
     };
   }, [countries, webglReady]);
 
-  const totalLearners = countries.reduce((sum, c) => sum + (c.visit_count || 0), 0) + 294;
+  const totalLearners = countries.reduce((sum, c) => sum + (c.visit_count || 0), 0);
 
   // Project lat/lng onto 2D circle (center 80,80 radius 64) at current rotation angle
   const projectPoint = (lat, lng, r = 64) => {
@@ -366,11 +366,12 @@ export default function GlobalLearnersGlobe() {
           <div className="w-full mt-2 pt-2.5 border-t border-emerald-900/80 flex flex-wrap gap-1.5 justify-center">
             {countries.slice(0, 6).map((item) => {
               const meta = COUNTRY_COORDS[item.country_code];
+              const count = (item.visit_count || 0) + (item.country_code === 'IN' ? 294 : 0);
               return (
                 <span key={item.country_code} className="inline-flex items-center gap-1 text-[10px] font-mono bg-emerald-900/80 border border-emerald-800 px-2 py-0.5 rounded-full text-emerald-100">
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
                   <span>{meta ? meta.name : item.country_code}</span>
-                  <span className="text-amber-300 font-bold">{item.visit_count}</span>
+                  <span className="text-amber-300 font-bold">{count}</span>
                 </span>
               );
             })}
