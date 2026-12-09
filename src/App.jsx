@@ -11,6 +11,7 @@ import {
   Compass, Sun, Moon, Globe2, MessageSquareQuote, FilePlus2, Menu, X
 } from 'lucide-react';
 import { supabase } from './supabaseClient';
+import { useLivePresence } from './useLivePresence';
 import { Capacitor } from '@capacitor/core';
 import { App as CapApp } from '@capacitor/app';
 import { fetchLiveManifest, fetchLiveQuestionBank } from './dataClient';
@@ -192,6 +193,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
   const [selectedVendor, setSelectedVendor] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCert, setSelectedCert] = useState(null);
+  const { totalLive, certLiveCounts } = useLivePresence(selectedCert?.id);
   const [allQuestions, setAllQuestions] = useState([]);
   const [sessionQuestions, setSessionQuestions] = useState([]);
   const [practiceFilter, setPracticeFilter] = useState('All'); // 'All' | 'WEAK' | 'MISSED' | 'BOOKMARKED' | domainName
@@ -1994,15 +1996,26 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                               >
                                 {cert.provider} · {cert.code}
                               </span>
-                              <span className={`text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white/80 border border-slate-200/80 whitespace-nowrap shrink-0 ${theme.hashtag}`}>
-                                {cert.title.includes('Professional')
-                                  ? 'Professional'
-                                  : cert.title.includes('Associate')
-                                  ? 'Associate'
-                                  : cert.title.includes('Foundations') || cert.title.includes('Fundamentals') || cert.title.includes('Practitioner')
-                                  ? 'Foundations'
-                                  : 'Core Track'}
-                              </span>
+                              <div className="flex items-center gap-1.5 shrink-0">
+                                {certLiveCounts[cert.id] > 0 && (
+                                  <span
+                                    title={`${certLiveCounts[cert.id]} learner(s) viewing ${cert.code} right now`}
+                                    className="inline-flex items-center gap-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-300"
+                                  >
+                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                                    {certLiveCounts[cert.id]} live
+                                  </span>
+                                )}
+                                <span className={`text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white/80 border border-slate-200/80 whitespace-nowrap shrink-0 ${theme.hashtag}`}>
+                                  {cert.title.includes('Professional')
+                                    ? 'Professional'
+                                    : cert.title.includes('Associate')
+                                    ? 'Associate'
+                                    : cert.title.includes('Foundations') || cert.title.includes('Fundamentals') || cert.title.includes('Practitioner')
+                                    ? 'Foundations'
+                                    : 'Core Track'}
+                                </span>
+                              </div>
                             </div>
 
                             <div className="p-4 pb-3">
@@ -3053,7 +3066,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
         onSelectCert={openBlueprint}
       />
 
-      <FooterPolicies />
+      <FooterPolicies totalLive={totalLive} />
       <FeedbackWidget
         user={user}
         compact={isQuizActive}

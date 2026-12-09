@@ -5,7 +5,7 @@ import { supabase } from './supabaseClient';
 const SESSION_KEY = 'certprep_visit_counted_v1';
 const CACHE_KEY = 'certprep_visit_count_cache';
 
-export default function VisitorCounter() {
+export default function VisitorCounter({ totalLive = 0 }) {
   const [count, setCount] = useState(() => {
     try {
       const cached = Number(localStorage.getItem(CACHE_KEY));
@@ -73,12 +73,23 @@ export default function VisitorCounter() {
   if (!count) return null;
 
   return (
-    <span
-      title="Total learner sessions on AI Mock Certs"
-      className="inline-flex items-center gap-1.5 rounded-full border border-emerald-800/80 bg-emerald-950/80 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-200"
-    >
-      <Users className="w-3 h-3 text-emerald-400" />
-      <span>{count.toLocaleString()} learners</span>
+    <span className="inline-flex items-center gap-1.5">
+      <span
+        title="Total learner sessions on AI Mock Certs"
+        className="inline-flex items-center gap-1.5 rounded-full border border-emerald-800/80 bg-emerald-950/80 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-200"
+      >
+        <Users className="w-3 h-3 text-emerald-400" />
+        <span>{count.toLocaleString()} learners</span>
+      </span>
+      {totalLive > 0 && (
+        <span
+          title="Learners currently online"
+          className="inline-flex items-center gap-1.5 rounded-full border border-emerald-600/70 bg-emerald-900/80 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-100"
+        >
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <span>{totalLive} live</span>
+        </span>
+      )}
     </span>
   );
 }
