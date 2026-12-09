@@ -3793,5 +3793,180 @@ export const STUDY_DECKS = [
         }
       }
     ]
+  },
+  {
+    "id": "az-305",
+    "code": "AZ-305",
+    "title": "Microsoft Certified: Azure Solutions Architect Expert",
+    "provider": "Microsoft Azure",
+    "topics": [
+      {
+        "id": "az305-01",
+        "domain": "Design Identity, Governance, and Monitoring Solutions",
+        "title": "Azure Landing Zones, Management Groups & Azure Policy",
+        "definition": "Enterprise Azure governance organizes subscriptions under hierarchical Management Groups, enforcing compliance guardrails with Azure Policy and role-based access via Entra ID.",
+        "characteristics": [
+          "Management Groups nest up to 6 levels deep; Policies and RBAC inherit downward to Subscriptions and Resource Groups.",
+          "Use Entra ID Privileged Identity Management (PIM) for just-in-time (JIT) elevated admin access.",
+          "Azure Monitor + Log Analytics Workspaces centralize telemetry across hybrid and multi-subscription workloads."
+        ],
+        "examTip": "Need to block deployment of unapproved VM SKUs or non-compliant regions across all subscriptions? Assign an Azure Policy at the Management Group level.",
+        "commonTrap": "Using RBAC alone to restrict resource types or regions instead of Azure Policy.",
+        "quickCheck": {
+          "question": "An architect must prevent teams from creating Public IP addresses across 15 subscriptions. What is the cleanest solution?",
+          "answer": "Assign a Deny Azure Policy at the parent Management Group."
+        }
+      }
+    ]
+  },
+  {
+    "id": "sap-c02",
+    "code": "SAP-C02",
+    "title": "AWS Certified Solutions Architect – Professional",
+    "provider": "AWS",
+    "topics": [
+      {
+        "id": "sap-01",
+        "domain": "Design Solutions for Organizational Complexity",
+        "title": "AWS Organizations, SCPs, Transit Gateway & RAM",
+        "definition": "Multi-account AWS architectures use AWS Organizations with Service Control Policies (SCPs) for guardrails, Transit Gateway for hub-and-spoke networking, and AWS RAM to share subnets and Gateways.",
+        "characteristics": [
+          "SCPs define maximum available permissions (they never grant permissions) and do not affect the management account.",
+          "Transit Gateway connects thousands of VPCs and Direct Connect / VPNs; use RAM to share TGW across accounts.",
+          "AWS Control Tower automates multi-account Landing Zone setup with Guardrails."
+        ],
+        "examTip": "Need to share a single centralized NAT Gateway or Direct Connect Gateway across 50 accounts? Use Transit Gateway + AWS Resource Access Manager (RAM).",
+        "commonTrap": "Assuming an SCP grants IAM permissions without an explicit Allow in the member account's IAM policy.",
+        "quickCheck": {
+          "question": "A company wants to share a centralized inspection VPC's Transit Gateway across all accounts in AWS Organizations. Which service shares the TGW?",
+          "answer": "AWS Resource Access Manager (RAM)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "gcp-pca",
+    "code": "GCP-PCA",
+    "title": "Google Cloud Professional Cloud Architect",
+    "provider": "Google Cloud",
+    "topics": [
+      {
+        "id": "gcppca-01",
+        "domain": "Designing and Planning a Cloud Solution Architecture",
+        "title": "Shared VPC, VPC Service Controls & Compute Selection",
+        "definition": "GCP enterprise architectures centralize networking with Shared VPC, prevent data exfiltration with VPC Service Controls, and match compute to GKE, Cloud Run, or Compute Engine.",
+        "characteristics": [
+          "Shared VPC lets a Host Project manage subnets/firewalls while Service Projects deploy workloads into them.",
+          "VPC Service Controls create a security perimeter around Cloud Storage and BigQuery to block unauthorized data exfiltration.",
+          "Choose Cloud Run for stateless containers with scale-to-zero; GKE Autopilot for Kubernetes orchestration."
+        ],
+        "examTip": "Need to prevent a compromised VM or stolen credential from copying BigQuery/GCS data to an external GCP project? Use VPC Service Controls.",
+        "commonTrap": "Relying only on IAM permissions when the requirement specifically asks to prevent data exfiltration across project boundaries.",
+        "quickCheck": {
+          "question": "Which GCP feature creates a service perimeter around BigQuery and Cloud Storage to block data exfiltration?",
+          "answer": "VPC Service Controls."
+        }
+      }
+    ]
+  },
+  {
+    "id": "oci-genai",
+    "code": "OCI-GENAI",
+    "title": "Oracle Cloud Infrastructure Generative AI Professional",
+    "provider": "Oracle",
+    "topics": [
+      {
+        "id": "ocigenai-01",
+        "domain": "Building RAG & LangChain Applications on OCI",
+        "title": "OCI Generative AI Agents, Dedicated AI Clusters & Vector Search",
+        "definition": "OCI Generative AI provides on-demand and Dedicated AI Clusters for Cohere/Llama models, paired with OCI Generative AI Agents (managed RAG) and Oracle Database 23ai AI Vector Search.",
+        "characteristics": [
+          "Dedicated AI Clusters provide isolated GPU capacity for fine-tuning (T-Few / LoRA) and predictable high-throughput inference.",
+          "OCI Generative AI Agents connect to Object Storage, OCI OpenSearch, or Oracle Database 23ai for grounded RAG.",
+          "LangChain integrates with OCI via `ChatOCIGenAI` and `OCIGenAIEmbeddings`."
+        ],
+        "examTip": "Need predictable throughput, data isolation, or custom fine-tuning on OCI GenAI? Use a Dedicated AI Cluster.",
+        "commonTrap": "Using on-demand shared endpoints when the requirement specifies custom fine-tuning or dedicated GPU isolation.",
+        "quickCheck": {
+          "question": "Which OCI GenAI deployment option is required for fine-tuning a foundation model with T-Few?",
+          "answer": "A Dedicated AI Cluster."
+        }
+      }
+    ]
+  },
+  {
+    "id": "pmp",
+    "code": "PMP",
+    "title": "PMI Project Management Professional (PMP)",
+    "provider": "PMI",
+    "topics": [
+      {
+        "id": "pmp-01",
+        "domain": "People",
+        "title": "Servant Leadership, Conflict Resolution & Stakeholder Engagement",
+        "definition": "Modern PMP emphasizes servant leadership—removing impediments, coaching self-organizing teams, and resolving conflict collaboratively (Collaborate/Problem-Solve).",
+        "characteristics": [
+          "Always assess/analyze the situation and meet with the team member or stakeholder BEFORE escalating to sponsors or HR.",
+          "Collaborate/Problem-Solve is the preferred win-win conflict resolution technique.",
+          "Use a Stakeholder Engagement Assessment Matrix to move resistant/unaware stakeholders to supportive."
+        ],
+        "examTip": "On PMP situational questions, never immediately fire someone, escalate to the sponsor, or ignore a risk—analyze, collaborate, and coach first.",
+        "commonTrap": "Choosing 'Escalate to the project sponsor' as the first response to a team conflict.",
+        "quickCheck": {
+          "question": "Two senior developers disagree on an architecture approach, delaying a sprint. What should the project manager do first?",
+          "answer": "Facilitate a collaborative problem-solving session with both developers to evaluate options objectively."
+        }
+      }
+    ]
+  },
+  {
+    "id": "az-500",
+    "code": "AZ-500",
+    "title": "Microsoft Certified: Azure Security Engineer Associate",
+    "provider": "Microsoft Azure",
+    "topics": [
+      {
+        "id": "az500-01",
+        "domain": "Manage Identity and Access",
+        "title": "Entra ID Conditional Access, PIM & Key Vault",
+        "definition": "Azure security centers on Zero Trust: Entra ID Conditional Access evaluates user/device/location signals, PIM enforces just-in-time admin roles, and Key Vault secures keys, secrets, and certificates.",
+        "characteristics": [
+          "Enable Soft Delete and Purge Protection on Azure Key Vault to prevent permanent secret/key loss.",
+          "Use Private Endpoints for Key Vault and Storage Accounts to eliminate public internet exposure.",
+          "Microsoft Defender for Cloud provides CSPM (Secure Score) and workload protection; Microsoft Sentinel provides cloud-native SIEM/SOAR."
+        ],
+        "examTip": "Need to detect and respond to cross-resource security incidents with automated playbooks? Use Microsoft Sentinel.",
+        "commonTrap": "Confusing Defender for Cloud (CSPM/CWPP) with Microsoft Sentinel (SIEM/SOAR).",
+        "quickCheck": {
+          "question": "Which Azure Key Vault setting prevents an administrator from permanently deleting a key before its retention period expires?",
+          "answer": "Purge Protection (alongside Soft Delete)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "scs-c02",
+    "code": "SCS-C02",
+    "title": "AWS Certified Security – Specialty",
+    "provider": "AWS",
+    "topics": [
+      {
+        "id": "scs-01",
+        "domain": "Data Protection",
+        "title": "AWS KMS Key Policies, Grants & Cross-Account Encryption",
+        "definition": "AWS KMS controls cryptographic key access via Key Policies (resource-based), IAM Policies, and Grants, requiring explicit Key Policy permission for cross-account decryption.",
+        "characteristics": [
+          "IAM policies alone CANNOT grant access to a KMS CMK unless the Key Policy explicitly delegates trust to the account (`arn:aws:iam::<acct>:root`).",
+          "Use KMS Key Policies + `kms:ViaService` conditions to restrict key usage to specific services (e.g., S3 or EBS).",
+          "Amazon GuardDuty detects threats via CloudTrail, VPC Flow Logs, and DNS logs; Security Hub aggregates findings."
+        ],
+        "examTip": "Cross-account S3 object decryption fails even with S3 bucket policy + IAM access? Check the KMS Key Policy in the source account.",
+        "commonTrap": "Assuming an IAM policy in Account B grants access to a KMS key in Account A without updating Account A's KMS Key Policy.",
+        "quickCheck": {
+          "question": "Account B has full S3 read permissions to an encrypted bucket in Account A, but `GetObject` fails with AccessDenied. What is missing?",
+          "answer": "Permission for Account B's IAM principal in Account A's KMS Key Policy (`kms:Decrypt`)."
+        }
+      }
+    ]
   }
 ];

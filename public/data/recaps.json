@@ -1104,5 +1104,260 @@
         "choice": "Select the native PMI managed architecture enforcing least privilege & automated resilience"
       }
     ]
+  },
+  "az-305": {
+    "code": "AZ-305",
+    "title": "Microsoft Certified: Azure Solutions Architect Expert",
+    "seconds0to20": [
+      "Exam Format: 60 questions in120 minutes • Pass Mark: 700 / 1000.",
+      "Highest-Weight Domains: Design Identity, Governance, and Monitoring Solutions (27%) • Design Data Storage Solutions (22%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
+    ],
+    "seconds20to40": [
+      "Trap: Choosing over-engineered custom scripts when Microsoft Azure offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
+    ],
+    "seconds40to60": [
+      "Remaining Domains: Design Business Continuity Solutions (18%) • Design Infrastructure Solutions (33%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live AZ-305 exam."
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "High-priority scenario testing Design Identity, Governance, and Monitoring Solutions (27% weight)",
+        "choice": "Select the native Microsoft Azure managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Design Data Storage Solutions (22% weight)",
+        "choice": "Select the native Microsoft Azure managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Design Business Continuity Solutions (18% weight)",
+        "choice": "Select the native Microsoft Azure managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Design Infrastructure Solutions (33% weight)",
+        "choice": "Select the native Microsoft Azure managed architecture enforcing least privilege & automated resilience"
+      }
+    ]
+  },
+  "sap-c02": {
+    "code": "SAP-C02",
+    "title": "AWS Certified Solutions Architect – Professional",
+    "seconds0to20": [
+      "Exam Format: 75 questions in180 minutes • Pass Mark: 750 / 1000.",
+      "Highest-Weight Domains: Design Solutions for Organizational Complexity (26%) • Design for New Solutions (29%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
+    ],
+    "seconds20to40": [
+      "Trap: Choosing over-engineered custom scripts when AWS offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
+    ],
+    "seconds40to60": [
+      "Remaining Domains: Continuous Improvement for Existing Solutions (25%) • Accelerate Workload Migration and Modernization (20%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live SAP-C02 exam."
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "High-priority scenario testing Design Solutions for Organizational Complexity (26% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Design for New Solutions (29% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Continuous Improvement for Existing Solutions (25% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Accelerate Workload Migration and Modernization (20% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
+      }
+    ]
+  },
+  "gcp-pca": {
+    "code": "GCP-PCA",
+    "title": "Google Cloud Professional Cloud Architect",
+    "seconds0to20": [
+      "Exam Format: 50 questions in120 minutes • Pass Mark: 70%.",
+      "Highest-Weight Domains: Designing and Planning a Cloud Solution Architecture (24%) • Managing and Provisioning a Solution Infrastructure (15%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
+    ],
+    "seconds20to40": [
+      "Trap: Choosing over-engineered custom scripts when Google Cloud offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
+    ],
+    "seconds40to60": [
+      "Remaining Domains: Designing for Security and Compliance (18%) • Analyzing and Optimizing Technical and Business Processes (18%) • Managing Implementation (12%) • Ensuring Solution and Operations Reliability (13%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live GCP-PCA exam."
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "High-priority scenario testing Designing and Planning a Cloud Solution Architecture (24% weight)",
+        "choice": "Select the native Google Cloud managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Managing and Provisioning a Solution Infrastructure (15% weight)",
+        "choice": "Select the native Google Cloud managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Designing for Security and Compliance (18% weight)",
+        "choice": "Select the native Google Cloud managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Analyzing and Optimizing Technical and Business Processes (18% weight)",
+        "choice": "Select the native Google Cloud managed architecture enforcing least privilege & automated resilience"
+      }
+    ]
+  },
+  "oci-genai": {
+    "code": "OCI-GENAI",
+    "title": "Oracle Cloud Infrastructure Generative AI Professional",
+    "seconds0to20": [
+      "Exam Format: 50 questions in90 minutes • Pass Mark: 68%.",
+      "Highest-Weight Domains: Large Language Models (LLM) Fundamentals (20%) • OCI Generative AI Service (30%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
+    ],
+    "seconds20to40": [
+      "Trap: Choosing over-engineered custom scripts when Oracle offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
+    ],
+    "seconds40to60": [
+      "Remaining Domains: Building RAG & LangChain Applications on OCI (35%) • Security, Governance, and Evaluation (15%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live OCI-GENAI exam."
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "High-priority scenario testing Large Language Models (LLM) Fundamentals (20% weight)",
+        "choice": "Select the native Oracle managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing OCI Generative AI Service (30% weight)",
+        "choice": "Select the native Oracle managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Building RAG & LangChain Applications on OCI (35% weight)",
+        "choice": "Select the native Oracle managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Security, Governance, and Evaluation (15% weight)",
+        "choice": "Select the native Oracle managed architecture enforcing least privilege & automated resilience"
+      }
+    ]
+  },
+  "pmp": {
+    "code": "PMP",
+    "title": "PMI Project Management Professional (PMP)",
+    "seconds0to20": [
+      "Exam Format: 180 questions in230 minutes • Pass Mark: Above Target.",
+      "Highest-Weight Domains: People (42%) • Process (50%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
+    ],
+    "seconds20to40": [
+      "Trap: Choosing over-engineered custom scripts when PMI offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
+    ],
+    "seconds40to60": [
+      "Remaining Domains: Business Environment (8%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live PMP exam."
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "High-priority scenario testing People (42% weight)",
+        "choice": "Select the native PMI managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Process (50% weight)",
+        "choice": "Select the native PMI managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Business Environment (8% weight)",
+        "choice": "Select the native PMI managed architecture enforcing least privilege & automated resilience"
+      }
+    ]
+  },
+  "az-500": {
+    "code": "AZ-500",
+    "title": "Microsoft Certified: Azure Security Engineer Associate",
+    "seconds0to20": [
+      "Exam Format: 60 questions in120 minutes • Pass Mark: 700 / 1000.",
+      "Highest-Weight Domains: Manage Identity and Access (27%) • Secure Networking (22%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
+    ],
+    "seconds20to40": [
+      "Trap: Choosing over-engineered custom scripts when Microsoft Azure offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
+    ],
+    "seconds40to60": [
+      "Remaining Domains: Secure Compute, Storage, and Databases (22%) • Manage Security Operations (29%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live AZ-500 exam."
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "High-priority scenario testing Manage Identity and Access (27% weight)",
+        "choice": "Select the native Microsoft Azure managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Secure Networking (22% weight)",
+        "choice": "Select the native Microsoft Azure managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Secure Compute, Storage, and Databases (22% weight)",
+        "choice": "Select the native Microsoft Azure managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Manage Security Operations (29% weight)",
+        "choice": "Select the native Microsoft Azure managed architecture enforcing least privilege & automated resilience"
+      }
+    ]
+  },
+  "scs-c02": {
+    "code": "SCS-C02",
+    "title": "AWS Certified Security – Specialty",
+    "seconds0to20": [
+      "Exam Format: 65 questions in170 minutes • Pass Mark: 750 / 1000.",
+      "Highest-Weight Domains: Threat Detection and Incident Response (14%) • Security Logging and Monitoring (18%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
+    ],
+    "seconds20to40": [
+      "Trap: Choosing over-engineered custom scripts when AWS offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
+    ],
+    "seconds40to60": [
+      "Remaining Domains: Infrastructure Security (20%) • Identity and Access Management (16%) • Data Protection (18%) • Management and Security Governance (14%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live SCS-C02 exam."
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "High-priority scenario testing Threat Detection and Incident Response (14% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Security Logging and Monitoring (18% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Infrastructure Security (20% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Identity and Access Management (16% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
+      }
+    ]
   }
 }

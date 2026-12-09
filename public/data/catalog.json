@@ -1098,5 +1098,155 @@
       { "name": "Trustworthy AI, Ethics, Risk, and Compliance", "weight": 15 },
       { "name": "CPMAI Iterative AI Project Management", "weight": 15 }
     ]
+  },
+  {
+    "id": "az-305",
+    "provider": "Microsoft Azure",
+    "code": "AZ-305",
+    "hashtag": "#AzureArchitect",
+    "title": "Microsoft Certified: Azure Solutions Architect Expert",
+    "examQuestionCount": 60,
+    "durationMinutes": 120,
+    "passMarkDisplay": "700 / 1000",
+    "scoringType": "Scaled (100–1000)",
+    "scoringNote": "40–60 scenario-based questions in 120 minutes. Scaled score 100–1,000 with passing mark of 700.",
+    "blueprintVersion": "v1.0 • 2026 Exam Guide",
+    "lastVerifiedDate": "2026-12-09",
+    "officialSourceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/azure-solutions-architect/",
+    "domains": [
+      { "name": "Design Identity, Governance, and Monitoring Solutions", "weight": 27 },
+      { "name": "Design Data Storage Solutions", "weight": 22 },
+      { "name": "Design Business Continuity Solutions", "weight": 18 },
+      { "name": "Design Infrastructure Solutions", "weight": 33 }
+    ]
+  },
+  {
+    "id": "sap-c02",
+    "provider": "AWS",
+    "code": "SAP-C02",
+    "hashtag": "#AWSArchitectPro",
+    "title": "AWS Certified Solutions Architect – Professional",
+    "examQuestionCount": 75,
+    "durationMinutes": 180,
+    "passMarkDisplay": "750 / 1000",
+    "scoringType": "Scaled (100–1000)",
+    "scoringNote": "75 scenario-based questions in 180 minutes. Scaled score 100–1,000 with passing mark of 750.",
+    "blueprintVersion": "v1.0 • 2026 Exam Guide",
+    "lastVerifiedDate": "2026-12-09",
+    "officialSourceUrl": "https://aws.amazon.com/certification/certified-solutions-architect-professional/",
+    "domains": [
+      { "name": "Design Solutions for Organizational Complexity", "weight": 26 },
+      { "name": "Design for New Solutions", "weight": 29 },
+      { "name": "Continuous Improvement for Existing Solutions", "weight": 25 },
+      { "name": "Accelerate Workload Migration and Modernization", "weight": 20 }
+    ]
+  },
+  {
+    "id": "gcp-pca",
+    "provider": "Google Cloud",
+    "code": "GCP-PCA",
+    "hashtag": "#GCPArchitect",
+    "title": "Google Cloud Professional Cloud Architect",
+    "examQuestionCount": 50,
+    "durationMinutes": 120,
+    "passMarkDisplay": "70%",
+    "scoringType": "Pass / Fail (~70%)",
+    "scoringNote": "50 multiple-choice and multiple-select questions (including case studies) in 120 minutes.",
+    "blueprintVersion": "v1.0 • 2026 Exam Guide",
+    "lastVerifiedDate": "2026-12-09",
+    "officialSourceUrl": "https://cloud.google.com/learn/certification/cloud-architect",
+    "domains": [
+      { "name": "Designing and Planning a Cloud Solution Architecture", "weight": 24 },
+      { "name": "Managing and Provisioning a Solution Infrastructure", "weight": 15 },
+      { "name": "Designing for Security and Compliance", "weight": 18 },
+      { "name": "Analyzing and Optimizing Technical and Business Processes", "weight": 18 },
+      { "name": "Managing Implementation", "weight": 12 },
+      { "name": "Ensuring Solution and Operations Reliability", "weight": 13 }
+    ]
+  },
+  {
+    "id": "oci-genai",
+    "provider": "Oracle",
+    "code": "OCI-GENAI",
+    "hashtag": "#OCIGenAI",
+    "title": "Oracle Cloud Infrastructure Generative AI Professional",
+    "examQuestionCount": 50,
+    "durationMinutes": 90,
+    "passMarkDisplay": "68%",
+    "scoringType": "Percentage (Minimum 68%)",
+    "scoringNote": "50 multiple-choice questions in 90 minutes covering OCI GenAI, RAG, LangChain, and fine-tuning.",
+    "blueprintVersion": "v1.0 • 2026 Exam Guide",
+    "lastVerifiedDate": "2026-12-09",
+    "officialSourceUrl": "https://education.oracle.com/oracle-cloud-infrastructure-2025-generative-ai-professional/pexam_1Z0-1127-25",
+    "domains": [
+      { "name": "Large Language Models (LLM) Fundamentals", "weight": 20 },
+      { "name": "OCI Generative AI Service", "weight": 30 },
+      { "name": "Building RAG & LangChain Applications on OCI", "weight": 35 },
+      { "name": "Security, Governance, and Evaluation", "weight": 15 }
+    ]
+  },
+  {
+    "id": "pmp",
+    "provider": "PMI",
+    "code": "PMP",
+    "hashtag": "#PMP",
+    "title": "PMI Project Management Professional (PMP)",
+    "examQuestionCount": 180,
+    "durationMinutes": 230,
+    "passMarkDisplay": "Above Target",
+    "scoringType": "Psychometric (Above/On Target)",
+    "scoringNote": "180 questions (175 scored + 5 pretest) in 230 minutes across People, Process, and Business Environment.",
+    "blueprintVersion": "v1.0 • 2026 Exam Guide",
+    "lastVerifiedDate": "2026-12-09",
+    "officialSourceUrl": "https://www.pmi.org/certifications/project-management-pmp",
+    "domains": [
+      { "name": "People", "weight": 42 },
+      { "name": "Process", "weight": 50 },
+      { "name": "Business Environment", "weight": 8 }
+    ]
+  },
+  {
+    "id": "az-500",
+    "provider": "Microsoft Azure",
+    "code": "AZ-500",
+    "hashtag": "#AzureSecurity",
+    "title": "Microsoft Certified: Azure Security Engineer Associate",
+    "examQuestionCount": 60,
+    "durationMinutes": 120,
+    "passMarkDisplay": "700 / 1000",
+    "scoringType": "Scaled (100–1000)",
+    "scoringNote": "40–60 questions in 120 minutes. Scaled score 100–1,000 with passing mark of 700.",
+    "blueprintVersion": "v1.0 • 2026 Exam Guide",
+    "lastVerifiedDate": "2026-12-09",
+    "officialSourceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/azure-security-engineer/",
+    "domains": [
+      { "name": "Manage Identity and Access", "weight": 27 },
+      { "name": "Secure Networking", "weight": 22 },
+      { "name": "Secure Compute, Storage, and Databases", "weight": 22 },
+      { "name": "Manage Security Operations", "weight": 29 }
+    ]
+  },
+  {
+    "id": "scs-c02",
+    "provider": "AWS",
+    "code": "SCS-C02",
+    "hashtag": "#AWSSecurity",
+    "title": "AWS Certified Security – Specialty",
+    "examQuestionCount": 65,
+    "durationMinutes": 170,
+    "passMarkDisplay": "750 / 1000",
+    "scoringType": "Scaled (100–1000)",
+    "scoringNote": "65 scenario-based questions in 170 minutes. Scaled score 100–1,000 with passing mark of 750.",
+    "blueprintVersion": "v1.0 • 2026 Exam Guide",
+    "lastVerifiedDate": "2026-12-09",
+    "officialSourceUrl": "https://aws.amazon.com/certification/certified-security-specialty/",
+    "domains": [
+      { "name": "Threat Detection and Incident Response", "weight": 14 },
+      { "name": "Security Logging and Monitoring", "weight": 18 },
+      { "name": "Infrastructure Security", "weight": 20 },
+      { "name": "Identity and Access Management", "weight": 16 },
+      { "name": "Data Protection", "weight": 18 },
+      { "name": "Management and Security Governance", "weight": 14 }
+    ]
   }
 ]

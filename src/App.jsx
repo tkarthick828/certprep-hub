@@ -54,14 +54,14 @@ const VENDOR_MENUS = [
   {
     key: 'AWS',
     label: 'AWS Certs',
-    shortDesc: 'Cloud Practitioner (CLF-C02), GenAI Dev Pro (AIP-C01), DevOps Pro (DOP-C02), Solutions Architect (SAA-C03), Developer (DVA-C03) & AI Practitioner (AIF-C01)',
+    shortDesc: 'Cloud Practitioner (CLF-C02), GenAI Dev Pro (AIP-C01), SAP-C02, DOP-C02, SCS-C02, SAA-C03, DVA-C03 & AIF-C01',
     activePill: 'bg-amber-600 text-white border-amber-600 shadow-xs',
     dotColor: 'bg-amber-500',
   },
   {
     key: 'Microsoft Azure',
     label: 'Azure Certs',
-    shortDesc: 'Azure AI Apps & Agents (AI-103), DevOps Engineer Expert (AZ-400), Azure Administrator (AZ-104) & Azure Fundamentals (AZ-900)',
+    shortDesc: 'Azure Solutions Architect (AZ-305), Security (AZ-500), AI-103, DevOps (AZ-400), AZ-104 & AZ-900',
     activePill: 'bg-indigo-600 text-white border-indigo-600 shadow-xs',
     dotColor: 'bg-indigo-500',
   },
@@ -75,7 +75,7 @@ const VENDOR_MENUS = [
   {
     key: 'Google Cloud',
     label: 'Google Certs',
-    shortDesc: 'Generative AI Leader (GCP-GAL), Cloud DevOps Engineer (GCP-DEVOPS) & Associate Cloud Engineer (GCP-ACE) scenarios',
+    shortDesc: 'Professional Cloud Architect (GCP-PCA), Generative AI Leader (GCP-GAL), DevOps (GCP-DEVOPS) & ACE',
     activePill: 'bg-sky-600 text-white border-sky-600 shadow-xs',
     dotColor: 'bg-sky-500',
   },
@@ -88,14 +88,14 @@ const VENDOR_MENUS = [
   {
     key: 'Oracle',
     label: 'Oracle Certs',
-    shortDesc: 'Oracle Cloud Infrastructure Foundations Associate (OCI-FOUND) core cloud, security & billing',
+    shortDesc: 'OCI Generative AI Professional (OCI-GENAI) & OCI Foundations Associate (OCI-FOUND)',
     activePill: 'bg-rose-600 text-white border-rose-600 shadow-xs',
     dotColor: 'bg-rose-500',
   },
   {
     key: 'PMI',
     label: 'PMI Certs',
-    shortDesc: 'PMI Certified Professional in Managing AI (PMI-CPMAI) AI project lifecycle & governance',
+    shortDesc: 'Project Management Professional (PMP) & Managing AI (PMI-CPMAI) project leadership & governance',
     activePill: 'bg-purple-600 text-white border-purple-600 shadow-xs',
     dotColor: 'bg-purple-500',
     dotColor: 'bg-slate-600',
@@ -1499,7 +1499,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                     <div className="font-mono text-[11px] text-emerald-200/90 tracking-wide">
                       {catalog.length > 0
                         ? catalog.map((c) => c.code).join(' • ')
-                        : 'CCAO-F • CCDV-F • CCDV-P • CCAR-F • CCAR-P • SF-AGENT • SF-ADMIN • SF-APP • SF-PD1 • SF-SALES • SF-SERVICE • SF-DATA • CLF-C02 • DOP-C02 • AZ-400 • GCP-DEVOPS • OCI-FOUND • PMI-CPMAI • AZ-104 • AI-103 • DB-GENAI • AIP-C01 • SAA-C03 • DVA-C03 • AZ-900 • GCP-ACE • GCP-GAL • AIF-C01 • GH-300 • SY0-701'}
+                        : 'CCAO-F • CCDV-F • CCDV-P • CCAR-F • CCAR-P • SF-AGENT • SF-ADMIN • SF-APP • SF-PD1 • SF-SALES • SF-SERVICE • SF-DATA • CLF-C02 • SAP-C02 • DOP-C02 • SCS-C02 • AZ-305 • AZ-500 • AZ-400 • GCP-PCA • GCP-DEVOPS • OCI-FOUND • OCI-GENAI • PMP • PMI-CPMAI • AZ-104 • AI-103 • DB-GENAI • AIP-C01 • SAA-C03 • DVA-C03 • AZ-900 • GCP-ACE • GCP-GAL • AIF-C01 • GH-300 • SY0-701'}
                     </div>
                   </div>
                 </div>

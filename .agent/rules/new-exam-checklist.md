@@ -17,6 +17,12 @@ Whenever new certifications/exams are added or major features are updated in `ce
   node scripts/audit-banks.mjs "public/data/<exam-id>.json"
   ```
   - Confirm ~500 items, balanced `A/B/C/D` distribution, and `Longest = Answer` around ~23% (under 25%).
+- **Mandatory Authenticity Check** (after `audit-banks.mjs`):
+  ```powershell
+  $env:GEMINI_API_KEY="your-api-key-here"
+  node scripts/verify-authenticity.mjs "c:\Users\Lenovo\certprep-hub\public\data\<exam-id>.json" --sample 20
+  ```
+  - Confirm high agreement rate and review/fix any flagged items before building.
 
 ## 3. UI & Study Content
 - **`src/App.jsx`**:
