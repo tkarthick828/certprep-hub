@@ -31,7 +31,7 @@ const dailyExhaustedModels = new Set();
 const modelCooldownUntil = new Map();
 
 const LETTERS = ['A', 'B', 'C', 'D'];
-const BATCH_SIZE = 15;
+const BATCH_SIZE = 20;
 const CONCURRENCY = Number(process.env.GEN_CONCURRENCY || 3);
 const TARGET_COUNT = Number(process.env.GEN_TARGET || 500);
 
@@ -219,7 +219,7 @@ async function callGeminiWithRetry(prompt, schema) {
         },
       });
       const timeoutPromise = new Promise((_, rej) =>
-        setTimeout(() => rej(new Error('Request timeout 35s')), 35000)
+        setTimeout(() => rej(new Error('Request timeout 60s')), 60000)
       );
       const res = await Promise.race([apiPromise, timeoutPromise]);
       const rawText = String(res.text || '').replace(/```json|```/gi, '').replace(/,\s*([}\]])/g, '$1').trim();
