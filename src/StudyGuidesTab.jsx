@@ -8,6 +8,20 @@ import {
 import { STUDY_DECKS } from './studyDecksData';
 import { fetchLiveManifest } from './dataClient';
 
+function renderBoldText(text) {
+  if (typeof text !== 'string') return text;
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, idx) =>
+    part.startsWith('**') && part.endsWith('**') ? (
+      <strong key={idx} className="font-semibold text-stone-950 dark:text-white">
+        {part.slice(2, -2)}
+      </strong>
+    ) : (
+      part
+    )
+  );
+}
+
 export default function StudyGuidesTab({
   catalog,
   onSelectCert,
@@ -510,7 +524,7 @@ export default function StudyGuidesTab({
                           {(recap.seconds0to20 || []).map((item, i) => (
                             <li key={i} className="flex items-start gap-2">
                               <span className="w-1.5 h-1.5 rounded-full bg-emerald-700 dark:bg-emerald-400 shrink-0 mt-1.5" />
-                              <span>{item}</span>
+                              <span>{renderBoldText(item)}</span>
                             </li>
                           ))}
                         </ul>
@@ -524,7 +538,7 @@ export default function StudyGuidesTab({
                           {(recap.seconds20to40 || []).map((item, i) => (
                             <li key={i} className="flex items-start gap-2">
                               <span className="w-1.5 h-1.5 rounded-full bg-rose-600 dark:bg-rose-400 shrink-0 mt-1.5" />
-                              <span>{item}</span>
+                              <span>{renderBoldText(item)}</span>
                             </li>
                           ))}
                         </ul>
@@ -538,7 +552,7 @@ export default function StudyGuidesTab({
                           {(recap.seconds40to60 || []).map((item, i) => (
                             <li key={i} className="flex items-start gap-2">
                               <span className="w-1.5 h-1.5 rounded-full bg-amber-600 dark:bg-amber-400 shrink-0 mt-1.5" />
-                              <span>{item}</span>
+                              <span>{renderBoldText(item)}</span>
                             </li>
                           ))}
                         </ul>
