@@ -3541,5 +3541,257 @@ export const STUDY_DECKS = [
         }
       }
     ]
+  },
+  {
+    "id": "clf-c02",
+    "code": "CLF-C02",
+    "title": "AWS Certified Cloud Practitioner",
+    "provider": "AWS",
+    "topics": [
+      {
+        "id": "clf-01",
+        "domain": "Security and Compliance",
+        "title": "AWS Shared Responsibility Model & Core Security Services",
+        "definition": "AWS secures the cloud (physical hardware, hypervisor, global infrastructure), while the customer secures what is IN the cloud (IAM, OS patching on EC2, security groups, and data encryption).",
+        "characteristics": [
+          "Managed services like S3, RDS, and Lambda shift OS/platform patching to AWS, leaving data & IAM with the customer.",
+          "AWS Shield Standard protects against DDoS automatically; AWS WAF filters Layer 7 HTTP/HTTPS traffic.",
+          "AWS Artifact provides on-demand compliance reports (SOC 2, ISO 27001, PCI-DSS)."
+        ],
+        "examTip": "Customer = 'Security IN the cloud' (IAM, S3 bucket policies, EC2 OS). AWS = 'Security OF the cloud' (data centers, physical hosts).",
+        "commonTrap": "Assuming AWS patches the guest OS on customer-managed Amazon EC2 instances.",
+        "quickCheck": {
+          "question": "Which service provides on-demand access to AWS SOC 2 and ISO compliance reports?",
+          "answer": "AWS Artifact."
+        }
+      },
+      {
+        "id": "clf-02",
+        "domain": "Billing, Pricing, and Support",
+        "title": "AWS Pricing Models, Cost Explorer & Support Plans",
+        "definition": "AWS offers On-Demand, Savings Plans, Reserved Instances, and Spot Instances, alongside Cost Explorer, AWS Budgets, and tiered Support Plans (Basic, Developer, Business, Enterprise).",
+        "characteristics": [
+          "Spot Instances offer up to 90% savings for fault-tolerant, interruptible workloads.",
+          "Business Support is the lowest tier with 24/7 phone/chat access and full Trusted Advisor checks; Enterprise adds a Technical Account Manager (TAM).",
+          "AWS Budgets alerts you when spend exceeds thresholds; Cost Explorer visualizes historical & forecasted spend."
+        ],
+        "examTip": "Need a dedicated Technical Account Manager (TAM)? Only Enterprise Support includes a TAM.",
+        "commonTrap": "Confusing AWS Budgets (proactive alerts) with Cost Explorer (retrospective/forecasting visualization).",
+        "quickCheck": {
+          "question": "A startup needs 24/7 access to Cloud Support Engineers and full AWS Trusted Advisor checks at the lowest cost. Which Support Plan should they choose?",
+          "answer": "AWS Business Support."
+        }
+      }
+    ]
+  },
+  {
+    "id": "dop-c02",
+    "code": "DOP-C02",
+    "title": "AWS Certified DevOps Engineer – Professional",
+    "provider": "AWS",
+    "topics": [
+      {
+        "id": "dop-01",
+        "domain": "SDLC Automation",
+        "title": "CodePipeline, CodeBuild & Zero-Downtime Deployment Strategies",
+        "definition": "AWS CodePipeline orchestrates source, build (CodeBuild), and deployment (CodeDeploy / CloudFormation) stages using Blue/Green, Canary, or Rolling strategies.",
+        "characteristics": [
+          "Blue/Green deployments shift traffic via ALB/Route 53 for instant rollback with zero downtime.",
+          "CodeDeploy `appspec.yml` hooks (`BeforeInstall`, `AfterInstall`, `ValidateService`) control EC2/ECS/Lambda lifecycle.",
+          "Use Cross-Account IAM Roles and KMS-encrypted S3 artifact buckets for multi-account pipelines."
+        ],
+        "examTip": "Need instant rollback and zero downtime for stateful/critical releases? Choose Blue/Green.",
+        "commonTrap": "Using In-Place rolling updates when the requirement demands instant traffic-shift rollback.",
+        "quickCheck": {
+          "question": "A CodeDeploy ECS deployment must test the new task set on a test listener before shifting production traffic. Which deployment type supports this?",
+          "answer": "Blue/Green deployment with ALB test and production listeners."
+        }
+      },
+      {
+        "id": "dop-02",
+        "domain": "Configuration Management and IaC",
+        "title": "CloudFormation StackSets, Drift Detection & Parameter Store",
+        "definition": "AWS CloudFormation provisions infrastructure as code across accounts/regions via StackSets, detects manual console changes via Drift Detection, and injects secrets via Secrets Manager / SSM Parameter Store.",
+        "characteristics": [
+          "Use `DeletionPolicy: Retain` on RDS/S3 resources to prevent accidental data loss on stack deletion.",
+          "CloudFormation StackSets deploy stacks across multiple AWS accounts and Regions from a single template.",
+          "SSM Parameter Store (SecureString) and Secrets Manager (auto-rotation) keep credentials out of templates."
+        ],
+        "examTip": "Multi-account, multi-region IaC rollout = CloudFormation StackSets.",
+        "commonTrap": "Hardcoding database passwords in CloudFormation `Parameters` without `NoEcho: true` or dynamic references (`{{resolve:secretsmanager:...}}`).",
+        "quickCheck": {
+          "question": "An engineer suspects someone manually modified a Security Group created by CloudFormation. How do you verify?",
+          "answer": "Run CloudFormation Drift Detection on the stack."
+        }
+      }
+    ]
+  },
+  {
+    "id": "az-400",
+    "code": "AZ-400",
+    "title": "Microsoft Certified: DevOps Engineer Expert",
+    "provider": "Microsoft Azure",
+    "topics": [
+      {
+        "id": "az400-01",
+        "domain": "Design and Implement Build and Release Pipelines",
+        "title": "Azure Pipelines YAML, Environments & Deployment Gates",
+        "definition": "Azure Pipelines uses multi-stage YAML pipelines with Environments, Approvals, and automated Gates (Azure Monitor alerts, REST APIs, Security Scans) to govern production releases.",
+        "characteristics": [
+          "Self-hosted agents are required for private VNet access, custom software, or large build caches.",
+          "Pipeline Caching speeds up NuGet/npm/Maven restores; Artifacts pass build outputs between stages.",
+          "Use Service Connections with Workload Identity Federation (OIDC) instead of long-lived client secrets."
+        ],
+        "examTip": "Need passwordless authentication from Azure Pipelines or GitHub Actions to Azure? Use Workload Identity Federation (OIDC).",
+        "commonTrap": "Using Microsoft-hosted agents to deploy directly to a private AKS cluster with no public endpoint.",
+        "quickCheck": {
+          "question": "A YAML pipeline must pause before deploying to Production until an Azure Monitor alert query returns zero active Sev-1 incidents. What should you configure?",
+          "answer": "An Environment Check / Gate (Query Azure Monitor alerts) on the Production environment."
+        }
+      },
+      {
+        "id": "az400-02",
+        "domain": "Design and Implement a Source Control Strategy",
+        "title": "Git Branching, Branch Policies & GitHub Advanced Security",
+        "definition": "Enterprise source control enforces code quality via Branch Policies (minimum reviewers, build validation, linked work items) and secret/dependency scanning.",
+        "characteristics": [
+          "Trunk-Based Development uses short-lived feature branches + feature flags for continuous integration.",
+          "Squash merge keeps `main` history linear; rebase replays commits cleanly.",
+          "Enable Push Protection / Secret Scanning to block credentials before they hit the remote repo."
+        ],
+        "examTip": "Require a passing PR build before merging to `main`? Configure a Build Validation branch policy.",
+        "commonTrap": "Relying on manual code reviews alone without automated Build Validation and Secret Scanning.",
+        "quickCheck": {
+          "question": "A team wants every Pull Request into `main` to automatically run unit tests and block merging if tests fail. What should be enabled?",
+          "answer": "A Build Validation policy on the `main` branch."
+        }
+      }
+    ]
+  },
+  {
+    "id": "gcp-devops",
+    "code": "GCP-DEVOPS",
+    "title": "Google Cloud Professional Cloud DevOps Engineer",
+    "provider": "Google Cloud",
+    "topics": [
+      {
+        "id": "gcpdev-01",
+        "domain": "Applying Site Reliability Engineering Practices",
+        "title": "SLIs, SLOs, Error Budgets & Burn-Rate Alerts",
+        "definition": "Google SRE quantifies reliability using Service Level Indicators (SLIs), Service Level Objectives (SLOs), and Error Budgets (100% − SLO) to balance feature velocity against stability.",
+        "characteristics": [
+          "When Error Budget is exhausted, freeze non-essential feature releases and focus on reliability.",
+          "Multi-window, multi-burn-rate alerts catch fast outages without paging on brief blips.",
+          "Blameless postmortems focus on systemic fixes, action items, and preventing recurrence."
+        ],
+        "examTip": "Error Budget = `100% - SLO`. If SLO is 99.9% over 30 days, your Error Budget is 0.1% (~43.2 minutes).",
+        "commonTrap": "Setting an SLO of 100%—leaving zero room for deployments, maintenance, or experimentation.",
+        "quickCheck": {
+          "question": "A service's 30-day Error Budget is completely exhausted after a bad release. What does SRE practice prescribe?",
+          "answer": "Halt non-critical feature releases and prioritize reliability/stabilization work until the budget recovers."
+        }
+      },
+      {
+        "id": "gcpdev-02",
+        "domain": "Building and Implementing CI/CD Pipelines",
+        "title": "Cloud Build, Artifact Registry, Binary Authorization & Cloud Deploy",
+        "definition": "GCP secures software delivery using Cloud Build for CI, Artifact Registry for vulnerability scanning, Binary Authorization for cryptographic attestation, and Cloud Deploy for GKE/Cloud Run progressive delivery.",
+        "characteristics": [
+          "Binary Authorization blocks unsigned or unverified container images from running on GKE.",
+          "Cloud Deploy promotes immutable releases across dev → staging → prod with Canary or Rollout verification.",
+          "Use Cloud Build private pools to access resources inside a private VPC."
+        ],
+        "examTip": "Need to ensure only images that passed vulnerability scanning and CI signing can deploy to GKE? Use Binary Authorization.",
+        "commonTrap": "Using `:latest` image tags in production GKE manifests instead of immutable SHA256 digests.",
+        "quickCheck": {
+          "question": "Which GCP service enforces that only cryptographically signed container images can be deployed to a production GKE cluster?",
+          "answer": "Binary Authorization."
+        }
+      }
+    ]
+  },
+  {
+    "id": "oci-foundations",
+    "code": "OCI-FOUND",
+    "title": "Oracle Cloud Infrastructure Foundations Associate",
+    "provider": "Oracle",
+    "topics": [
+      {
+        "id": "oci-01",
+        "domain": "Core OCI Services (Compute, Storage, Networking)",
+        "title": "OCI Regions, Availability Domains, Fault Domains & VCNs",
+        "definition": "OCI organizes physical infrastructure into Regions, Availability Domains (ADs — isolated data centers), and Fault Domains (FDs — anti-affinity hardware groups inside an AD), connected via Virtual Cloud Networks (VCNs).",
+        "characteristics": [
+          "Each Availability Domain has 3 Fault Domains to protect against single-rack/power failures.",
+          "VCNs use Internet Gateways (public), NAT Gateways (outbound-only private), and Service Gateways (private access to OCI services like Object Storage).",
+          "OCI Object Storage offers Standard, Infrequent Access, and Archive tiers with Auto-Tiering."
+        ],
+        "examTip": "Private instances need to reach OCI Object Storage without traversing the public internet? Use a Service Gateway.",
+        "commonTrap": "Confusing NAT Gateway (internet outbound for private subnets) with Service Gateway (private OCI backbone access).",
+        "quickCheck": {
+          "question": "How many Fault Domains exist within each OCI Availability Domain?",
+          "answer": "Three (3) Fault Domains."
+        }
+      },
+      {
+        "id": "oci-02",
+        "domain": "Security and Identity",
+        "title": "OCI Compartments, IAM Policies & Cloud Guard",
+        "definition": "OCI isolates and organizes resources logically using Compartments, governed by human-readable IAM Policies (`Allow group X to manage Y in compartment Z`).",
+        "characteristics": [
+          "Compartments are global, logical containers—resources in different regions can live in the same compartment.",
+          "OCI IAM follows least privilege: access is denied by default unless explicitly granted by a Policy.",
+          "OCI Cloud Guard continuously monitors configurations and detects security posture drift."
+        ],
+        "examTip": "Compartments can be nested up to 6 levels deep and span across all OCI Regions.",
+        "commonTrap": "Assuming Compartments are tied to a single OCI Region.",
+        "quickCheck": {
+          "question": "A user belongs to a group with no IAM Policies attached. What access do they have to OCI resources?",
+          "answer": "None—OCI IAM denies all access by default."
+        }
+      }
+    ]
+  },
+  {
+    "id": "pmi-cpmai",
+    "code": "PMI-CPMAI",
+    "title": "PMI Certified Professional in Managing AI (PMI-CPMAI)",
+    "provider": "PMI",
+    "topics": [
+      {
+        "id": "cpmai-01",
+        "domain": "CPMAI Iterative AI Project Management",
+        "title": "The 6-Phase CPMAI Methodology & Go/No-Go Gates",
+        "definition": "CPMAI (Cognitive Project Management for AI) adapts CRISP-DM into an iterative, data-centric 6-phase lifecycle: Business Understanding, Data Understanding, Data Preparation, Model Development, Model Evaluation, and Model Operationalization.",
+        "characteristics": [
+          "Every phase includes explicit Go/No-Go checkpoints to fail fast if data is unavailable or ROI is unclear.",
+          "AI projects are inherently probabilistic and iterative—unlike deterministic waterfall software projects.",
+          "Phase I (Business Understanding) must define measurable success criteria and confirm AI is actually needed."
+        ],
+        "examTip": "If a stakeholder wants to jump straight to training a model before checking data quality/availability, CPMAI requires a Business & Data Understanding Go/No-Go gate first.",
+        "commonTrap": "Treating AI delivery as a linear waterfall project with fixed upfront accuracy guarantees.",
+        "quickCheck": {
+          "question": "In CPMAI, what is the primary purpose of Go/No-Go gates between phases?",
+          "answer": "To validate feasibility, data readiness, and business value early so teams can pivot or stop before wasting compute and budget."
+        }
+      },
+      {
+        "id": "cpmai-02",
+        "domain": "Trustworthy AI, Ethics, Risk, and Compliance",
+        "title": "Trustworthy AI: Bias, Explainability, Drift & Governance",
+        "definition": "Managing AI in production requires continuous monitoring for data/concept drift, mitigating training data bias, ensuring explainability, and aligning with governance frameworks.",
+        "characteristics": [
+          "Data Drift = input feature distribution shifts; Concept Drift = relationship between inputs and target changes.",
+          "Human-in-the-loop (HITL) oversight is essential for high-stakes decisions (healthcare, lending, hiring).",
+          "Model cards, lineage tracking, and audit logs support regulatory compliance and reproducibility."
+        ],
+        "examTip": "A deployed model's accuracy degrades over months even though the code didn't change? Suspect Data Drift or Concept Drift and trigger retraining.",
+        "commonTrap": "Assuming an AI model is 'done' once deployed to production without ongoing monitoring and retraining.",
+        "quickCheck": {
+          "question": "What is the difference between Data Drift and Concept Drift?",
+          "answer": "Data Drift is a change in the distribution of input features; Concept Drift is a change in the underlying relationship between inputs and the target outcome."
+        }
+      }
+    ]
   }
 ];

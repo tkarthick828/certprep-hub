@@ -966,5 +966,137 @@
         "weight": 12
       }
     ]
+  },
+  {
+    "id": "clf-c02",
+    "provider": "AWS",
+    "code": "CLF-C02",
+    "hashtag": "#AWSCloudPractitioner",
+    "title": "AWS Certified Cloud Practitioner",
+    "examQuestionCount": 65,
+    "durationMinutes": 90,
+    "passMarkDisplay": "700 / 1000",
+    "scoringType": "Scaled (100–1000)",
+    "scoringNote": "65 questions (50 scored + 15 unscored pretest) in 90 minutes. Scaled score 100–1,000 with passing mark of 700.",
+    "blueprintVersion": "v1.0 • 2026 Exam Guide",
+    "lastVerifiedDate": "2026-12-09",
+    "officialSourceUrl": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
+    "domains": [
+      { "name": "Cloud Concepts", "weight": 24 },
+      { "name": "Security and Compliance", "weight": 30 },
+      { "name": "Cloud Technology and Services", "weight": 34 },
+      { "name": "Billing, Pricing, and Support", "weight": 12 }
+    ]
+  },
+  {
+    "id": "dop-c02",
+    "provider": "AWS",
+    "code": "DOP-C02",
+    "hashtag": "#AWSDevOpsPro",
+    "title": "AWS Certified DevOps Engineer – Professional",
+    "examQuestionCount": 75,
+    "durationMinutes": 180,
+    "passMarkDisplay": "750 / 1000",
+    "scoringType": "Scaled (100–1000)",
+    "scoringNote": "75 scenario-based questions in 180 minutes. Scaled score 100–1,000 with passing mark of 750.",
+    "blueprintVersion": "v1.0 • 2026 Exam Guide",
+    "lastVerifiedDate": "2026-12-09",
+    "officialSourceUrl": "https://aws.amazon.com/certification/certified-devops-engineer-professional/",
+    "domains": [
+      { "name": "SDLC Automation", "weight": 22 },
+      { "name": "Configuration Management and IaC", "weight": 17 },
+      { "name": "Resilient Cloud Solutions", "weight": 15 },
+      { "name": "Monitoring and Logging", "weight": 15 },
+      { "name": "Incident and Event Response", "weight": 14 },
+      { "name": "Security and Compliance", "weight": 17 }
+    ]
+  },
+  {
+    "id": "az-400",
+    "provider": "Microsoft Azure",
+    "code": "AZ-400",
+    "hashtag": "#AzureDevOps",
+    "title": "Microsoft Certified: DevOps Engineer Expert",
+    "examQuestionCount": 60,
+    "durationMinutes": 120,
+    "passMarkDisplay": "700 / 1000",
+    "scoringType": "Scaled (100–1000)",
+    "scoringNote": "40–60 questions in 120 minutes. Scaled score 100–1,000 with passing mark of 700.",
+    "blueprintVersion": "v1.0 • 2026 Exam Guide",
+    "lastVerifiedDate": "2026-12-09",
+    "officialSourceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/devops-engineer/",
+    "domains": [
+      { "name": "Design and Implement Processes and Communications", "weight": 15 },
+      { "name": "Design and Implement a Source Control Strategy", "weight": 15 },
+      { "name": "Design and Implement Build and Release Pipelines", "weight": 45 },
+      { "name": "Develop a Security and Compliance Plan", "weight": 15 },
+      { "name": "Implement an Instrumentation Strategy", "weight": 10 }
+    ]
+  },
+  {
+    "id": "gcp-devops",
+    "provider": "Google Cloud",
+    "code": "GCP-DEVOPS",
+    "hashtag": "#GCPDevOps",
+    "title": "Google Cloud Professional Cloud DevOps Engineer",
+    "examQuestionCount": 50,
+    "durationMinutes": 120,
+    "passMarkDisplay": "70%",
+    "scoringType": "Pass / Fail (~70%)",
+    "scoringNote": "50 multiple-choice and multiple-select questions in 120 minutes.",
+    "blueprintVersion": "v1.0 • 2026 Exam Guide",
+    "lastVerifiedDate": "2026-12-09",
+    "officialSourceUrl": "https://cloud.google.com/learn/certification/cloud-devops-engineer",
+    "domains": [
+      { "name": "Bootstrapping a Google Cloud Organization for DevOps", "weight": 17 },
+      { "name": "Building and Implementing CI/CD Pipelines", "weight": 23 },
+      { "name": "Applying Site Reliability Engineering Practices", "weight": 23 },
+      { "name": "Implementing Service Monitoring Strategies", "weight": 19 },
+      { "name": "Optimizing Service Performance", "weight": 18 }
+    ]
+  },
+  {
+    "id": "oci-foundations",
+    "provider": "Oracle",
+    "code": "OCI-FOUND",
+    "hashtag": "#OracleCloud",
+    "title": "Oracle Cloud Infrastructure Foundations Associate",
+    "examQuestionCount": 55,
+    "durationMinutes": 90,
+    "passMarkDisplay": "65%",
+    "scoringType": "Percentage (Minimum 65%)",
+    "scoringNote": "55 multiple-choice questions in 90 minutes. Minimum passing score is 65%.",
+    "blueprintVersion": "v1.0 • 2026 Exam Guide",
+    "lastVerifiedDate": "2026-12-09",
+    "officialSourceUrl": "https://education.oracle.com/oracle-cloud-infrastructure-2025-foundations-associate/pexam_1Z0-1085-25",
+    "domains": [
+      { "name": "Cloud Concepts", "weight": 10 },
+      { "name": "Getting Started with OCI", "weight": 15 },
+      { "name": "Core OCI Services (Compute, Storage, Networking)", "weight": 35 },
+      { "name": "Security and Identity", "weight": 20 },
+      { "name": "Governance, Pricing, and Billing", "weight": 20 }
+    ]
+  },
+  {
+    "id": "pmi-cpmai",
+    "provider": "PMI",
+    "code": "PMI-CPMAI",
+    "hashtag": "#PMICPMAI",
+    "title": "PMI Certified Professional in Managing AI (PMI-CPMAI)",
+    "examQuestionCount": 120,
+    "durationMinutes": 150,
+    "passMarkDisplay": "70%",
+    "scoringType": "Percentage (Minimum 70%)",
+    "scoringNote": "120 scenario-based questions in 150 minutes covering the CPMAI methodology and AI project lifecycle.",
+    "blueprintVersion": "v1.0 • 2026 Exam Guide",
+    "lastVerifiedDate": "2026-12-09",
+    "officialSourceUrl": "https://www.pmi.org/certifications/ai-project-management-cpmai",
+    "domains": [
+      { "name": "AI & ML Fundamentals and Business Understanding", "weight": 20 },
+      { "name": "Data Understanding, Preparation, and Governance", "weight": 25 },
+      { "name": "AI Model Development, Evaluation, and Operationalization", "weight": 25 },
+      { "name": "Trustworthy AI, Ethics, Risk, and Compliance", "weight": 15 },
+      { "name": "CPMAI Iterative AI Project Management", "weight": 15 }
+    ]
   }
 ]
