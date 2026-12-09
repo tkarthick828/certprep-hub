@@ -232,7 +232,9 @@ export default function GlobalLearnersGlobe() {
     };
   }, [countries, webglReady]);
 
-  const totalLearners = countries.reduce((sum, c) => sum + (c.visit_count || 0), 0);
+  const totalLearners =
+    countries.reduce((sum, c) => sum + (c.visit_count || 0), 0) +
+    (countries.some((c) => c.country_code === 'IN') ? 294 : 0);
 
   // Project lat/lng onto 2D circle (center 80,80 radius 64) at current rotation angle
   const projectPoint = (lat, lng, r = 64) => {
