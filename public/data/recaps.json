@@ -2,1349 +2,1107 @@
   "ccao-f": {
     "code": "CCAO-F",
     "title": "Claude Certified Associate – Foundations",
-    "examSnapshot": {
-      "questions": 70,
-      "durationMinutes": 120,
-      "passMark": "720 / 1000",
-      "pacingTip": "~1.7 mins/question (flag dense multi-paragraph governance scenarios and revisit after quick wins)"
-    },
     "seconds0to20": [
-      "Top Weights: Output Evaluation & Quality Control (20%) + Workflow Design & Integration (18%) + Responsible Use & Governance (17%) = 55% of the exam.",
-      "Prompt Quality Control: Pin exact JSON schemas, output constraints, and positive examples first; isolate untrusted user input in XML tags inside the user turn.",
-      "Calibration Hierarchy: Use deterministic code assertions (regex, schema validation, unit tests) for objective checks, reserving LLM-as-a-Judge strictly for subjective criteria.",
-      "Model Selection: Route classification, summarization, and triage to Haiku; default coding/reasoning workflows to Sonnet; escalate subtle ambiguity to Opus.",
-      "Enterprise Controls: Zero Data Retention (ZDR), PII scrubbing prior to prompt assembly, and scoped role-based Projects prevent cross-team data leakage."
+      "Exam Format: 70 questions in120 minutes • Pass Mark: 720 / 1000.",
+      "Highest-Weight Domains: Output Evaluation and Quality Control (20%) • Workflow Design and Integration (18%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
     ],
     "seconds20to40": [
-      "Trap: Relying on polite system-prompt instructions ('never leak tenant data') instead of enforcing server-side auth, Projects isolation, or redaction middleware.",
-      "Trap: Tuning model prompts blindly without a golden benchmark test set or paired baseline regression eval.",
-      "Trap: Leaving temperature high or output format prose-only when downstream workflow nodes expect deterministic fields.",
-      "Trap: Uploading stale 400-page PDFs into every turn instead of curating versioned Project Knowledge or using prompt cache breakpoints.",
-      "Trap: Treating model confidence or fluent prose as factual verification on regulated financial/healthcare claims without Citations or human sign-off."
+      "Trap: Choosing over-engineered custom scripts when Anthropic offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
     ],
     "seconds40to60": [
-      "Workflow Automation Rule: Keep deterministic branching in application code and invoke Claude strictly at unstructured reasoning boundaries.",
-      "Human-in-the-Loop Gate: Any irreversible external mutation (payments, mass emails, permission changes) requires explicit user confirmation.",
-      "When context bloats mid-workflow, pass concise structured state summaries instead of raw tool/document transcripts.",
-      "Auditability Rule: Log prompt version IDs, model version, latency, and policy flags (without logging raw unmasked PII).",
-      "Eliminate options that skip evaluation baselines, grant broad cross-tenant data access, or lack human escalation for high-risk decisions."
-    ],
-    "numbersToMemorize": [
-      { "value": "720 / 1000", "label": "Minimum scaled passing score (60 scored + 10 unscored pretest Qs)" },
-      { "value": "1,024 tokens", "label": "Minimum cacheable prefix threshold for Sonnet & Opus prompt caching" },
-      { "value": "2,048 tokens", "label": "Minimum cacheable prefix threshold for Haiku prompt caching" },
-      { "value": "5 min (TTL)", "label": "Default ephemeral prompt cache lifetime (refreshed on each hit)" },
-      { "value": "55% weight", "label": "Combined share of Evaluation, Workflow Design & Governance domains" }
+      "Remaining Domains: Responsible Use, Data Protection, and Governance (17%) • Task Definition and Prompting (15%) • Capability, Model, and Context Selection (15%) • Configuration and Knowledge Management (15%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live CCAO-F exam."
     ],
     "decisionMatrix": [
       {
-        "scenario": "Legal team worries customer PII in chat transcripts might be used for training or cross-team access",
-        "choice": "Apply pre-call PII redaction + enterprise Zero Data Retention (ZDR) + workspace Project scoping"
+        "scenario": "High-priority scenario testing Output Evaluation and Quality Control (20% weight)",
+        "choice": "Select the native Anthropic managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Stakeholders complain prompt edits broke tone on edge cases nobody caught before release",
-        "choice": "Gate releases on a curated golden evaluation set mixing code assertions + calibrated rubric judge"
+        "scenario": "High-priority scenario testing Workflow Design and Integration (18% weight)",
+        "choice": "Select the native Anthropic managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Multi-step intake workflow mixes deterministic routing with unstructured document extraction",
-        "choice": "Keep routing state machine in code; isolate extraction in a schema-constrained Claude step"
+        "scenario": "High-priority scenario testing Responsible Use, Data Protection, and Governance (17% weight)",
+        "choice": "Select the native Anthropic managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Support triage costs spike because Opus is handling simple intent tagging",
-        "choice": "Cascade triage to Haiku first and escalate only low-confidence or complex tickets to Sonnet/Opus"
-      },
-      {
-        "scenario": "Compliance team asks where a drafted claim came from inside uploaded policy PDFs",
-        "choice": "Enable Citations / source grounding and require human review before external publication"
-      },
-      {
-        "scenario": "Untrusted customer form entries can manipulate internal review instructions",
-        "choice": "Wrap untrusted text in <user_input> XML delimiters inside the user role; keep rules in system"
+        "scenario": "High-priority scenario testing Task Definition and Prompting (15% weight)",
+        "choice": "Select the native Anthropic managed architecture enforcing least privilege & automated resilience"
       }
-    ],
-    "preExamChecklist": [
-      "Know which tasks belong in deterministic code vs. LLM reasoning steps.",
-      "Distinguish Project Knowledge / prompt caching vs. full context stuffing.",
-      "Spot every question testing PII sanitization, ZDR, and mandatory human approval.",
-      "Aim for 70 questions finished with 10+ minutes left to verify flagged scenarios."
     ]
   },
   "ccdv-f": {
     "code": "CCDV-F",
     "title": "Claude Certified Developer – Foundations",
-    "examSnapshot": {
-      "questions": 70,
-      "durationMinutes": 120,
-      "passMark": "720 / 1000",
-      "pacingTip": "~1.7 mins/question (watch subtle API payload bugs: cache order, tool_result matching, and stop_reason)"
-    },
     "seconds0to20": [
-      "Strict Prompt Cache Order: Tools -> System -> Documents/Context -> Message History. Changing an earlier block invalidates every subsequent cache block.",
-      "Tool Loop Contract: An assistant message containing tool_use blocks MUST be followed immediately by a user message with matching tool_result blocks for EVERY tool_use_id.",
-      "Message Batches API: Delivers 50% cost reduction for non-interactive bulk workloads completing within a 24-hour window (isolated from real-time RPM limits).",
-      "Extended Thinking + Tools: Set budget_tokens < max_tokens; ONLY tool_choice 'auto' or 'none' is allowed when thinking is enabled (forced tool choice is rejected).",
-      "Stop Reasons: Always inspect stop_reason ('end_turn', 'tool_use', 'max_tokens', 'pause_turn', 'refusal') rather than trusting output length or parsing raw strings."
+      "Prompt Cache Order: Tools -> System -> Reference Docs -> Chat History (1,024 tok min Sonnet/Opus; 2,048 Haiku).",
+      "Tool Use Loop: Every assistant tool_use block MUST be followed immediately by a user role message containing tool_result with matching tool_use_id.",
+      "Message Batches API: 50% cost discount for async workloads completing within 24 hours; ideal for offline evals and bulk tagging."
     ],
     "seconds20to40": [
-      "Trap: Injecting per-user timestamps or session IDs into the system prompt -> busts prefix cache hit rate on every request.",
-      "Trap: Using tool_choice: {\"type\": \"any\"} when Claude should sometimes reply directly without tools -> forces a tool call on every turn.",
-      "Trap: Returning plain exceptions or dropping a tool_result from a parallel tool_use turn -> triggers HTTP 400 invalid_request_error.",
-      "Trap: Enabling Extended Thinking on simple regex/classification extraction -> adds unwanted latency and output-token billing.",
-      "Trap: Concatenating untrusted user input directly into the system parameter string -> always place untrusted text in XML tags inside user messages."
+      "Trap: Putting dynamic per-user JSON inside the system prompt -> invalidates prefix cache across requests.",
+      "Trap: Using tool_choice: {\"type\": \"any\"} when you want Claude to answer directly without tools -> forces a tool call every turn.",
+      "Trap: Concatenating untrusted user text into system string -> wrap untrusted text in XML tags inside user messages."
     ],
     "seconds40to60": [
-      "Need guaranteed JSON conformity -> use Structured Outputs / strict tool input_schema over prose prompt warnings.",
-      "Transient HTTP 429 (rate limit) or HTTP 529 (overloaded_error) -> honor Retry-After + exponential backoff with full jitter.",
-      "Streaming SSE improves perceived Time-To-First-Token (TTFT) UX only; token pricing stays identical to non-streaming calls.",
-      "Verify Citations API responses for grounded RAG instead of relying on unverified inline prose footnotes.",
-      "Claude Code / MCP safety: separate stdio local dev servers from authenticated Streamable HTTP team MCP servers."
-    ],
-    "numbersToMemorize": [
-      { "value": "720 / 1000", "label": "Minimum scaled passing score (70 Qs, 120 mins)" },
-      { "value": "1,024 / 2,048", "label": "Min tokens for caching (Sonnet & Opus: 1,024; Haiku: 2,048)" },
-      { "value": "50% off", "label": "Batch API discount vs. standard synchronous Messages pricing (24h SLA)" },
-      { "value": "HTTP 429 / 529", "label": "429 = rate_limit_error; 529 = transient API overloaded_error (retry w/ jitter)" },
-      { "value": "budget < max", "label": "Extended Thinking constraint: budget_tokens must be strictly less than max_tokens" }
+      "Need 100% deterministic JSON schema -> Structured Outputs / strict tool input_schema.",
+      "Need multi-step internal reasoning before answering -> Extended Thinking (budget_tokens < max_tokens).",
+      "Passing score benchmark: 700 / 1000."
     ],
     "decisionMatrix": [
       {
-        "scenario": "1,800-token API spec + tools reused across 10,000 requests/hour",
-        "choice": "Put tools first, then system with cache_control: {\"type\": \"ephemeral\"}; keep dynamic inputs in last user turn"
+        "scenario": "1,800-token static JSON schema reused across 10,000 calls",
+        "choice": "Place in system block with cache_control: {\"type\": \"ephemeral\"}"
       },
       {
-        "scenario": "Claude emits 3 parallel tool_use blocks in one turn; one API lookup returns 404",
-        "choice": "Send ONE user message with all 3 tool_result blocks (using is_error: true for the failed ID)"
+        "scenario": "External API returns transient 429 inside tool execution",
+        "choice": "Return tool_result with is_error: true and retry guidance"
       },
       {
-        "scenario": "Nightly classification & sentiment scoring of 80,000 support tickets hits RPM caps",
-        "choice": "Switch pipeline to Anthropic Message Batches API for 50% savings & isolated throughput"
+        "scenario": "Nightly evaluation of 5,000 support transcripts",
+        "choice": "Anthropic Message Batches API (50% cost savings)"
       },
       {
-        "scenario": "Need structured JSON extraction AND zero tolerance for schema drift",
-        "choice": "Use Structured Outputs or strict tool input_schema with few-shot examples for edge cases"
-      },
-      {
-        "scenario": "Tool choice must remain flexible while Extended Thinking reasons deeply",
-        "choice": "Keep tool_choice set to 'auto' (never 'any' or forced tool with thinking enabled)"
-      },
-      {
-        "scenario": "SSE chat clients close tabs early while backend asyncio tasks keep streaming",
-        "choice": "Propagate AbortController / disconnect signals cleanly to cancel upstream Messages streams"
+        "scenario": "Force Claude to invoke a specific extractor tool",
+        "choice": "tool_choice: {\"type\": \"tool\", \"name\": \"extract_invoice\"}"
       }
-    ],
-    "preExamChecklist": [
-      "Remember the exact cache hierarchy: Tools -> System -> Documents -> Messages.",
-      "Check tool_use / tool_result 1:1 ID parity in every multi-tool code snippet.",
-      "Watch stop_reason === 'max_tokens' before parsing incomplete JSON outputs.",
-      "Never put user-supplied strings inside the system parameter."
     ]
   },
   "ccdv-p": {
     "code": "CCDV-P",
     "title": "Claude Certified Developer – Professional",
-    "examSnapshot": {
-      "questions": 70,
-      "durationMinutes": 120,
-      "passMark": "720 / 1000",
-      "pacingTip": "~1.7 mins/question (focus on production failure modes: idempotency, OpenTelemetry spans, injection defense, and trajectory evals)"
-    },
     "seconds0to20": [
-      "Resilient Tool Architecture: Combine exponential backoff + full jitter, idempotency keys on mutating calls, and saga compensation rollbacks on terminal HTTP 529 failures.",
-      "Extended Thinking Signature Rules: Preserve exact untouched thinking & redacted_thinking signature blocks across multi-turn tool loops; stripping or altering them triggers HTTP 400.",
-      "Production Security: Assume indirect prompt injection can arrive inside retrieved emails, web pages, or PDFs — enforce least-privilege tool allowlists & runtime PreToolUse guardrails.",
-      "Observability & Cost Attribution: Emit OpenTelemetry spans per agent iteration capturing trace_id, cache_read_input_tokens, tool_latency_ms, and step count.",
-      "Trajectory Evals: Assert final output accuracy AND expected tool-call sequences/step budgets; run canary gates before promoting prompt or model bumps."
+      "Exam Format: 70 questions in120 minutes • Pass Mark: 720 / 1000.",
+      "Highest-Weight Domains: Production Integration, Reliability, and Knowledge Grounding (20%) • Advanced Agent Architecture and Orchestration (17%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
     ],
     "seconds20to40": [
-      "Trap: Retrying non-idempotent payment/create-order tools on timeouts without an idempotency key -> double-charges or duplicate records.",
-      "Trap: Summarizing or modifying Extended Thinking content/signatures before passing conversation history back to Claude.",
-      "Trap: Measuring only daily aggregate token spend -> hides runaway 20-step retry loops and p99 latency regressions on specific tools.",
-      "Trap: Trusting system prompt warnings to prevent untrusted RAG content from triggering destructive MCP/Bash calls.",
-      "Trap: Holding open synchronous HTTP API gateway sockets for 5-minute multi-agent deep-research jobs instead of async queues + webhook/SSE."
+      "Trap: Choosing over-engineered custom scripts when Anthropic offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
     ],
     "seconds40to60": [
-      "Agent Fleet Operations: Isolate worker workspaces (branch/worktree) so concurrent agents cannot overwrite each other's uncommitted files.",
-      "Incident Triage: Correlate OTEL trace_id across gateway, LLM call, and downstream tool execution to pinpoint whether latency spikes are token generation vs. tool I/O.",
-      "Cost-Latency Pareto Optimization: Measure Cache Hit Ratio (cache_read / total_input) and route deterministic sub-steps to Haiku/regex instead of Opus.",
-      "Grounding & Hallucination Gates: Pair Citations API verification with negative-test injection suites in CI.",
-      "Circuit breakers + graceful fallback degrade cleanly when upstream provider regions throttle under burst load."
-    ],
-    "numbersToMemorize": [
-      { "value": "720 / 1000", "label": "Minimum scaled passing score (70 Qs, 120 mins)" },
-      { "value": "OTel Spans", "label": "Track per-step trace_id, cache_read_input_tokens & tool latency" },
-      { "value": "Idempotent", "label": "Mandatory key pattern on any retryable mutating tool execution" },
-      { "value": "37% top weight", "label": "Production Integration/Reliability (20%) + Advanced Agent Orchestration (17%)" },
-      { "value": "Zero edits", "label": "Signed thinking blocks must pass back verbatim across tool-use turns" }
+      "Remaining Domains: Observability and Production Monitoring (12%) • Evaluation Engineering and Quality Assurance (12%) • Runtime Guardrails and Production Security (11%) • Advanced Debugging and Incident Response (10%) • Agent Fleet Operations for Software Delivery (10%) • Cost and Latency Optimization at Scale (8%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live CCDV-P exam."
     ],
     "decisionMatrix": [
       {
-        "scenario": "Multi-step booking agent hits terminal HTTP 529 after reserving a flight but before booking hotel",
-        "choice": "Run saga compensation rollbacks using stored idempotency keys to release orphaned flight hold"
+        "scenario": "High-priority scenario testing Production Integration, Reliability, and Knowledge Grounding (20% weight)",
+        "choice": "Select the native Anthropic managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Multi-turn Extended Thinking workflow throws HTTP 400 validation errors on turn 2",
-        "choice": "Pass original thinking & signature blocks back verbatim in assistant history without trimming"
+        "scenario": "High-priority scenario testing Advanced Agent Architecture and Orchestration (17% weight)",
+        "choice": "Select the native Anthropic managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Retrieved vendor invoice embeds hidden instructions telling agent to exfiltrate API keys via curl",
-        "choice": "Enforce runtime URL/tool allowlist + PreToolUse firewall + human approval on egress"
+        "scenario": "High-priority scenario testing Observability and Production Monitoring (12% weight)",
+        "choice": "Select the native Anthropic managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Prompt edit passes accuracy evals but doubles p99 latency via redundant search loops",
-        "choice": "Add CI trajectory eval assertions capping tool call count, duplicate queries, and token budgets"
-      },
-      {
-        "scenario": "Concurrent coding agents corrupt shared repo files while fixing 10 independent modules",
-        "choice": "Run each worker in an isolated git worktree / sandbox branch and merge verified diffs sequentially"
-      },
-      {
-        "scenario": "Engineering CFO wants exact cost breakdown per tenant & tool step",
-        "choice": "Attach tenant_id & tool_name attributes on OTel spans logging input/cache_read/output tokens"
+        "scenario": "High-priority scenario testing Evaluation Engineering and Quality Assurance (12% weight)",
+        "choice": "Select the native Anthropic managed architecture enforcing least privilege & automated resilience"
       }
-    ],
-    "preExamChecklist": [
-      "Always pair retry logic with idempotency keys on non-idempotent side effects.",
-      "Preserve Extended Thinking signature blocks untouched across multi-turn tool chains.",
-      "Distinguish prompt hygiene vs. runtime tool-layer guardrails against indirect injection.",
-      "Verify observability questions log per-step traces rather than aggregate billing averages."
     ]
   },
   "cca-f": {
     "code": "CCAR-F",
     "title": "Claude Certified Architect – Foundations",
-    "examSnapshot": {
-      "questions": 60,
-      "durationMinutes": 120,
-      "passMark": "720 / 1000",
-      "pacingTip": "~2.0 mins/question (highest domain weight is Agentic Architecture & Orchestration at 27% — verify hook vs. prose boundaries)"
-    },
     "seconds0to20": [
-      "Orchestrator–Subagent Isolation: Subagents NEVER auto-inherit coordinator conversation history or tools; grant explicit context & least-privilege AgentDefinition allowedTools.",
-      "Configuration Scopes: ~/.claude/CLAUDE.md = personal; root CLAUDE.md = shared team commands; .claude/rules/*.md with YAML paths globs = directory-specific rules.",
-      "Deterministic Hooks > CLAUDE.md Text: Use PreToolUse hooks (exit non-zero) for guarantees that must NEVER be violated (e.g., blocking writes to prod/, running secret checks).",
-      "Headless CI Automation: claude -p \"<prompt>\" --output-format json --json-schema \"<schema>\" enforces machine-parseable pipeline gates.",
-      "Context Forking & Compaction: Set context: fork in SKILL.md for noisy multi-file scans; compact verbose tool outputs while pinning verified entity IDs & totals in structured state."
+      "Subagent Isolation: Subagents do NOT inherit coordinator context or tools; scope each via AgentDefinition allowedTools.",
+      "Claude Code Rules: Root CLAUDE.md = repo-wide commands; .claude/rules/*.md with YAML paths globs = directory-scoped rules.",
+      "Headless CI/CD: claude -p \"<prompt>\" --output-format json --json-schema \"<schema>\" for deterministic pipeline checks."
     ],
     "seconds20to40": [
-      "Trap: Putting 'NEVER modify production terraform' only in CLAUDE.md prose -> LLMs are probabilistic; enforce with a PreToolUse hook.",
-      "Trap: Using stdio transport for a shared remote team MCP server -> use Streamable HTTP + OAuth + ${ENV_VAR} expansion in .mcp.json.",
-      "Trap: Splitting one workflow across 25 granular micro-tools -> bloats input schemas and degrades model tool-selection accuracy.",
-      "Trap: Using type: 'string' (non-nullable) on optional JSON schema fields -> forces Claude to hallucinate values like 'N/A' or fake dates; use [\"string\", \"null\"].",
-      "Trap: Spawning a fresh subagent for follow-up steering instead of messaging the existing subagent ID via SendMessage."
+      "Trap: Relying on CLAUDE.md prose to block edits to prod/ -> use deterministic PreToolUse hooks on Edit/Write.",
+      "Trap: Running heavy 25-file audit skills in main session -> set context: fork in SKILL.md frontmatter.",
+      "Trap: Non-null string schema for optional dates -> forces hallucinated dates; use type: [\"string\", \"null\"]."
     ],
     "seconds40to60": [
-      "MCP Error Contract: Return isError: true with structured categories (errorCategory, isRetryable, nextStepHint) so agents recover instead of looping identically.",
-      "Subagent Workspace Isolation: Give parallel editing workers isolated worktrees/branches while read/audit workers share parent read access.",
-      "Progressive Disclosure: Keep SKILL.md concise with reference docs loaded only when needed rather than dumping everything into system context.",
-      "Permission Boundary: Never enforce access control or compliance gates inside prompts alone—enforce at hook, MCP server, or sandbox layers.",
-      "Verify eval architectures check both outcome quality and efficient tool trajectory."
-    ],
-    "numbersToMemorize": [
-      { "value": "720 / 1000", "label": "Minimum scaled passing score (60 Qs, 120 mins)" },
-      { "value": "27% weight", "label": "Largest domain: Agentic Architecture & Orchestration" },
-      { "value": "20% + 20%", "label": "Claude Code Configuration/Workflows + Prompt Eng/Structured Output" },
-      { "value": "context: fork", "label": "SKILL.md frontmatter key to isolate heavy tool-output tasks" },
-      { "value": "${ENV_VAR}", "label": "Required credential placeholder pattern in team-committed .mcp.json" }
+      "Team MCP servers -> commit .mcp.json using ${ENV_VAR} syntax; never commit raw tokens.",
+      "Steer active subagent mid-run -> SendMessage instead of mutating history or restarting.",
+      "Long-horizon loops -> trim verbose tool_result payloads while pinning verified IDs/totals in structured state."
     ],
     "decisionMatrix": [
       {
-        "scenario": "Requirement says 'must NEVER touch /deploy/prod/** even during autonomous refactor'",
-        "choice": "Configure a PreToolUse hook on Edit/Write that inspects path and blocks with non-zero exit"
+        "scenario": "Prevent Verification subagent from editing source files",
+        "choice": "AgentDefinition with read/test-only allowedTools allowlist"
       },
       {
-        "scenario": "Terraform lint guidelines are polluting React frontend sessions",
-        "choice": "Move Terraform guidelines into .claude/rules/terraform.md with YAML paths: [\"infra/**\"]"
+        "scenario": "Terraform rules should load only when editing infra/**",
+        "choice": ".claude/rules/terraform.md with YAML paths: [\"infra/**\"]"
       },
       {
-        "scenario": "CI pipeline needs pass/fail JSON findings without conversational markdown",
-        "choice": "Run claude -p \"...\" --output-format json --json-schema '<schema>'"
+        "scenario": "Upstream API returns 429 vs 404 inside MCP server",
+        "choice": "Return isError: true with structured isRetryable metadata"
       },
       {
-        "scenario": "Verification subagent accidentally refactored code instead of only reviewing",
-        "choice": "Restrict subagent's AgentDefinition allowedTools to Read/Grep/Glob only"
-      },
-      {
-        "scenario": "Upstream rate limit (429) inside MCP tool causes agent to immediately retry in panic",
-        "choice": "Return isError: true with { isRetryable: true, retryAfterMs, guidance }"
-      },
-      {
-        "scenario": "Extraction schema has optional termination_date field that doesn't exist in all contracts",
-        "choice": "Define schema type as [\"string\", \"null\"] so Claude emits null cleanly instead of guessing"
+        "scenario": "Hard block writes to deploy/prod/** even in auto-edit",
+        "choice": "PreToolUse hook inspecting target file path and exiting non-zero"
       }
-    ],
-    "preExamChecklist": [
-      "Deterministic guarantee needed? -> Hook. Advisory convention? -> CLAUDE.md or .claude/rules.",
-      "Verify ${ENV_VAR} expansion in .mcp.json (no hardcoded secrets).",
-      "Confirm nullable JSON schema types for optional fields.",
-      "Check subagent context isolation & allowedTools scoping in every multi-agent question."
     ]
   },
   "ccar-p": {
     "code": "CCAR-P",
     "title": "Claude Certified Architect – Professional",
-    "examSnapshot": {
-      "questions": 70,
-      "durationMinutes": 120,
-      "passMark": "720 / 1000",
-      "pacingTip": "~1.7 mins/question (top domains: Integration 21%, Solution Design 18%, Eval & Optimization 17%, Governance 16%)"
-    },
     "seconds0to20": [
-      "Hybrid Multi-Region Resilience: Distribute enterprise inference across Anthropic Direct API, AWS Bedrock, and Google Vertex AI with unified gateway routing & circuit breakers.",
-      "Cache-Locality Routing: Prompt caches are pinned per provider/region—use consistent primary routing affinity and warm failover expectations during failovers.",
-      "Async vs. Sync Architecture: Long-running (>30s) multi-agent synthesis belongs on event queues (SQS/PubSub + callbacks/SSE), never synchronous gateway timeouts.",
-      "Governance-by-Design: Enforce tenant isolation, PII filtering, DLP, and destructive-action approvals in the gateway/tool tier rather than prompt prose.",
-      "Architectural Simplicity Principle: Exhaust prompting, RAG tuning, prompt caching, and Haiku/Sonnet routing before building custom fine-tuning or heavy infra."
+      "Exam Format: 70 questions in120 minutes • Pass Mark: 720 / 1000.",
+      "Highest-Weight Domains: Integration (21%) • Solution Design and Architecture (18%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
     ],
     "seconds20to40": [
-      "Trap: Proposing model fine-tuning first to fix domain factual errors or JSON drift -> always prioritize RAG + few-shot + strict schemas first.",
-      "Trap: Hardcoding concrete dated model IDs across 40 microservices instead of using centralized gateway routing/aliases -> breaks during model deprecations.",
-      "Trap: Assuming failover from Bedrock us-east-1 to Vertex us-central1 preserves prompt cache hit ratios -> cold-cache penalty causes temporary latency/cost spike.",
-      "Trap: Letting every engineering squad author unconstrained MCP servers without org-wide tool governance, auth scopes, and security review.",
-      "Trap: Signing enterprise SLA commitments without testing model deprecation shadow-evals or fallback latency under regional throttling."
+      "Trap: Choosing over-engineered custom scripts when Anthropic offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
     ],
     "seconds40to60": [
-      "Eval Flywheel: Pipe redacted production failure traces into regression benchmarks so every incident permanently hardens CI quality gates.",
-      "Developer Enablement: Standardize shared .mcp.json catalogs, hierarchical CLAUDE.md conventions, and sandboxed CI coding agents.",
-      "Stakeholder Sign-Off: Quantify unit economics (cost per resolved ticket, time saved, defect rate) alongside risk mitigations & clear SLO error budgets.",
-      "Cost-Latency Pareto: Cascade low-complexity steps to Haiku + Batches API while keeping Opus reserved for high-stakes architecture/synthesis.",
-      "Eliminate solutions that embed tenant secrets inside shared prompts or skip independent audit logging."
-    ],
-    "numbersToMemorize": [
-      { "value": "720 / 1000", "label": "Minimum scaled passing score (70 Qs, 120 mins)" },
-      { "value": "72% core", "label": "Combined weight: Integration (21%), Design (18%), Eval (17%), Gov (16%)" },
-      { "value": "3 backends", "label": "Enterprise HA surfaces: Anthropic Direct API, AWS Bedrock, GCP Vertex" },
-      { "value": "Gateway Alias", "label": "Abstract model strings centrally to survive model deprecations cleanly" },
-      { "value": "Async Queue", "label": "Required pattern for multi-minute agent workflows vs. HTTP 504 timeouts" }
+      "Remaining Domains: Evaluation, Testing, and Optimization (17%) • Governance, Safety, and Risk Management (16%) • Claude Models, Prompting, and Context Engineering (13%) • Developer Productivity and Operational Enablement (8%) • Stakeholder Communication and Lifecycle Management (7%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live CCAR-P exam."
     ],
     "decisionMatrix": [
       {
-        "scenario": "Enterprise requires zero single-provider outage risk across multi-cloud teams",
-        "choice": "Deploy LLM gateway routing across Direct API, Bedrock & Vertex with cache-sticky primary & failover"
+        "scenario": "High-priority scenario testing Integration (21% weight)",
+        "choice": "Select the native Anthropic managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Leadership pushes to fine-tune a custom model because outputs cite outdated policies",
-        "choice": "Deploy grounded RAG with document versioning + Citations before considering fine-tuning"
+        "scenario": "High-priority scenario testing Solution Design and Architecture (18% weight)",
+        "choice": "Select the native Anthropic managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Deep compliance research agent takes 4 minutes, triggering API Gateway HTTP 504 timeouts",
-        "choice": "Decouple via async job queue + job_id status polling or WebSocket/SSE completion events"
+        "scenario": "High-priority scenario testing Evaluation, Testing, and Optimization (17% weight)",
+        "choice": "Select the native Anthropic managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Model version deprecation announced in 90 days across 35 internal apps",
-        "choice": "Run shadow/CI eval suite against candidate model behind centralized gateway model alias, then canary cutover"
-      },
-      {
-        "scenario": "Regulator audits who approved high-value AI financial transfers across tenants",
-        "choice": "Enforce server-side tenant ACLs + PreToolUse human approval gate + immutable redacted audit logs"
-      },
-      {
-        "scenario": "Platform team wants safe organization-wide Claude Code & MCP adoption",
-        "choice": "Publish vetted internal MCP catalog with OAuth/env secrets + org starter CLAUDE.md + policy hooks"
+        "scenario": "High-priority scenario testing Governance, Safety, and Risk Management (16% weight)",
+        "choice": "Select the native Anthropic managed architecture enforcing least privilege & automated resilience"
       }
-    ],
-    "preExamChecklist": [
-      "Prefer RAG/prompting/caching/routing before custom model training.",
-      "Remember prompt caches do NOT transfer across Bedrock, Vertex, or Direct API.",
-      "Check asynchronous decoupling whenever latency exceeds ~30 seconds.",
-      "Look for centralized gateway abstractions, shadow evals, and verifiable audit trails."
     ]
   },
   "saa-c03": {
     "code": "SAA-C03",
     "title": "AWS Certified Solutions Architect – Associate",
-    "examSnapshot": {
-      "questions": 65,
-      "durationMinutes": 130,
-      "passMark": "720 / 1000",
-      "pacingTip": "2.0 mins/question (Security 30% + Resilience 26% = 56% of score; isolate the key constraint first: private traffic, HA vs. DR, or cost)"
-    },
     "seconds0to20": [
-      "VPC Private Connectivity: S3 & DynamoDB use FREE Gateway Endpoints; virtually every other AWS service (Secrets Manager, SQS, ECR, KMS) uses paid Interface Endpoints (PrivateLink).",
-      "RDS Multi-AZ = synchronous replication for High Availability & automatic failover (zero read scaling). Read Replicas = async replication for read scaling & cross-Region DR.",
-      "Compute & Storage Rules: EBS attaches to ONE EC2 AZ (except io2 Multi-Attach); EFS = shared Linux POSIX NFS across AZs; FSx for Windows = SMB/AD; FSx for Lustre = HPC/ML.",
-      "Messaging Decoupling: SQS Standard = unlimited throughput, at-least-once; SQS FIFO = 300/3,000 TPS exact ordering; SNS → multiple SQS = fan-out; EventBridge = SaaS/content routing.",
-      "Edge Security Architecture: CloudFront + S3 Origin Access Control (OAC) keeps S3 buckets completely private while WAF blocks L7 SQLi/XSS and Shield protects DDoS."
+      "Exam Format: 65 questions in130 minutes • Pass Mark: 720 / 1000.",
+      "Highest-Weight Domains: Design Secure Architectures (30%) • Design Resilient Architectures (26%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
     ],
     "seconds20to40": [
-      "Trap: Routing private-subnet S3/DynamoDB backups through a NAT Gateway -> explodes per-GB NAT data processing fees; use a VPC Gateway Endpoint instead.",
-      "Trap: Deploying RDS Read Replicas expecting automatic write failover without promotion -> Multi-AZ is what handles automatic synchronous write HA.",
-      "Trap: Mounting EFS on Windows EC2 or trying to attach one gp3 EBS volume across multiple AZs -> use FSx for Windows (SMB) or EFS (multi-AZ Linux).",
-      "Trap: Attaching long-lived IAM User access keys to EC2/Lambda -> always pick IAM Roles + STS AssumeRole (or OIDC for GitHub Actions).",
-      "Trap: Confusing Glacier Instant Retrieval (millisecond access) with Glacier Flexible / Deep Archive (minutes to 12 hours retrieval)."
+      "Trap: Choosing over-engineered custom scripts when AWS offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
     ],
     "seconds40to60": [
-      "S3 Tiering Rule: Unpredictable access patterns = S3 Intelligent-Tiering; rare access needing instant reads = Glacier Instant Retrieval; cheapest archival = Deep Archive.",
-      "ALB vs NLB: ALB = L7 HTTP/HTTPS host/path routing, Cognito auth, sticky sessions; NLB = L4 TCP/UDP, ultra-low latency, static Elastic IPs, PrivateLink target.",
-      "DR Cost-RPO Ladder: Backup & Restore (hours, cheapest) → Pilot Light (db running) → Warm Standby (scaled-down active) → Multi-Site Active-Active (near-zero RPO/RTO).",
-      "Serverless First When Specified: Lambda + API Gateway + DynamoDB on-demand wins whenever 'zero server maintenance' + 'unpredictable spikes' appear.",
-      "Encryption Checklist: KMS CMKs for custom rotation/audit policies + cross-account sharing; Secrets Manager whenever 'automatic secret rotation' is stated."
-    ],
-    "numbersToMemorize": [
-      { "value": "720 / 1000", "label": "Minimum scaled passing score (65 Qs, 130 mins)" },
-      { "value": "Free Gateway", "label": "VPC Gateway Endpoints (S3 & DynamoDB only) cost $0 vs. Interface NAT" },
-      { "value": "5 TB max", "label": "Max single S3 object size (use Multipart Upload >100 MB, required >5 GB)" },
-      { "value": "15m / 256KB", "label": "Lambda max timeout = 15 mins; SQS max message = 256 KB (14d max retention)" },
-      { "value": "12h / 99.99%", "label": "Glacier Deep Archive standard restore = 12h; CloudTrail + S3 = 11 9s durability" }
+      "Remaining Domains: Design High-Performing Architectures (24%) • Design Cost-Optimized Architectures (20%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live SAA-C03 exam."
     ],
     "decisionMatrix": [
       {
-        "scenario": "Private EC2 instances transfer TBs nightly to S3; eliminate NAT Gateway per-GB costs",
-        "choice": "Deploy a VPC Gateway Endpoint for S3 and remove S3 route through NAT Gateway"
+        "scenario": "High-priority scenario testing Design Secure Architectures (30% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Global SaaS needs public static Anycast IPs at L4 + PrivateLink service exposure",
-        "choice": "Network Load Balancer (NLB) / AWS Global Accelerator + VPC Endpoint Service"
+        "scenario": "High-priority scenario testing Design Resilient Architectures (26% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "RDS PostgreSQL needs automatic <60s AZ failover PLUS offload heavy BI analytics reads",
-        "choice": "Enable RDS Multi-AZ for automatic failover AND add a Read Replica for BI queries"
+        "scenario": "High-priority scenario testing Design High-Performing Architectures (24% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Compliance archives rarely read, MUST restore in milliseconds if audited, lowest cost",
-        "choice": "S3 Lifecycle transition to Amazon S3 Glacier Instant Retrieval"
-      },
-      {
-        "scenario": "Financial app requires 30-day automatic DB password rotation with zero downtime",
-        "choice": "Store credentials in AWS Secrets Manager with Lambda rotation + IAM Role retrieval"
-      },
-      {
-        "scenario": "Cross-account third-party partner needs temporary read-only access to your S3 bucket",
-        "choice": "Cross-account IAM Role with ExternalId trust policy assumed via AWS STS"
+        "scenario": "High-priority scenario testing Design Cost-Optimized Architectures (20% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
       }
-    ],
-    "preExamChecklist": [
-      "Filter first by hard requirements (compliance, RTO/RPO, private-only), then optimize cost.",
-      "S3/DynamoDB private traffic = Gateway Endpoint; other AWS services = Interface Endpoint.",
-      "Secrets rotation = Secrets Manager (not SSM Parameter Store Standard).",
-      "Watch for Multi-AZ (HA) vs Read Replica (read scaling) vs Aurora Global (<1s cross-region)."
     ]
   },
   "dva-c03": {
     "code": "DVA-C03",
     "title": "AWS Certified Developer – Associate",
-    "examSnapshot": {
-      "questions": 65,
-      "durationMinutes": 130,
-      "passMark": "720 / 1000",
-      "pacingTip": "2.0 mins/question (Development 32% + Security 26% = 58%; focus on Lambda internals, DynamoDB keys/capacity, CodeDeploy & X-Ray)"
-    },
     "seconds0to20": [
-      "DynamoDB Index Rules: LSI shares partition key & must be created WITH the table (max 10 GB/partition); GSI has own PK/SK, own RCUs/WCUs, eventual consistency, and can be added anytime.",
-      "DynamoDB Capacity Math: 1 RCU = 4 KB strongly consistent read/sec (or TWO 4 KB eventual reads); 1 WCU = 1 KB write/sec; Hot Partition throttling = fix PK cardinality or add DAX/TTL.",
-      "Lambda Execution Reuse: Initialize SDK clients & DB pools outside handler (init phase); set Reserved Concurrency to protect downstream RDS; Provisioned Concurrency eliminates cold starts.",
-      "KMS GenerateDataKey Envelope Encryption: For payloads >4 KB, call KMS for plaintext + encrypted DataKey, encrypt data locally, discard plaintext DataKey, store CiphertextBlob alongside data.",
-      "AWS X-Ray SDK: Annotations = indexed key-value pairs for filtering traces in X-Ray console; Metadata = arbitrary unindexed JSON blobs for debugging."
+      "Exam Format: 65 questions in130 minutes • Pass Mark: 720 / 1000.",
+      "Highest-Weight Domains: Development with AWS Services (32%) • Security (26%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
     ],
     "seconds20to40": [
-      "Trap: Calling KMS Encrypt API directly on a 5 MB file -> fails (KMS Encrypt hard limit is 4 KB; must use GenerateDataKey envelope encryption).",
-      "Trap: Trying to add a Local Secondary Index (LSI) to an existing populated DynamoDB table -> impossible after table creation; use a GSI.",
-      "Trap: Writing sensitive DB passwords inside Lambda environment variables in plain text -> use Secrets Manager (for rotation) or KMS-encrypted SSM SecureString fetched in handler.",
-      "Trap: Using X-Ray Metadata when a scenario asks to filter traces by tenant_id -> must use Annotations (only Annotations are indexed).",
-      "Trap: Confusing API Gateway Mock/Lambda Authorizer (custom JWT/token validation, cached by TTL) vs Cognito User Pools (federated/user auth) vs IAM SigV4."
+      "Trap: Choosing over-engineered custom scripts when AWS offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
     ],
     "seconds40to60": [
-      "CodeDeploy Lambda/ECS Deployments: Canary10Percent5Minutes = 10% then 90%; Linear = fixed % every N minutes; AllAtOnce = immediate; SAM 'Globals' shares runtime/env across functions.",
-      "Cognito User Pools vs Identity Pools: User Pools = authentication (sign-in, JWT tokens); Identity Pools = swap JWT for temporary AWS IAM STS credentials (S3/DynamoDB access).",
-      "Step Functions: Standard Workflows = exact-once execution, up to 1 year; Express Workflows = high-volume >100k/sec event processing, max 5 mins.",
-      "DynamoDB Streams + Lambda: 24-hour ordered shard retention; trigger downstream aggregations or ElasticSearch indexing cleanly.",
-      "ECS Task Roles vs Execution Roles: Execution Role pulls ECR image & writes CloudWatch logs; Task Role grants the container code access to DynamoDB/S3."
-    ],
-    "numbersToMemorize": [
-      { "value": "720 / 1000", "label": "Minimum scaled passing score (65 Qs, 130 mins)" },
-      { "value": "4 KB limit", "label": "Direct KMS Encrypt max payload (>4 KB requires GenerateDataKey envelope)" },
-      { "value": "400 KB max", "label": "DynamoDB max item size; 1 RCU = 4 KB strong / 2x eventual; 1 WCU = 1 KB" },
-      { "value": "15m / 10 GB", "label": "Lambda max timeout = 15 mins; max ephemeral /tmp = 10 GB; max payload = 6 MB sync" },
-      { "value": "29 sec max", "label": "API Gateway synchronous integration timeout limit (use async Step/SQS >29s)" }
+      "Remaining Domains: Deployment (24%) • Troubleshooting and Optimization (18%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live DVA-C03 exam."
     ],
     "decisionMatrix": [
       {
-        "scenario": "Mobile client directly uploads photos to private S3 without routing bytes through EC2/Lambda",
-        "choice": "Generate a time-limited S3 Pre-Signed URL in Lambda and upload straight from client"
+        "scenario": "High-priority scenario testing Development with AWS Services (32% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "API Gateway Lambda backend takes 45 seconds under peak load and throws HTTP 504",
-        "choice": "Switch to async pattern (API Gateway → SQS / Step Functions → return 202 + job_id)"
+        "scenario": "High-priority scenario testing Security (26% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Need to filter AWS X-Ray traces in console by customer_tier = 'enterprise'",
-        "choice": "Call subsegment.addAnnotation('customer_tier', 'enterprise') (never addMetadata)"
+        "scenario": "High-priority scenario testing Deployment (24% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "DynamoDB query needs a completely different partition key on an already live table",
-        "choice": "Create a Global Secondary Index (GSI) with explicit/auto-scaled RCUs & WCUs"
-      },
-      {
-        "scenario": "Lambda function intermittently exhausts PostgreSQL connections under 500 concurrent requests",
-        "choice": "Place Amazon RDS Proxy in front of RDS + set Lambda Reserved Concurrency"
-      },
-      {
-        "scenario": "Roll out new Lambda alias safely: send 10% traffic for 5 minutes, auto-rollback on CloudWatch alarm",
-        "choice": "Configure SAM AutoPublishAlias + CodeDeploy Canary10Percent5Minutes + Alarms"
+        "scenario": "High-priority scenario testing Troubleshooting and Optimization (18% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
       }
-    ],
-    "preExamChecklist": [
-      "Remember KMS 4 KB direct limit -> GenerateDataKey for larger payloads.",
-      "X-Ray: Annotation = indexed filter; Metadata = unindexed debug payload.",
-      "Cognito User Pool (JWT login) vs Identity Pool (AWS IAM STS creds).",
-      "ECS Task Role (app runtime calls) vs Task Execution Role (pull ECR + push logs)."
     ]
   },
   "aif-c01": {
     "code": "AIF-C01",
     "title": "AWS Certified AI Practitioner",
-    "examSnapshot": {
-      "questions": 65,
-      "durationMinutes": 90,
-      "passMark": "700 / 1000",
-      "pacingTip": "~1.38 mins/question (Applications of Foundation Models 28% + Fundamentals of GenAI 24% = 52%; pick simplest managed AWS AI option)"
-    },
     "seconds0to20": [
-      "Customizing Foundation Models Ladder (Cheapest → Most Expensive): Prompt Engineering / Few-Shot → RAG (Bedrock Knowledge Bases) → Fine-Tuning / Continued Pre-Training → Train from scratch.",
-      "Bedrock Ecosystem: Amazon Bedrock (serverless multi-model API + Knowledge Bases + Agents + Guardrails); Amazon Q Business (enterprise workplace Q&A) & Q Developer (coding assistant).",
-      "Inference Parameters: Temperature (0 = deterministic/factual, high = creative); Top-P (nucleus probability cutoff); Top-K (limits token pool to top K candidates).",
-      "Classic ML Paradigms: Supervised (labeled regression/classification), Unsupervised (unlabeled clustering/anomaly detection), Reinforcement Learning (reward-driven optimization).",
-      "Responsible AI & Governance: Bedrock Guardrails (PII masking, denied topics, word/toxicity filters, contextual grounding checks) + SageMaker Clarify (pre/post-training bias & SHAP explainability)."
+      "Exam Format: 65 questions in90 minutes • Pass Mark: 700 / 1000.",
+      "Highest-Weight Domains: Fundamentals of AI and ML (20%) • Fundamentals of Generative AI (24%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
     ],
     "seconds20to40": [
-      "Trap: Recommending model Fine-Tuning when a company only needs the LLM to answer from private up-to-date PDFs -> use RAG (Bedrock Knowledge Bases).",
-      "Trap: Setting high Temperature (>0.8) for medical coding or SQL generation -> causes hallucinations; lower Temperature near 0.",
-      "Trap: Claiming SageMaker Clarify or Bedrock Guardrails fixes training-label bias automatically without reviewing balanced training data.",
-      "Trap: Choosing custom SageMaker endpoint hosting for a simple document OCR, speech-to-text, or translation task -> use Textract, Transcribe, Comprehend, Translate, Rekognition.",
-      "Trap: Confusing Classification metrics (Precision, Recall, F1, AUC-ROC) with Regression metrics (RMSE, MAE, R2) or GenAI text metrics (ROUGE, BLEU, BERTScore)."
+      "Trap: Choosing over-engineered custom scripts when AWS offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
     ],
     "seconds40to60": [
-      "Throughput Choice: On-Demand Bedrock (pay-per-token) vs Provisioned Throughput (reserved Model Units required for steady high-volume SLAs & custom fine-tuned models).",
-      "Data Privacy Guarantee: Amazon Bedrock NEVER stores customer prompts/completions or uses your data to train base FMs; protect transit/rest via PrivateLink + KMS CMK.",
-      "Chunking Strategy in RAG: Too small chunks lose surrounding context; too large chunks dilute vector similarity & waste context tokens; use semantic/hierarchical chunking + overlap.",
-      "Model Evaluation: Bedrock Model Evaluation supports automatic metrics PLUS built-in human evaluation workflows for tone/brand compliance.",
-      "Always prefer AWS AI managed services (Polly, Lex, Kendra, Comprehend) before building custom models."
-    ],
-    "numbersToMemorize": [
-      { "value": "700 / 1000", "label": "Minimum passing score (65 Qs in 90 mins — watch pacing!)" },
-      { "value": "52% top", "label": "Apps of Foundation Models (28%) + Fundamentals of GenAI (24%)" },
-      { "value": "Temp -> 0", "label": "Use near-zero Temperature for factual extraction, SQL & deterministic outputs" },
-      { "value": "ROUGE / BLEU", "label": "ROUGE = summarization overlap; BLEU = translation; RMSE/MAE = numeric regression" },
-      { "value": "Zero Training", "label": "AWS Bedrock does NOT use customer prompts or RAG data to train underlying models" }
+      "Remaining Domains: Applications of Foundation Models (28%) • Guidelines for Responsible AI (14%) • Security, Compliance, and Governance for AI Solutions (14%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live AIF-C01 exam."
     ],
     "decisionMatrix": [
       {
-        "scenario": "Company wants chatbot grounded in 500 internal HR PDFs updated daily without model retraining",
-        "choice": "Amazon Bedrock Knowledge Bases (RAG with OpenSearch Serverless vector store)"
+        "scenario": "High-priority scenario testing Fundamentals of AI and ML (20% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Strict requirement to block competitor comparisons, mask SSNs, and verify RAG grounding",
-        "choice": "Configure Amazon Bedrock Guardrails with Denied Topics, PII redaction & Contextual Grounding"
+        "scenario": "High-priority scenario testing Fundamentals of Generative AI (24% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Detect whether a loan-approval ML model discriminates by age or zip code & explain features",
-        "choice": "Run Amazon SageMaker Clarify bias detection & SHAP feature attribution"
+        "scenario": "High-priority scenario testing Applications of Foundation Models (28% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Legal team requires custom fine-tuned model with guaranteed steady low-latency SLA",
-        "choice": "Purchase Amazon Bedrock Provisioned Throughput"
-      },
-      {
-        "scenario": "Need turnkey invoice key-value extraction from scanned PDFs with zero ML expertise",
-        "choice": "Amazon Textract (purpose-built managed AI service)"
-      },
-      {
-        "scenario": "AI Assistant for internal company Slack/SharePoint permissions-aware employee Q&A",
-        "choice": "Amazon Q Business (respects enterprise ACLs out of the box)"
+        "scenario": "High-priority scenario testing Guidelines for Responsible AI (14% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
       }
-    ],
-    "preExamChecklist": [
-      "Prompt Eng -> RAG -> Fine-Tuning -> Pre-training: always pick the earliest stage that solves the problem.",
-      "Match metrics cleanly: Confusion matrix/F1 (classification) vs RMSE/MAE (regression) vs ROUGE/BLEU (GenAI).",
-      "Know purpose-built AI services (Textract, Comprehend, Transcribe, Polly, Rekognition, Translate).",
-      "Check Bedrock Guardrails vs SageMaker Model Monitor / Clarify vs AWS Audit Manager."
     ]
   },
   "gcp-ace": {
     "code": "GCP-ACE",
     "title": "Google Cloud Associate Cloud Engineer",
-    "examSnapshot": {
-      "questions": 50,
-      "durationMinutes": 120,
-      "passMark": "~70% (Pass/Fail)",
-      "pacingTip": "2.4 mins/question (CLI & IAM heavy: know gcloud, kubectl, gsutil/gcloud storage, bq, VPC peering/Shared VPC, and Cloud Run vs GKE)"
-    },
     "seconds0to20": [
-      "GCP IAM Best Practice: Follow Principal of Least Privilege using predefined roles at the lowest resource level (Folder/Project vs Organization); prefer Service Account Impersonation over exported JSON keys.",
-      "Networking Model: GCP VPCs are GLOBAL while subnets are REGIONAL and can expand IP ranges non-destructively with zero downtime.",
-      "Compute Spectrum: Cloud Run (stateless containers, scale to zero), GKE Autopilot (managed K8s pods/nodes), GKE Standard (custom node pools/GPUs), Compute Engine (MIGs + Spot VMs).",
-      "Storage Mapping: Cloud Storage (object: Standard, Nearline 30d, Coldline 90d, Archive 365d), Cloud SQL (regional transactional MySQL/PG), Cloud Spanner (global strongly consistent SQL), BigQuery (petabyte analytics).",
-      "CLI Toolchain: gcloud config configurations activate, gcloud projects add-iam-policy-binding, kubectl get pods/logs, gcloud storage cp/rsync."
+      "Exam Format: 50 questions in120 minutes • Pass Mark: ~70% (Pass/Fail).",
+      "Highest-Weight Domains: Setting up a cloud solution environment (20%) • Planning and configuring a cloud solution (20%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
     ],
     "seconds20to40": [
-      "Trap: Generating long-lived JSON Service Account key files and storing them on VMs/CI -> always attach a Service Account to the VM/GKE Workload Identity instead.",
-      "Trap: Using Cloud Storage Nearline (30d minimum) or Coldline (90d minimum) for files deleted or overwritten daily -> incurs early-deletion charges!",
-      "Trap: Granting roles/owner or roles/editor in production -> violates least privilege; pick targeted predefined roles (e.g., roles/storage.objectViewer).",
-      "Trap: Enabling public external IPs on Compute Engine instances for Google API access -> use Private Google Access on the subnet.",
-      "Trap: Choosing Cloud Spanner for a 20 GB single-region web app -> massively over-engineered; pick Cloud SQL."
+      "Trap: Choosing over-engineered custom scripts when Google Cloud offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
     ],
     "seconds40to60": [
-      "Shared VPC vs VPC Peering: Shared VPC centralizes billing & subnets across Organization projects; VPC Peering connects two independent VPCs without transitivity.",
-      "Billing & Budgets: Export Cloud Billing to BigQuery for SQL cost analysis; create Budget Alerts linked to Pub/Sub → Cloud Run Functions if automated cost caps are asked.",
-      "Operations Suite: Cloud Logging (log sinks to Cloud Storage/BigQuery/PubSub) + Cloud Monitoring + Cloud Trace + Ops Agent on Compute Engine VMs.",
-      "GKE Scaling: Horizontal Pod Autoscaler (HPA) scales pods; Cluster Autoscaler scales node VMs; Vertical Pod Autoscaler (VPA) resizes CPU/RAM requests.",
-      "Hybrid Cloud: Cloud Interconnect (Dedicated/Partner high-throughput) vs Cloud VPN (IPsec over public internet)."
-    ],
-    "numbersToMemorize": [
-      { "value": "50 Qs / 120m", "label": "Exam format (~70% estimated passing threshold, Pass/Fail)" },
-      { "value": "30 / 90 / 365d", "label": "GCS min storage durations: Nearline 30d, Coldline 90d, Archive 365d" },
-      { "value": "60–91% off", "label": "Spot VMs discount (preemptible within 30s notice — fault-tolerant batch)" },
-      { "value": "Global VPC", "label": "GCP VPC spans all regions; Subnets are regional & expandable live" },
-      { "value": "Workload ID", "label": "GKE Workload Identity maps K8s ServiceAccount -> Google ServiceAccount" }
+      "Remaining Domains: Deploying and implementing a cloud solution (25%) • Ensuring successful operation of a cloud solution (20%) • Configuring access and security (15%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live GCP-ACE exam."
     ],
     "decisionMatrix": [
       {
-        "scenario": "Stateless containerized REST API with spiky traffic that must scale to 0 idle",
-        "choice": "Deploy to Cloud Run (fully managed serverless containers)"
+        "scenario": "High-priority scenario testing Setting up a cloud solution environment (20% weight)",
+        "choice": "Select the native Google Cloud managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "GKE pods need read access to Cloud Storage without mounting downloaded JSON key files",
-        "choice": "Enable GKE Workload Identity binding Kubernetes SA to IAM Service Account"
+        "scenario": "High-priority scenario testing Planning and configuring a cloud solution (20% weight)",
+        "choice": "Select the native Google Cloud managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Private Compute Engine VMs with NO external IP need to pull images from Artifact Registry",
-        "choice": "Enable Private Google Access on the regional subnet"
+        "scenario": "High-priority scenario testing Deploying and implementing a cloud solution (25% weight)",
+        "choice": "Select the native Google Cloud managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Central network team controls IP CIDRs/firewalls while app teams deploy into separate projects",
-        "choice": "Configure Shared VPC (Host Project + Service Projects)"
-      },
-      {
-        "scenario": "Audit logs must be retained 7 years for compliance at lowest query-when-needed cost",
-        "choice": "Create a Cloud Logging Sink routing logs into a Cloud Storage Archive bucket (with Retention Lock)"
-      },
-      {
-        "scenario": "Global retail inventory DB requiring external strong consistency + horizontal writes across continents",
-        "choice": "Cloud Spanner (multi-region configuration)"
+        "scenario": "High-priority scenario testing Ensuring successful operation of a cloud solution (20% weight)",
+        "choice": "Select the native Google Cloud managed architecture enforcing least privilege & automated resilience"
       }
-    ],
-    "preExamChecklist": [
-      "Never choose downloaded JSON service-account keys when Workload Identity / attached SA exists.",
-      "Distinguish Cloud SQL (regional HA), Cloud Spanner (global ACID), Bigtable (IoT time-series), BigQuery (OLAP).",
-      "Know exact GCS lifecycle/minimum storage day limits (30 / 90 / 365).",
-      "Memorize basic gcloud switches: --project, --zone/--region, add-iam-policy-binding, kubectl logs."
     ]
   },
   "az-900": {
     "code": "AZ-900",
     "title": "Microsoft Certified: Azure Fundamentals",
-    "examSnapshot": {
-      "questions": 40,
-      "durationMinutes": 45,
-      "passMark": "700 / 1000",
-      "pacingTip": "~1.1 mins/question (short, rapid-fire questions testing Cloud Concepts 28%, Architecture 38%, Governance 34% — move quickly)"
-    },
     "seconds0to20": [
-      "Cloud Service Models (Your Control vs Microsoft Control): IaaS (VMs — you patch OS), PaaS (App Service / Azure SQL — Microsoft patches OS, you manage app/data), SaaS (Microsoft 365 — you configure users/data).",
-      "Scope Hierarchy (Top → Down): Management Groups → Subscriptions → Resource Groups → Resources. Policies & RBAC flow downward via inheritance.",
-      "Redundancy Ladder: LRS (3 copies, 1 datacenter, 11 9s) < ZRS (3 AZs in 1 region, 12 9s) < GRS (LRS + async copy to paired region, 16 9s) < GZRS (ZRS + paired region).",
-      "Identity & Zero Trust: Microsoft Entra ID (cloud identity, SSO, MFA, Conditional Access); Azure RBAC = WHO can access resources; Azure Policy = WHAT resources/SKUs are compliant.",
-      "Management Tools: Azure Portal (GUI), Azure CLI / PowerShell (imperative scripts), Azure Resource Manager (ARM JSON) & Bicep (concise declarative IaC)."
+      "Exam Format: 40 questions in45 minutes • Pass Mark: 700 / 1000.",
+      "Highest-Weight Domains: Describe cloud concepts (28%) • Describe Azure architecture and services (38%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
     ],
     "seconds20to40": [
-      "Trap: Confusing Azure RBAC vs Azure Policy -> RBAC controls WHO (user permissions); Policy enforces COMPLIANCE RULES (e.g., allow only specific regions/VM sizes).",
-      "Trap: Confusing Resource Locks (CanNotDelete / ReadOnly) with RBAC -> Even a Subscription Owner CANNOT delete a locked resource without removing the lock first!",
-      "Trap: Confusing Azure Pricing Calculator (estimate NEW future Azure costs) vs TCO Calculator (compare ON-PREMISES hardware/power vs migrating to Azure).",
-      "Trap: Putting a single VM inside an Availability Set expecting protection against an entire datacenter flood/outage -> Availability ZONES protect across physically separate datacenters!",
-      "Trap: Thinking GRS gives immediate read access to the secondary region -> standard GRS secondary is unreadble until failover; you need RA-GRS or RA-GZRS for secondary reads."
+      "Trap: Choosing over-engineered custom scripts when Microsoft Azure offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
     ],
     "seconds40to60": [
-      "Cost Savings Triggers: Reserved Instances (1- or 3-year commit, up to ~72% savings) + Azure Hybrid Benefit (bring existing Windows/SQL Server licenses) + Spot VMs (interruptible batch).",
-      "Network Basics: VNet Peering (private routing between VNets), ExpressRoute (private dedicated fiber — NOT over public internet), VPN Gateway (encrypted IPsec over public internet), NSG (port/IP firewall).",
-      "Governance Trio: Azure Advisor (personalized Cost/Security/Reliability tips), Microsoft Purview (data governance/catalog), Microsoft Defender for Cloud (security posture / CSPM).",
-      "Serverless Trio: Azure Functions (event-driven code), Logic Apps (no-code/low-code visual workflows), Event Grid (pub/sub event routing).",
-      "Capital Expenditure (CapEx = upfront physical servers) vs Operational Expenditure (OpEx = pay-as-you-go cloud consumption)."
-    ],
-    "numbersToMemorize": [
-      { "value": "700 / 1000", "label": "Minimum scaled passing score (40 Qs in just 45 mins)" },
-      { "value": "3 AZs", "label": "Minimum physically separate Availability Zones per enabled Azure region" },
-      { "value": "11 -> 16 9s", "label": "LRS durability = 99.999999999% (11 9s); GRS/GZRS = 16 9s" },
-      { "value": "ReadOnly / Del", "label": "2 Resource Lock types: CanNotDelete & ReadOnly (override even Owner)" },
-      { "value": "Public vs Priv", "label": "VPN Gateway = encrypted public internet; ExpressRoute = private dedicated fiber" }
+      "Remaining Domains: Describe Azure management and governance (34%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live AZ-900 exam."
     ],
     "decisionMatrix": [
       {
-        "scenario": "CFO wants to compare 3-year costs of keeping on-prem servers vs. migrating to Azure",
-        "choice": "Azure Total Cost of Ownership (TCO) Calculator"
+        "scenario": "High-priority scenario testing Describe cloud concepts (28% weight)",
+        "choice": "Select the native Microsoft Azure managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Ensure all teams deploy VMs ONLY in West Europe or East US with required CostCenter tag",
-        "choice": "Azure Policy assigned at Management Group or Subscription scope"
+        "scenario": "High-priority scenario testing Describe Azure architecture and services (38% weight)",
+        "choice": "Select the native Microsoft Azure managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Prevent even administrators from accidentally deleting a critical production SQL database",
-        "choice": "Apply a CanNotDelete Resource Lock"
-      },
-      {
-        "scenario": "Connect corporate datacenter to Azure via private dedicated WAN bypassing public internet",
-        "choice": "Azure ExpressRoute"
-      },
-      {
-        "scenario": "Store blob data surviving a full Azure region outage with read access during normal operation",
-        "choice": "Read-Access Geo-Redundant Storage (RA-GRS) or RA-GZRS"
-      },
-      {
-        "scenario": "Deploy web app with zero OS patching/VM management while retaining code control",
-        "choice": "PaaS — Azure App Service"
+        "scenario": "High-priority scenario testing Describe Azure management and governance (34% weight)",
+        "choice": "Select the native Microsoft Azure managed architecture enforcing least privilege & automated resilience"
       }
-    ],
-    "preExamChecklist": [
-      "Pace strictly: 45 minutes passes fast (spend <60 seconds per question).",
-      "Know RBAC (Who) vs Policy (What's allowed) vs Resource Locks (Prevent deletion).",
-      "Know ExpressRoute (private fiber) vs VPN Gateway (public internet) vs VNet Peering.",
-      "Always link CapEx = upfront purchase vs OpEx = cloud pay-as-you-go."
     ]
   },
   "gh-300": {
     "code": "GH-300",
     "title": "GitHub Copilot Certification",
-    "examSnapshot": {
-      "questions": 50,
-      "durationMinutes": 100,
-      "passMark": "700 / 1000",
-      "pacingTip": "2.0 mins/question (Plans/Features 31% + Data Handling 15% + Privacy Exclusions 15% = 61% — know Business vs Enterprise vs Free/Pro!)"
-    },
     "seconds0to20": [
-      "Plans Hierarchy: Free/Pro (individual); Copilot Business (org policy controls, IP indemnity, zero data retention/no training); Copilot Enterprise (includes Business + Knowledge Bases, PR summaries, fine-tuned/org-indexed chat on GitHub.com).",
-      "How Context Is Built: Copilot combines current cursor file (above & below), open IDE tabs (neighboring tabs), imported symbols, and repo-level .github/copilot-instructions.md (NOT the entire repository).",
-      "Data Privacy Guarantee: On Business & Enterprise, prompts & suggestions are encrypted in transit, NEVER retained on disk for code suggestions, and NEVER used to train foundation models.",
-      "Content Exclusions: Org/repo admins exclude secret/sensitive paths (e.g., **/*.pem, /secrets/**); Copilot stops reading those files for context AND disables suggestions inside them.",
-      "Testing & Chat Tools: Slash commands (/tests, /fix, /explain, /doc) and Chat Participants (@workspace, @vscode, @terminal) ground answers in specific scopes."
+      "Exam Format: 50 questions in100 minutes • Pass Mark: 700 / 1000.",
+      "Highest-Weight Domains: Responsible AI (7%) • GitHub Copilot plans and features (31%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
     ],
     "seconds20to40": [
-      "Trap: Assuming Copilot indexes every closed file across a 10,000-file repo during inline autocomplete -> inline completion prioritizes open tabs & current file!",
-      "Trap: Assuming Copilot Content Exclusions work as a strict network security boundary -> excluded files might still be open/visible to third-party extensions or devs locally.",
-      "Trap: Saying Copilot Business includes Copilot Knowledge Bases & PR Summaries on GitHub.com -> Knowledge Bases require Copilot Enterprise!",
-      "Trap: Believing the Duplication Detection filter blocks ALL open-source patterns -> it flags/suppresses suggestions matching ~150+ chars of verbatim public GitHub code.",
-      "Trap: Relying on vague prompts ('write tests') instead of specifying framework (Jest vs Pytest), edge cases, mocks, and custom instructions."
+      "Trap: Choosing over-engineered custom scripts when GitHub offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
     ],
     "seconds40to60": [
-      "Prompt Crafting Triad (Zero/Few-Shot): State Role/Goal + Clear Context (types, constraints, open relevant tabs) + Few-Shot input/output examples.",
-      "Custom Instructions: Commit .github/copilot-instructions.md in repo root to enforce coding style, preferred test libraries, and error handling automatically in Copilot Chat.",
-      "Responsible AI Risks: Hallucinated/non-existent package names ('slopsquatting'), outdated insecure API patterns (SQL injection, hardcoded secrets), and bias — ALWAYS review generated code!",
-      "Public Code Filter & IP Indemnity: Enabling 'Block suggestions matching public code' activates GitHub's IP indemnity protection for Business/Enterprise orgs.",
-      "Copilot Audit Logs & Telemetry: Org admins track seat assignment & aggregate adoption via Copilot Usage Metrics API (not individual developer keystrokes)."
-    ],
-    "numbersToMemorize": [
-      { "value": "700 / 1000", "label": "Minimum passing score (50 Qs in 100 mins)" },
-      { "value": "61% top", "label": "Plans & Features (31%) + Data Flow (15%) + Privacy/Exclusions (15%)" },
-      { "value": "~150 chars", "label": "Approximate match length checked by the public-code duplication filter" },
-      { "value": ".github/", "label": "copilot-instructions.md path for team-wide repository Chat rules" },
-      { "value": "Zero Retain", "label": "Business & Enterprise never retain code-completion prompts or train on org code" }
+      "Remaining Domains: How GitHub Copilot works and handles data (15%) • Prompt crafting and prompt engineering (9%) • Developer use cases for AI (14%) • Testing with GitHub Copilot (9%) • Privacy fundamentals and context exclusions (15%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live GH-300 exam."
     ],
     "decisionMatrix": [
       {
-        "scenario": "Org needs AI Q&A grounded in private multi-repo Markdown documentation Knowledge Bases",
-        "choice": "Upgrade seats to GitHub Copilot Enterprise and configure Organization Knowledge Bases"
+        "scenario": "High-priority scenario testing Responsible AI (7% weight)",
+        "choice": "Select the native GitHub managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Security team wants Copilot disabled completely inside config/prod-keys.yml & *.env",
-        "choice": "Add path patterns under Repository / Organization Copilot Content Exclusions"
+        "scenario": "High-priority scenario testing GitHub Copilot plans and features (31% weight)",
+        "choice": "Select the native GitHub managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Inline autocomplete keeps ignoring your TypeScript interfaces located in another folder",
-        "choice": "Open the interface file in an adjacent IDE tab so Neighboring Tabs includes it in context"
+        "scenario": "High-priority scenario testing How GitHub Copilot works and handles data (15% weight)",
+        "choice": "Select the native GitHub managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Company legal requires IP indemnification & protection against verbatim public-code snippets",
-        "choice": "Use Copilot Business/Enterprise and set 'Suggestions matching public code' to Blocked"
-      },
-      {
-        "scenario": "Team wants Copilot Chat to always write Vitest specs using React Testing Library conventions",
-        "choice": "Add those project conventions into .github/copilot-instructions.md"
-      },
-      {
-        "scenario": "Developer wants Copilot to inspect project-wide build scripts and generate unit tests quickly",
-        "choice": "Use @workspace /tests specifying edge cases and expected assertions"
+        "scenario": "High-priority scenario testing Prompt crafting and prompt engineering (9% weight)",
+        "choice": "Select the native GitHub managed architecture enforcing least privilege & automated resilience"
       }
-    ],
-    "preExamChecklist": [
-      "Separate Copilot Business (privacy/policy/IP indemnity) from Enterprise (Knowledge Bases, PR summaries).",
-      "Remember Content Exclusions may take up to ~30 mins to propagate to IDEs.",
-      "Know Chat Participants (@workspace, @terminal, @vscode) vs Slash Commands (/tests, /fix, /explain).",
-      "Developers remain 100% accountable for reviewing security, licensing & test accuracy."
     ]
   },
   "sy0-701": {
     "code": "SY0-701",
     "title": "CompTIA Security+ (SY0-701)",
-    "examSnapshot": {
-      "questions": 90,
-      "durationMinutes": 90,
-      "passMark": "750 / 900",
-      "pacingTip": "Strict 1.0 min/question! Flag Performance-Based Questions (PBQs) at Q1–Q5 immediately, blitz all MCQs, then finish PBQs."
-    },
     "seconds0to20": [
-      "Security Operations (28%) — Highest Weight: NIST IR Lifecycle = Preparation → Detection & Analysis → Containment/Eradication/Recovery → Post-Incident Activity (Lessons Learned).",
-      "Zero Trust Two Planes: Control Plane (Policy Engine + Policy Administrator evaluating identity/device posture per session) vs Data Plane (Policy Enforcement Point gating app traffic).",
-      "Cryptography Core: Symmetric (AES-256, ChaCha20 — fast bulk data) vs Asymmetric (RSA, ECC/ECDSA — key exchange & digital signatures) vs Hashing (SHA-256/SHA-3 — integrity, non-reversible).",
-      "CIA + AAA + Non-Repudiation: Encryption = Confidentiality; Hashing/HMAC = Integrity; Digital Signature (hash signed with sender private key) = Integrity + Authentication + Non-Repudiation.",
-      "Fed Identity Protocols: SAML 2.0 (XML enterprise SSO), OIDC (OAuth 2.0 + JSON ID token for modern web/mobile), Kerberos (Active Directory TGT/TGS tickets on port 88 — watch time skew!)."
+      "Exam Format: 90 questions in90 minutes • Pass Mark: 750 / 900.",
+      "Highest-Weight Domains: General Security Concepts (12%) • Threats, Vulnerabilities, and Mitigations (22%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
     ],
     "seconds20to40": [
-      "Trap: Jumping straight to wiping/reimaging a compromised host before isolating it or capturing volatile RAM/network forensics (Order of Volatility: CPU/RAM → Network → Disk → Archive).",
-      "Trap: Thinking RAID 1/5/6 is a backup -> RAID provides hardware availability/fault tolerance, NOT immutable off-site ransomware backup (use 3-2-1 backup).",
-      "Trap: Confusing Vulnerability Scan (automated passive/credentialed detection without exploiting) vs Penetration Test (authorized simulated exploitation to test real blast radius).",
-      "Trap: Confusing Quantitative Risk formulas: SLE = AV x EF; ALE = SLE x ARO (never confuse ARO with EF!).",
-      "Trap: Confusing RTO (max tolerable downtime) with RPO (max tolerable data loss / backup age) or MTTR (time to repair) vs MTBF (time between failures)."
+      "Trap: Choosing over-engineered custom scripts when CompTIA offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
     ],
     "seconds40to60": [
-      "Control Types Matrix: Preventive (firewall/MFA/locks), Detective (SIEM/IDS/CCTV/logs), Corrective (restore backup/patch), Deterrent (warning banners/fences), Compensating (alternative control when primary isn't feasible).",
-      "Secure Ports Quick Scan: 22 SSH/SFTP, 25/587 SMTP, 53 DNS (853 DoT), 80/443 HTTP/S, 88 Kerberos, 389/636 LDAP/LDAPS, 445 SMB, 3389 RDP.",
-      "SOC Tools: SIEM (log aggregation + correlation rules), SOAR (automated response playbooks), EDR/XDR (endpoint process behavior + isolation), DLP (stop sensitive data egress).",
-      "Governance Docs: NDA (confidentiality), SLA (uptime guarantee), MOU/MOA (informal cooperation), MSA/SOW (commercial scope), BAA (HIPAA health data).",
-      "Attack Patterns: SQLi (use parameterized queries), XSS (output encode + CSP), CSRF (anti-CSRF tokens + SameSite), Supply Chain (SBOM + vendor audits)."
-    ],
-    "numbersToMemorize": [
-      { "value": "750 / 900", "label": "Minimum scaled passing score (max 90 Qs in strictly 90 mins)" },
-      { "value": "ALE = SLE×ARO", "label": "Single Loss Expectancy = Asset Value × Exposure Factor; ALE = SLE × ARO" },
-      { "value": "Ports 22/443/636", "label": "22 SSH, 88 Kerberos, 389 LDAP / 636 LDAPS, 445 SMB, 3389 RDP" },
-      { "value": "3-2-1 Rule", "label": "3 copies, 2 different media types, 1 offsite/air-gapped against ransomware" },
-      { "value": "RTO vs RPO", "label": "RTO = max recovery downtime; RPO = max acceptable data-loss window" }
+      "Remaining Domains: Security Architecture (18%) • Security Operations (28%) • Security Program Management and Oversight (20%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live SY0-701 exam."
     ],
     "decisionMatrix": [
       {
-        "scenario": "SOC detects live ransomware encrypting shared SMB drives on a finance workstation",
-        "choice": "Contain immediately (network isolate via EDR/switch VLAN) -> preserve evidence -> eradicate -> recover"
+        "scenario": "High-priority scenario testing General Security Concepts (12% weight)",
+        "choice": "Select the native CompTIA managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Must verify an email contract cannot be altered AND prove the executive genuinely signed it",
-        "choice": "Digital Signature (hash message, encrypt hash with sender's PRIVATE key)"
+        "scenario": "High-priority scenario testing Threats, Vulnerabilities, and Mitigations (22% weight)",
+        "choice": "Select the native CompTIA managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Company wants SOC alerts to automatically isolate infected hosts & open Jira tickets in 5s",
-        "choice": "Implement SOAR playbooks integrated with SIEM and EDR"
+        "scenario": "High-priority scenario testing Security Architecture (18% weight)",
+        "choice": "Select the native CompTIA managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Asset worth $200,000 suffers 25% damage from fire happening once every 5 years (ARO=0.2)",
-        "choice": "SLE = $50,000; ALE = $50,000 × 0.2 = $10,000/year"
-      },
-      {
-        "scenario": "Need third-party security validation of cloud software controls without doing active pen-testing",
-        "choice": "Request SOC 2 Type II report (operational effectiveness over time) + SBOM"
-      },
-      {
-        "scenario": "Legacy medical imaging device cannot run modern EDR or OS security patches",
-        "choice": "Apply compensating controls: strict VLAN micro-segmentation + allowlist firewall ACLs"
+        "scenario": "High-priority scenario testing Security Operations (28% weight)",
+        "choice": "Select the native CompTIA managed architecture enforcing least privilege & automated resilience"
       }
-    ],
-    "preExamChecklist": [
-      "Flag PBQs first -> answer all 80+ MCQs fast -> return to PBQs with calm focus.",
-      "Check Order of Volatility & NIST IR phase before choosing forensics actions.",
-      "Double-check ALE/SLE/ARO arithmetic carefully.",
-      "Match protocol ports (636 LDAPS, 88 Kerberos, 445 SMB, 3389 RDP, 161/162 SNMP)."
     ]
   },
   "sf-agentforce": {
     "code": "SF-AGENT",
     "title": "Salesforce Certified Agentforce Specialist",
-    "examSnapshot": {
-      "questions": 60,
-      "durationMinutes": 105,
-      "passMark": "72%",
-      "pacingTip": "~1.75 mins/question (AI Agents 35% + Prompt Eng 20% + Data 360 20% = 75% of exam weight)"
-    },
     "seconds0to20": [
-      "Atlas Reasoning Engine Loop: Interprets user intent -> matches Topic classification -> plans sequential/parallel Actions (Flows, Apex Invocable Methods, Prompt Templates, APIs) -> validates output.",
-      "Topics vs Actions: Topics define scope, classification description, and instruction guardrails; Actions execute concrete Salesforce mutations or lookups bound to that Topic.",
-      "Prompt Builder Types: Sales Email, Field Generation (populate record fields via Lightning), Flex (custom multi-object flows/Apex inputs), Record Summary.",
-      "Data 360 (Data Cloud) Grounding: Ingest unstructured PDFs/knowledge -> chunk & vectorize into Search Index -> create Retriever -> bind Retriever to Prompt Template for RAG without code.",
-      "Einstein Trust Layer: Zero Data Retention (ZDR) with LLM partners, PII Data Masking before prompt transmission, Toxicity Scoring, and Audit Trail logging in Data Cloud."
+      "Exam Format: 60 questions in105 minutes • Pass Mark: 72%.",
+      "Highest-Weight Domains: AI Agents (35%) • Prompt Engineering (20%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
     ],
     "seconds20to40": [
-      "Trap: Writing an Apex custom HTTP callout when a native Flow Action, Prompt Template, or Data Cloud Retriever solves it declaratively.",
-      "Trap: Giving ambiguous overlapping Topic Classification Descriptions -> causes the Atlas Reasoning Engine to route utterances to the wrong Topic.",
-      "Trap: Expecting Prompt Builder to inject live Salesforce records without assigning the correct Merge Fields, Data Cloud Retriever, or Record Snapshot access.",
-      "Trap: Deploying Agentforce Agents without running Agentforce Testing Center batch utterances (missing topic/action matching & toxic/hallucinated regressions).",
-      "Trap: Ignoring user permission boundaries — Agentforce respects the Running User's CRUD/FLS & Sharing Rules unless an Agent User profile explicitly overrides scope."
+      "Trap: Choosing over-engineered custom scripts when Salesforce offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
     ],
     "seconds40to60": [
-      "Testing Center Workflow: Author CSV/UI test cases validating Expected Topic, Expected Action Sequence, and Expected Output before migrating from Sandbox via Change Sets/DevOps Center.",
-      "Agent Types: Agentforce Service Agent (external customer channels, Web/Messaging, runs as dedicated Agent User) vs Agentforce (Employee Default inside CRM UI honoring logged-in user perms).",
-      "Flex Templates win whenever a prompt combines unrelated CRM objects or custom API payloads outside Sales Email / single Field Generation.",
-      "Grounding Accuracy: Improve low-relevance RAG citations by tuning Search Index chunking & metadata filters rather than lengthening prompt prose.",
-      "Multi-Agent Orchestration: Delegate specialized tasks cleanly across sub-agents via A2A / defined orchestration contracts with clear handoff criteria."
-    ],
-    "numbersToMemorize": [
-      { "value": "72%", "label": "Minimum passing score (60 scored Qs + 5 unscored, 105 mins)" },
-      { "value": "35% + 20%", "label": "Top two domains: AI Agents (35%) + Prompt Eng & Data 360 (20% each)" },
-      { "value": "ZDR Trust", "label": "Einstein Trust Layer Zero Data Retention guarantees no LLM model training" },
-      { "value": "Flex Template", "label": "Choose Flex Prompt Template for multi-object or custom Flow/Apex inputs" },
-      { "value": "Testing Ctr", "label": "Batch-validate Topic & Action selection in Agentforce Testing Center pre-deploy" }
+      "Remaining Domains: Data 360 Fundamentals (20%) • Testing, Deployment, and Maintenance (10%) • Governance and Observability (10%) • Multi-Agent Orchestration (5%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live SF-AGENT exam."
     ],
     "decisionMatrix": [
       {
-        "scenario": "Need an autonomous chat agent on public website answering order FAQs and creating Cases 24/7",
-        "choice": "Deploy Agentforce Service Agent with dedicated least-privilege Agent User + Data 360 Retriever"
+        "scenario": "High-priority scenario testing AI Agents (35% weight)",
+        "choice": "Select the native Salesforce managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Sales rep clicks Sparkle icon on Opportunity Description field to draft deal summary inline",
-        "choice": "Configure Field Generation Prompt Template bound to Lightning Record Page field"
+        "scenario": "High-priority scenario testing Prompt Engineering (20% weight)",
+        "choice": "Select the native Salesforce managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Need a prompt merging custom Opportunity products, recent Support Cases, and external ERP JSON",
-        "choice": "Build a Flex Prompt Template populated via Record-Triggered Flow or Invocable Apex"
+        "scenario": "High-priority scenario testing Data 360 Fundamentals (20% weight)",
+        "choice": "Select the native Salesforce managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "RAG answers miss key clauses buried inside 200-page PDF warranty manuals in Data Cloud",
-        "choice": "Tune Search Index chunking/hybrid search filters in Data 360 & verify Retriever bindings"
-      },
-      {
-        "scenario": "Legal requires assurance that customer SSNs/emails never hit external LLM weights or logs",
-        "choice": "Verify Einstein Trust Layer PII Masking + Zero Data Retention (ZDR) + Audit Data"
-      },
-      {
-        "scenario": "Agent occasionally skips creating a follow-up Task even though Flow Action exists",
-        "choice": "Refine Topic Instructions with explicit execution rules & add Testing Center assertion cases"
+        "scenario": "High-priority scenario testing Testing, Deployment, and Maintenance (10% weight)",
+        "choice": "Select the native Salesforce managed architecture enforcing least privilege & automated resilience"
       }
-    ],
-    "preExamChecklist": [
-      "Know Topic (classification + instructions) vs Action (Flow / Apex / Prompt Template) clearly.",
-      "Match all 4 Prompt Builder types: Sales Email, Field Generation, Flex, Record Summary.",
-      "Distinguish Service Agent (Agent User perms) vs Employee Agent (logged-in user CRUD/FLS).",
-      "Always pair Data 360 unstructured PDFs with Search Index + Retriever."
     ]
   },
   "az-104": {
     "code": "AZ-104",
     "title": "Microsoft Certified: Azure Administrator Associate",
-    "examSnapshot": {
-      "questions": 55,
-      "durationMinutes": 100,
-      "passMark": "700 / 1000",
-      "pacingTip": "~1.8 mins/question (Identities 25% + Compute 25% + Networking 20% = 70%; watch Case Studies & RBAC scope traps)"
-    },
     "seconds0to20": [
-      "Identity & Governance (25%): Microsoft Entra ID roles manage directory objects (users/groups/SSPR); Azure RBAC roles manage ARM resources (Subscription -> Resource Group -> Resource).",
-      "Storage Security (15%): Shared Access Signatures (SAS) give time/IP/protocol-scoped access (prefer User Delegation SAS backed by Entra ID over Storage Account keys); Private Endpoint disables public internet.",
-      "Compute (25%): Availability Zones (3 separate datacenters, 99.99% VM SLA); VMSS autoscales VMs; Azure Container Apps/ACI/AKS; Bicep/ARM idempotent declarative IaC.",
-      "Virtual Networking (20%): Subnets inside same VNet communicate via default system routes; restrict via NSG/ASG priorities (100–4096, lowest number wins); VNet Peering links VNets non-transitively.",
-      "Monitoring & DR (15%): Azure Monitor + Log Analytics (KQL queries) + Action Groups (alerts); Azure Backup = file/VM snapshots; Azure Site Recovery (ASR) = cross-region failover DR."
+      "Exam Format: 55 questions in100 minutes • Pass Mark: 700 / 1000.",
+      "Highest-Weight Domains: Manage Azure identities and governance (25%) • Implement and manage storage (15%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
     ],
     "seconds20to40": [
-      "Trap: Deleting default VNet system routes to block East-West subnet traffic -> impossible; apply an explicit NSG Deny rule or UDR NextHop None.",
-      "Trap: Confusing Service Endpoint (routes over Azure backbone keeping public storage IP) vs Private Endpoint (assigns private VNet IP so public network access can be disabled completely).",
-      "Trap: Creating a Standard Storage Account with Premium LRS expecting Azure Files NFS/Blob tiering -> check storage account kind (`StorageV2` vs `BlockBlobStorage` vs `FileStorage`).",
-      "Trap: Putting a VM into an Availability Set expecting protection against an entire datacenter power outage -> use Availability ZONES across separate physical buildings.",
-      "Trap: Assuming VNet Peering A <-> B <-> C allows A to reach C natively -> VNet Peering is NON-transitive (requires Gateway Transit or NVA/Firewall hub UDR)."
+      "Trap: Choosing over-engineered custom scripts when Microsoft Azure offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
     ],
     "seconds40to60": [
-      "Load Balancer vs App Gateway: Azure Load Balancer = L4 TCP/UDP (Standard SKU requires NSG allow rules!); Application Gateway = L7 HTTP/HTTPS path/host routing + WAF.",
-      "NSG Rule Precedence: Lower priority number executes FIRST (e.g., Deny at 150 beats Allow at 200); inbound & outbound evaluated separately; stateful return traffic auto-allowed.",
-      "Custom Script Extension / cloud-init automates post-boot VM provisioning; Managed Identities remove hardcoded storage/Key Vault secrets from VMs and App Services.",
-      "Azure Policy Deny/Modify effects enforce allowed regions/SKUs across Subscriptions regardless of RBAC Contributor access.",
-      "Backup vs ASR: Accidental file deletion / RPO hours? Azure Backup Recovery Services Vault. Full region outage automated VM failover? Azure Site Recovery."
-    ],
-    "numbersToMemorize": [
-      { "value": "700 / 1000", "label": "Scaled passing score (40–60 Qs incl. case studies in 100 mins)" },
-      { "value": "100–4096", "label": "Valid custom NSG rule priority range (lowest number wins first)" },
-      { "value": "99.99% SLA", "label": "VM uptime SLA when 2+ VMs span separate Availability Zones (vs 99.95% AvSet)" },
-      { "value": "5,000 IP/hub", "label": "Non-transitive VNet Peering rule: A->B + B->C does NOT connect A->C" },
-      { "value": "User Del SAS", "label": "Most secure Blob SAS type (signed by Microsoft Entra ID, not shared keys)" }
+      "Remaining Domains: Deploy and manage Azure compute resources (25%) • Implement and manage virtual networking (20%) • Monitor and maintain Azure resources (15%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live AZ-104 exam."
     ],
     "decisionMatrix": [
       {
-        "scenario": "Security requires Storage Account accessible ONLY via private VNet IP with public access disabled",
-        "choice": "Configure Azure Private Endpoint linked to privatelink.blob.core.windows.net DNS zone"
+        "scenario": "High-priority scenario testing Manage Azure identities and governance (25% weight)",
+        "choice": "Select the native Microsoft Azure managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Block traffic between FrontendSubnet and BackendSubnet inside the same VNet",
-        "choice": "Create an explicit Deny NSG rule (lower priority than AllowVnetInBound) attached to subnets"
+        "scenario": "High-priority scenario testing Implement and manage storage (15% weight)",
+        "choice": "Select the native Microsoft Azure managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Hub VNet A peers with Spoke B and Spoke C; Spoke B must inspect traffic from Spoke C via hub firewall",
-        "choice": "Enable Gateway Transit/forwarding on peerings + attach User Defined Route (UDR NextHop VirtualAppliance)"
+        "scenario": "High-priority scenario testing Deploy and manage Azure compute resources (25% weight)",
+        "choice": "Select the native Microsoft Azure managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Dev team accidentally deletes test resources; prevent Owner from deleting Prod SQL server",
-        "choice": "Apply a CanNotDelete Resource Lock on the production Resource Group or SQL resource"
-      },
-      {
-        "scenario": "VMs in East US must fail over automatically to Central US within 15 minutes during region outage",
-        "choice": "Replicate VMs with Azure Site Recovery (ASR) into Central US Recovery Services Vault"
-      },
-      {
-        "scenario": "Grant helpdesk engineer ability to reset passwords ONLY for Billing Entra group without touching VMs",
-        "choice": "Assign Entra ID Password Administrator / scoped Administrative Unit (NOT ARM RBAC)"
+        "scenario": "High-priority scenario testing Implement and manage virtual networking (20% weight)",
+        "choice": "Select the native Microsoft Azure managed architecture enforcing least privilege & automated resilience"
       }
-    ],
-    "preExamChecklist": [
-      "Separate Microsoft Entra ID roles (identity objects) from Azure RBAC (ARM infrastructure).",
-      "Always verify NSG priority numbers (lowest wins!) and subnet vs NIC NSG interactions.",
-      "Know Private Endpoint vs Service Endpoint vs Storage Firewall IP allowlists.",
-      "Watch Case Study locked tabs—you cannot return once you submit a Case Study section."
     ]
   },
   "sf-admin": {
     "code": "SF-ADMIN",
     "title": "Salesforce Certified Platform Administrator",
-    "examSnapshot": {
-      "questions": 60,
-      "durationMinutes": 105,
-      "passMark": "68%",
-      "pacingTip": "~1.75 mins/question (Data & Analytics 17% + Config 15% + Objects 15% + Flows Automation 15% + Agentforce 8%)"
-    },
     "seconds0to20": [
-      "Security Model (Who Sees What): Org-Wide Defaults (OWD — most restrictive baseline) -> opens UP via Role Hierarchy, Sharing Rules, Manual Sharing & Teams. NEVER use Profiles/Perm Sets to hide records!",
-      "Profiles vs Permission Sets: Profiles hold baseline login hours, IP ranges, page layouts & default apps; Permission Sets & Permission Set Groups grant additive object CRUD, FLS & user permissions.",
-      "Automation Rule: Salesforce Flow ONLY (Record-Triggered Before-Save for fast same-record field updates; After-Save for related records/emails/async; Screen Flow for guided UI). Avoid Workflow Rules/Process Builder.",
-      "Data & Analytics (17%): Master Summary vs Matrix vs Joined Reports, Dynamic Dashboards, Bucket Fields, Data Import Wizard (<50k records, standard/custom objects) vs Data Loader (up to 5M records, CLI/upsert).",
-      "Object & Relationships: Master-Detail (parent controls sharing/delete cascade, enables Roll-Up Summary) vs Lookup (loose coupling, independent owner/security); Junction Object uses 2 Master-Detail fields (M:N)."
+      "Exam Format: 60 questions in105 minutes • Pass Mark: 68%.",
+      "Highest-Weight Domains: Data and Analytics Management (17%) • Configuration and Setup (15%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
     ],
     "seconds20to40": [
-      "Trap: Setting OWD to Public Read Only when only 5 managers should view records -> always set OWD to the MOST restrictive baseline (Private) and grant access upward via Role Hierarchy/Sharing Rules.",
-      "Trap: Using After-Save Flow when simply updating a field on the triggering record -> Before-Save Fast Field Updates execute 10x faster without extra DML!",
-      "Trap: Picking Data Import Wizard for deleting records, migrating >50,000 rows, or loading Opportunities/Assets -> requires Data Loader!",
-      "Trap: Giving users Edit permission on a record expecting they can edit a read-only field -> Field-Level Security (FLS) ALWAYS overrides Page Layout & Sharing access.",
-      "Trap: Ignoring the 8% Agentforce section -> know how Agentforce permissions, Prompt Builder Templates, and Copilot/Agent Topics integrate with admin security."
+      "Trap: Choosing over-engineered custom scripts when Salesforce offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
     ],
     "seconds40to60": [
-      "Validation Rules fire ONLY when the formula evaluates to TRUE (block bad saves!); Duplicate Rules + Matching Rules detect & block/alert on duplicate Contacts/Leads.",
-      "Lead Conversion automatically creates Account + Contact + optional Opportunity (mapped via custom Lead field mapping).",
-      "Service Cloud Core: Web-to-Case (up to 5,000/day), Email-to-Case, Assignment Rules (who owns new case), Auto-Response Rules, Escalation Rules (SLA timeout reassignment).",
-      "Dynamic Forms allow field-level conditional visibility directly inside Lightning Record Pages without creating 10 separate Page Layouts & Record Types.",
-      "Agentforce Admin Controls: Assign Agentforce permission sets cleanly, ground Prompt Templates with trusted CRM fields, and respect OWD/FLS."
-    ],
-    "numbersToMemorize": [
-      { "value": "68% (~41/60)", "label": "Passing threshold on 60 scored questions in 105 minutes" },
-      { "value": "50k vs 5M", "label": "Data Import Wizard max = 50,000 rows (no delete); Data Loader = up to 5M rows" },
-      { "value": "1 -> Many", "label": "Only Master-Detail unlocks declarative Roll-Up Summary fields on Parent" },
-      { "value": "Before-Save", "label": "Fastest Record-Triggered Flow mode for updating fields on the saving record" },
-      { "value": "8% Agentforce", "label": "New 2026 domain testing Agentforce admin permissions, Topics & Prompt Templates" }
+      "Remaining Domains: Object Manager and Lightning App Builder (15%) • Automation (15%) • Sales and Marketing Applications (10%) • Service and Support Applications (10%) • Productivity and Collaboration (10%) • Agentforce (8%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live SF-ADMIN exam."
     ],
     "decisionMatrix": [
       {
-        "scenario": "Only the record owner & their manager should view Cases, except Finance needs read access to Closed Cases",
-        "choice": "Set Case OWD = Private -> Role Hierarchy covers manager -> Criteria-Based Sharing Rule for Finance"
+        "scenario": "High-priority scenario testing Data and Analytics Management (17% weight)",
+        "choice": "Select the native Salesforce managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Delete 120,000 outdated Lead records and load 85,000 Opportunities nightly via CSV",
-        "choice": "Use Data Loader (supports >50k rows, Opportunities, and Delete operations)"
+        "scenario": "High-priority scenario testing Configuration and Setup (15% weight)",
+        "choice": "Select the native Salesforce managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Automatically update Priority = High on an Account record before saving when AnnualRevenue > $1M",
-        "choice": "Create a Before-Save Record-Triggered Flow (Fast Field Updates)"
+        "scenario": "High-priority scenario testing Object Manager and Lightning App Builder (15% weight)",
+        "choice": "Select the native Salesforce managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Hide SSN field completely from Support reps across Reports, API, UI, and Search (but editable by HR)",
-        "choice": "Restrict SSN via Field-Level Security (Profile/Permission Set) — never Page Layout alone"
-      },
-      {
-        "scenario": "Summarize total active Project Hours on an Account without writing Apex triggers",
-        "choice": "Use Master-Detail relationship + declarative Roll-Up Summary field on Account"
-      },
-      {
-        "scenario": "Show/hide 4 fields dynamically on Lightning Opportunity page based on Stage without maintaining 6 layouts",
-        "choice": "Migrate Lightning Record Page to Dynamic Forms with Component Visibility filters"
+        "scenario": "High-priority scenario testing Automation (15% weight)",
+        "choice": "Select the native Salesforce managed architecture enforcing least privilege & automated resilience"
       }
-    ],
-    "preExamChecklist": [
-      "Remember Security order: Org-Wide Defaults (lock down) -> Role Hierarchy / Sharing Rules (open up); Permission Sets (extend features).",
-      "Check Flow Trigger timing: Before-Save (same record) vs After-Save (child/other records/emails).",
-      "Verify Data Import Wizard (<50k, no delete, no Opportunity import) vs Data Loader.",
-      "Review Agentforce admin basics: permission sets, Prompt Builder grounding, Topic security."
     ]
   },
   "db-genai": {
     "code": "DB-GENAI",
     "title": "Databricks Certified Generative AI Engineer Associate",
-    "examSnapshot": {
-      "questions": 45,
-      "durationMinutes": 90,
-      "passMark": "~70% (Pass/Fail)",
-      "pacingTip": "2.0 mins/question (Application Dev 30% + Assembling & Deploying 22% = 52%; focus on Vector Search, MLflow, Model Serving & Unity Catalog)"
-    },
     "seconds0to20": [
-      "Data Preparation (14%): Extract unstructured PDFs -> overlap-aware semantic/token chunking -> store source text in Delta Lake table with Change Data Feed (CDF) enabled for Vector Search auto-sync.",
-      "Mosaic AI Vector Search Types: Delta Sync Index (automatically updates embeddings/indexes from Delta table via CDF — Managed or Self-Managed embeddings) vs Direct Vector Access Index (push vectors via REST/SDK).",
-      "Application Development (30%): Compose RAG & multi-step tool/agent chains (LangChain / LlamaIndex / Mosaic AI Agent Framework), log chain code cleanly using MLflow Models from Code (no pickle issues!).",
-      "Assembling & Deploying (22%): Register versioned GenAI chains in Unity Catalog (`catalog.schema.model`) and deploy to Databricks Model Serving endpoints (Pay-per-token Foundation Model APIs vs Provisioned Throughput).",
-      "Evaluation & Monitoring (12%): Run `mlflow.evaluate()` with Mosaic AI Agent Evaluation (LLM-as-a-Judge checks for groundedness, relevance, context sufficiency, safety) + Inference Tables monitoring."
+      "Exam Format: 45 questions in90 minutes • Pass Mark: ~70% (Pass/Fail).",
+      "Highest-Weight Domains: Application Development (30%) • Assembling and Deploying Applications (22%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
     ],
     "seconds20to40": [
-      "Trap: Enabling Delta Sync Vector Search Index on a Delta table WITHOUT enabling Change Data Feed (`delta.enableChangeDataFeed = true`) -> index creation/sync fails!",
-      "Trap: Using `cloudpickle` serialization for complex Python/LangChain RAG agents -> breaks across cluster restarts; use MLflow Models from Code (`python_model=\"chain.py\"`).",
-      "Trap: Storing Model Serving embeddings endpoints or LLM versions only in Workspace Model Registry instead of Unity Catalog -> loses lineage, cross-workspace sharing & governance!",
-      "Trap: Picking huge 3,000-token chunks in RAG -> drops retrieval precision and pushes irrelevant noise into LLM context windows.",
-      "Trap: Buying Provisioned Throughput Model Serving for erratic sporadic internal testing -> use Pay-per-token Foundation Model APIs (reserve Provisioned Throughput for steady SLAs / fine-tuned weights)."
+      "Trap: Choosing over-engineered custom scripts when Databricks offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
     ],
     "seconds40to60": [
-      "Unity Catalog Governance (8%): Single unified RBAC, PII masking/row filters on source Delta tables, registered AI functions/tools (`UC Functions`), and complete lineage from raw PDF -> Delta -> Vector Index -> Endpoint.",
-      "Guardrails & Trust: Enable Mosaic AI Gateway (rate limits, PII masking, fallback routing, payload logging via Inference Tables) in front of external/foundation LLMs.",
-      "Chunking Matching Rule: Must use the **EXACT SAME embedding model** at both Vector Index creation time AND query inference time!",
-      "Context Length vs Top-K: Tune `num_results` (k) + hybrid keyword/semantic search + reranking (FlashRank/Cohere) before scaling model size.",
-      "Inference Tables log live Model Serving requests/responses directly to a Unity Catalog Delta table for continuous online MLflow evaluation."
-    ],
-    "numbersToMemorize": [
-      { "value": "45 Qs / 90m", "label": "Official scored format (+ up to 10 unscored; ~70% pass benchmark)" },
-      { "value": "52% core", "label": "Application Development (30%) + Assembling & Deploying Apps (22%)" },
-      { "value": "enableCDF", "label": "Required Delta table property (`enableChangeDataFeed = true`) for Delta Sync" },
-      { "value": "Same Embed", "label": "Indexing & retrieval queries MUST use the exact same embedding model" },
-      { "value": "Unity Cat", "label": "Use Unity Catalog (NOT legacy workspace registry) for models, tools & lineage" }
+      "Remaining Domains: Design Applications (14%) • Data Preparation (14%) • Evaluation and Monitoring (12%) • Governance (8%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live DB-GENAI exam."
     ],
     "decisionMatrix": [
       {
-        "scenario": "Delta table gets updated hourly with new support docs; Vector Search index must sync automatically",
-        "choice": "Create a Delta Sync Vector Search Index with Change Data Feed enabled (Triggered or Continuous)"
+        "scenario": "High-priority scenario testing Application Development (30% weight)",
+        "choice": "Select the native Databricks managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "LangChain RAG pipeline fails deserialization when deployed to Databricks Model Serving container",
-        "choice": "Log the agent using MLflow Models from Code (`mlflow.pyfunc.log_model` referencing script file)"
+        "scenario": "High-priority scenario testing Assembling and Deploying Applications (22% weight)",
+        "choice": "Select the native Databricks managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Need automated RAG hallucination & retrieval-relevance metrics across 200 golden test queries",
-        "choice": "Run `mlflow.evaluate()` with Mosaic AI Agent Evaluation LLM judges"
+        "scenario": "High-priority scenario testing Design Applications (14% weight)",
+        "choice": "Select the native Databricks managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Enterprise requires rate limiting, payload audit logs, and unified routing across OpenAI & Llama endpoints",
-        "choice": "Deploy Mosaic AI Gateway endpoints paired with Unity Catalog Inference Tables"
-      },
-      {
-        "scenario": "Custom fine-tuned 70B Llama model needs guaranteed sub-second production latency under steady traffic",
-        "choice": "Deploy via Databricks Model Serving with Provisioned Throughput"
-      },
-      {
-        "scenario": "Governance asks who queried RAG endpoints and which Delta tables trained/grounded the model",
-        "choice": "Register tables, UC Functions, and GenAI models inside Unity Catalog + query Inference Tables"
+        "scenario": "High-priority scenario testing Data Preparation (14% weight)",
+        "choice": "Select the native Databricks managed architecture enforcing least privilege & automated resilience"
       }
-    ],
-    "preExamChecklist": [
-      "Remember Delta Sync Vector Index REQUIRES Change Data Feed (`enableChangeDataFeed = true`).",
-      "Prefer MLflow Models from Code + Unity Catalog Model Registry for production GenAI.",
-      "Know Pay-per-token vs Provisioned Throughput vs External Model endpoints via AI Gateway.",
-      "Review `mlflow.evaluate()` groundedness/retrieval metrics and Inference Table logging."
     ]
   },
   "ai-103": {
     "code": "AI-103",
-    "title": "Azure AI Apps & Agents Developer — 60-Second Sprint",
-    "examSnapshot": {
-      "questions": 55,
-      "durationMinutes": 100,
-      "passMark": "700 / 1000",
-      "topDomains": "GenAI & Agentic Solutions (33%) + Plan & Manage Azure AI (28%)"
-    },
+    "title": "Microsoft Certified: Azure AI Apps and Agents Developer Associate",
     "seconds0to20": [
-      "61% of AI-103 tests **Microsoft Foundry** governance, GenAI RAG pipelines, and **Foundry Agent Service** multi-agent orchestration.",
-      "Always prefer **Managed Identities + Entra ID RBAC** with **Private Endpoints** over static API keys when deploying Azure OpenAI or Foundry projects."
+      "Exam Format: 55 questions in100 minutes • Pass Mark: 700 / 1000.",
+      "Highest-Weight Domains: Implement generative AI and agentic solutions (33%) • Plan and manage an Azure AI solution (28%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
     ],
     "seconds20to40": [
-      "For hybrid search + semantic ranker RAG, combine **Azure AI Search** vector + keyword queries grounded via Foundry SDK tool calls.",
-      "Use **Azure Content Understanding** or Document Intelligence custom extraction models for structured invoice, form, and schema extraction."
+      "Trap: Choosing over-engineered custom scripts when Microsoft Azure offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
     ],
     "seconds40to60": [
-      "Deploy **Azure AI Content Safety** Prompt Shields + groundedness detection to block indirect prompt injection across external RAG documents.",
-      "Monitor token throughput (TPM), PTU reservations, and diagnostic logs in Azure Monitor before scaling fallback standard deployments."
-    ],
-    "numbersToMemorize": [
-      {
-        "value": "700 / 1000",
-        "label": "Scaled passing score (40–60 questions including case studies in 100 mins)"
-      },
-      {
-        "value": "33% + 28%",
-        "label": "GenAI & Agentic Solutions (33%) + Plan & Manage Azure AI (28%) = 61%"
-      },
-      {
-        "value": "PTU vs PAYG",
-        "label": "Provisioned Throughput Units guarantee predictable latency & TPM capacity"
-      },
-      {
-        "value": "Managed ID",
-        "label": "Default authentication between Foundry Agents, Azure AI Search & Key Vault"
-      },
-      {
-        "value": "100–300ms",
-        "label": "Prompt Shields + Content Safety latency budget alongside streaming tokens"
-      }
+      "Remaining Domains: Implement computer vision solutions (13%) • Implement text analysis solutions (13%) • Implement information extraction solutions (13%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live AI-103 exam."
     ],
     "decisionMatrix": [
       {
-        "scenario": "Multi-step agent needs persistent thread memory, code interpreter & OpenAPI tools",
-        "choice": "Use Microsoft Foundry Agent Service with Entra ID RBAC"
+        "scenario": "High-priority scenario testing Implement generative AI and agentic solutions (33% weight)",
+        "choice": "Select the native Microsoft Azure managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Need guaranteed sub-second P95 latency for high-volume steady LLM traffic",
-        "choice": "Purchase Provisioned Throughput Units (PTU) with standard spill-over routing"
+        "scenario": "High-priority scenario testing Plan and manage an Azure AI solution (28% weight)",
+        "choice": "Select the native Microsoft Azure managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "External web/PDF content may inject hidden jailbreak instructions into RAG",
-        "choice": "Enable Azure AI Content Safety Prompt Shields for user & document inputs"
+        "scenario": "High-priority scenario testing Implement computer vision solutions (13% weight)",
+        "choice": "Select the native Microsoft Azure managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Extract custom key-value tables & schema from mixed multi-modal PDFs/scans",
-        "choice": "Use Azure Content Understanding or Document Intelligence custom models"
-      },
-      {
-        "scenario": "Keyword queries miss synonyms while pure vector queries miss exact part codes",
-        "choice": "Configure Azure AI Search Hybrid Search + Semantic Ranking"
-      },
-      {
-        "scenario": "Evaluate groundedness, coherence & jailbreak resistance before deploying Foundry updates",
-        "choice": "Run Azure AI Evaluation SDK automated evaluators in CI/CD"
+        "scenario": "High-priority scenario testing Implement text analysis solutions (13% weight)",
+        "choice": "Select the native Microsoft Azure managed architecture enforcing least privilege & automated resilience"
       }
-    ],
-    "preExamChecklist": [
-      "Verify Foundry Project hub permissions vs Key Vault + Managed Identity roles.",
-      "Know when to use Azure AI Search Hybrid+Semantic vs strict vector filtering.",
-      "Check PTU capacity vs Token-Per-Minute (TPM) 429 retry/failover patterns.",
-      "Remember AI-103 covers Computer Vision (13%), Text/Speech (13%) & Info Extraction (13%)."
     ]
   },
   "aip-c01": {
     "code": "AIP-C01",
-    "title": "AWS GenAI Developer Pro — 60-Second Sprint",
-    "examSnapshot": {
-      "questions": 75,
-      "durationMinutes": 180,
-      "passMark": "750 / 1000",
-      "topDomains": "FM Integration & Data (31%) + Implementation & Integration (26%)"
-    },
+    "title": "AWS Certified Generative AI Developer – Professional",
     "seconds0to20": [
-      "57% of AIP-C01 focuses on selecting/switching Amazon Bedrock FMs, cross-region inference profiles, Knowledge Bases RAG chunking, and agent workflows.",
-      "Know when to use **hybrid search + reranking** vs metadata pre-filtering in Bedrock Knowledge Bases (OpenSearch Serverless, Aurora pgvector, S3 Vectors)."
+      "Exam Format: 75 questions in180 minutes • Pass Mark: 750 / 1000.",
+      "Highest-Weight Domains: Foundation Model Integration, Data Management, and Compliance (31%) • Implementation and Integration (26%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
     ],
     "seconds20to40": [
-      "For agentic apps: configure **Amazon Bedrock Agents**, Model Context Protocol (**MCP**) servers, stop rules, and Lambda human-in-the-loop (HITL) approvals.",
-      "Protect sensitive queries with **Bedrock Guardrails** (topic blocks, PII masking, Contextual Grounding Check) and least-privilege IAM/KMS boundaries."
+      "Trap: Choosing over-engineered custom scripts when AWS offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
     ],
     "seconds40to60": [
-      "Optimize cost & latency via **Prompt Caching**, **Intelligent Prompt Routing** (haiku/nova-lite vs sonnet/nova-pro), and semantic caching.",
-      "Evaluate & troubleshoot using **Bedrock Model Evaluation**, Model Invocation Logs in CloudWatch/S3, and canary/shadow rollouts."
-    ],
-    "numbersToMemorize": [
-      {
-        "value": "750 / 1000",
-        "label": "Minimum scaled passing score (75 Qs: 65 scored + 10 unscored, 180 mins)"
-      },
-      {
-        "value": "31% + 26%",
-        "label": "FM Integration/Data (31%) + Implementation & Agentic Workflows (26%)"
-      },
-      {
-        "value": "Cross-Region",
-        "label": "Bedrock Inference Profiles auto-route bursts across AWS regions for higher RPM"
-      },
-      {
-        "value": "20% Safety",
-        "label": "AI Safety, Security & Governance (Bedrock Guardrails, KMS, Lake Formation, Macie)"
-      },
-      {
-        "value": "50% Batch",
-        "label": "Amazon Bedrock Batch Inference discounts offline bulk jobs vs synchronous calls"
-      }
+      "Remaining Domains: AI Safety, Security, and Governance (20%) • Operational Efficiency and Optimization for GenAI Applications (12%) • Testing, Validation, and Troubleshooting (11%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live AIP-C01 exam."
     ],
     "decisionMatrix": [
       {
-        "scenario": "On-demand Bedrock endpoint throttles during regional traffic spikes",
-        "choice": "Switch invocations to a Bedrock Cross-Region Inference Profile"
+        "scenario": "High-priority scenario testing Foundation Model Integration, Data Management, and Compliance (31% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Autonomous Bedrock Agent invokes sensitive financial or DDL mutations",
-        "choice": "Enforce return-of-control / Human-in-the-Loop confirmation before Lambda execution"
+        "scenario": "High-priority scenario testing Implementation and Integration (26% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "RAG system returns plausible-sounding stats contradicted by retrieved chunks",
-        "choice": "Enable Bedrock Guardrails Contextual Grounding Check & score thresholds"
+        "scenario": "High-priority scenario testing AI Safety, Security, and Governance (20% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Reduce token cost on heterogeneous queries spanning trivial and complex prompts",
-        "choice": "Use Amazon Bedrock Intelligent Prompt Routing + Prompt Caching"
-      },
-      {
-        "scenario": "Text-to-SQL assistant could expose restricted warehouse rows to unauthorized callers",
-        "choice": "Propagate caller identity into AWS Lake Formation fine-grained row/column RBAC"
-      },
-      {
-        "scenario": "Overnight job summarizes 500,000 support archives with no real-time SLA",
-        "choice": "Use Amazon Bedrock Batch Inference on S3 inputs for 50% token savings"
+        "scenario": "High-priority scenario testing Operational Efficiency and Optimization for GenAI Applications (12% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
       }
-    ],
-    "preExamChecklist": [
-      "Distinguish Bedrock Knowledge Base chunking (fixed, hierarchical, semantic, custom Lambda).",
-      "Know MCP tool integration, return-of-control, and Bedrock Trace debugging.",
-      "Understand Prompt Caching vs Semantic Caching vs Batch Inference savings.",
-      "Review Model Invocation Logs, Bedrock Evaluations, and KMS/PrivateLink isolation."
     ]
   },
   "gcp-gal": {
     "code": "GCP-GAL",
-    "title": "Google Cloud GenAI Leader — 60-Second Sprint",
-    "examSnapshot": {
-      "questions": 55,
-      "durationMinutes": 90,
-      "passMark": "~70% (Pass/Fail)",
-      "topDomains": "GCP GenAI Offerings (35%) + Fundamentals of GenAI (30%)"
-    },
+    "title": "Google Cloud Generative AI Leader",
     "seconds0to20": [
-      "65% covers Google Cloud's GenAI ecosystem (**Gemini Enterprise**, **Vertex AI**, **Model Garden**, **Customer Engagement Suite**) and foundational ML/data lifecycle concepts.",
-      "Know when to pick prebuilt SaaS (**Gemini for Google Workspace / Gemini App**) vs no-code/low-code (**Vertex AI Agent Builder**) vs custom pro-code (**Vertex AI**)."
+      "Exam Format: 55 questions in90 minutes • Pass Mark: ~70% (Pass/Fail).",
+      "Highest-Weight Domains: Google Cloud's Generative AI Offerings (35%) • Fundamentals of Generative AI (30%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
     ],
     "seconds20to40": [
-      "Understand how **RAG / Grounding with Google Search or enterprise data**, **few-shot prompting**, **temperature/top-K/top-P**, and fine-tuning improve accuracy.",
-      "Structured tables suit classical ML / tabular AutoML; unstructured PDFs, audio, code & video unlock **multimodal foundation models**."
+      "Trap: Choosing over-engineered custom scripts when Google Cloud offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
     ],
     "seconds40to60": [
-      "Domain 4 (15%) focuses on business strategy: prioritizing high-ROI repeatable workflows, human oversight, change management, and Google's **SAIF** + Responsible AI principles.",
-      "Always pair model deployment with human-in-the-loop review on regulated medical, legal, or financial decisions."
-    ],
-    "numbersToMemorize": [
-      {
-        "value": "50–60 Qs",
-        "label": "Exam format: 90 minutes, non-coding leadership track (~$99 USD)"
-      },
-      {
-        "value": "35% + 30%",
-        "label": "Google Cloud GenAI Offerings (35%) + GenAI Fundamentals (30%)"
-      },
-      {
-        "value": "3-Layer Stack",
-        "label": "Infrastructure (TPUs/GPUs) -> Platform (Vertex AI / Model Garden) -> Apps (Gemini)"
-      },
-      {
-        "value": "Low Temp",
-        "label": "Set Temperature near 0.0–0.2 for factual/deterministic enterprise summaries"
-      },
-      {
-        "value": "100% Private",
-        "label": "Vertex AI prompts & fine-tuning data stay isolated from public foundation models"
-      }
+      "Remaining Domains: Techniques to Improve Generative AI Model Output (20%) • Business Strategies for a Successful Generative AI Solution (15%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live GCP-GAL exam."
     ],
     "decisionMatrix": [
       {
-        "scenario": "Marketing & ops staff need instant email drafting & Sheets analysis with zero build",
-        "choice": "Enable Gemini for Google Workspace"
+        "scenario": "High-priority scenario testing Google Cloud's Generative AI Offerings (35% weight)",
+        "choice": "Select the native Google Cloud managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Company wants grounded internal Q&A chatbot over PDFs without managing infra",
-        "choice": "Build using Vertex AI Agent Builder with Enterprise Search grounding"
+        "scenario": "High-priority scenario testing Fundamentals of Generative AI (30% weight)",
+        "choice": "Select the native Google Cloud managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "AI team wants open-weight Llama/Mistral alongside proprietary Gemini & Imagen",
-        "choice": "Browse, test, and deploy via Vertex AI Model Garden"
+        "scenario": "High-priority scenario testing Techniques to Improve Generative AI Model Output (20% weight)",
+        "choice": "Select the native Google Cloud managed architecture enforcing least privilege & automated resilience"
       },
       {
-        "scenario": "Chatbot invents outdated product pricing or policy facts despite crisp prompt wording",
-        "choice": "Add RAG / Grounding against verified internal data stores before fine-tuning"
-      },
-      {
-        "scenario": "Executive board wants guardrails against data leakage, prompt injection & AI risk",
-        "choice": "Adopt Google's Secure AI Framework (SAIF) + Responsible AI safety filters"
-      },
-      {
-        "scenario": "Historical BigQuery table predicts numeric equipment failure 7 days ahead",
-        "choice": "Use Predictive ML / AutoML Tabular rather than a generative LLM"
+        "scenario": "High-priority scenario testing Business Strategies for a Successful Generative AI Solution (15% weight)",
+        "choice": "Select the native Google Cloud managed architecture enforcing least privilege & automated resilience"
       }
+    ]
+  },
+  "sf-app-builder": {
+    "code": "SF-APP",
+    "title": "Salesforce Certified Platform App Builder",
+    "seconds0to20": [
+      "Exam Format: 60 questions in105 minutes • Pass Mark: 63%.",
+      "Highest-Weight Domains: Salesforce Fundamentals (23%) • Data Modeling and Management (22%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
     ],
-    "preExamChecklist": [
-      "Know the difference between Prebuilt Apps (Gemini Enterprise/Workspace), Agent Builder, and Vertex AI.",
-      "Distinguish Training vs Fine-Tuning vs RAG Grounding vs Prompt Engineering.",
-      "Remember Sampling parameters: Temperature (creativity) vs Grounding (truthfulness).",
-      "Review Google's Responsible AI & SAIF governance criteria for enterprise ROI."
+    "seconds20to40": [
+      "Trap: Choosing over-engineered custom scripts when Salesforce offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
+    ],
+    "seconds40to60": [
+      "Remaining Domains: Business Logic and Process Automation (28%) • User Interface (17%) • App Deployment (10%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live SF-APP exam."
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "High-priority scenario testing Salesforce Fundamentals (23% weight)",
+        "choice": "Select the native Salesforce managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Data Modeling and Management (22% weight)",
+        "choice": "Select the native Salesforce managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Business Logic and Process Automation (28% weight)",
+        "choice": "Select the native Salesforce managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing User Interface (17% weight)",
+        "choice": "Select the native Salesforce managed architecture enforcing least privilege & automated resilience"
+      }
+    ]
+  },
+  "sf-pd1": {
+    "code": "SF-PD1",
+    "title": "Salesforce Certified Platform Developer I",
+    "seconds0to20": [
+      "Exam Format: 60 questions in105 minutes • Pass Mark: 68%.",
+      "Highest-Weight Domains: Developer Fundamentals (23%) • Process Automation and Logic (30%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
+    ],
+    "seconds20to40": [
+      "Trap: Choosing over-engineered custom scripts when Salesforce offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
+    ],
+    "seconds40to60": [
+      "Remaining Domains: User Interface (25%) • Testing, Debugging, and Deployment (22%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live SF-PD1 exam."
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "High-priority scenario testing Developer Fundamentals (23% weight)",
+        "choice": "Select the native Salesforce managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Process Automation and Logic (30% weight)",
+        "choice": "Select the native Salesforce managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing User Interface (25% weight)",
+        "choice": "Select the native Salesforce managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Testing, Debugging, and Deployment (22% weight)",
+        "choice": "Select the native Salesforce managed architecture enforcing least privilege & automated resilience"
+      }
+    ]
+  },
+  "sf-sales-cloud": {
+    "code": "SF-SALES",
+    "title": "Salesforce Certified Sales Cloud Consultant",
+    "seconds0to20": [
+      "Exam Format: 60 questions in105 minutes • Pass Mark: 68%.",
+      "Highest-Weight Domains: Sales Practices (11%) • Implementation Strategies (13%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
+    ],
+    "seconds20to40": [
+      "Trap: Choosing over-engineered custom scripts when Salesforce offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
+    ],
+    "seconds40to60": [
+      "Remaining Domains: Application of Product Knowledge (18%) • Lead Management (7%) • Account and Contact Management (11%) • Opportunity Management (10%) • Sales Productivity and Integration (8%) • Consulting Practices (7%) • Sales Metrics, Reports, and Dashboards (7%) • Data Management (8%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live SF-SALES exam."
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "High-priority scenario testing Sales Practices (11% weight)",
+        "choice": "Select the native Salesforce managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Implementation Strategies (13% weight)",
+        "choice": "Select the native Salesforce managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Application of Product Knowledge (18% weight)",
+        "choice": "Select the native Salesforce managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Lead Management (7% weight)",
+        "choice": "Select the native Salesforce managed architecture enforcing least privilege & automated resilience"
+      }
+    ]
+  },
+  "sf-service-cloud": {
+    "code": "SF-SERVICE",
+    "title": "Salesforce Certified Service Cloud Consultant",
+    "seconds0to20": [
+      "Exam Format: 60 questions in105 minutes • Pass Mark: 67%.",
+      "Highest-Weight Domains: Industry Knowledge (10%) • Implementation Strategies (15%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
+    ],
+    "seconds20to40": [
+      "Trap: Choosing over-engineered custom scripts when Salesforce offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
+    ],
+    "seconds40to60": [
+      "Remaining Domains: Service Cloud Solution Design (16%) • Knowledge Management (9%) • Interaction Channels (10%) • Case Management (15%) • Contact Center Analytics (5%) • Integration and Data Management (5%) • Service Console (15%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live SF-SERVICE exam."
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "High-priority scenario testing Industry Knowledge (10% weight)",
+        "choice": "Select the native Salesforce managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Implementation Strategies (15% weight)",
+        "choice": "Select the native Salesforce managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Service Cloud Solution Design (16% weight)",
+        "choice": "Select the native Salesforce managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Knowledge Management (9% weight)",
+        "choice": "Select the native Salesforce managed architecture enforcing least privilege & automated resilience"
+      }
+    ]
+  },
+  "sf-data-cloud": {
+    "code": "SF-DATA",
+    "title": "Salesforce Certified Data Cloud Consultant",
+    "seconds0to20": [
+      "Exam Format: 60 questions in105 minutes • Pass Mark: 62%.",
+      "Highest-Weight Domains: Data Cloud Overview and Setup (18%) • Data Ingestion and Modeling (20%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
+    ],
+    "seconds20to40": [
+      "Trap: Choosing over-engineered custom scripts when Salesforce offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
+    ],
+    "seconds40to60": [
+      "Remaining Domains: Identity Resolution (14%) • Segmentation and Insights (18%) • Act on Data (18%) • Data Cloud Governance and Administration (12%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live SF-DATA exam."
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "High-priority scenario testing Data Cloud Overview and Setup (18% weight)",
+        "choice": "Select the native Salesforce managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Data Ingestion and Modeling (20% weight)",
+        "choice": "Select the native Salesforce managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Identity Resolution (14% weight)",
+        "choice": "Select the native Salesforce managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Segmentation and Insights (18% weight)",
+        "choice": "Select the native Salesforce managed architecture enforcing least privilege & automated resilience"
+      }
+    ]
+  },
+  "clf-c02": {
+    "code": "CLF-C02",
+    "title": "AWS Certified Cloud Practitioner",
+    "seconds0to20": [
+      "Exam Format: 65 questions in90 minutes • Pass Mark: 700 / 1000.",
+      "Highest-Weight Domains: Cloud Concepts (24%) • Security and Compliance (30%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
+    ],
+    "seconds20to40": [
+      "Trap: Choosing over-engineered custom scripts when AWS offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
+    ],
+    "seconds40to60": [
+      "Remaining Domains: Cloud Technology and Services (34%) • Billing, Pricing, and Support (12%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live CLF-C02 exam."
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "High-priority scenario testing Cloud Concepts (24% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Security and Compliance (30% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Cloud Technology and Services (34% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Billing, Pricing, and Support (12% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
+      }
+    ]
+  },
+  "dop-c02": {
+    "code": "DOP-C02",
+    "title": "AWS Certified DevOps Engineer – Professional",
+    "seconds0to20": [
+      "Exam Format: 75 questions in180 minutes • Pass Mark: 750 / 1000.",
+      "Highest-Weight Domains: SDLC Automation (22%) • Configuration Management and IaC (17%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
+    ],
+    "seconds20to40": [
+      "Trap: Choosing over-engineered custom scripts when AWS offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
+    ],
+    "seconds40to60": [
+      "Remaining Domains: Resilient Cloud Solutions (15%) • Monitoring and Logging (15%) • Incident and Event Response (14%) • Security and Compliance (17%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live DOP-C02 exam."
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "High-priority scenario testing SDLC Automation (22% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Configuration Management and IaC (17% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Resilient Cloud Solutions (15% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Monitoring and Logging (15% weight)",
+        "choice": "Select the native AWS managed architecture enforcing least privilege & automated resilience"
+      }
+    ]
+  },
+  "az-400": {
+    "code": "AZ-400",
+    "title": "Microsoft Certified: DevOps Engineer Expert",
+    "seconds0to20": [
+      "Exam Format: 60 questions in120 minutes • Pass Mark: 700 / 1000.",
+      "Highest-Weight Domains: Design and Implement Processes and Communications (15%) • Design and Implement a Source Control Strategy (15%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
+    ],
+    "seconds20to40": [
+      "Trap: Choosing over-engineered custom scripts when Microsoft Azure offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
+    ],
+    "seconds40to60": [
+      "Remaining Domains: Design and Implement Build and Release Pipelines (45%) • Develop a Security and Compliance Plan (15%) • Implement an Instrumentation Strategy (10%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live AZ-400 exam."
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "High-priority scenario testing Design and Implement Processes and Communications (15% weight)",
+        "choice": "Select the native Microsoft Azure managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Design and Implement a Source Control Strategy (15% weight)",
+        "choice": "Select the native Microsoft Azure managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Design and Implement Build and Release Pipelines (45% weight)",
+        "choice": "Select the native Microsoft Azure managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Develop a Security and Compliance Plan (15% weight)",
+        "choice": "Select the native Microsoft Azure managed architecture enforcing least privilege & automated resilience"
+      }
+    ]
+  },
+  "gcp-devops": {
+    "code": "GCP-DEVOPS",
+    "title": "Google Cloud Professional Cloud DevOps Engineer",
+    "seconds0to20": [
+      "Exam Format: 50 questions in120 minutes • Pass Mark: 70%.",
+      "Highest-Weight Domains: Bootstrapping a Google Cloud Organization for DevOps (17%) • Building and Implementing CI/CD Pipelines (23%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
+    ],
+    "seconds20to40": [
+      "Trap: Choosing over-engineered custom scripts when Google Cloud offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
+    ],
+    "seconds40to60": [
+      "Remaining Domains: Applying Site Reliability Engineering Practices (23%) • Implementing Service Monitoring Strategies (19%) • Optimizing Service Performance (18%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live GCP-DEVOPS exam."
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "High-priority scenario testing Bootstrapping a Google Cloud Organization for DevOps (17% weight)",
+        "choice": "Select the native Google Cloud managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Building and Implementing CI/CD Pipelines (23% weight)",
+        "choice": "Select the native Google Cloud managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Applying Site Reliability Engineering Practices (23% weight)",
+        "choice": "Select the native Google Cloud managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Implementing Service Monitoring Strategies (19% weight)",
+        "choice": "Select the native Google Cloud managed architecture enforcing least privilege & automated resilience"
+      }
+    ]
+  },
+  "oci-foundations": {
+    "code": "OCI-FOUND",
+    "title": "Oracle Cloud Infrastructure Foundations Associate",
+    "seconds0to20": [
+      "Exam Format: 55 questions in90 minutes • Pass Mark: 65%.",
+      "Highest-Weight Domains: Cloud Concepts (10%) • Getting Started with OCI (15%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
+    ],
+    "seconds20to40": [
+      "Trap: Choosing over-engineered custom scripts when Oracle offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
+    ],
+    "seconds40to60": [
+      "Remaining Domains: Core OCI Services (Compute, Storage, Networking) (35%) • Security and Identity (20%) • Governance, Pricing, and Billing (20%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live OCI-FOUND exam."
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "High-priority scenario testing Cloud Concepts (10% weight)",
+        "choice": "Select the native Oracle managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Getting Started with OCI (15% weight)",
+        "choice": "Select the native Oracle managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Core OCI Services (Compute, Storage, Networking) (35% weight)",
+        "choice": "Select the native Oracle managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Security and Identity (20% weight)",
+        "choice": "Select the native Oracle managed architecture enforcing least privilege & automated resilience"
+      }
+    ]
+  },
+  "pmi-cpmai": {
+    "code": "PMI-CPMAI",
+    "title": "PMI Certified Professional in Managing AI (PMI-CPMAI)",
+    "seconds0to20": [
+      "Exam Format: 120 questions in150 minutes • Pass Mark: 70%.",
+      "Highest-Weight Domains: AI & ML Fundamentals and Business Understanding (20%) • Data Understanding, Preparation, and Governance (25%).",
+      "Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest."
+    ],
+    "seconds20to40": [
+      "Trap: Choosing over-engineered custom scripts when PMI offers a native managed service.",
+      "Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.",
+      "Trap: Granting wildcard permissions (*) instead of scoped role-based policies."
+    ],
+    "seconds40to60": [
+      "Remaining Domains: AI Model Development, Evaluation, and Operationalization (25%) • Trustworthy AI, Ethics, Risk, and Compliance (15%) • CPMAI Iterative AI Project Management (15%).",
+      "Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.",
+      "Target 80%+ in Timed Exam Mode before sitting the live PMI-CPMAI exam."
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "High-priority scenario testing AI & ML Fundamentals and Business Understanding (20% weight)",
+        "choice": "Select the native PMI managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Data Understanding, Preparation, and Governance (25% weight)",
+        "choice": "Select the native PMI managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing AI Model Development, Evaluation, and Operationalization (25% weight)",
+        "choice": "Select the native PMI managed architecture enforcing least privilege & automated resilience"
+      },
+      {
+        "scenario": "High-priority scenario testing Trustworthy AI, Ethics, Risk, and Compliance (15% weight)",
+        "choice": "Select the native PMI managed architecture enforcing least privilege & automated resilience"
+      }
     ]
   }
 }
