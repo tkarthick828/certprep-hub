@@ -1118,5 +1118,233 @@
       "Know Pay-per-token vs Provisioned Throughput vs External Model endpoints via AI Gateway.",
       "Review `mlflow.evaluate()` groundedness/retrieval metrics and Inference Table logging."
     ]
+  },
+  "ai-103": {
+    "code": "AI-103",
+    "title": "Azure AI Apps & Agents Developer — 60-Second Sprint",
+    "examSnapshot": {
+      "questions": 55,
+      "durationMinutes": 100,
+      "passMark": "700 / 1000",
+      "topDomains": "GenAI & Agentic Solutions (33%) + Plan & Manage Azure AI (28%)"
+    },
+    "seconds0to20": [
+      "61% of AI-103 tests **Microsoft Foundry** governance, GenAI RAG pipelines, and **Foundry Agent Service** multi-agent orchestration.",
+      "Always prefer **Managed Identities + Entra ID RBAC** with **Private Endpoints** over static API keys when deploying Azure OpenAI or Foundry projects."
+    ],
+    "seconds20to40": [
+      "For hybrid search + semantic ranker RAG, combine **Azure AI Search** vector + keyword queries grounded via Foundry SDK tool calls.",
+      "Use **Azure Content Understanding** or Document Intelligence custom extraction models for structured invoice, form, and schema extraction."
+    ],
+    "seconds40to60": [
+      "Deploy **Azure AI Content Safety** Prompt Shields + groundedness detection to block indirect prompt injection across external RAG documents.",
+      "Monitor token throughput (TPM), PTU reservations, and diagnostic logs in Azure Monitor before scaling fallback standard deployments."
+    ],
+    "numbersToMemorize": [
+      {
+        "value": "700 / 1000",
+        "label": "Scaled passing score (40–60 questions including case studies in 100 mins)"
+      },
+      {
+        "value": "33% + 28%",
+        "label": "GenAI & Agentic Solutions (33%) + Plan & Manage Azure AI (28%) = 61%"
+      },
+      {
+        "value": "PTU vs PAYG",
+        "label": "Provisioned Throughput Units guarantee predictable latency & TPM capacity"
+      },
+      {
+        "value": "Managed ID",
+        "label": "Default authentication between Foundry Agents, Azure AI Search & Key Vault"
+      },
+      {
+        "value": "100–300ms",
+        "label": "Prompt Shields + Content Safety latency budget alongside streaming tokens"
+      }
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "Multi-step agent needs persistent thread memory, code interpreter & OpenAPI tools",
+        "choice": "Use Microsoft Foundry Agent Service with Entra ID RBAC"
+      },
+      {
+        "scenario": "Need guaranteed sub-second P95 latency for high-volume steady LLM traffic",
+        "choice": "Purchase Provisioned Throughput Units (PTU) with standard spill-over routing"
+      },
+      {
+        "scenario": "External web/PDF content may inject hidden jailbreak instructions into RAG",
+        "choice": "Enable Azure AI Content Safety Prompt Shields for user & document inputs"
+      },
+      {
+        "scenario": "Extract custom key-value tables & schema from mixed multi-modal PDFs/scans",
+        "choice": "Use Azure Content Understanding or Document Intelligence custom models"
+      },
+      {
+        "scenario": "Keyword queries miss synonyms while pure vector queries miss exact part codes",
+        "choice": "Configure Azure AI Search Hybrid Search + Semantic Ranking"
+      },
+      {
+        "scenario": "Evaluate groundedness, coherence & jailbreak resistance before deploying Foundry updates",
+        "choice": "Run Azure AI Evaluation SDK automated evaluators in CI/CD"
+      }
+    ],
+    "preExamChecklist": [
+      "Verify Foundry Project hub permissions vs Key Vault + Managed Identity roles.",
+      "Know when to use Azure AI Search Hybrid+Semantic vs strict vector filtering.",
+      "Check PTU capacity vs Token-Per-Minute (TPM) 429 retry/failover patterns.",
+      "Remember AI-103 covers Computer Vision (13%), Text/Speech (13%) & Info Extraction (13%)."
+    ]
+  },
+  "aip-c01": {
+    "code": "AIP-C01",
+    "title": "AWS GenAI Developer Pro — 60-Second Sprint",
+    "examSnapshot": {
+      "questions": 75,
+      "durationMinutes": 180,
+      "passMark": "750 / 1000",
+      "topDomains": "FM Integration & Data (31%) + Implementation & Integration (26%)"
+    },
+    "seconds0to20": [
+      "57% of AIP-C01 focuses on selecting/switching Amazon Bedrock FMs, cross-region inference profiles, Knowledge Bases RAG chunking, and agent workflows.",
+      "Know when to use **hybrid search + reranking** vs metadata pre-filtering in Bedrock Knowledge Bases (OpenSearch Serverless, Aurora pgvector, S3 Vectors)."
+    ],
+    "seconds20to40": [
+      "For agentic apps: configure **Amazon Bedrock Agents**, Model Context Protocol (**MCP**) servers, stop rules, and Lambda human-in-the-loop (HITL) approvals.",
+      "Protect sensitive queries with **Bedrock Guardrails** (topic blocks, PII masking, Contextual Grounding Check) and least-privilege IAM/KMS boundaries."
+    ],
+    "seconds40to60": [
+      "Optimize cost & latency via **Prompt Caching**, **Intelligent Prompt Routing** (haiku/nova-lite vs sonnet/nova-pro), and semantic caching.",
+      "Evaluate & troubleshoot using **Bedrock Model Evaluation**, Model Invocation Logs in CloudWatch/S3, and canary/shadow rollouts."
+    ],
+    "numbersToMemorize": [
+      {
+        "value": "750 / 1000",
+        "label": "Minimum scaled passing score (75 Qs: 65 scored + 10 unscored, 180 mins)"
+      },
+      {
+        "value": "31% + 26%",
+        "label": "FM Integration/Data (31%) + Implementation & Agentic Workflows (26%)"
+      },
+      {
+        "value": "Cross-Region",
+        "label": "Bedrock Inference Profiles auto-route bursts across AWS regions for higher RPM"
+      },
+      {
+        "value": "20% Safety",
+        "label": "AI Safety, Security & Governance (Bedrock Guardrails, KMS, Lake Formation, Macie)"
+      },
+      {
+        "value": "50% Batch",
+        "label": "Amazon Bedrock Batch Inference discounts offline bulk jobs vs synchronous calls"
+      }
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "On-demand Bedrock endpoint throttles during regional traffic spikes",
+        "choice": "Switch invocations to a Bedrock Cross-Region Inference Profile"
+      },
+      {
+        "scenario": "Autonomous Bedrock Agent invokes sensitive financial or DDL mutations",
+        "choice": "Enforce return-of-control / Human-in-the-Loop confirmation before Lambda execution"
+      },
+      {
+        "scenario": "RAG system returns plausible-sounding stats contradicted by retrieved chunks",
+        "choice": "Enable Bedrock Guardrails Contextual Grounding Check & score thresholds"
+      },
+      {
+        "scenario": "Reduce token cost on heterogeneous queries spanning trivial and complex prompts",
+        "choice": "Use Amazon Bedrock Intelligent Prompt Routing + Prompt Caching"
+      },
+      {
+        "scenario": "Text-to-SQL assistant could expose restricted warehouse rows to unauthorized callers",
+        "choice": "Propagate caller identity into AWS Lake Formation fine-grained row/column RBAC"
+      },
+      {
+        "scenario": "Overnight job summarizes 500,000 support archives with no real-time SLA",
+        "choice": "Use Amazon Bedrock Batch Inference on S3 inputs for 50% token savings"
+      }
+    ],
+    "preExamChecklist": [
+      "Distinguish Bedrock Knowledge Base chunking (fixed, hierarchical, semantic, custom Lambda).",
+      "Know MCP tool integration, return-of-control, and Bedrock Trace debugging.",
+      "Understand Prompt Caching vs Semantic Caching vs Batch Inference savings.",
+      "Review Model Invocation Logs, Bedrock Evaluations, and KMS/PrivateLink isolation."
+    ]
+  },
+  "gcp-gal": {
+    "code": "GCP-GAL",
+    "title": "Google Cloud GenAI Leader — 60-Second Sprint",
+    "examSnapshot": {
+      "questions": 55,
+      "durationMinutes": 90,
+      "passMark": "~70% (Pass/Fail)",
+      "topDomains": "GCP GenAI Offerings (35%) + Fundamentals of GenAI (30%)"
+    },
+    "seconds0to20": [
+      "65% covers Google Cloud's GenAI ecosystem (**Gemini Enterprise**, **Vertex AI**, **Model Garden**, **Customer Engagement Suite**) and foundational ML/data lifecycle concepts.",
+      "Know when to pick prebuilt SaaS (**Gemini for Google Workspace / Gemini App**) vs no-code/low-code (**Vertex AI Agent Builder**) vs custom pro-code (**Vertex AI**)."
+    ],
+    "seconds20to40": [
+      "Understand how **RAG / Grounding with Google Search or enterprise data**, **few-shot prompting**, **temperature/top-K/top-P**, and fine-tuning improve accuracy.",
+      "Structured tables suit classical ML / tabular AutoML; unstructured PDFs, audio, code & video unlock **multimodal foundation models**."
+    ],
+    "seconds40to60": [
+      "Domain 4 (15%) focuses on business strategy: prioritizing high-ROI repeatable workflows, human oversight, change management, and Google's **SAIF** + Responsible AI principles.",
+      "Always pair model deployment with human-in-the-loop review on regulated medical, legal, or financial decisions."
+    ],
+    "numbersToMemorize": [
+      {
+        "value": "50–60 Qs",
+        "label": "Exam format: 90 minutes, non-coding leadership track (~$99 USD)"
+      },
+      {
+        "value": "35% + 30%",
+        "label": "Google Cloud GenAI Offerings (35%) + GenAI Fundamentals (30%)"
+      },
+      {
+        "value": "3-Layer Stack",
+        "label": "Infrastructure (TPUs/GPUs) -> Platform (Vertex AI / Model Garden) -> Apps (Gemini)"
+      },
+      {
+        "value": "Low Temp",
+        "label": "Set Temperature near 0.0–0.2 for factual/deterministic enterprise summaries"
+      },
+      {
+        "value": "100% Private",
+        "label": "Vertex AI prompts & fine-tuning data stay isolated from public foundation models"
+      }
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "Marketing & ops staff need instant email drafting & Sheets analysis with zero build",
+        "choice": "Enable Gemini for Google Workspace"
+      },
+      {
+        "scenario": "Company wants grounded internal Q&A chatbot over PDFs without managing infra",
+        "choice": "Build using Vertex AI Agent Builder with Enterprise Search grounding"
+      },
+      {
+        "scenario": "AI team wants open-weight Llama/Mistral alongside proprietary Gemini & Imagen",
+        "choice": "Browse, test, and deploy via Vertex AI Model Garden"
+      },
+      {
+        "scenario": "Chatbot invents outdated product pricing or policy facts despite crisp prompt wording",
+        "choice": "Add RAG / Grounding against verified internal data stores before fine-tuning"
+      },
+      {
+        "scenario": "Executive board wants guardrails against data leakage, prompt injection & AI risk",
+        "choice": "Adopt Google's Secure AI Framework (SAIF) + Responsible AI safety filters"
+      },
+      {
+        "scenario": "Historical BigQuery table predicts numeric equipment failure 7 days ahead",
+        "choice": "Use Predictive ML / AutoML Tabular rather than a generative LLM"
+      }
+    ],
+    "preExamChecklist": [
+      "Know the difference between Prebuilt Apps (Gemini Enterprise/Workspace), Agent Builder, and Vertex AI.",
+      "Distinguish Training vs Fine-Tuning vs RAG Grounding vs Prompt Engineering.",
+      "Remember Sampling parameters: Temperature (creativity) vs Grounding (truthfulness).",
+      "Review Google's Responsible AI & SAIF governance criteria for enterprise ROI."
+    ]
   }
 }

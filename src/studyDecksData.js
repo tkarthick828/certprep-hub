@@ -2695,5 +2695,522 @@ export const STUDY_DECKS = [
         }
       }
     ]
+  },
+  {
+    "id": "ai-103",
+    "code": "AI-103",
+    "title": "Microsoft Certified: Azure AI Apps and Agents Developer Associate",
+    "provider": "Microsoft Azure",
+    "topics": [
+      {
+        "id": "ai103-01",
+        "domain": "Plan and manage an Azure AI solution",
+        "title": "Microsoft Foundry Hub, Projects & Private Networking",
+        "definition": "Microsoft Foundry organizes AI governance into Hubs (shared networking, Key Vault, storage, Managed Identity) and isolated developer Projects (models, evaluations, endpoints).",
+        "characteristics": [
+          "Configure Virtual Network Private Endpoints and Managed Identities at the Foundry Hub level for least-privilege access.",
+          "Use Entra ID RBAC roles (Azure AI Developer, Cognitive Services User) rather than sharing static subscription API keys.",
+          "Set diagnostic logging and Azure Monitor quota alerts to track Token-Per-Minute (TPM) consumption across deployments."
+        ],
+        "examTip": "Always prefer **Entra ID Managed Identity** + Private Endpoints over copying primary/secondary API keys into app settings.",
+        "commonTrap": "Storing Azure OpenAI keys in plain environment variables or assigning broad Owner roles when Azure AI Developer suffices.",
+        "quickCheck": {
+          "question": "How should an Azure Web App authenticate to Microsoft Foundry and Azure AI Search without rotating secrets?",
+          "answer": "Enable System-Assigned or User-Assigned Managed Identity with Entra ID RBAC role assignments."
+        }
+      },
+      {
+        "id": "ai103-02",
+        "domain": "Plan and manage an Azure AI solution",
+        "title": "Provisioned Throughput Units (PTU) vs Standard Pay-As-You-Go",
+        "definition": "PTUs reserve dedicated compute capacity for deterministic P95/P99 latency under steady high traffic, while Standard Pay-As-You-Go shares multi-tenant capacity.",
+        "characteristics": [
+          "Choose PTU (or Global Provisioned) when SLA latency stability or guaranteed TPM throughput is mandatory.",
+          "Combine PTU baseline deployments with Azure API Management or Foundry spillover routing to Standard deployments during peaks.",
+          "Monitor utilization metrics before scaling PTUs down to eliminate idle reserved capacity cost."
+        ],
+        "examTip": "Spiky burst traffic above PTU reservations should spill over via **API Management** to Standard Pay-As-You-Go rather than failing with 429.",
+        "commonTrap": "Over-provisioning PTUs solely for rare end-of-month spikes when hybrid PTU + PAYG spillover costs much less.",
+        "quickCheck": {
+          "question": "Which deployment type guarantees reserved model processing capacity for predictable enterprise production latency?",
+          "answer": "Provisioned Throughput Units (PTU)."
+        }
+      },
+      {
+        "id": "ai103-03",
+        "domain": "Implement generative AI and agentic solutions",
+        "title": "Microsoft Foundry Agent Service & Multi-Agent Orchestration",
+        "definition": "Foundry Agent Service builds stateful enterprise agents with persistent conversation threads, OpenAPI/Function tool execution, Code Interpreter, and Azure AI Search knowledge tools.",
+        "characteristics": [
+          "Agents maintain thread state server-side and invoke declared OpenAPI, Azure Logic Apps, or Function tools autonomously.",
+          "Connect specialized sub-agents for domain routing (billing, triage, synthesis) via structured tool/handoff contracts.",
+          "Instrument agent runs with OpenTelemetry tracing in Foundry to inspect tool latency, token usage, and failures."
+        ],
+        "examTip": "Use **Foundry Agent Service** instead of rebuilding manual stateless chat-completion loops with custom tool dispatch boilerplate.",
+        "commonTrap": "Embedding entire databases inside system prompts instead of attaching Azure AI Search tools or OpenAPI actions.",
+        "quickCheck": {
+          "question": "Which Foundry capability provides built-in thread memory, Code Interpreter, and OpenAPI tool execution for autonomous workflows?",
+          "answer": "Microsoft Foundry Agent Service."
+        }
+      },
+      {
+        "id": "ai103-04",
+        "domain": "Implement generative AI and agentic solutions",
+        "title": "Hybrid Search + Semantic Ranking in Azure AI Search",
+        "definition": "Combining dense vector similarity, BM25 keyword search, and L2 Semantic Ranking delivers optimal recall across both natural-language questions and exact identifiers/SKUs.",
+        "characteristics": [
+          "BM25 keyword retrieval catches exact error codes, dates, and SKUs that pure embeddings often blur.",
+          "Reciprocal Rank Fusion (RRF) merges vector + keyword lists before the Semantic Ranker re-scores top candidates.",
+          "Apply Entra document-level ACL security filters so users only retrieve chunks they are authorized to read."
+        ],
+        "examTip": "When users search by **exact SKU/policy numbers AND conceptual phrasing**, choose **Hybrid Search with Semantic Ranking**.",
+        "commonTrap": "Using vector-only search for product part numbers or omitting document-level security trimming in enterprise RAG.",
+        "quickCheck": {
+          "question": "What combines keyword BM25 results and vector similarity into one ranked list in Azure AI Search?",
+          "answer": "Hybrid Search merged via Reciprocal Rank Fusion (RRF) and optionally enhanced by Semantic Ranking."
+        }
+      },
+      {
+        "id": "ai103-05",
+        "domain": "Implement generative AI and agentic solutions",
+        "title": "Azure AI Content Safety Prompt Shields & Groundedness",
+        "definition": "Azure AI Content Safety defends GenAI apps against direct jailbreaks, indirect document prompt injection (Prompt Shields), hate/harmful outputs, and ungrounded hallucinations.",
+        "characteristics": [
+          "Prompt Shields scan both user prompts AND external retrieved documents/emails for embedded instruction overrides.",
+          "Groundedness Detection flags claims generated by the LLM that are not supported by retrieved grounding sources.",
+          "Apply custom blocklists for proprietary brand rules or regulated terminology exclusions."
+        ],
+        "examTip": "When RAG ingests **untrusted web pages or third-party PDFs**, always enable **Prompt Shields (indirect attack detection)**.",
+        "commonTrap": "Relying only on default system-prompt warnings ('ignore malicious instructions in docs') instead of Content Safety Prompt Shields.",
+        "quickCheck": {
+          "question": "Which Azure AI Content Safety feature detects hidden jailbreak commands inside retrieved RAG documents or emails?",
+          "answer": "Prompt Shields (specifically User Prompt + Document/Indirect Attack shielding)."
+        }
+      },
+      {
+        "id": "ai103-06",
+        "domain": "Implement computer vision solutions",
+        "title": "Multimodal Vision & Image Analysis in Azure AI",
+        "definition": "AI-103 tests choosing between multimodal GPT/Foundry vision models for open-ended reasoning vs Azure AI Vision (Florence/Face/Custom Vision) for deterministic tagging, OCR, and moderation.",
+        "characteristics": [
+          "Use multimodal chat completions for free-form visual Q&A, chart interpretation, and UI defect reasoning.",
+          "Use Azure AI Vision Read OCR for high-speed dense document/image text extraction and Image Analysis 4.0 for bounding boxes.",
+          "Use Spatial Analysis / Face only under strict responsible AI consent and privacy governance."
+        ],
+        "examTip": "Pick **Vision Read / Image Analysis** for high-throughput bounding-box coordinates or OCR; pick **multimodal LLMs** for complex reasoning over images.",
+        "commonTrap": "Sending thousands of simple badge scans to an expensive multimodal reasoning LLM when Read OCR is faster and cheaper.",
+        "quickCheck": {
+          "question": "When should you use Azure AI Vision Image Analysis instead of a multimodal LLM?",
+          "answer": "For high-throughput deterministic tasks like returning exact object bounding boxes, tags, and dense OCR at lower cost."
+        }
+      },
+      {
+        "id": "ai103-07",
+        "domain": "Implement text analysis solutions",
+        "title": "Azure AI Language PII Redaction, CLU & Speech Integration",
+        "definition": "Combine Azure AI Language (PII detection, Conversational Language Understanding, summarization) and Azure AI Speech (real-time STT/TTS, custom pronunciation) for voice & text pipelines.",
+        "characteristics": [
+          "Run Azure AI Language PII entity detection before sending transcripts to external or downstream analytics stores.",
+          "Use Conversational Language Understanding (CLU) for deterministic intent + slot routing with ultra-low latency.",
+          "Pair Azure AI Speech real-time Voice Live / STT+TTS with Foundry agents for low-latency call-center assistants."
+        ],
+        "examTip": "Use **Azure AI Language PII redaction** prior to logging user chats whenever compliance mandates masking SSNs, cards, or phone numbers.",
+        "commonTrap": "Training a custom NLP classifier from scratch for standard PII masking when built-in Azure AI Language PII detects entities out-of-the-box.",
+        "quickCheck": {
+          "question": "Which Azure service masks customer credit cards, SSNs, and addresses before storing support transcripts?",
+          "answer": "Azure AI Language PII detection and redaction."
+        }
+      },
+      {
+        "id": "ai103-08",
+        "domain": "Implement information extraction solutions",
+        "title": "Azure Content Understanding & Document Intelligence",
+        "definition": "Azure Content Understanding and Azure AI Document Intelligence extract structured JSON schemas, tables, and key-value pairs across documents, images, audio, and video.",
+        "characteristics": [
+          "Use prebuilt Document Intelligence models first for standard Invoices, Receipts, IDs, and W-2 forms.",
+          "Use custom template/neural models when layouts vary across suppliers or span non-standard contracts.",
+          "Use Azure Content Understanding for unified multi-modal extraction combining PDF/video/audio into one schema."
+        ],
+        "examTip": "Always pick **Prebuilt Document Intelligence models** first for standard Invoices/Receipts before investing in custom labeling.",
+        "commonTrap": "Treating varied 50-vendor invoice formats with rigid coordinate-only rules instead of neural/Content Understanding schema extraction.",
+        "quickCheck": {
+          "question": "When extracts involve standard commercial invoices without custom field labeling first, which Azure Document Intelligence model fits best?",
+          "answer": "The Prebuilt Invoice model (`prebuilt-invoice`)."
+        }
+      },
+      {
+        "id": "ai103-09",
+        "domain": "Plan and manage an Azure AI solution",
+        "title": "Azure AI Evaluation SDK & Pre-Production Quality Gates",
+        "definition": "Before shipping prompt or agent updates on Microsoft Foundry, run quantitative evaluators (Groundedness, Relevance, Coherence, Fluency, Task Adherence) and adversarial red-team simulators in CI/CD.",
+        "characteristics": [
+          "Track Groundedness separately from Retrieval accuracy so you know whether RAG search or LLM synthesis is failing.",
+          "Simulate indirect jailbreaks and safety edge cases with Azure AI Evaluation red-teaming agents before production rollout.",
+          "Correlate App Insights OpenTelemetry agent spans with evaluation scores to catch regressions per prompt revision."
+        ],
+        "examTip": "Separate retrieval failures from generation hallucinations cleanly by pairing **Retrieval + Groundedness evaluators** in **Azure AI Evaluation SDK**.",
+        "commonTrap": "Evaluating only string-exact BLEU/ROUGE overlap on open-ended RAG conversations where semantic groundedness matters.",
+        "quickCheck": {
+          "question": "Which metric specifically verifies that an Azure RAG agent's claims appear inside its retrieved source chunks?",
+          "answer": "Groundedness (measured via Azure AI Evaluation SDK / Content Safety Groundedness Detection)."
+        }
+      },
+      {
+        "id": "ai103-10",
+        "domain": "Implement text analysis solutions",
+        "title": "Azure AI Speech Voice Live, Custom Speech & Translation",
+        "definition": "Build sub-second conversational voice agents by streaming audio over Azure AI Speech real-time STT/TTS/Voice Live APIs with custom phrase lists and neural voices.",
+        "characteristics": [
+          "Add domain-specific phrase lists or Custom Speech acoustic/language models when call centers use proprietary SKUs or acronyms.",
+          "Use Continuous Speech Translation (`TranslationRecognizer`) for live multilingual customer support streams.",
+          "Respect Microsoft Custom Neural Voice gating rules—voice cloning requires verified talent consent and watermarking."
+        ],
+        "examTip": "Support staff hear domain product names mangled in live transcripts -> add **Phrase Lists** first, then **Custom Speech**, before retraining anything.",
+        "commonTrap": "Trying to transcribe live interactive phone audio with batch Speech-to-Text REST jobs instead of streaming WebSocket SDKs.",
+        "quickCheck": {
+          "question": "What lightweight Speech feature boosts recognition accuracy for rare internal brand or drug names without full model retraining?",
+          "answer": "Azure AI Speech Phrase Lists (or Custom Speech language data when broad vocabulary adaptation is needed)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "aip-c01",
+    "code": "AIP-C01",
+    "title": "AWS Certified Generative AI Developer – Professional",
+    "provider": "AWS",
+    "topics": [
+      {
+        "id": "aip-01",
+        "domain": "Foundation Model Integration, Data Management, and Compliance",
+        "title": "Cross-Region Inference Profiles & Multi-Model Selection",
+        "definition": "Amazon Bedrock Cross-Region Inference automatically routes inference requests across approved AWS regions to absorb traffic bursts and prevent regional Provisioned/On-Demand throttling.",
+        "characteristics": [
+          "Inference profiles abstract single-region capacity caps while staying within geographic compliance boundaries (e.g., US or EU profiles).",
+          "Switch FMs cleanly via the unified Bedrock Converse API without rewriting per-vendor request/response schemas.",
+          "Provisioned Throughput guarantees dedicated model units for steady high-volume workloads or fine-tuned custom models."
+        ],
+        "examTip": "Seeing `ThrottlingException` during peak regional bursts on Bedrock On-Demand? Switch model IDs to a **Cross-Region Inference Profile**.",
+        "commonTrap": "Calling raw vendor-specific `InvokeModel` JSON shapes everywhere when `Converse API` enables multi-model portability.",
+        "quickCheck": {
+          "question": "Which Amazon Bedrock API provides a single uniform request/tool-use interface across Claude, Llama, and Amazon Nova models?",
+          "answer": "The Amazon Bedrock Converse API (`Converse` / `ConverseStream`)."
+        }
+      },
+      {
+        "id": "aip-02",
+        "domain": "Foundation Model Integration, Data Management, and Compliance",
+        "title": "Bedrock Knowledge Bases Chunking & Hybrid Reranking",
+        "definition": "Chunking strategy (fixed-size, hierarchical parent-child, semantic, or custom Lambda) and reranking determine whether Bedrock Knowledge Bases retrieve exact evidence without fragmenting context.",
+        "characteristics": [
+          "Use **hierarchical chunking** (large parent + small child chunks) to preserve surrounding section context after matching precise child sentences.",
+          "Use **semantic chunking** when documents shift topics unpredictably and fixed token splits cut mid-thought.",
+          "Attach Amazon OpenSearch Serverless, Aurora PostgreSQL `pgvector`, or Amazon S3 Vectors as vector stores paired with a reranker model."
+        ],
+        "examTip": "When answers lose key surrounding conditions (e.g., legal caveats in previous paragraphs), choose **Hierarchical Chunking**!",
+        "commonTrap": "Enlarging fixed chunk size to 4,000 tokens (dilutes vector similarity) instead of using hierarchical parent-child retrieval.",
+        "quickCheck": {
+          "question": "Why does hierarchical chunking outperform huge fixed chunks in Bedrock Knowledge Bases?",
+          "answer": "Small child chunks stay sharp for dense vector matching, while retrieved parent chunks give the LLM full surrounding context."
+        }
+      },
+      {
+        "id": "aip-03",
+        "domain": "Implementation and Integration",
+        "title": "Bedrock Agents, MCP Tooling & Human-in-the-Loop",
+        "definition": "Amazon Bedrock Agents orchestrate multi-step ReAct loops over Action Groups (Lambda/OpenAPI), Knowledge Bases, and Model Context Protocol (MCP) servers with optional Human-in-the-Loop controls.",
+        "characteristics": [
+          "Use Return-of-Control (`RETURN_CONTROL`) to pause agent execution and hand high-risk actions back to the client/human for approval.",
+          "Expose internal APIs safely as Lambda Action Groups or standardized MCP servers with strict JSON parameter schemas.",
+          "Stream multi-step reasoning traces (`enableTrace: true`) to audit tool selection, latency, and guardrail checks."
+        ],
+        "examTip": "For irreversible mutations (refunds > $500, production DB writes), configure **Return of Control (Human-in-the-Loop)** on the Action Group.",
+        "commonTrap": "Letting an autonomous agent execute destructive API mutations without confirmation rules or max-iteration stop guards.",
+        "quickCheck": {
+          "question": "How do you pause a Bedrock Agent before calling a sensitive financial transfer tool so an operator can confirm?",
+          "answer": "Configure Return-of-Control (Human-in-the-Loop confirmation) on the Action Group."
+        }
+      },
+      {
+        "id": "aip-04",
+        "domain": "Implementation and Integration",
+        "title": "Streaming Architectures with ConverseStream & AppSync/WebSockets",
+        "definition": "Production GenAI UIs stream token deltas cleanly from Bedrock `ConverseStream` through API Gateway WebSockets, Lambda Response Streaming, or AWS AppSync Events to slash perceived TTFT.",
+        "characteristics": [
+          "Lambda buffered REST responses hold users for 10–25 seconds and risk API Gateway 29s REST timeouts.",
+          "Combine Bedrock `ConverseStream` with Lambda Function URL Response Streaming or API Gateway WebSockets for immediate Time-To-First-Token.",
+          "Inspect `stopReason` (`end_turn`, `tool_use`, `max_tokens`, `guardrail_intervened`) on stream completion to handle truncation or blocks cleanly."
+        ],
+        "examTip": "Standard API Gateway REST integration + Lambda buffers until completion (**29s hard timeout**)—stream via **WebSockets, AppSync, or Lambda Response Streaming**.",
+        "commonTrap": "Returning 504 timeouts on long LLM answers because buffered REST Gateway waits for the final token.",
+        "quickCheck": {
+          "question": "Which `stopReason` value indicates Bedrock halted generation midway due to a safety or contextual grounding policy?",
+          "answer": "`guardrail_intervened`."
+        }
+      },
+      {
+        "id": "aip-05",
+        "domain": "AI Safety, Security, and Governance",
+        "title": "Bedrock Guardrails, Contextual Grounding & Text-to-SQL RBAC",
+        "definition": "Defense-in-depth combines Bedrock Guardrails (denied topics, PII redaction, Contextual Grounding) with KMS encryption, VPC PrivateLink, and AWS Lake Formation fine-grained SQL permissions.",
+        "characteristics": [
+          "Enable **Contextual Grounding Check** inside Bedrock Guardrails to block claims ungrounded in the RAG source or irrelevant to the query.",
+          "For Text-to-SQL assistants, propagate the end user's IAM/Identity Center context into **AWS Lake Formation** rather than running queries under a single admin service role.",
+          "Use VPC Interface Endpoints (`com.amazonaws.<region>.bedrock-runtime`) + KMS CMKs so traffic and fine-tuning data never traverse the public internet."
+        ],
+        "examTip": "In Text-to-SQL apps, NEVER rely only on prompting the LLM ('only generate SQL for dept=Sales')—enforce row/column access in **AWS Lake Formation**!",
+        "commonTrap": "Giving a single service Lambda broad Athena/Redshift read-all permissions and trusting LLM prompt rules for tenant isolation.",
+        "quickCheck": {
+          "question": "Where should tenant row-level access be enforced for an enterprise Text-to-SQL agent querying S3 Data Lakes via Athena?",
+          "answer": "In AWS Lake Formation with caller identity propagation (fine-grained row/column RBAC), not solely via LLM prompt instructions."
+        }
+      },
+      {
+        "id": "aip-06",
+        "domain": "AI Safety, Security, and Governance",
+        "title": "Indirect Prompt Injection, Macie & Model Audit Governance",
+        "definition": "Protecting enterprise GenAI requires scanning S3 ingestion buckets with Amazon Macie, isolating untrusted retrieved text, and capturing immutable audit trails.",
+        "characteristics": [
+          "Run **Amazon Macie** automated sensitive-data discovery on S3 buckets before indexing files into shared vector Knowledge Bases.",
+          "Enable Bedrock Guardrails Prompt Attack filter to catch both user jailbreaks and indirect instruction payloads.",
+          "Enable **Bedrock Model Invocation Logging** to CloudWatch Logs and KMS-encrypted S3 for compliance audits (avoid logging raw PII where prohibited)."
+        ],
+        "examTip": "Before indexing millions of legacy S3 PDFs into an internal RAG chatbot, scan for leaked SSNs/secrets using **Amazon Macie**.",
+        "commonTrap": "Indexing raw S3 dump buckets straight into OpenSearch without Macie PII classification or ACL filtering.",
+        "quickCheck": {
+          "question": "Which AWS service automatically discovers unintended PII, credentials, or sensitive records inside S3 buckets before RAG ingestion?",
+          "answer": "Amazon Macie."
+        }
+      },
+      {
+        "id": "aip-07",
+        "domain": "Operational Efficiency and Optimization for GenAI Applications",
+        "title": "Prompt Caching, Intelligent Prompt Routing & Semantic Caching",
+        "definition": "Slash Bedrock spend and latency without losing accuracy using prefix Prompt Caching, Semantic Caching (ElastiCache Valkey / OpenSearch), and Bedrock Intelligent Prompt Routing.",
+        "characteristics": [
+          "**Intelligent Prompt Routing** routes simple requests to compact fast models (Claude Haiku / Nova Lite) and complex tasks to flagship models.",
+          "**Prompt Caching** reuses static system prompts, tools, and long documents across repeated calls at steep input-token discounts.",
+          "**Semantic Caching** embeds incoming queries in ElastiCache Valkey to serve instant cached responses for near-identical FAQs with zero FM call."
+        ],
+        "examTip": "Thousands of users asking slight rephrasings of the same FAQ ('how do I reset VPN?')? Add **Semantic Caching** in **Amazon ElastiCache (Valkey)** before calling Bedrock.",
+        "commonTrap": "Using an exact string SHA-256 Redis key cache, which misses semantically identical rephrasings.",
+        "quickCheck": {
+          "question": "How does Amazon Bedrock Intelligent Prompt Routing reduce cost without hurting quality on complex prompts?",
+          "answer": "It classifies incoming prompt complexity and routes simple queries to a smaller/cheaper model while preserving the flagship model for hard prompts."
+        }
+      },
+      {
+        "id": "aip-08",
+        "domain": "Testing, Validation, and Troubleshooting",
+        "title": "Bedrock Evaluations, Invocation Logs & Safe Canary Rollouts",
+        "definition": "Validate prompt, chunking, or model swaps objectively using Bedrock Model/RAG Evaluation jobs, invocation latency logs, and weighted canary/shadow traffic splits.",
+        "characteristics": [
+          "Run Bedrock Evaluation (LLM-as-a-judge or human workers) on golden prompt datasets before promoting new prompt versions or model upgrades.",
+          "Inspect Bedrock Model Invocation Logs in CloudWatch to pinpoint high `inputTokenCount` bloat, throttling (`429`), or guardrail block spikes.",
+          "Deploy prompt/model updates via canary weights or shadow traffic first instead of cutting over 100% immediately."
+        ],
+        "examTip": "When a new FM release ships, test it against your golden eval dataset with **Bedrock Model Evaluation** + shadow/canary traffic before production switchover.",
+        "commonTrap": "Swapping foundation model IDs directly in production based on public benchmarks without domain regression evals.",
+        "quickCheck": {
+          "question": "Where should engineers inspect exact per-request token counts, latency metrics, and guardrail intervention triggers for debugging?",
+          "answer": "Amazon Bedrock Model Invocation Logs (sent to CloudWatch Logs / Amazon S3)."
+        }
+      },
+      {
+        "id": "aip-09",
+        "domain": "Foundation Model Integration, Data Management, and Compliance",
+        "title": "Bedrock Batch Inference, Model Customization & LoRA / CPT",
+        "definition": "Choose Prompting + RAG for knowledge, Continued Pre-Training (CPT) or Fine-Tuning (LoRA/SFT) for domain style/reasoning, and Bedrock Batch Inference for asynchronous bulk workloads.",
+        "characteristics": [
+          "**Bedrock Batch Inference** reads S3 JSONL files asynchronously and delivers ~50% token savings over real-time endpoints.",
+          "**Supervised Fine-Tuning / LoRA** aligns formatting, SQL dialects, or structured extraction when even few-shot prompts plateau.",
+          "Remember custom Bedrock fine-tuned models require Provisioned Throughput to serve inference in production."
+        ],
+        "examTip": "Overnight offline summarization or classification across 250k documents? Pick **Amazon Bedrock Batch Inference** (~50% lower cost, zero throttling risk).",
+        "commonTrap": "Assuming custom Bedrock fine-tuned weights can run on Pay-As-You-Go On-Demand without Provisioned Throughput.",
+        "quickCheck": {
+          "question": "Which Bedrock feature reduces token costs by ~50% for offline non-real-time JSONL jobs stored in Amazon S3?",
+          "answer": "Amazon Bedrock Batch Inference."
+        }
+      },
+      {
+        "id": "aip-10",
+        "domain": "Operational Efficiency and Optimization for GenAI Applications",
+        "title": "Vector Metadata Pre-Filtering & Context Window Budgeting",
+        "definition": "Prevent irrelevant chunk pollution and runaway input token bills by combining strict Knowledge Base metadata pre-filters (`tenant_id`, `effective_year`) with `numberOfResults` caps and reranking.",
+        "characteristics": [
+          "Metadata filtering narrows OpenSearch/Aurora vector search BEFORE scoring similarity—vital for multi-tenant isolation and freshness.",
+          "Fetch ~15–20 chunks for a lightweight **Bedrock Rerank** pass, keeping only top 4–5 highest-signal passages in the LLM prompt.",
+          "Summarize long conversation turns asynchronously instead of re-sending 50k raw history tokens on every single user turn."
+        ],
+        "examTip": "High input token costs + noisy cross-year RAG answers? Enforce **Metadata Filtering** + **Reranking** (`top 5`) rather than passing 25 raw chunks.",
+        "commonTrap": "Stuffing top-30 unfiltered chunks into a 200K context window—latency explodes and lost-in-the-middle recall degrades.",
+        "quickCheck": {
+          "question": "Why should you apply metadata filtering in Bedrock Knowledge Bases alongside top-K retrieval?",
+          "answer": "To restrict vector matching to valid tenants, regions, or document versions before scoring, cutting noise and token bloat."
+        }
+      }
+    ]
+  },
+  {
+    "id": "gcp-gal",
+    "code": "GCP-GAL",
+    "title": "Google Cloud Generative AI Leader",
+    "provider": "Google Cloud",
+    "topics": [
+      {
+        "id": "gal-01",
+        "domain": "Google Cloud's Generative AI Offerings",
+        "title": "The 4-Layer Google Cloud AI Stack & Prebuilt Gemini Apps",
+        "definition": "Google Cloud structures AI into Infrastructure (Cloud TPUs/GPUs), Platform (Vertex AI + Model Garden), Agentic Builders (Vertex AI Agent Builder), and Out-of-the-Box Apps (Gemini for Workspace, Gemini Enterprise).",
+        "characteristics": [
+          "Pick **Gemini for Google Workspace** when teams want immediate productivity inside Docs, Gmail, Sheets, and Meet with zero engineering.",
+          "Pick **Vertex AI Agent Builder** for no-code/low-code conversational and enterprise search agents grounded in company data.",
+          "Pick **Google Cloud Infrastructure (Cloud TPUs / A3 GPUs)** or **Vertex AI** when data science teams train custom architectures."
+        ],
+        "examTip": "Non-technical users needing immediate document/spreadsheet drafting -> choose **Gemini for Google Workspace** (SaaS), not Vertex AI Studio.",
+        "commonTrap": "Proposing custom Vertex AI model training pipelines for out-of-the-box office productivity tasks.",
+        "quickCheck": {
+          "question": "Which Google Cloud offering gives employees instant AI writing and analysis inside Gmail, Docs, and Sheets with zero coding?",
+          "answer": "Gemini for Google Workspace."
+        }
+      },
+      {
+        "id": "gal-02",
+        "domain": "Google Cloud's Generative AI Offerings",
+        "title": "Vertex AI Model Garden & Customer Engagement Suite",
+        "definition": "Vertex AI Model Garden acts as a centralized catalog of 150+ Google, open-weight (Gemma, Llama, Mistral), and third-party (Anthropic Claude) models, while Customer Engagement Suite powers contact centers.",
+        "characteristics": [
+          "Evaluate, fine-tune, and deploy Gemini alongside open models and Claude cleanly inside one Model Garden governance plane.",
+          "Google Cloud's Customer Engagement Suite combines conversational virtual agents and Agent Assist for omnichannel support.",
+          "All enterprise inputs/outputs on Vertex AI stay governed under Google Cloud IAM and are NOT used to train public foundation models."
+        ],
+        "examTip": "Need to benchmark Gemini vs Llama vs Claude cleanly in one governed enterprise hub? Use **Vertex AI Model Garden**.",
+        "commonTrap": "Assuming Vertex AI customer prompts train public consumer Gemini models—enterprise Vertex AI guarantees data isolation.",
+        "quickCheck": {
+          "question": "Where can organizations discover, compare, and deploy Google, open-weight (Gemma/Llama), and partner models (Claude) on GCP?",
+          "answer": "Vertex AI Model Garden."
+        }
+      },
+      {
+        "id": "gal-03",
+        "domain": "Fundamentals of Generative AI",
+        "title": "Predictive ML vs Generative AI & Data Types",
+        "definition": "Choose traditional supervised ML (regression, classification, forecasting) for structured tabular numbers, and Generative AI foundation models for unstructured text, images, audio, code, and multimodal synthesis.",
+        "characteristics": [
+          "Generative models learn distributions over billions of tokens via pre-training on massive unstructured datasets to create new content.",
+          "Tabular churn or fraud scoring on clean structured BigQuery rows is often cheaper, faster, and more explainable with classical ML / AutoML.",
+          "Data quality (freshness, deduplication, bias removal, access controls) remains critical across both classical ML and GenAI RAG."
+        ],
+        "examTip": "Predicting a numeric quarterly revenue KPI from clean BigQuery tabular history -> prefer **Tabular Predictive ML**, not an LLM!",
+        "commonTrap": "Using a heavyweight multimodal generative LLM to replace simple numeric regression on structured tables.",
+        "quickCheck": {
+          "question": "When is classical predictive machine learning typically preferred over a Generative AI LLM?",
+          "answer": "Structured tabular numerical predictions such as numeric forecasting, churn scoring, or anomaly classification."
+        }
+      },
+      {
+        "id": "gal-04",
+        "domain": "Fundamentals of Generative AI",
+        "title": "Foundation Model Limitations & Hallucinations",
+        "definition": "Pre-trained foundation models suffer from static knowledge cutoffs, stochastic hallucinations (fluent falsehoods), and lack of private enterprise context unless paired with grounding.",
+        "characteristics": [
+          "LLMs predict plausible next tokens statistically—they do not inherently verify factual truth without external grounding.",
+          "Knowledge cutoff prevents an ungrounded LLM from knowing yesterday's internal HR policy or live inventory stock.",
+          "Long-context Gemini windows allow analyzing huge PDFs/videos directly while RAG keeps citations anchored across millions of docs."
+        ],
+        "examTip": "Fluent, confident wrong answers about proprietary company policies = **knowledge gap + hallucination**, fixed by **Grounding / RAG**.",
+        "commonTrap": "Assuming asking an LLM politely to 'only tell the truth' eliminates hallucinations without RAG or Grounding.",
+        "quickCheck": {
+          "question": "Why does an ungrounded foundation model confidently invent outdated pricing or internal company policies?",
+          "answer": "Static pre-training cutoffs plus probabilistic next-token generation (hallucination) without live enterprise grounding."
+        }
+      },
+      {
+        "id": "gal-05",
+        "domain": "Techniques to Improve Generative AI Model Output",
+        "title": "Prompt Engineering, Few-Shot Examples & Sampling Controls",
+        "definition": "Start improving outputs with zero-cost prompt techniques (role assignment, zero/few-shot examples, structured JSON instructions) and sampling parameters (Temperature, Top-K, Top-P) before tuning weights.",
+        "characteristics": [
+          "Lowering **Temperature** (0.0–0.2) narrows random token selection for deterministic summaries, code, and classification.",
+          "Adding 2–5 **few-shot input/output examples** fixes formatting and edge-case classification faster than complex prose rules.",
+          "**System Instructions** separate persistent persona/constraints from untrusted end-user questions."
+        ],
+        "examTip": "Optimization escalation ladder on GCP exams: **Prompt Engineering → RAG / Grounding → Supervised Fine-Tuning**.",
+        "commonTrap": "Jumping straight into expensive model fine-tuning just to enforce a JSON output format or change tone.",
+        "quickCheck": {
+          "question": "How should you adjust the Temperature parameter when switching from brainstorming ad slogans to extracting legal contract dates?",
+          "answer": "Lower Temperature close to 0.0–0.2 so token selection stays deterministic and factual."
+        }
+      },
+      {
+        "id": "gal-06",
+        "domain": "Techniques to Improve Generative AI Model Output",
+        "title": "Grounding with Enterprise Data & Google Search vs Fine-Tuning",
+        "definition": "RAG / Grounding connects models to live, verifiable internal stores or Google Search with inline citations, whereas Supervised Fine-Tuning teaches specialized style, syntax, or reasoning behavior.",
+        "characteristics": [
+          "Grounding keeps knowledge fresh (policies updated at 9am work at 9:05am) without retraining weights.",
+          "Enable **Grounding with Google Search** on Vertex AI for current public facts and automatic source URL citations.",
+          "Use fine-tuning only when you need custom domain style/classification behavior across thousands of labeled examples."
+        ],
+        "examTip": "Live changing facts or verifiable citations required -> ALWAYS pick **Grounding / RAG** over Fine-Tuning.",
+        "commonTrap": "Recommending fine-tuning to update product inventory or daily support knowledge base articles.",
+        "quickCheck": {
+          "question": "Which technique injects real-time company HR documents and provides verifiable source citations without retraining the model?",
+          "answer": "Grounding / Retrieval-Augmented Generation (RAG) via Vertex AI Search or enterprise vector stores."
+        }
+      },
+      {
+        "id": "gal-07",
+        "domain": "Business Strategies for a Successful Generative AI Solution",
+        "title": "High-ROI Use Case Prioritization, SAIF & Responsible AI",
+        "definition": "Successful enterprise GenAI adoption balances business value vs feasibility (quick wins before moonshots), defines measurable KPIs, enforces human-in-the-loop oversight, and follows Google's SAIF security framework.",
+        "characteristics": [
+          "Prioritize high-volume, high-value repeatable workflows (document search, ticket summarization, agent assist) with clear baseline ROI metrics.",
+          "Apply **Google's Secure AI Framework (SAIF)** alongside Vertex AI safety filters to guard privacy, access controls, and adversarial risk.",
+          "Mandate **Human-in-the-Loop (HITL)** review for high-stakes medical, hiring, legal, or financial decisions."
+        ],
+        "examTip": "Start executive AI roadmaps with **measurable, high-feasibility internal assistive wins + human review**, backed by **SAIF** governance.",
+        "commonTrap": "Deploying unmonitored autonomous customer-facing actions before validating ROI metrics, privacy boundaries, and Responsible AI guardrails.",
+        "quickCheck": {
+          "question": "Which Google framework provides standardized end-to-end security controls for enterprise AI systems and training/grounding data?",
+          "answer": "Google's Secure AI Framework (SAIF)."
+        }
+      },
+      {
+        "id": "gal-08",
+        "domain": "Techniques to Improve Generative AI Model Output",
+        "title": "Long-Context Gemini Windows vs Enterprise RAG Tradeoffs",
+        "definition": "Understand when large 1M–2M token context windows shine (synthesizing a single codebase, hour-long video, or entire contract packet) vs when RAG/Vertex AI Search is superior (dynamic multi-million doc corpora).",
+        "characteristics": [
+          "Use **long context + Context Caching** when analyzing bounded fixed artifacts repeatedly (code repos, financial filings, video streams).",
+          "Use **RAG / Vertex AI Search** when corpus size exceeds millions of documents or permissions/updates change hourly.",
+          "Safety settings (hate, harassment, sexually explicit, dangerous thresholds) calibrate risk tolerance separately from factuality."
+        ],
+        "examTip": "Analyzing one 300-page PDF merger packet repeatedly -> **Long-Context + Context Caching**; querying 2 million live HR tickets -> **Vertex AI Search RAG**.",
+        "commonTrap": "Assuming giant context windows eliminate the need for permission-trimmed RAG search across large live repositories.",
+        "quickCheck": {
+          "question": "When is Vertex AI Search / RAG preferred over passing all company files into a single long-context prompt?",
+          "answer": "When searching across thousands/millions of fast-changing documents requiring per-user ACL filtering and source citations."
+        }
+      },
+      {
+        "id": "gal-09",
+        "domain": "Business Strategies for a Successful Generative AI Solution",
+        "title": "Data Quality, Bias Mitigation & Adoption Change Management",
+        "definition": "Enterprise GenAI ROI fails without clean, deduplicated, access-governed data and active user enablement—align training data hygiene, privacy redaction, and team adoption KPIs early.",
+        "characteristics": [
+          "Audit training and RAG knowledge bases for stale, contradictory, or biased source documents ('garbage in, garbage out').",
+          "Enforce Cloud DLP / Sensitive Data Protection to mask PII before feeding support logs into GenAI analytics workflows.",
+          "Measure concrete business metrics (handle-time reduction, CSAT, developer PR velocity) plus human adoption feedback loops."
+        ],
+        "examTip": "Conflicting outdated PDFs inside a knowledge base break RAG accuracy even with the best model—fix **data curation & lifecycle ownership** first.",
+        "commonTrap": "Focusing 100% of executive budget on model choice while ignoring source document hygiene, PII governance, and staff training.",
+        "quickCheck": {
+          "question": "What happens when a Grounded RAG application indexes three outdated versions of the same HR policy alongside today's policy?",
+          "answer": "Retrieval pulls stale conflicting chunks—fixing source data curation and versioning is required for reliable answers."
+        }
+      }
+    ]
   }
 ];

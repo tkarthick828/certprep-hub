@@ -12,19 +12,27 @@ const ai = new GoogleGenAI({ apiKey: API_KEY, httpOptions: { apiVersion: 'v1beta
 
 // Fastest responsive Flash models first; overloaded models get cooled down cleanly
 const MODELS = [
-  'gemini-3.5-flash-lite',
   'gemini-3.6-flash',
-  'gemini-3.8-flash',
+  'gemini-3.5-flash',
+  'gemini-flash-lite-latest',
   'gemini-3.1-flash-lite',
+  'gemini-3.5-flash-lite',
+  'gemini-3.7-flash',
+  'gemini-3.8-flash',
+  'gemini-3-flash-preview',
+  'gemini-3.1-flash-lite-preview',
+  'gemini-flash-latest',
   'gemini-4-hydrogen',
+  'gemini-4-carbon',
+  'gemini-4-neon',
 ];
 
 const dailyExhaustedModels = new Set();
 const modelCooldownUntil = new Map();
 
 const LETTERS = ['A', 'B', 'C', 'D'];
-const BATCH_SIZE = 12;
-const CONCURRENCY = Number(process.env.GEN_CONCURRENCY || 4);
+const BATCH_SIZE = 15;
+const CONCURRENCY = Number(process.env.GEN_CONCURRENCY || 3);
 const TARGET_COUNT = Number(process.env.GEN_TARGET || 500);
 
 const SCENARIO_ANGLES = [
@@ -131,8 +139,9 @@ function validateCandidate(item, existingStems, questionIndex, allowAsLongest) {
   const minLen = Math.min(...lengths);
   const maxDistractorLen = Math.max(...lengths.filter((_, i) => i !== cIdx));
 
-  if (minLen < 42 || minLen < maxLen * 0.64) return null;
-  const isLongest = lengths[cIdx] > maxDistractorLen;
+  if (minLen < 42 || minLen < maxLen * 0.60) return null;
+  // Count ties (>=) just like pipeline/audit_banks.py (`== max(opt_lens)`)
+  const isLongest = lengths[cIdx] >= maxDistractorLen;
   if (isLongest && !allowAsLongest) return null;
   if (trimmedOpts.some((o) => BANNED_PATTERNS.some((rx) => rx.test(o)))) return null;
 
@@ -164,28 +173,36 @@ function validateCandidate(item, existingStems, questionIndex, allowAsLongest) {
   };
 }
 
-let modelPickCursor = 0;
+const lastSuccessAt = new Map();
 function pickAvailableModel() {
   const now = Date.now();
-  const activeFast = ['gemini-3.5-flash-lite', 'gemini-3.6-flash'].filter(
+  const candidates = MODELS.filter(
     (m) => !dailyExhaustedModels.has(m) && now >= (modelCooldownUntil.get(m) || 0)
   );
-  if (activeFast.length > 0) {
-    return activeFast[modelPickCursor++ % activeFast.length];
-  }
-  for (const m of MODELS) {
-    if (dailyExhaustedModels.has(m)) continue;
-    if (now < (modelCooldownUntil.get(m) || 0)) continue;
-    return m;
-  }
-  return null;
+  if (candidates.length === 0) return null;
+  // Prefer models that recently succeeded, preserving initial healthy priority order
+  candidates.sort((a, b) => (lastSuccessAt.get(b) || 0) - (lastSuccessAt.get(a) || 0));
+  return candidates[0];
 }
 
+let allModelsExhausted = false;
+
 async function callGeminiWithRetry(prompt, schema) {
-  for (let attempt = 0; attempt < 8; attempt++) {
+  for (let attempt = 0; attempt < 12; attempt++) {
+    if (dailyExhaustedModels.size >= MODELS.length) {
+      allModelsExhausted = true;
+      return { model: 'exhausted', items: [] };
+    }
+
     const model = pickAvailableModel();
     if (!model) {
-      await sleep(5000);
+      const now = Date.now();
+      const pendingWaits = MODELS.filter((m) => !dailyExhaustedModels.has(m))
+        .map((m) => (modelCooldownUntil.get(m) || 0) - now)
+        .filter((ms) => ms > 0);
+      const waitMs = pendingWaits.length > 0 ? Math.min(Math.min(...pendingWaits) + 400, 6000) : 3000;
+      console.log(`  [rate-limit] All models cooling down, waiting ${Math.ceil(waitMs / 1000)}s...`);
+      await sleep(waitMs);
       continue;
     }
 
@@ -195,28 +212,35 @@ async function callGeminiWithRetry(prompt, schema) {
         contents: prompt,
         config: {
           systemInstruction:
-            'You are a senior technical certification exam author. Write authentic, challenging scenario-based single-select questions with strictly balanced option lengths and accurate technical rationales.',
+            'You are a senior technical certification exam author. Write authentic, challenging scenario-based single-select questions with balanced option lengths and accurate technical rationales.',
           responseMimeType: 'application/json',
           responseSchema: schema,
           temperature: 0.78,
         },
       });
       const timeoutPromise = new Promise((_, rej) =>
-        setTimeout(() => rej(new Error('Request timeout 45s')), 45000)
+        setTimeout(() => rej(new Error('Request timeout 35s')), 35000)
       );
       const res = await Promise.race([apiPromise, timeoutPromise]);
-      return { model, items: JSON.parse(res.text) };
+      const rawText = String(res.text || '').replace(/```json|```/gi, '').replace(/,\s*([}\]])/g, '$1').trim();
+      lastSuccessAt.set(model, Date.now());
+      await sleep(250);
+      return { model, items: JSON.parse(rawText) };
     } catch (err) {
       const msg = String(err?.message || err);
-      if (msg.includes('404') || msg.includes('NOT_FOUND')) {
+      console.warn(`  [warn|${model}] ${msg.replace(/\s+/g, ' ').slice(0, 150)}`);
+      if (msg.includes('404') || msg.includes('NOT_FOUND') || msg.includes('PerDay') || msg.includes('GenerateRequestsPerDay')) {
         dailyExhaustedModels.add(model);
         continue;
       }
-      if (msg.includes('503') || msg.includes('UNAVAILABLE') || msg.includes('429') || msg.includes('RESOURCE_EXHAUSTED')) {
-        modelCooldownUntil.set(model, Date.now() + 45000);
-        continue;
+      if (msg.includes('400') || msg.includes('401') || msg.includes('403') || msg.includes('API key')) {
+        throw new Error(`Fatal Gemini API error on ${model}: ${msg.slice(0, 200)}`);
       }
-      await sleep(1500);
+      // Fast backoff on transient 503 spikes (5s) vs RPM/timeout (15s)
+      const cooldownMs = msg.includes('503') || msg.includes('UNAVAILABLE') ? 5000 : 15000;
+      modelCooldownUntil.set(model, Date.now() + cooldownMs);
+      lastSuccessAt.set(model, 0);
+      await sleep(300);
     }
   }
   return { model: 'none', items: [] };
@@ -243,7 +267,7 @@ function countLongest(questions) {
     if (idx < 0 || !Array.isArray(q.options)) continue;
     const lens = q.options.map((o) => String(o).length);
     const maxOther = Math.max(...lens.filter((_, i) => i !== idx));
-    if (lens[idx] > maxOther) n++;
+    if (lens[idx] >= maxOther) n++;
   }
   return n;
 }
@@ -316,8 +340,8 @@ async function generateExamBank(cert) {
         `Generate ${count} unique, realistic exam questions matching current 2026 official exam objectives.`,
         `Strict rules:`,
         `1. Stem: 48-85 words with concrete enterprise constraints, limits, error symptoms, or tradeoffs.`,
-        `2. Options: 4 plausible technical choices (110-145 characters each).`,
-        `3. CRITICAL LENGTH BALANCE: Make at least one distractor option longer than or equal to the correct option.`,
+        `2. Options: 4 plausible technical choices (95-140 characters each).`,
+        `3. CRITICAL LENGTH BALANCE: Keep the correct option crisp (~95-115 chars) and make 2 distractors slightly longer (~118-140 chars) so a distractor is longest.`,
         `4. Single best answer (correctIndex 0..3), 2-sentence explanation, and exact distractor rationales in wrongOptionNotes.`,
         `5. Do NOT repeat any of these existing scenarios:\n${domRecent || 'None yet'}`,
       ].join('\n');
@@ -325,12 +349,19 @@ async function generateExamBank(cert) {
       const { model, items } = await callGeminiWithRetry(prompt, batchSchema);
       dom.inFlight--;
 
-      if (!Array.isArray(items) || items.length === 0) continue;
+      if (allModelsExhausted) {
+        throw new Error('All configured Gemini models exhausted daily RPD quota. Progress saved — resume tomorrow or switch GEMINI_API_KEY.');
+      }
+      if (!Array.isArray(items) || items.length === 0) {
+        console.warn(`  [${cert.code}] Empty/skipped batch (${model}) on ${dom.name.slice(0, 24)}, retrying...`);
+        await sleep(2500);
+        continue;
+      }
 
       let added = 0;
       for (const item of items) {
         if (dom.have >= dom.target) break;
-        const allowLongest = longestCount / Math.max(1, questions.length) < 0.18;
+        const allowLongest = longestCount / Math.max(1, questions.length) < 0.23;
         const idx = questions.length;
         const res = validateCandidate(item, existingStems, idx, allowLongest);
         if (!res) continue;
@@ -373,7 +404,9 @@ async function main() {
     console.error('Pass cert IDs');
     process.exit(1);
   }
-  await Promise.all(certs.map((cert) => generateExamBank(cert)));
+  for (const cert of certs) {
+    await generateExamBank(cert);
+  }
 }
 
 main().catch((err) => {

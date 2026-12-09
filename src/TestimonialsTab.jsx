@@ -598,7 +598,7 @@ export default function TestimonialsTab({
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                 <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#081711] border border-slate-200/80 dark:border-emerald-800/80">
                   <div className="text-lg sm:text-xl font-black text-emerald-800 dark:text-emerald-300">
-                    {catalog.length || 16} Tracks
+                    {catalog.length || 19} Tracks
                   </div>
                   <div className="text-[11px] font-semibold text-slate-600 dark:text-emerald-200/80">
                     Claude, Salesforce, Azure, AWS, Databricks, GCP &amp; Security+
@@ -606,7 +606,7 @@ export default function TestimonialsTab({
                 </div>
                 <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#081711] border border-slate-200/80 dark:border-emerald-800/80">
                   <div className="text-lg sm:text-xl font-black text-emerald-800 dark:text-emerald-300">
-                    8,000+ Qs
+                    9,500+ Qs
                   </div>
                   <div className="text-[11px] font-semibold text-slate-600 dark:text-emerald-200/80">
                     Audited scenarios with distractor rationales

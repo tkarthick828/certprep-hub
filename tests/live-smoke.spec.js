@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 const LIVE_URL = process.env.LIVE_URL || 'http://localhost:5173';
 
 test.describe('AI Mock Certs Live Verification', () => {
-  test('1. Homepage loads hero, 16 certifications, and zero runtime errors', async ({ page }) => {
+  test('1. Homepage loads hero, 19 certifications, and zero runtime errors', async ({ page }) => {
     const pageErrors = [];
     page.on('pageerror', (err) => pageErrors.push(err.message));
 
@@ -13,16 +13,16 @@ test.describe('AI Mock Certs Live Verification', () => {
     await expect(
       page.getByRole('heading', { name: /Practice until you pass\./i })
     ).toBeVisible();
-    await expect(page.getByText(/Showing 16 certification tracks/i)).toBeVisible();
+    await expect(page.getByText(/Showing 19 certification tracks/i)).toBeVisible();
 
     expect(pageErrors).toEqual([]);
   });
 
-  test('2. All 16 certification JSON banks return HTTP 200 with valid questions', async ({ request }) => {
+  test('2. All 19 certification JSON banks return HTTP 200 with valid questions', async ({ request }) => {
     const catalogRes = await request.get(`${LIVE_URL}/data/catalog.json`);
     expect(catalogRes.ok()).toBeTruthy();
     const catalog = await catalogRes.json();
-    expect(catalog.length).toBe(16);
+    expect(catalog.length).toBe(19);
 
     for (const cert of catalog) {
       const bankRes = await request.get(`${LIVE_URL}/data/${cert.id}.json`);
@@ -219,7 +219,7 @@ test.describe('AI Mock Certs Live Verification', () => {
     expect(examHtml).toContain('Sample SAA-C03 Practice Scenarios');
     expect(examHtml).toContain('Official Syllabus Domains');
 
-    for (const newSlug of ['/exams/sf-agentforce/', '/exams/az-104/', '/exams/sf-admin/', '/exams/db-genai/']) {
+    for (const newSlug of ['/exams/sf-agentforce/', '/exams/az-104/', '/exams/sf-admin/', '/exams/db-genai/', '/exams/ai-103/', '/exams/aip-c01/', '/exams/gcp-gal/']) {
       const r = await request.get(`${LIVE_URL}${newSlug}`);
       expect(r.ok(), `Missing SEO page ${newSlug}`).toBeTruthy();
     }
@@ -229,11 +229,14 @@ test.describe('AI Mock Certs Live Verification', () => {
     expect(sitemap).toContain('https://aimockcerts.com/about/');
     expect(sitemap).toContain('https://aimockcerts.com/guides/ai-certification-mock-exams/');
     expect(sitemap).toContain('https://aimockcerts.com/exams/sf-agentforce/');
+    expect(sitemap).toContain('https://aimockcerts.com/exams/ai-103/');
+    expect(sitemap).toContain('https://aimockcerts.com/exams/aip-c01/');
+    expect(sitemap).toContain('https://aimockcerts.com/exams/gcp-gal/');
 
     const recapsRes = await request.get(`${LIVE_URL}/data/recaps.json`);
     expect(recapsRes.ok()).toBeTruthy();
     const recaps = await recapsRes.json();
-    expect(Object.keys(recaps).length).toBe(16);
+    expect(Object.keys(recaps).length).toBe(19);
     for (const key of Object.keys(recaps)) {
       expect(recaps[key].numbersToMemorize?.length).toBeGreaterThanOrEqual(4);
       expect(recaps[key].preExamChecklist?.length).toBeGreaterThanOrEqual(3);
@@ -335,7 +338,7 @@ test.describe('AI Mock Certs Live Verification', () => {
     });
 
     await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
-    await expect(page.getByText(/Showing 16 certification tracks/i)).toBeVisible();
+    await expect(page.getByText(/Showing 19 certification tracks/i)).toBeVisible();
     await expect(page.locator('#catalog-section').getByText(/\battempted\b/i)).toHaveCount(0);
     await expect(page.locator('#catalog-section').getByText(/Mastery:/i)).toHaveCount(0);
   });
@@ -355,7 +358,7 @@ test.describe('AI Mock Certs Live Verification', () => {
       const m = txt.match(/(\d+)\s+Cert/i);
       return sum + (m ? Number(m[1]) : 0);
     }, 0);
-    expect(totalCount).toBe(16);
+    expect(totalCount).toBe(19);
 
     await card.getByRole('button', { name: /Salesforce/i }).click();
     await expect(page.getByText(/Showing 2 certification tracks/i)).toBeVisible();

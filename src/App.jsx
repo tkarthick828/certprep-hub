@@ -32,7 +32,7 @@ const VENDOR_MENUS = [
   {
     key: 'All',
     label: 'All Certs',
-    shortDesc: 'Full 16-exam Cloud, AI, Salesforce, Databricks & Security catalog',
+    shortDesc: 'Full 19-exam Cloud, AI, Salesforce, Databricks & Security catalog',
     activePill: 'bg-emerald-800 text-white border-emerald-700 shadow-xs',
     dotColor: 'bg-emerald-500',
   },
@@ -53,14 +53,14 @@ const VENDOR_MENUS = [
   {
     key: 'AWS',
     label: 'AWS Certs',
-    shortDesc: 'Solutions Architect (SAA-C03), Developer (DVA-C03) & AI Practitioner (AIF-C01)',
+    shortDesc: 'GenAI Developer Pro (AIP-C01), Solutions Architect (SAA-C03), Developer (DVA-C03) & AI Practitioner (AIF-C01)',
     activePill: 'bg-amber-600 text-white border-amber-600 shadow-xs',
     dotColor: 'bg-amber-500',
   },
   {
     key: 'Microsoft Azure',
     label: 'Azure Certs',
-    shortDesc: 'Azure Administrator Associate (AZ-104) & Azure Fundamentals (AZ-900)',
+    shortDesc: 'Azure AI Apps & Agents (AI-103), Azure Administrator (AZ-104) & Azure Fundamentals (AZ-900)',
     activePill: 'bg-indigo-600 text-white border-indigo-600 shadow-xs',
     dotColor: 'bg-indigo-500',
   },
@@ -74,7 +74,7 @@ const VENDOR_MENUS = [
   {
     key: 'Google Cloud',
     label: 'Google Certs',
-    shortDesc: 'Google Cloud Associate Cloud Engineer (GCP-ACE) infrastructure & IAM scenarios',
+    shortDesc: 'Generative AI Leader (GCP-GAL) & Associate Cloud Engineer (GCP-ACE) scenarios',
     activePill: 'bg-sky-600 text-white border-sky-600 shadow-xs',
     dotColor: 'bg-sky-500',
   },
@@ -1474,7 +1474,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                   <div className="pt-1 inline-flex flex-wrap items-center gap-3 bg-emerald-950/90 border border-emerald-800/90 rounded-2xl px-4 py-2.5 text-xs">
                     <div className="pr-3 border-r border-emerald-800">
                       <span className="font-extrabold text-sm text-white block leading-none">
-                        {catalog.length || 16} Tracks
+                        {catalog.length || 19} Tracks
                       </span>
                       <span className="text-[9px] font-mono uppercase tracking-wider text-emerald-400">
                         2026 Blueprints
@@ -1483,7 +1483,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                     <div className="font-mono text-[11px] text-emerald-200/90 tracking-wide">
                       {catalog.length > 0
                         ? catalog.map((c) => c.code).join(' • ')
-                        : 'CCAO-F • CCDV-F • CCDV-P • CCAR-F • CCAR-P • SF-AGENT • SF-ADMIN • AZ-104 • DB-GENAI • SAA-C03 • DVA-C03 • AZ-900 • GCP-ACE • AIF-C01 • GH-300 • SY0-701'}
+                        : 'CCAO-F • CCDV-F • CCDV-P • CCAR-F • CCAR-P • SF-AGENT • SF-ADMIN • AZ-104 • AI-103 • DB-GENAI • AIP-C01 • SAA-C03 • DVA-C03 • AZ-900 • GCP-ACE • GCP-GAL • AIF-C01 • GH-300 • SY0-701'}
                     </div>
                   </div>
                 </div>
@@ -1839,7 +1839,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                           certificate and test your baseline readiness.
                         </li>
                         <li>
-                          <strong className="text-slate-900 dark:text-white">2. Study Postcards:</strong> Flip 151
+                          <strong className="text-slate-900 dark:text-white">2. Study Postcards:</strong> Flip 180
                           concept slides with active-recall checks.
                         </li>
                         <li>

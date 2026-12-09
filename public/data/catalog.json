@@ -638,5 +638,112 @@
         "weight": 8
       }
     ]
+  },
+  {
+    "id": "ai-103",
+    "provider": "Microsoft Azure",
+    "code": "AI-103",
+    "hashtag": "#AzureAIAgents",
+    "title": "Microsoft Certified: Azure AI Apps and Agents Developer Associate",
+    "examQuestionCount": 55,
+    "durationMinutes": 100,
+    "passMarkDisplay": "700 / 1000",
+    "scoringType": "Scaled (100 - 1000, Min 700)",
+    "scoringNote": "40-60 questions including case studies and multi-part scenarios in 100 minutes. Succeeds retired AI-102 with a focus on Microsoft Foundry and Agents.",
+    "blueprintVersion": "v1.0 • 2026 Exam Guide",
+    "lastVerifiedDate": "2026-12-07",
+    "officialSourceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-103/",
+    "domains": [
+      {
+        "name": "Implement generative AI and agentic solutions",
+        "weight": 33
+      },
+      {
+        "name": "Plan and manage an Azure AI solution",
+        "weight": 28
+      },
+      {
+        "name": "Implement computer vision solutions",
+        "weight": 13
+      },
+      {
+        "name": "Implement text analysis solutions",
+        "weight": 13
+      },
+      {
+        "name": "Implement information extraction solutions",
+        "weight": 13
+      }
+    ]
+  },
+  {
+    "id": "aip-c01",
+    "provider": "AWS",
+    "code": "AIP-C01",
+    "hashtag": "#AWSGenAIDev",
+    "title": "AWS Certified Generative AI Developer – Professional",
+    "examQuestionCount": 75,
+    "durationMinutes": 180,
+    "passMarkDisplay": "750 / 1000",
+    "scoringType": "Scaled (100 - 1000, Min 750)",
+    "scoringNote": "75 questions (65 scored + 10 unscored pretest items) in 180 minutes covering Amazon Bedrock, Agents, MCP, Guardrails, and GenAI optimization.",
+    "blueprintVersion": "v1.0 • 2026 Exam Guide",
+    "lastVerifiedDate": "2026-12-07",
+    "officialSourceUrl": "https://aws.amazon.com/certification/certified-generative-ai-developer-professional/",
+    "domains": [
+      {
+        "name": "Foundation Model Integration, Data Management, and Compliance",
+        "weight": 31
+      },
+      {
+        "name": "Implementation and Integration",
+        "weight": 26
+      },
+      {
+        "name": "AI Safety, Security, and Governance",
+        "weight": 20
+      },
+      {
+        "name": "Operational Efficiency and Optimization for GenAI Applications",
+        "weight": 12
+      },
+      {
+        "name": "Testing, Validation, and Troubleshooting",
+        "weight": 11
+      }
+    ]
+  },
+  {
+    "id": "gcp-gal",
+    "provider": "Google Cloud",
+    "code": "GCP-GAL",
+    "hashtag": "#GCPGenAILeader",
+    "title": "Google Cloud Generative AI Leader",
+    "examQuestionCount": 55,
+    "durationMinutes": 90,
+    "passMarkDisplay": "~70% (Pass/Fail)",
+    "scoringType": "Pass / Fail",
+    "scoringNote": "50-60 multiple-choice and multiple-select questions in 90 minutes covering Gemini Enterprise, Agent Platform, grounding/RAG, and GenAI business strategy.",
+    "blueprintVersion": "v1.0 • 2026 Exam Guide",
+    "lastVerifiedDate": "2026-12-07",
+    "officialSourceUrl": "https://cloud.google.com/learn/certification/generative-ai-leader",
+    "domains": [
+      {
+        "name": "Google Cloud's Generative AI Offerings",
+        "weight": 35
+      },
+      {
+        "name": "Fundamentals of Generative AI",
+        "weight": 30
+      },
+      {
+        "name": "Techniques to Improve Generative AI Model Output",
+        "weight": 20
+      },
+      {
+        "name": "Business Strategies for a Successful Generative AI Solution",
+        "weight": 15
+      }
+    ]
   }
 ]
