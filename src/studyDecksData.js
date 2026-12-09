@@ -3212,5 +3212,334 @@ export const STUDY_DECKS = [
         }
       }
     ]
+  },
+  {
+    "id": "sf-app-builder",
+    "code": "SF-APP",
+    "title": "Salesforce Certified Platform App Builder",
+    "provider": "Salesforce",
+    "topics": [
+      {
+        "id": "sfapp-01",
+        "domain": "Data Modeling and Management",
+        "title": "Master-Detail vs. Lookup Relationships & Roll-Up Summaries",
+        "definition": "Master-Detail tightly couples child records to a parent (cascade delete, inherited sharing, required parent, Roll-Up Summary support), whereas Lookup loosely links records with independent ownership and sharing.",
+        "characteristics": [
+          "Roll-Up Summary fields (COUNT, SUM, MIN, MAX) only work on the master side of a Master-Detail relationship.",
+          "An object can have up to 2 Master-Detail relationships and up to 40 total relationship fields.",
+          "Convert Lookup to Master-Detail only after ensuring every existing child record has a populated parent value."
+        ],
+        "examTip": "Need Roll-Up Summary or cascade delete? Choose Master-Detail. Need independent sharing or optional parent? Choose Lookup.",
+        "commonTrap": "Trying to create a Roll-Up Summary field on a Lookup relationship without using Flow or Apex.",
+        "quickCheck": {
+          "question": "An app builder needs to display the total value of all Expense__c records on the parent Project__c record declaratively. Which relationship is required?",
+          "answer": "A Master-Detail relationship from Expense__c (detail) to Project__c (master), enabling a native SUM Roll-Up Summary field."
+        }
+      },
+      {
+        "id": "sfapp-02",
+        "domain": "Business Logic and Process Automation",
+        "title": "Record-Triggered Flows: Before-Save vs. After-Save",
+        "definition": "Before-Save (Fast Field Updates) flows execute prior to database commit for ultra-fast same-record updates, while After-Save (Actions and Related Records) flows run post-commit for cross-object updates, emails, and callouts.",
+        "characteristics": [
+          "Use Before-Save flows to update fields on the triggering record—10x faster and uses zero extra DML.",
+          "Use After-Save flows when creating/updating related records, sending emails, or calling invocable Apex.",
+          "Use Validation Rules to enforce data quality before any save completes."
+        ],
+        "examTip": "Same-record field defaults or derivations = Before-Save Flow. Related record updates = After-Save Flow.",
+        "commonTrap": "Using an After-Save Flow to update a field on the triggering record itself, causing unnecessary DML and recursion risk.",
+        "quickCheck": {
+          "question": "When a Case is created with Priority = High, an app builder must auto-populate a custom SLA_Hours__c field on that same Case. Which Flow type is best?",
+          "answer": "A Before-Save (Fast Field Updates) Record-Triggered Flow on Case."
+        }
+      },
+      {
+        "id": "sfapp-03",
+        "domain": "User Interface",
+        "title": "Dynamic Forms, Lightning Pages & App Deployment",
+        "definition": "Lightning App Builder lets builders customize Record, Home, and App pages using Dynamic Forms (field-level visibility rules) and deploy metadata cleanly via Change Sets or Sandboxes.",
+        "characteristics": [
+          "Dynamic Forms migrate fields/sections from Page Layouts onto the Lightning Page so fields can be conditionally shown/hidden.",
+          "Full Sandboxes mirror production data + metadata for UAT; Developer/Developer Pro Sandboxes are for building and unit testing.",
+          "Outbound Change Sets require an authorized Deployment Connection in the target org."
+        ],
+        "examTip": "Conditional field visibility on Lightning Record Pages without multiple Record Types = Dynamic Forms.",
+        "commonTrap": "Creating multiple Record Types and Page Layouts just to hide one field based on a picklist value.",
+        "quickCheck": {
+          "question": "An app builder wants to show a 'Discount Reason' field only when Discount__c > 15% on a Lightning Record Page. What is the cleanest declarative solution?",
+          "answer": "Enable Dynamic Forms on the Lightning Record Page and add a component visibility filter (Discount__c > 15) on the field."
+        }
+      },
+      {
+        "id": "sfapp-04",
+        "domain": "Salesforce Fundamentals",
+        "title": "AppExchange, Record Types, Business Processes & Schema Builder",
+        "definition": "AppExchange provides managed/unmanaged packages for rapid capability extension, while Record Types + Business Processes (Sales, Support, Lead, Solution) tailor picklist values and Page Layouts per persona.",
+        "characteristics": [
+          "Managed Packages hide IP/code and allow upgrades from the publisher; Unmanaged Packages transfer editable source code with no upgrade path.",
+          "Schema Builder visually creates custom objects, fields, and relationships, though fields created there still need Field-Level Security (FLS) and Page Layout placement.",
+          "Always create the Business Process (e.g., Support Process) BEFORE creating the Record Type on Case, Lead, Opportunity, or Solution."
+        ],
+        "examTip": "Need different picklist values and Page Layouts for two teams on the same object? Use Record Types (plus a Business Process for standard process objects).",
+        "commonTrap": "Forgetting that fields created in Schema Builder are hidden from all Profiles by default until FLS is granted.",
+        "quickCheck": {
+          "question": "An app builder creates a custom field in Schema Builder, but users report they cannot see it on the Page Layout or in Reports. Why?",
+          "answer": "Schema Builder does not automatically grant Field-Level Security (FLS) or add the field to Page Layouts."
+        }
+      }
+    ]
+  },
+  {
+    "id": "sf-pd1",
+    "code": "SF-PD1",
+    "title": "Salesforce Certified Platform Developer I",
+    "provider": "Salesforce",
+    "topics": [
+      {
+        "id": "sfpd1-01",
+        "domain": "Process Automation and Logic",
+        "title": "Apex Trigger Bulkification & Governor Limits",
+        "definition": "Salesforce enforces strict multi-tenant Governor Limits per transaction (100 SOQL queries, 150 DML statements, 10s CPU time), requiring triggers to process collections (List, Set, Map) rather than single records.",
+        "characteristics": [
+          "Never place SOQL queries or DML statements inside a `for` loop.",
+          "Collect IDs in a `Set<Id>`, query once into a `Map<Id, SObject>`, and perform a single bulk DML operation outside the loop.",
+          "Use `before insert` / `before update` to modify `Trigger.new` without extra DML; use `after` triggers to access generated IDs or update related objects."
+        ],
+        "examTip": "If you see SOQL or DML inside a `for` loop in an exam snippet, it will hit Governor Limits on bulk data loads (200 records per batch).",
+        "commonTrap": "Testing a trigger with only 1 record in the UI and missing bulkification failures during Data Loader imports.",
+        "quickCheck": {
+          "question": "A trigger queries related Contacts inside a `for (Account a : Trigger.new)` loop. What happens when 200 Accounts are inserted via Data Loader?",
+          "answer": "It throws a `System.LimitException: Too many SOQL queries: 101` because the 100-SOQL limit is exceeded."
+        }
+      },
+      {
+        "id": "sfpd1-02",
+        "domain": "User Interface",
+        "title": "Lightning Web Components (LWC): @wire, Imperative Apex & Events",
+        "definition": "LWC uses standard Web Components with reactive decorators (`@api`, `@wire`, `@track`) to bind data to Apex and communicate across components via CustomEvents and Lightning Message Service (LMS).",
+        "characteristics": [
+          "`@wire` automatically provisions data from cacheable Apex (`@AuraEnabled(cacheable=true)`) and refreshes reactively.",
+          "Use imperative Apex calls (Promise-based) for DML operations or actions triggered by button clicks.",
+          "Child-to-parent communication uses `dispatchEvent(new CustomEvent(...))`; unrelated components use Lightning Message Service (LMS)."
+        ],
+        "examTip": "`@wire` requires `@AuraEnabled(cacheable=true)` on the Apex method; DML methods cannot be `cacheable=true` and must be called imperatively.",
+        "commonTrap": "Trying to call a DML-performing Apex method using `@wire`.",
+        "quickCheck": {
+          "question": "An LWC needs to insert a new Task when a user clicks a 'Create Follow-Up' button. How should the Apex method be invoked?",
+          "answer": "Call the `@AuraEnabled` Apex method imperatively in the button's click handler (not via `@wire`)."
+        }
+      },
+      {
+        "id": "sfpd1-03",
+        "domain": "Testing, Debugging, and Deployment",
+        "title": "Apex Unit Testing, Test.startTest() & Mocking",
+        "definition": "Deploying Apex to production requires at least 75% overall code coverage and every trigger to have >0% coverage, using isolated test data (`@testSetup`) and `Test.startTest()`/`Test.stopTest()`.",
+        "characteristics": [
+          "`Test.startTest()` resets Governor Limits for the block under test; `Test.stopTest()` forces asynchronous methods (`@future`, Queueable, Batch) to execute synchronously.",
+          "Always use `System.assertEquals()` / `Assert.areEqual()` to verify behavior, not just code coverage.",
+          "Use `Test.setMock(HttpCalloutMock.class, ...)` to test HTTP callouts without hitting external endpoints."
+        ],
+        "examTip": "Need to test async Apex (`@future` or Queueable) in a unit test? Wrap the call in `Test.startTest()` and `Test.stopTest()` before asserting.",
+        "commonTrap": "Using `SeeAllData=true` instead of creating isolated test records in `@testSetup`.",
+        "quickCheck": {
+          "question": "A developer's unit test calls a `@future` method and immediately asserts the updated record, but the assertion fails. Why?",
+          "answer": "The `@future` call was not wrapped in `Test.startTest()` and `Test.stopTest()`, so it did not execute before the assertion."
+        }
+      },
+      {
+        "id": "sfpd1-04",
+        "domain": "Developer Fundamentals",
+        "title": "SOQL vs. SOSL, Sharing Keywords & Asynchronous Apex",
+        "definition": "SOQL queries a single object and its related parent/child records, whereas SOSL performs full-text search across multiple objects; `with sharing` enforces the running user's record-level sharing rules.",
+        "characteristics": [
+          "Use `with sharing` on Apex classes to respect OWD, Role Hierarchy, and Sharing Rules; `inherited sharing` adopts the caller's sharing context.",
+          "Use `Database.insert(list, false)` for partial success (AllOrNone = false) and inspect `Database.SaveResult` errors.",
+          "Choose Queueable Apex over `@future` when you need job chaining, non-primitive parameters (SObjects), or an `AsyncApexJob` ID."
+        ],
+        "examTip": "Searching a keyword across Accounts, Contacts, and Leads at once? Use SOSL (`FIND {term} IN ALL FIELDS RETURNING ...`).",
+        "commonTrap": "Assuming Apex classes enforce sharing rules by default—without `with sharing`, Apex runs in system context (`without sharing`).",
+        "quickCheck": {
+          "question": "A batch job needs to chain a second asynchronous job after completion and pass a List of custom SObjects. Which async Apex feature should be used?",
+          "answer": "Queueable Apex (`System.enqueueJob`), because it supports SObject parameters and job chaining."
+        }
+      }
+    ]
+  },
+  {
+    "id": "sf-sales-cloud",
+    "code": "SF-SALES",
+    "title": "Salesforce Certified Sales Cloud Consultant",
+    "provider": "Salesforce",
+    "topics": [
+      {
+        "id": "sfsales-01",
+        "domain": "Lead Management",
+        "title": "Lead Conversion, Mapping & Territory Management",
+        "definition": "Sales Cloud manages top-of-funnel prospects as Leads, converting qualified Leads into Account, Contact, and optionally Opportunity records while preserving custom field mappings.",
+        "characteristics": [
+          "Lead Conversion creates an Account, Contact, and (optionally) Opportunity; custom Lead fields must be explicitly mapped to target fields.",
+          "Enterprise Territory Management (ETM) models complex sales territories independent of the Role Hierarchy.",
+          "Use Lead Assignment Rules and Queues to route inbound web-to-lead prospects automatically."
+        ],
+        "examTip": "When sales reps belong to multiple regions or product lines that don't match the reporting hierarchy, use Enterprise Territory Management.",
+        "commonTrap": "Trying to use Role Hierarchy to model matrixed geographic + product-line territories.",
+        "quickCheck": {
+          "question": "A company has reps assigned to overlapping industry and regional territories that differ from their manager hierarchy. Which feature should be implemented?",
+          "answer": "Enterprise Territory Management (ETM)."
+        }
+      },
+      {
+        "id": "sfsales-02",
+        "domain": "Opportunity Management",
+        "title": "Collaborative Forecasting, Opportunity Teams & Splits",
+        "definition": "Collaborative Forecasting aggregates Opportunity amounts or quantities by Forecast Category (Pipeline, Best Case, Commit, Closed), while Opportunity Splits credit multiple reps on shared deals.",
+        "characteristics": [
+          "Enable Opportunity Teams + Opportunity Splits when multiple reps collaborate and share revenue/overlay credit.",
+          "Products, Price Books, and Opportunity Schedules (Revenue/Quantity) track multi-year or installment-based deals.",
+          "Path and Sales Processes guide reps through Stage-specific key fields and coaching."
+        ],
+        "examTip": "Revenue Splits must total 100% across team members; Overlay Splits can exceed 100% for supporting specialists.",
+        "commonTrap": "Using Opportunity Teams alone when management needs quota credit split reporting.",
+        "quickCheck": {
+          "question": "Two account executives share a $200k deal 60/40 toward their quotas, and a Solutions Engineer gets 100% overlay credit. Which feature supports this?",
+          "answer": "Opportunity Splits with both Revenue Splits (60/40) and Overlay Splits (100%)."
+        }
+      },
+      {
+        "id": "sfsales-03",
+        "domain": "Application of Product Knowledge",
+        "title": "Products, Price Books, Quotes & Account/Contact Relationships",
+        "definition": "Sales Cloud models what you sell using Products and Price Books, generates customer-facing Quotes synced to Opportunities, and links Contacts to multiple Accounts via Account Contact Relationships.",
+        "characteristics": [
+          "Every Product must have a Standard Price Book entry before it can be added to any Custom Price Book.",
+          "Syncing a Quote with an Opportunity keeps Quote Line Items and Opportunity Products automatically aligned.",
+          "Enable Contacts to Multiple Accounts so a single Contact can be linked to one primary Account and multiple indirect Accounts."
+        ],
+        "examTip": "A single Opportunity can only use ONE Price Book at a time, and only ONE Quote can be synced to an Opportunity at a time.",
+        "commonTrap": "Creating duplicate Contact records when a person sits on the board of multiple customer Accounts.",
+        "quickCheck": {
+          "question": "A consultant tries to add a Product to a Regional Custom Price Book, but the system blocks it. What is the prerequisite?",
+          "answer": "The Product must first have an active Price Book Entry in the Standard Price Book."
+        }
+      }
+    ]
+  },
+  {
+    "id": "sf-service-cloud",
+    "code": "SF-SERVICE",
+    "title": "Salesforce Certified Service Cloud Consultant",
+    "provider": "Salesforce",
+    "topics": [
+      {
+        "id": "sfsvc-01",
+        "domain": "Case Management",
+        "title": "Omni-Channel Routing, Entitlements & Milestones",
+        "definition": "Service Cloud automates support intake via Email-to-Case/Web-to-Case, routes work to available agents with Omni-Channel, and enforces SLAs using Entitlements and Milestones.",
+        "characteristics": [
+          "Omni-Channel routes Cases, Chats, and Messaging sessions based on Agent Capacity, Presence Status, and Skills-Based or Queue-Based routing.",
+          "Entitlement Processes define time-bound Milestones (e.g., First Response within 2 hours) with Warning and Violation actions.",
+          "Case Assignment Rules run on creation/edit; Escalation Rules trigger when Cases remain unresolved past a threshold."
+        ],
+        "examTip": "Need skill-specific routing (e.g., Spanish + Billing) in real time? Use Omni-Channel Skills-Based Routing.",
+        "commonTrap": "Confusing Case Escalation Rules (time-based reassignment/notification) with Entitlement Milestones (contractual SLA tracking).",
+        "quickCheck": {
+          "question": "A support center must guarantee a 1-hour initial response for Platinum customers and track SLA compliance on every Case. What should be configured?",
+          "answer": "Entitlements and an Entitlement Process with a First Response Milestone."
+        }
+      },
+      {
+        "id": "sfsvc-02",
+        "domain": "Knowledge Management",
+        "title": "Salesforce Knowledge, Data Categories & Service Console",
+        "definition": "Salesforce Knowledge provides a structured repository of articles categorized by Data Categories and Record Types, surfaced directly inside the Lightning Service Console.",
+        "characteristics": [
+          "Data Categories organize Knowledge articles hierarchically and control visibility across internal agents, Experience Cloud, and public portals.",
+          "Knowledge Users require the Knowledge User feature license to author, publish, and manage articles.",
+          "Macros and Quick Text inside the Service Console automate repetitive agent responses and field updates."
+        ],
+        "examTip": "To restrict which customer segments see specific Knowledge articles, combine Data Categories with Visibility settings on Profiles/Permission Sets.",
+        "commonTrap": "Forgetting that Knowledge authors need the 'Knowledge User' checkbox enabled on their User record.",
+        "quickCheck": {
+          "question": "Support agents can read Knowledge articles in the Service Console, but cannot create or publish new ones. What is the most likely missing configuration?",
+          "answer": "The 'Knowledge User' feature license checkbox is not enabled on the agents' User records (or Create/Publish permissions are missing)."
+        }
+      },
+      {
+        "id": "sfsvc-03",
+        "domain": "Interaction Channels",
+        "title": "Digital Engagement, Web-to-Case, Email-to-Case & Contact Center Analytics",
+        "definition": "Service Cloud unifies voice, email, web, chat, and messaging channels into the Service Console while tracking KPIs like First Contact Resolution (FCR), Average Handle Time (AHT), and CSAT.",
+        "characteristics": [
+          "On-Demand Email-to-Case runs in the cloud (no local agent) and handles attachments up to 25 MB.",
+          "Web-to-Case supports up to 5,000 Cases per day and can use reCAPTCHA to block spam.",
+          "Case History Reports and Omni-Channel Supervisor provide real-time visibility into queue backlogs, agent capacity, and SLA adherence."
+        ],
+        "examTip": "Need to route SMS, WhatsApp, or Facebook Messenger directly into the Service Console? Use Digital Engagement (Messaging) with Omni-Channel.",
+        "commonTrap": "Using Web-to-Case when daily volume exceeds 5,000 cases/day instead of the REST API or Experience Cloud.",
+        "quickCheck": {
+          "question": "A contact center receives 12,000 web support submissions daily. Why will Web-to-Case fail?",
+          "answer": "Web-to-Case has a hard limit of 5,000 Cases per 24-hour period; use Experience Cloud or the Salesforce REST API instead."
+        }
+      }
+    ]
+  },
+  {
+    "id": "sf-data-cloud",
+    "code": "SF-DATA",
+    "title": "Salesforce Certified Data Cloud Consultant",
+    "provider": "Salesforce",
+    "topics": [
+      {
+        "id": "sfdata-01",
+        "domain": "Data Ingestion and Modeling",
+        "title": "Data Streams, DLOs, DMOs & Customer 360 Data Model",
+        "definition": "Data Cloud ingests raw data via Data Streams into Data Lake Objects (DLOs) and maps them to standardized Data Model Objects (DMOs) in the Customer 360 Data Model.",
+        "characteristics": [
+          "Data Streams connect to Salesforce CRM, B2C Commerce, Marketing Cloud, S3, Snowflake, and Web/Mobile SDKs.",
+          "Every Data Stream maps a DLO to one or more DMOs (e.g., Individual, Contact Point Email, Sales Order).",
+          "Formula Fields on DLOs transform incoming data at ingestion before mapping to DMOs."
+        ],
+        "examTip": "Always map to standard Customer 360 DMOs (like `Individual` and `Contact Point Email`) so Identity Resolution and standard Calculated Insights work out of the box.",
+        "commonTrap": "Creating custom DMOs for standard customer profile attributes, breaking Identity Resolution rulesets.",
+        "quickCheck": {
+          "question": "A consultant ingests a CSV of customer emails from AWS S3 into a DLO. What must be done next before Identity Resolution can match those emails?",
+          "answer": "Map the DLO fields to the standard `Individual` and `Contact Point Email` DMOs."
+        }
+      },
+      {
+        "id": "sfdata-02",
+        "domain": "Identity Resolution",
+        "title": "Identity Resolution Rulesets, Match & Reconciliation Rules",
+        "definition": "Identity Resolution unifies fragmented customer records across systems into a single Unified Individual profile using Match Rules and Reconciliation Rules.",
+        "characteristics": [
+          "Match Rules define how records are linked (e.g., Exact Email, Fuzzy Name + Exact Address, Party Identifier).",
+          "Reconciliation Rules determine which source value wins when conflicting values exist (Most Frequent, Last Updated, Source Priority).",
+          "Output creates Unified Individual, Unified Contact Point, and Unified Link DMOs."
+        ],
+        "examTip": "Match Rules = *which* records belong together. Reconciliation Rules = *which* field value wins on the Unified Profile.",
+        "commonTrap": "Expecting Identity Resolution to overwrite the original source DMO records instead of creating Unified DMOs.",
+        "quickCheck": {
+          "question": "A customer has different phone numbers in CRM and ERP, and the business wants the CRM phone number to always take precedence on the Unified Profile. Which rule controls this?",
+          "answer": "A Source Priority Reconciliation Rule prioritizing CRM over ERP."
+        }
+      },
+      {
+        "id": "sfdata-03",
+        "domain": "Segmentation and Insights",
+        "title": "Calculated Insights, Segments, Activations & Data Spaces",
+        "definition": "Data Cloud computes multidimensional metrics via Calculated Insights, builds dynamic audience Segments, and pushes them to downstream Activation Targets—all isolated by Data Spaces.",
+        "characteristics": [
+          "Calculated Insights (SQL-based) compute metrics like Lifetime Value (LTV) or 30-day purchase count; Streaming Insights process real-time events.",
+          "Segments filter on Unified Individual and related DMOs/Insights, then publish to Activation Targets (Marketing Cloud, S3, Meta, Google).",
+          "Data Spaces logically segregate data, metadata, and processes by brand, region, or business unit within a single Data Cloud org."
+        ],
+        "examTip": "Need to separate European GDPR data from US data in one Data Cloud org? Use Data Spaces.",
+        "commonTrap": "Trying to use a standard Segment filter to compute complex multi-table aggregations instead of creating a Calculated Insight first.",
+        "quickCheck": {
+          "question": "A global enterprise must keep EMEA and AMER customer data strictly separated for compliance within one Data Cloud instance. Which feature provides this?",
+          "answer": "Data Spaces."
+        }
+      }
+    ]
   }
 ];

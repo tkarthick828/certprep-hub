@@ -46,7 +46,7 @@ const VENDOR_MENUS = [
   {
     key: 'Salesforce',
     label: 'Salesforce Certs',
-    shortDesc: 'Agentforce Specialist (SF-AGENT) & Platform Administrator (SF-ADMIN) AI + CRM scenarios',
+    shortDesc: 'Admin (SF-ADMIN), App Builder (SF-APP), PD1 (SF-PD1), Sales/Service/Data Cloud & Agentforce (SF-AGENT)',
     activePill: 'bg-cyan-600 text-white border-cyan-600 shadow-xs',
     dotColor: 'bg-cyan-500',
   },
@@ -1483,7 +1483,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                     <div className="font-mono text-[11px] text-emerald-200/90 tracking-wide">
                       {catalog.length > 0
                         ? catalog.map((c) => c.code).join(' • ')
-                        : 'CCAO-F • CCDV-F • CCDV-P • CCAR-F • CCAR-P • SF-AGENT • SF-ADMIN • AZ-104 • AI-103 • DB-GENAI • AIP-C01 • SAA-C03 • DVA-C03 • AZ-900 • GCP-ACE • GCP-GAL • AIF-C01 • GH-300 • SY0-701'}
+                        : 'CCAO-F • CCDV-F • CCDV-P • CCAR-F • CCAR-P • SF-AGENT • SF-ADMIN • SF-APP • SF-PD1 • SF-SALES • SF-SERVICE • SF-DATA • AZ-104 • AI-103 • DB-GENAI • AIP-C01 • SAA-C03 • DVA-C03 • AZ-900 • GCP-ACE • GCP-GAL • AIF-C01 • GH-300 • SY0-701'}
                     </div>
                   </div>
                 </div>

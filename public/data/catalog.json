@@ -745,5 +745,226 @@
         "weight": 15
       }
     ]
+  },
+  {
+    "id": "sf-app-builder",
+    "provider": "Salesforce",
+    "code": "SF-APP",
+    "hashtag": "#PlatformAppBuilder",
+    "title": "Salesforce Certified Platform App Builder",
+    "examQuestionCount": 60,
+    "durationMinutes": 105,
+    "passMarkDisplay": "63%",
+    "scoringType": "Percentage (Minimum 63%)",
+    "scoringNote": "60 scored multiple-choice/multiple-select questions (+ up to 5 unscored pretest items) in 105 minutes. Passing score is 63%.",
+    "blueprintVersion": "v1.0 \u2022 2026 Exam Guide",
+    "lastVerifiedDate": "2026-12-09",
+    "officialSourceUrl": "https://trailhead.salesforce.com/en/credentials/platformappbuilder",
+    "domains": [
+      {
+        "name": "Salesforce Fundamentals",
+        "weight": 23
+      },
+      {
+        "name": "Data Modeling and Management",
+        "weight": 22
+      },
+      {
+        "name": "Business Logic and Process Automation",
+        "weight": 28
+      },
+      {
+        "name": "User Interface",
+        "weight": 17
+      },
+      {
+        "name": "App Deployment",
+        "weight": 10
+      }
+    ]
+  },
+  {
+    "id": "sf-pd1",
+    "provider": "Salesforce",
+    "code": "SF-PD1",
+    "hashtag": "#PlatformDeveloperI",
+    "title": "Salesforce Certified Platform Developer I",
+    "examQuestionCount": 60,
+    "durationMinutes": 105,
+    "passMarkDisplay": "68%",
+    "scoringType": "Percentage (Minimum 68%)",
+    "scoringNote": "60 scored multiple-choice/multiple-select questions (+ up to 5 unscored pretest items) in 105 minutes. Passing score is 68%.",
+    "blueprintVersion": "v1.0 \u2022 2026 Exam Guide",
+    "lastVerifiedDate": "2026-12-09",
+    "officialSourceUrl": "https://trailhead.salesforce.com/en/credentials/platformdeveloperi",
+    "domains": [
+      {
+        "name": "Developer Fundamentals",
+        "weight": 23
+      },
+      {
+        "name": "Process Automation and Logic",
+        "weight": 30
+      },
+      {
+        "name": "User Interface",
+        "weight": 25
+      },
+      {
+        "name": "Testing, Debugging, and Deployment",
+        "weight": 22
+      }
+    ]
+  },
+  {
+    "id": "sf-sales-cloud",
+    "provider": "Salesforce",
+    "code": "SF-SALES",
+    "hashtag": "#SalesCloudConsultant",
+    "title": "Salesforce Certified Sales Cloud Consultant",
+    "examQuestionCount": 60,
+    "durationMinutes": 105,
+    "passMarkDisplay": "68%",
+    "scoringType": "Percentage (Minimum 68%)",
+    "scoringNote": "60 scored multiple-choice/multiple-select questions (+ up to 5 unscored pretest items) in 105 minutes. Passing score is 68%.",
+    "blueprintVersion": "v1.0 \u2022 2026 Exam Guide",
+    "lastVerifiedDate": "2026-12-09",
+    "officialSourceUrl": "https://trailhead.salesforce.com/en/credentials/salescloudconsultant",
+    "domains": [
+      {
+        "name": "Sales Practices",
+        "weight": 11
+      },
+      {
+        "name": "Implementation Strategies",
+        "weight": 13
+      },
+      {
+        "name": "Application of Product Knowledge",
+        "weight": 18
+      },
+      {
+        "name": "Lead Management",
+        "weight": 7
+      },
+      {
+        "name": "Account and Contact Management",
+        "weight": 11
+      },
+      {
+        "name": "Opportunity Management",
+        "weight": 10
+      },
+      {
+        "name": "Sales Productivity and Integration",
+        "weight": 8
+      },
+      {
+        "name": "Consulting Practices",
+        "weight": 7
+      },
+      {
+        "name": "Sales Metrics, Reports, and Dashboards",
+        "weight": 7
+      },
+      {
+        "name": "Data Management",
+        "weight": 8
+      }
+    ]
+  },
+  {
+    "id": "sf-service-cloud",
+    "provider": "Salesforce",
+    "code": "SF-SERVICE",
+    "hashtag": "#ServiceCloudConsultant",
+    "title": "Salesforce Certified Service Cloud Consultant",
+    "examQuestionCount": 60,
+    "durationMinutes": 105,
+    "passMarkDisplay": "67%",
+    "scoringType": "Percentage (Minimum 67%)",
+    "scoringNote": "60 scored multiple-choice/multiple-select questions (+ up to 5 unscored pretest items) in 105 minutes. Passing score is 67%.",
+    "blueprintVersion": "v1.0 \u2022 2026 Exam Guide",
+    "lastVerifiedDate": "2026-12-09",
+    "officialSourceUrl": "https://trailhead.salesforce.com/en/credentials/servicecloudconsultant",
+    "domains": [
+      {
+        "name": "Industry Knowledge",
+        "weight": 10
+      },
+      {
+        "name": "Implementation Strategies",
+        "weight": 15
+      },
+      {
+        "name": "Service Cloud Solution Design",
+        "weight": 16
+      },
+      {
+        "name": "Knowledge Management",
+        "weight": 9
+      },
+      {
+        "name": "Interaction Channels",
+        "weight": 10
+      },
+      {
+        "name": "Case Management",
+        "weight": 15
+      },
+      {
+        "name": "Contact Center Analytics",
+        "weight": 5
+      },
+      {
+        "name": "Integration and Data Management",
+        "weight": 5
+      },
+      {
+        "name": "Service Console",
+        "weight": 15
+      }
+    ]
+  },
+  {
+    "id": "sf-data-cloud",
+    "provider": "Salesforce",
+    "code": "SF-DATA",
+    "hashtag": "#DataCloudConsultant",
+    "title": "Salesforce Certified Data Cloud Consultant",
+    "examQuestionCount": 60,
+    "durationMinutes": 105,
+    "passMarkDisplay": "62%",
+    "scoringType": "Percentage (Minimum 62%)",
+    "scoringNote": "60 scored multiple-choice/multiple-select questions (+ up to 5 unscored pretest items) in 105 minutes. Passing score is 62%.",
+    "blueprintVersion": "v1.0 \u2022 2026 Exam Guide",
+    "lastVerifiedDate": "2026-12-09",
+    "officialSourceUrl": "https://trailhead.salesforce.com/en/credentials/datacloudconsultant",
+    "domains": [
+      {
+        "name": "Data Cloud Overview and Setup",
+        "weight": 18
+      },
+      {
+        "name": "Data Ingestion and Modeling",
+        "weight": 20
+      },
+      {
+        "name": "Identity Resolution",
+        "weight": 14
+      },
+      {
+        "name": "Segmentation and Insights",
+        "weight": 18
+      },
+      {
+        "name": "Act on Data",
+        "weight": 18
+      },
+      {
+        "name": "Data Cloud Governance and Administration",
+        "weight": 12
+      }
+    ]
   }
 ]

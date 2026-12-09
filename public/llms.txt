@@ -1,12 +1,12 @@
 # AI Mock Certs (aimockcerts.com)
 
-> Free, independent certification practice platform offering 8,000+ original scenario-based questions, domain-weighted timed mock exams, per-option distractor explanations, 180 study flashcards, and 60-second exam-day cheat sheets across 19 AI, Cloud, Data & Security certifications — no paywalls.
+> Free, independent certification practice platform offering 8,000+ original scenario-based questions, domain-weighted timed mock exams, per-option distractor explanations, 197 study flashcards, and 60-second exam-day cheat sheets across 24 AI, Cloud, Data & Security certifications — no paywalls.
 
 ## Core Platform Capabilities
 - Free 10-question baseline pre-mock diagnostic without signup
 - Stratified timed mock exams weighted to official vendor blueprint percentages (~500 scenarios per track)
 - Practice Mode with immediate answer explanations and wrong-option rationales for all distractors
-- Interactive Study Guides (180 flashcards + 1-minute exam-day cheat sheets)
+- Interactive Study Guides (197 flashcards + 1-minute exam-day cheat sheets)
 - Automated bank quality audits (~25% A/B/C/D answer distribution and option-length parity checks)
 - Web app (https://aimockcerts.com/) and Android companion APK with live data sync
 
@@ -15,7 +15,7 @@
 - 2026 Prep Platform Guide: https://aimockcerts.com/guides/ai-certification-mock-exams/
 - About Editorial Workflow: https://aimockcerts.com/about/
 
-## Supported Certification Tracks (19)
+## Supported Certification Tracks (24)
 - [CCAO-F: Claude Certified Associate – Foundations](https://aimockcerts.com/exams/ccao-f/) — Anthropic (70 Qs, 120 mins, pass 720 / 1000)
 - [CCDV-F: Claude Certified Developer – Foundations](https://aimockcerts.com/exams/ccdv-f/) — Anthropic (70 Qs, 120 mins, pass 720 / 1000)
 - [CCDV-P: Claude Certified Developer – Professional](https://aimockcerts.com/exams/ccdv-p/) — Anthropic (70 Qs, 120 mins, pass 720 / 1000)
@@ -35,3 +35,8 @@
 - [AI-103: Microsoft Certified: Azure AI Apps and Agents Developer Associate](https://aimockcerts.com/exams/ai-103/) — Microsoft Azure (55 Qs, 100 mins, pass 700 / 1000)
 - [AIP-C01: AWS Certified Generative AI Developer – Professional](https://aimockcerts.com/exams/aip-c01/) — AWS (75 Qs, 180 mins, pass 750 / 1000)
 - [GCP-GAL: Google Cloud Generative AI Leader](https://aimockcerts.com/exams/gcp-gal/) — Google Cloud (55 Qs, 90 mins, pass ~70% (Pass/Fail))
+- [SF-APP: Salesforce Certified Platform App Builder](https://aimockcerts.com/exams/sf-app-builder/) — Salesforce (60 Qs, 105 mins, pass 63%)
+- [SF-PD1: Salesforce Certified Platform Developer I](https://aimockcerts.com/exams/sf-pd1/) — Salesforce (60 Qs, 105 mins, pass 68%)
+- [SF-SALES: Salesforce Certified Sales Cloud Consultant](https://aimockcerts.com/exams/sf-sales-cloud/) — Salesforce (60 Qs, 105 mins, pass 68%)
+- [SF-SERVICE: Salesforce Certified Service Cloud Consultant](https://aimockcerts.com/exams/sf-service-cloud/) — Salesforce (60 Qs, 105 mins, pass 67%)
+- [SF-DATA: Salesforce Certified Data Cloud Consultant](https://aimockcerts.com/exams/sf-data-cloud/) — Salesforce (60 Qs, 105 mins, pass 62%)
