@@ -416,17 +416,18 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
       isPopStateRef.current = false;
       return;
     }
-    let nextHash = '#/';
+    if (showPuzzlesPage) return;
+    let nextPath = '/';
     if (activeTab === 'certs' && selectedCert) {
-      nextHash = mode ? `#/certs/${selectedCert.id}/${mode}` : `#/certs/${selectedCert.id}`;
+      nextPath = mode ? `/certs/${selectedCert.id}/${mode}` : `/certs/${selectedCert.id}`;
     } else if (activeTab && activeTab !== 'certs') {
-      nextHash = `#/${activeTab}`;
+      nextPath = `/${activeTab}`;
     }
-    if (window.location.hash !== nextHash) {
+    if (window.location.pathname !== nextPath || window.location.hash) {
       window.history.pushState(
         { activeTab, certId: selectedCert?.id || null, mode: mode || null },
         '',
-        nextHash
+        nextPath
       );
     }
   }, [activeTab, selectedCert, mode]);
