@@ -1,87 +1,95 @@
-import fs from 'fs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { STUDY_DECKS } from '../src/studyDecksData.js';
 
-const catalog = JSON.parse(fs.readFileSync('public/data/catalog.json', 'utf8'));
-
-const customRecaps = {
-  'ccdv-f': {
-    seconds0to20: [
-      'Prompt Cache Order: Tools -> System -> Reference Docs -> Chat History (1,024 tok min Sonnet/Opus; 2,048 Haiku).',
-      'Tool Use Loop: Every assistant tool_use block MUST be followed immediately by a user role message containing tool_result with matching tool_use_id.',
-      'Message Batches API: 50% cost discount for async workloads completing within 24 hours; ideal for offline evals and bulk tagging.'
-    ],
-    seconds20to40: [
-      'Trap: Putting dynamic per-user JSON inside the system prompt -> invalidates prefix cache across requests.',
-      'Trap: Using tool_choice: {"type": "any"} when you want Claude to answer directly without tools -> forces a tool call every turn.',
-      'Trap: Concatenating untrusted user text into system string -> wrap untrusted text in XML tags inside user messages.'
-    ],
-    seconds40to60: [
-      'Need 100% deterministic JSON schema -> Structured Outputs / strict tool input_schema.',
-      'Need multi-step internal reasoning before answering -> Extended Thinking (budget_tokens < max_tokens).',
-      'Passing score benchmark: 700 / 1000.'
-    ],
-    decisionMatrix: [
-      { scenario: '1,800-token static JSON schema reused across 10,000 calls', choice: 'Place in system block with cache_control: {"type": "ephemeral"}' },
-      { scenario: 'External API returns transient 429 inside tool execution', choice: 'Return tool_result with is_error: true and retry guidance' },
-      { scenario: 'Nightly evaluation of 5,000 support transcripts', choice: 'Anthropic Message Batches API (50% cost savings)' },
-      { scenario: 'Force Claude to invoke a specific extractor tool', choice: 'tool_choice: {"type": "tool", "name": "extract_invoice"}' }
-    ]
-  },
-  'cca-f': {
-    seconds0to20: [
-      'Subagent Isolation: Subagents do NOT inherit coordinator context or tools; scope each via AgentDefinition allowedTools.',
-      'Claude Code Rules: Root CLAUDE.md = repo-wide commands; .claude/rules/*.md with YAML paths globs = directory-scoped rules.',
-      'Headless CI/CD: claude -p "<prompt>" --output-format json --json-schema "<schema>" for deterministic pipeline checks.'
-    ],
-    seconds20to40: [
-      'Trap: Relying on CLAUDE.md prose to block edits to prod/ -> use deterministic PreToolUse hooks on Edit/Write.',
-      'Trap: Running heavy 25-file audit skills in main session -> set context: fork in SKILL.md frontmatter.',
-      'Trap: Non-null string schema for optional dates -> forces hallucinated dates; use type: ["string", "null"].'
-    ],
-    seconds40to60: [
-      'Team MCP servers -> commit .mcp.json using ${ENV_VAR} syntax; never commit raw tokens.',
-      'Steer active subagent mid-run -> SendMessage instead of mutating history or restarting.',
-      'Long-horizon loops -> trim verbose tool_result payloads while pinning verified IDs/totals in structured state.'
-    ],
-    decisionMatrix: [
-      { scenario: 'Prevent Verification subagent from editing source files', choice: 'AgentDefinition with read/test-only allowedTools allowlist' },
-      { scenario: 'Terraform rules should load only when editing infra/**', choice: '.claude/rules/terraform.md with YAML paths: ["infra/**"]' },
-      { scenario: 'Upstream API returns 429 vs 404 inside MCP server', choice: 'Return isError: true with structured isRetryable metadata' },
-      { scenario: 'Hard block writes to deploy/prod/** even in auto-edit', choice: 'PreToolUse hook inspecting target file path and exiting non-zero' }
-    ]
-  }
-};
+const catalog = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'public', 'data', 'catalog.json'), 'utf-8'));
+const deckById = new Map(STUDY_DECKS.map((d) => [d.id, d]));
 
 const recaps = {};
+
 for (const cert of catalog) {
-  if (customRecaps[cert.id]) {
-    recaps[cert.id] = { code: cert.code, title: cert.title, ...customRecaps[cert.id] };
-    continue;
+  const deck = deckById.get(cert.id);
+  const topics = deck?.topics || [];
+  const domains = [...(cert.domains || [])].sort((a, b) => b.weight - a.weight);
+  const top2 = domains.slice(0, 2).map((d) => `**${d.name}** (${d.weight}%)`).join(' • ');
+  const rest = domains.slice(2).map((d) => `${d.name} (${d.weight}%)`).join(' • ');
+
+  // Pull real, unique examTips and commonTraps from studyDecksData.js
+  const uniqueTips = [...new Set(topics.map((t) => t.examTip).filter(Boolean))].slice(0, 3);
+  const uniqueTraps = [...new Set(topics.map((t) => t.commonTrap).filter(Boolean))].slice(0, 4);
+
+  const seconds0to20 = [
+    `**Exam Format:** ${cert.examQuestionCount} questions in **${cert.durationMinutes} minutes** • Pass Mark: **${cert.passMarkDisplay}**.`,
+    top2 ? `**Highest-Weight Domains:** ${top2}.` : `**Blueprint:** ${cert.blueprintVersion || '2026 Official Guide'}.`,
+    uniqueTips[0] || `Prioritize **${cert.provider} native managed services**, least privilege, and automated resilience.`,
+  ];
+
+  const seconds20to40 = uniqueTraps.length > 0
+    ? uniqueTraps.slice(0, 3).map((trap) => `**Trap:** ${trap}`)
+    : [
+        `**Trap:** Choosing custom/manual scripts when ${cert.provider} offers a native managed service.`,
+        `**Trap:** Granting wildcard permissions instead of scoped least-privilege roles.`,
+        `**Trap:** Ignoring cost, quota, or latency constraints stated in the scenario.`,
+      ];
+
+  const seconds40to60 = [
+    rest ? `**Remaining Domains:** ${rest}.` : `**Scoring:** ${cert.scoringType || 'Scaled'}.`,
+    uniqueTips[1] || `Eliminate options that violate security, compliance, or HA constraints first.`,
+    uniqueTips[2] || `Target **80%+** in Timed Exam Mode before sitting the live ${cert.code} exam.`,
+  ];
+
+  const numbersToMemorize = [
+    { label: 'Questions', value: `${cert.examQuestionCount} Qs` },
+    { label: 'Duration', value: `${cert.durationMinutes} mins` },
+    { label: 'Pass Mark', value: cert.passMarkDisplay },
+    ...(domains[0] ? [{ label: `Top Domain (${domains[0].weight}%)`, value: domains[0].name }] : []),
+  ];
+
+  // Build unique decisionMatrix rows from topics first, then remaining domains
+  const decisionMatrix = [];
+  const usedDomains = new Set();
+  for (const t of topics) {
+    if (decisionMatrix.length >= 5) break;
+    if (!t.examTip) continue;
+    usedDomains.add(t.domain);
+    decisionMatrix.push({
+      scenario: `${t.domain}: ${t.title}`,
+      choice: t.examTip,
+    });
   }
-  const domains = (cert.domains || []).map((d) => `${d.name} (${d.weight}%)`);
+  for (const d of domains) {
+    if (decisionMatrix.length >= 5) break;
+    if (usedDomains.has(d.name)) continue;
+    decisionMatrix.push({
+      scenario: `${d.name} (${d.weight}% exam weight)`,
+      choice: `Apply ${cert.provider} ${cert.code} best-practice architecture for ${d.name} with least privilege and high availability.`,
+    });
+  }
+
+  const preExamChecklist = [
+    `Complete all ${topics.length} study postcards and quick-checks for ${cert.code}.`,
+    `Review every Traps & Tricks card so you don't fall for plausible distractors.`,
+    `Score 80%+ on a full ${cert.examQuestionCount}-question Timed Mock Exam (${cert.durationMinutes} mins).`,
+    `Pace yourself at ~${Math.floor((cert.durationMinutes * 60) / Math.max(1, cert.examQuestionCount))} seconds per question and flag long stems for review.`,
+  ];
+
   recaps[cert.id] = {
     code: cert.code,
     title: cert.title,
-    seconds0to20: [
-      `Exam Format: ${cert.examQuestionCount} questions in${cert.durationMinutes} minutes • Pass Mark: ${cert.passMarkDisplay}.`,
-      `Highest-Weight Domains: ${domains.slice(0, 2).join(' • ') || 'Core Architecture & Security'}.`,
-      `Always apply Least Privilege, Managed Services over self-hosted toil, and Encryption in transit + at rest.`
-    ],
-    seconds20to40: [
-      `Trap: Choosing over-engineered custom scripts when ${cert.provider} offers a native managed service.`,
-      `Trap: Ignoring cost-optimization or serverless scaling cues when the scenario specifies bursty/unpredictable traffic.`,
-      `Trap: Granting wildcard permissions (*) instead of scoped role-based policies.`
-    ],
-    seconds40to60: [
-      `Remaining Domains: ${domains.slice(2).join(' • ') || 'Monitoring, Governance & Troubleshooting'}.`,
-      `Eliminate options that violate compliance/HA requirements first, then pick the lowest operational overhead.`,
-      `Target 80%+ in Timed Exam Mode before sitting the live ${cert.code} exam.`
-    ],
-    decisionMatrix: (cert.domains || []).slice(0, 4).map((d) => ({
-      scenario: `High-priority scenario testing ${d.name} (${d.weight}% weight)`,
-      choice: `Select the native ${cert.provider} managed architecture enforcing least privilege & automated resilience`
-    }))
+    examSnapshot: {
+      questions: cert.examQuestionCount,
+      durationMinutes: cert.durationMinutes,
+      passMark: cert.passMarkDisplay,
+      pacingTip: `~${Math.floor((cert.durationMinutes * 60) / Math.max(1, cert.examQuestionCount))}s / question`,
+    },
+    seconds0to20,
+    seconds20to40,
+    seconds40to60,
+    numbersToMemorize,
+    decisionMatrix,
+    preExamChecklist,
   };
 }
 
-fs.writeFileSync('public/data/recaps.json', JSON.stringify(recaps, null, 2) + '\n', 'utf8');
-console.log(`✓ Generated public/data/recaps.json for ${Object.keys(recaps).length} certifications`);
+fs.writeFileSync(path.join(process.cwd(), 'public', 'data', 'recaps.json'), JSON.stringify(recaps, null, 2) + '\n', 'utf-8');
+console.log(`✓ Generated rich public/data/recaps.json for ${Object.keys(recaps).length} certifications`);
