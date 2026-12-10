@@ -135,6 +135,40 @@
       </article>
       
       <section class="card">
+        <h2>Sample AZ-305 Practice Scenarios &amp; Rationales</h2>
+        <p>Preview representative scenario questions from our AZ-305 practice bank before launching a full Practice Mode or Timed Mock session.</p>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 1 · Design Identity, Governance, and Monitoring Solutions</span></div>
+            <p><strong>You are designing an Azure governance strategy for a large enterprise utilizing Terraform for infrastructure as code. The security team requires that all production resources must possess specific mandatory tags and be deployed only to West Europe. You need to enforce these requirements at the Azure Policy level during the deployment pipeline execution while ensuring that non-compliant infrastructure is automatically rejected before the resource creation phase begins.</strong></p>
+            <ol type="A">
+              <li>Implement Azure Policy with the Deny effect to block non-compliant resource creation requests during the deployment execution phase.</li>
+              <li>Utilize Terraform Sentinel policies to validate the resource configuration against organizational compliance standards before applying changes.</li>
+              <li>Configure Azure Resource Manager templates with conditional logic to prevent the deployment of resources that do not include required tags.</li>
+              <li>Enable Azure Blueprints to lock resource groups and restrict the deployment of any resources that do not match the specified region constraints.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (A) &amp; Explanation</summary>
+              <p>Azure Policy with the Deny effect acts as a gatekeeper at the ARM level, ensuring that any request failing the specified criteria is blocked. This satisfies the requirement to reject non-compliant infrastructure during the deployment process.</p>
+            </details>
+          </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 2 · Design Data Storage Solutions</span></div>
+            <p><strong>Your team manages a high-throughput Azure SQL Database instance using the DTU-based purchasing model. During month-end reporting, the application experiences frequent '40501' errors, indicating service busy state and throttling. The telemetry shows CPU utilization consistently hitting 98% during these bursts, yet budget constraints prohibit moving to a higher performance tier. Which optimization strategy should you implement to resolve the performance bottlenecks while maintaining cost adherence?</strong></p>
+            <ol type="A">
+              <li>Enable auto-scaling for the database tier by configuring a dynamic resource allocation policy within the Azure SQL elastic pool settings.</li>
+              <li>Implement Read Scale-Out by offloading read-only reporting queries to an active secondary read-only replica in the same region.</li>
+              <li>Provision an Azure SQL Database Serverless tier with a minimum vCore setting equal to your current DTU capacity to ensure constant availability.</li>
+              <li>Configure Query Store to automatically force the last known good execution plan for all queries that exceed the database DTU performance limits.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (B) &amp; Explanation</summary>
+              <p>Read Scale-Out offloads read-intensive reporting traffic to a secondary replica, effectively reducing the compute load on the primary node. This approach resolves the 40501 throttling errors without requiring an upgrade to a more expensive service tier.</p>
+            </details>
+          </div>
+      </section>
+      <section class="card">
         <h2>Explore Related Certification Tracks</h2>
         <div class="related-grid">
           <a class="related-link" href="https://aimockcerts.com/exams/az-900/">AZ-900 · Microsoft Certified: Azure Fundamentals</a>

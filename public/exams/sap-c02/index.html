@@ -135,6 +135,40 @@
       </article>
       
       <section class="card">
+        <h2>Sample SAP-C02 Practice Scenarios &amp; Rationales</h2>
+        <p>Preview representative scenario questions from our SAP-C02 practice bank before launching a full Practice Mode or Timed Mock session.</p>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 1 · Design Solutions for Organizational Complexity</span></div>
+            <p><strong>A global retail firm uses a multi-account AWS environment where a centralized S3 bucket receives high-volume logs from thousands of Lambda functions. Recently, the application began experiencing 503 Slow Down errors during peak traffic. The bucket architecture is currently a single prefix structure. You need to resolve the performance bottleneck while ensuring cost efficiency for the incoming data stream, avoiding unnecessary architectural complexity or over-provisioning of resources within the environment.</strong></p>
+            <ol type="A">
+              <li>Implement a hash-based prefixing strategy for the S3 object keys to distribute the request load across multiple internal partitions.</li>
+              <li>Enable S3 Transfer Acceleration on the destination bucket to leverage the edge locations for faster ingestion and reduced latency.</li>
+              <li>Configure an S3 Storage Lens dashboard to identify specific prefix bottlenecks and enable S3 Intelligent-Tiering for cost management.</li>
+              <li>Increase the number of S3 buckets and distribute the incoming log files across them using a round-robin approach for better throughput.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (A) &amp; Explanation</summary>
+              <p>S3 performance is optimized by distributing keys across partitions; hash-based prefixing is the standard method for resolving 503 errors. This approach directly addresses the underlying storage architecture limit without adding unnecessary infrastructure overhead.</p>
+            </details>
+          </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 2 · Design for New Solutions</span></div>
+            <p><strong>A global retail company requires a CI/CD pipeline for a legacy Java application deployed on Amazon EC2. The current process involves manual configuration changes that frequently cause deployment failures during traffic spikes. The CTO mandates a solution that automates infrastructure provisioning, supports blue/green deployments for zero-downtime rollouts, and ensures that the environment state is strictly managed through version-controlled templates to minimize human error and configuration drift across regional production environments.</strong></p>
+            <ol type="A">
+              <li>Use AWS CloudFormation with Auto Scaling groups to implement a blue/green deployment strategy using Route 53 weighted record sets.</li>
+              <li>Implement a continuous deployment pipeline using AWS CodePipeline and CodeDeploy with an in-place deployment configuration for EC2.</li>
+              <li>Deploy the application using AWS Elastic Beanstalk, leveraging the platform's built-in blue/green environment swap capabilities.</li>
+              <li>Utilize AWS OpsWorks for Chef Automate to manage configuration drift while manually swapping traffic between blue and green instances.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (C) &amp; Explanation</summary>
+              <p>Elastic Beanstalk provides native support for blue/green deployments through environment swapping, which minimizes downtime and operational overhead. It automatically manages the underlying EC2 resources and load balancers, ensuring consistent environment state through configuration templates.</p>
+            </details>
+          </div>
+      </section>
+      <section class="card">
         <h2>Explore Related Certification Tracks</h2>
         <div class="related-grid">
           <a class="related-link" href="https://aimockcerts.com/exams/saa-c03/">SAA-C03 · AWS Certified Solutions Architect – Associate</a>

@@ -1997,14 +1997,6 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                                 {cert.provider} · {cert.code}
                               </span>
                               <div className="flex items-center gap-1.5 shrink-0">
-                                {['az-305', 'sap-c02', 'gcp-pca', 'oci-genai', 'pmp', 'az-500', 'scs-c02'].includes(cert.id) && (
-                                  <span
-                                    title="Question bank generation in progress"
-                                    className="inline-flex items-center gap-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300"
-                                  >
-                                    In Progress
-                                  </span>
-                                )}
                                 {certLiveCounts[cert.id] > 0 && (
                                   <span
                                     title={`${certLiveCounts[cert.id]} learner(s) viewing ${cert.code} right now`}

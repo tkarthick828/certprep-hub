@@ -137,6 +137,40 @@
       </article>
       
       <section class="card">
+        <h2>Sample GCP-PCA Practice Scenarios &amp; Rationales</h2>
+        <p>Preview representative scenario questions from our GCP-PCA practice bank before launching a full Practice Mode or Timed Mock session.</p>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 1 · Designing and Planning a Cloud Solution Architecture</span></div>
+            <p><strong>Your company runs a high-throughput microservices architecture on Google Kubernetes Engine. Recently, users reported intermittent 503 Service Unavailable errors during peak traffic spikes. Monitoring shows the GKE horizontal pod autoscaler is scaling correctly, but new pods take too long to reach a 'Ready' state due to heavy initialization scripts. You need to reduce the time it takes for new traffic to reach ready pods while ensuring service stability during these intensive initialization phases.</strong></p>
+            <ol type="A">
+              <li>Utilize the Kubernetes startupProbe feature to verify application readiness before the readiness probe begins sending live traffic.</li>
+              <li>Configure the horizontal pod autoscaler to use a custom metric based on CPU utilization to trigger scaling events before traffic surges.</li>
+              <li>Implement readiness probes with an initialDelaySeconds value that matches the average startup time of your application containers.</li>
+              <li>Configure the readiness probe to check a lightweight health endpoint and increase the failure threshold to allow for slow startup times.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (A) &amp; Explanation</summary>
+              <p>Startup probes are specifically designed for applications that take a long time to initialize, preventing them from being killed by liveness probes prematurely. Once the startup probe succeeds, the readiness probe takes over to signal the service that the pod is ready to accept traffic.</p>
+            </details>
+          </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 2 · Managing and Provisioning a Solution Infrastructure</span></div>
+            <p><strong>Your high-throughput data processing pipeline on Google Cloud experiences intermittent 429 Too Many Requests errors during peak traffic spikes. The pipeline utilizes a regional Managed Instance Group (MIG) that scales based on CPU utilization, but the backend Cloud SQL instance hits connection limits before the MIG scales. You must ensure consistent availability while minimizing costs for this mission-critical application without over-provisioning infrastructure during off-peak hours.</strong></p>
+            <ol type="A">
+              <li>Integrate Cloud SQL Connector with a serverless connection pooler like PgBouncer on Compute Engine to manage persistent connection limits.</li>
+              <li>Implement Cloud SQL Auth Proxy to manage connection pooling and add a Cloud SQL Proxy sidecar to handle database authentication overhead.</li>
+              <li>Configure the Cloud SQL instance with vertical scaling settings to increase CPU and RAM dynamically whenever traffic spikes are detected by Cloud Monitoring.</li>
+              <li>Deploy a dedicated Cloud Load Balancer in front of the Cloud SQL instance to distribute traffic across multiple read replicas to avoid hitting connection limits.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (A) &amp; Explanation</summary>
+              <p>Using a connection pooler like PgBouncer effectively manages the number of active connections to Cloud SQL, preventing the exhaustion of the connection limit. This architecture allows the application to scale efficiently without requiring expensive, constant database upgrades.</p>
+            </details>
+          </div>
+      </section>
+      <section class="card">
         <h2>Explore Related Certification Tracks</h2>
         <div class="related-grid">
           <a class="related-link" href="https://aimockcerts.com/exams/gcp-ace/">GCP-ACE · Google Cloud Associate Cloud Engineer</a>

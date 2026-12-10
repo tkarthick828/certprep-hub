@@ -135,6 +135,40 @@
       </article>
       
       <section class="card">
+        <h2>Sample AZ-500 Practice Scenarios &amp; Rationales</h2>
+        <p>Preview representative scenario questions from our AZ-500 practice bank before launching a full Practice Mode or Timed Mock session.</p>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 1 · Manage Identity and Access</span></div>
+            <p><strong>Your enterprise uses Azure AD B2C with a high-volume custom policy to manage guest access for 500,000 monthly active users. You observe frequent 429 Too Many Requests errors during peak login windows, causing authentication failures. You need to implement an immediate architectural mitigation to sustain throughput while minimizing costs associated with scaling the B2C tenant performance tier. Which approach effectively resolves these throttling issues without exceeding the baseline throughput limits of your current configuration?</strong></p>
+            <ol type="A">
+              <li>Configure the custom policy to implement a distributed cache using Azure Cache for Redis to store session tokens and minimize backend calls.</li>
+              <li>Enable Azure AD B2C Premium P2 features to automatically scale the tenant throughput capacity dynamically based on real-time traffic volume.</li>
+              <li>Integrate an Azure Front Door instance with caching enabled to offload static authentication assets and reduce the load on B2C endpoints.</li>
+              <li>Implement a custom policy that utilizes the Azure AD B2C Request Throttling feature to queue authentication requests during peak load.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (A) &amp; Explanation</summary>
+              <p>Using Azure Cache for Redis allows the custom policy to store session states externally, significantly reducing the number of backend read/write operations. This design pattern directly mitigates 429 errors by lowering the per-request overhead on the B2C identity service.</p>
+            </details>
+          </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 2 · Secure Networking</span></div>
+            <p><strong>Your Azure environment uses a Hub-Spoke topology with a Virtual WAN hub. You have deployed an Azure Firewall in the secured hub to inspect cross-spoke traffic. Recently, traffic between two spokes failed, and the Network Watcher Next Hop tool shows traffic reaching the firewall, but it is dropped. You need to ensure inter-spoke routing functions correctly while maintaining centralized inspection. Which configuration change must you implement within the Azure Firewall policy?</strong></p>
+            <ol type="A">
+              <li>Configure the application rule set to allow inter-spoke traffic flows by specifying the source and destination IP address prefixes.</li>
+              <li>Enable the Private IP address range bypass setting in the Firewall policy to allow traffic to traverse the hub without inspection.</li>
+              <li>Modify the network rule collection to include the specific CIDR blocks of both spokes and set the action to allow for the traffic.</li>
+              <li>Update the routing intent and routing policy to ensure that traffic is explicitly routed to the firewall for inter-spoke connections.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (C) &amp; Explanation</summary>
+              <p>Azure Firewall acts as a stateful filter; therefore, explicit network rules are required to permit inter-spoke traffic traversing the hub. Defining these rules within a network rule collection ensures the firewall correctly inspects and forwards the traffic packets.</p>
+            </details>
+          </div>
+      </section>
+      <section class="card">
         <h2>Explore Related Certification Tracks</h2>
         <div class="related-grid">
           <a class="related-link" href="https://aimockcerts.com/exams/az-900/">AZ-900 · Microsoft Certified: Azure Fundamentals</a>

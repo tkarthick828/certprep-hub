@@ -31,7 +31,10 @@ Whenever new certifications/exams are added or major features are updated in `ce
 - **`src/CompareTab.jsx`**:
   - Add the new exam(s) to the relevant `LEARNING_PATHS` track(s) and `EXAM_COMPARE_ROWS`.
 - **`src/studyDecksData.js`**:
-  - Add high-yield Study Guide / 1-Minute Cheat Sheet / Quick-Check Recap topics covering the exam's core domains (`definition`, `characteristics`, `examTip`, `commonTrap`, `quickCheck`).
+  - Add **at least 10 high-quality postcards** per exam, covering **every domain** in `catalog.json` (at least 1 postcard per domain).
+  - Ensure `examTip` and `commonTrap` (Traps & Tricks) are crystal clear, high-signal, and exam-accurate.
+- **`public/data/recaps.json` (`node scripts/gen-recaps.mjs`)**:
+  - Regenerate `recaps.json` so every exam has a complete, useful **1-Minute Cheat Sheet** (`0–20s`, `20–40s`, `40–60s`, `numbersToMemorize`, `decisionMatrix`, `preExamChecklist`).
 
 ## 4. SEO & Static Pages
 - **`index.html`**:

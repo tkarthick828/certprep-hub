@@ -137,6 +137,40 @@
       </article>
       
       <section class="card">
+        <h2>Sample SCS-C02 Practice Scenarios &amp; Rationales</h2>
+        <p>Preview representative scenario questions from our SCS-C02 practice bank before launching a full Practice Mode or Timed Mock session.</p>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 1 · Threat Detection and Incident Response</span></div>
+            <p><strong>A financial services enterprise runs Amazon GuardDuty across two thousand AWS accounts managed via AWS Organizations. Security operations engineers notice that GuardDuty API calls to retrieve finding details are intermittently failing with HTTP 429 Too Many Requests errors during peak incident triage. How should the security architect resolve these throttling issues cost-effectively without degrading event response workflows?</strong></p>
+            <ol type="A">
+              <li>Implement exponential backoff and jitter algorithms within automated investigation scripts calling the GuardDuty API.</li>
+              <li>Deploy an Amazon S3 event notification architecture to ingest GuardDuty findings directly without querying the API.</li>
+              <li>Upgrade all member accounts to higher GuardDuty pricing tiers immediately to automatically bypass default API rate limits.</li>
+              <li>Provision dedicated proxy EC2 instances featuring elastic IP addresses to distribute API requests across multiple IPs.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (A) &amp; Explanation</summary>
+              <p>Implementing exponential backoff and jitter algorithms directly addresses rate-limiting errors by smoothing out burst API traffic against standard service quotas. This approach requires no architectural re-engineering and incurs zero additional cost overhead while ensuring reliable finding retrieval.</p>
+            </details>
+          </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 2 · Security Logging and Monitoring</span></div>
+            <p><strong>A financial enterprise uses AWS CloudTrail across multiple regions with log file integrity validation enabled. The security operations team discovers that validation fails for several log files in an Amazon S3 bucket. Investigators must verify whether the log files were modified after delivery without compromising the cryptographic chain of custody. How should the team proceed to validate the logs?</strong></p>
+            <ol type="A">
+              <li>Restore the affected log files from an immutable backup vault and re-run the default CloudTrail integrity check mechanism.</li>
+              <li>Manually decrypt the S3 object metadata using the master customer key associated with the CloudTrail trail configuration.</li>
+              <li>Execute a custom Lambda script that recalculates the MD5 checksums of the delivered logs and compares them against S3 etags.</li>
+              <li>Use the AWS CLI validate-logs command with the public key stored in the public key file to verify the cryptographic digest hashes.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (D) &amp; Explanation</summary>
+              <p>The AWS CLI validate-logs command uses the public key stored in the private key's corresponding file to verify the digital signatures of the log files. This directly confirms whether log files were modified, deleted, or unchanged since delivery.</p>
+            </details>
+          </div>
+      </section>
+      <section class="card">
         <h2>Explore Related Certification Tracks</h2>
         <div class="related-grid">
           <a class="related-link" href="https://aimockcerts.com/exams/saa-c03/">SAA-C03 · AWS Certified Solutions Architect – Associate</a>

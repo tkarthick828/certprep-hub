@@ -135,6 +135,40 @@
       </article>
       
       <section class="card">
+        <h2>Sample OCI-GENAI Practice Scenarios &amp; Rationales</h2>
+        <p>Preview representative scenario questions from our OCI-GENAI practice bank before launching a full Practice Mode or Timed Mock session.</p>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 1 · Large Language Models (LLM) Fundamentals</span></div>
+            <p><strong>Your production application deployed on Oracle Cloud Infrastructure (OCI) is calling the Cohere Command LLM via the Generative AI service. During peak hours, inference requests fail intermittently with HTTP 429 Too Many Requests errors. You verified that your tenancy's dynamic resource limits are configured adequately, yet the failures persist for specific tenants. How should you resolve this throughput saturation issue?</strong></p>
+            <ol type="A">
+              <li>Implement exponential backoff with jitter in your application's client SDK retry logic to handle rate limit spikes gracefully.</li>
+              <li>Provision a dedicated serving endpoint through the OCI Generative AI console to isolate your workload from shared infrastructure.</li>
+              <li>Switch your API calls immediately to the Cohere Embed model family because embedding requests consume significantly fewer tokens.</li>
+              <li>Modify the inference payload to decrease the maximum token generation length parameter below the service provider safety threshold.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (A) &amp; Explanation</summary>
+              <p>HTTP 429 errors indicate rate limiting where requests exceed the allowed frequency for the tenancy or endpoint. Implementing exponential backoff with jitter helps smooth out traffic bursts and prevents cascading failures without requiring infrastructure changes.</p>
+            </details>
+          </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 2 · OCI Generative AI Service</span></div>
+            <p><strong>A data engineering team is preparing a large domain-specific dataset in JSONL format for fine-tuning a Large Language Model via the OCI Generative AI service. The training job fails immediately upon initiation with a data validation exception. Upon inspection, you discover that several training records contain formatting discrepancies. What specific structural requirement must every line in the JSONL dataset meet?</strong></p>
+            <ol type="A">
+              <li>Every record must be enclosed within an overarching root array bracket in a standard multi-line JSON file.</li>
+              <li>Every line must represent a valid, self-contained JSON object with explicit prompt and completion keys.</li>
+              <li>Every document line must be formatted as raw unescaped plain text separated strictly by pipe characters.</li>
+              <li>Every entry must follow XML tag conventions matching the foundational model pre-training tokenizer.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (B) &amp; Explanation</summary>
+              <p>OCI Generative AI fine-tuning datasets require JSONL (JSON Lines) format where each line is a valid, independent JSON object containing the required prompt and completion keys. Standard multi-line JSON arrays will cause immediate validation parsing failures.</p>
+            </details>
+          </div>
+      </section>
+      <section class="card">
         <h2>Explore Related Certification Tracks</h2>
         <div class="related-grid">
           <a class="related-link" href="https://aimockcerts.com/exams/oci-foundations/">OCI-FOUND · Oracle Cloud Infrastructure Foundations Associate</a>
