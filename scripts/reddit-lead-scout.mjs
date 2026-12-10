@@ -314,11 +314,14 @@ async function main() {
     fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${table}\n${draftsMd}`, 'utf-8');
   }
 
-  if (!DRY_RUN && drafts.length > 0) {
-    const text = drafts
-      .slice(0, 3)
-      .map((d) => `[r/${d.sub}] ${d.title}\n${d.url}`)
-      .join('\n\n');
+  if (!DRY_RUN) {
+    const text =
+      drafts.length > 0
+        ? drafts
+            .slice(0, 3)
+            .map((d) => `[r/${d.sub}] ${d.title}\n${d.url}`)
+            .join('\n\n')
+        : 'AI Mock Certs Reddit Scout: 0 new matching leads this run.';
     await sendTelegramPlain(text);
   }
 }
