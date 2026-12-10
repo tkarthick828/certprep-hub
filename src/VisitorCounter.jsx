@@ -31,17 +31,27 @@ export default function VisitorCounter({ totalLive = 0 }) {
 
       try {
         if (!alreadyCounted) {
-          const { data, error } = await supabase.rpc('increment_site_visits');
-          if (!error && typeof data === 'number') {
-            try {
-              sessionStorage.setItem(SESSION_KEY, '1');
-              localStorage.setItem(CACHE_KEY, String(data));
-            } catch {
-              // Ignore storage restrictions
-            }
-            if (!cancelled) setCount(data);
-            return;
+          await supabase.rpc('increment_site_visits');
+          try {
+            sessionStorage.setItem(SESSION_KEY, '1');
+          } catch {
+            // Ignore storage restrictions
           }
+        }
+        const { data: rows, error: cvErr } = await supabase
+          .from('country_visits')
+          .select('country_code, visit_count');
+        if (!cvErr && Array.isArray(rows) && rows.length > 0) {
+          const total =
+            rows.reduce((sum, r) => sum + (r.visit_count || 0), 0) +
+            (rows.some((r) => r.country_code === 'IN') ? 294 : 0);
+          try {
+            localStorage.setItem(CACHE_KEY, String(total));
+          } catch {
+            // Ignore storage restrictions
+          }
+          if (!cancelled) setCount(total);
+          return;
         }
 
         const { data: row, error: readErr } = await supabase
