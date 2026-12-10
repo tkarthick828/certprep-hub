@@ -1686,6 +1686,65 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
               </div>
             </section>
 
+            {/* Today's Puzzles & YouTube Creators Strip (below Hero Dashboard, above Choose Your Certification Track) */}
+            <div className="space-y-3">
+              <div className="rounded-2xl bg-white dark:bg-emerald-950/70 border border-stone-200 dark:border-emerald-800 px-5 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 shadow-xs">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="px-2.5 py-1 rounded-lg bg-emerald-950 text-amber-300 font-mono text-[11px] font-bold">
+                    TODAY&apos;S PUZZLES #{puzzleNumber}
+                  </span>
+                  <span className="text-xs font-semibold text-stone-700 dark:text-emerald-100">
+                    ArchMatch (4×4) • TechWend (5-Letter) • FlowZip (Order)
+                  </span>
+                  <span className="text-[11px] font-mono text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-900/60 px-2 py-0.5 rounded-full">
+                    60s daily brain warm-up
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setCertFinderOpen(true)}
+                    className="px-3.5 py-2 rounded-xl border border-emerald-700 text-emerald-800 dark:text-emerald-200 hover:bg-emerald-50 dark:hover:bg-emerald-900 font-bold text-xs transition cursor-pointer"
+                  >
+                    Find Your Cert in 20s →
+                  </button>
+                  <a
+                    href="/puzzles/"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      window.history.pushState({}, '', '/puzzles/');
+                      setShowPuzzlesPage(true);
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs transition cursor-pointer"
+                  >
+                    View All &amp; Streaks →
+                  </a>
+                </div>
+              </div>
+
+              <div className="rounded-2xl bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 border border-emerald-800/80 px-5 py-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
+                <div className="space-y-0.5">
+                  <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-rose-300">
+                    <span>YouTube Creators</span>
+                  </div>
+                  <p className="text-sm font-bold text-white">
+                    Creating crash courses for AI, Cloud, Salesforce, or DevOps certifications?
+                  </p>
+                  <p className="text-xs text-emerald-200/90">
+                    Embed your YouTube video or playlist alongside our free mock exams and get targeted views from active learners.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setCreatorModalOpen(true)}
+                  className="shrink-0 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs shadow-xs transition cursor-pointer"
+                >
+                  Submit Your Course →
+                </button>
+              </div>
+            </div>
+
             {/* Interactive Homepage Provider Menu Bar (Claude Certs, AWS Certs, Google Certs, etc.) */}
             <section className="bg-white dark:bg-[#0B1F17] border border-slate-200/90 dark:border-emerald-800/80 rounded-2xl p-3.5 sm:p-4 shadow-xs space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1890,66 +1949,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
               </aside>
 
               {/* Main 3-Column Certification Grid */}
-              <div className="col-span-full w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 space-y-3">
-        {/* Compact LinkedIn-Style Today's Puzzles Widget */}
-        <div className="rounded-2xl bg-white dark:bg-emerald-950/70 border border-stone-200 dark:border-emerald-800 px-5 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 shadow-xs">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="px-2.5 py-1 rounded-lg bg-emerald-950 text-amber-300 font-mono text-[11px] font-bold">
-              TODAY&apos;S PUZZLES #{puzzleNumber}
-            </span>
-            <span className="text-xs font-semibold text-stone-700 dark:text-emerald-100">
-              ArchMatch (4×4) • TechWend (5-Letter) • FlowZip (Order)
-            </span>
-            <span className="text-[11px] font-mono text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-900/60 px-2 py-0.5 rounded-full">
-              60s daily brain warm-up
-            </span>
-          </div>
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => setCertFinderOpen(true)}
-              className="px-3.5 py-2 rounded-xl border border-emerald-700 text-emerald-800 dark:text-emerald-200 hover:bg-emerald-50 dark:hover:bg-emerald-900 font-bold text-xs transition cursor-pointer"
-            >
-              Find Your Cert in 20s →
-            </button>
-            <a
-              href="/puzzles/"
-              onClick={(e) => {
-                e.preventDefault();
-                window.history.pushState({}, '', '/puzzles/');
-                setShowPuzzlesPage(true);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs transition cursor-pointer"
-            >
-              View All &amp; Streaks →
-            </a>
-          </div>
-        </div>
-
-        <div className="rounded-2xl bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 border border-emerald-800/80 px-5 py-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
-          <div className="space-y-0.5">
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-rose-300">
-              <span>YouTube Creators</span>
-            </div>
-            <p className="text-sm font-bold text-white">
-              Creating crash courses for AI, Cloud, Salesforce, or DevOps certifications?
-            </p>
-            <p className="text-xs text-emerald-200/90">
-              Embed your YouTube video or playlist alongside our free mock exams and get targeted views from active learners.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => setCreatorModalOpen(true)}
-            className="shrink-0 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs shadow-xs transition cursor-pointer"
-          >
-            Submit Your Course →
-          </button>
-        </div>
-      </div>
-
-      <div id="catalog-section" ref={catalogSectionRef} className="lg:col-span-9 min-w-0 space-y-3.5 scroll-mt-20">
+              <div id="catalog-section" ref={catalogSectionRef} className="lg:col-span-9 min-w-0 space-y-3.5 scroll-mt-20">
                 {/* Active Vendor Track Banner when a specific provider menu is clicked */}
                 {selectedVendor !== 'All' && (
                   <div className="bg-white dark:bg-[#0B1F17] border border-slate-200 dark:border-emerald-800 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 shadow-2xs">
