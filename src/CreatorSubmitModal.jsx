@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { X, Youtube, CheckCircle2, Send } from 'lucide-react';
+import { X, Video, CheckCircle2, Send } from 'lucide-react';
 import { supabase } from './supabaseClient';
 
 export default function CreatorSubmitModal({ isOpen, onClose, catalog = [] }) {
@@ -56,7 +56,7 @@ export default function CreatorSubmitModal({ isOpen, onClose, catalog = [] }) {
       <div className="bg-white dark:bg-emerald-950 border border-stone-200 dark:border-emerald-800 rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
         <div className="bg-emerald-950 text-white px-5 py-4 flex items-center justify-between border-b border-emerald-800">
           <div className="flex items-center gap-2.5">
-            <Youtube className="w-5 h-5 text-rose-400" />
+            <Video className="w-5 h-5 text-rose-400" />
             <h3 className="font-bold text-sm sm:text-base">Feature Your YouTube Crash Course</h3>
           </div>
           <button
