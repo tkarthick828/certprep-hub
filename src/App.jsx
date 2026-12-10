@@ -205,6 +205,15 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
   );
 
   useEffect(() => {
+    if (showPuzzlesPage && (activeTab !== 'certs' || selectedCert)) {
+      setShowPuzzlesPage(false);
+      if (typeof window !== 'undefined' && window.location.pathname.startsWith('/puzzles')) {
+        window.history.replaceState({}, '', activeTab === 'certs' ? '/' : `/${activeTab}`);
+      }
+    }
+  }, [activeTab, selectedCert, showPuzzlesPage]);
+
+  useEffect(() => {
     if (typeof window !== 'undefined' && window.location.hash.startsWith('#/')) {
       const cleanPath = window.location.hash.slice(1);
       window.history.replaceState({}, '', cleanPath);
