@@ -203,6 +203,23 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
   const [showPuzzlesPage, setShowPuzzlesPage] = useState(() =>
     typeof window !== 'undefined' && window.location.pathname.startsWith('/puzzles')
   );
+
+  useEffect(() => {
+    const onHashOrPop = () => {
+      if (window.location.hash && window.location.pathname.startsWith('/puzzles')) {
+        window.history.replaceState({}, '', '/' + window.location.hash);
+        setShowPuzzlesPage(false);
+      } else if (!window.location.pathname.startsWith('/puzzles')) {
+        setShowPuzzlesPage(false);
+      }
+    };
+    window.addEventListener('hashchange', onHashOrPop);
+    window.addEventListener('popstate', onHashOrPop);
+    return () => {
+      window.removeEventListener('hashchange', onHashOrPop);
+      window.removeEventListener('popstate', onHashOrPop);
+    };
+  }, []);
   const puzzleNumber = getDailyPuzzleNumber();
   const { totalLive, certLiveCounts } = useLivePresence(selectedCert?.id);
   const [allQuestions, setAllQuestions] = useState([]);
