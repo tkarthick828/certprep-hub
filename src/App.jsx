@@ -1881,7 +1881,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
               </aside>
 
               {/* Main 3-Column Certification Grid */}
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+              <div className="col-span-full w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
         <div className="rounded-2xl bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 border border-emerald-800/80 px-5 py-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
           <div className="space-y-0.5">
             <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-rose-300">
