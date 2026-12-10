@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { supabase } from './supabaseClient';
 import { useLivePresence } from './useLivePresence';
+import CreatorSubmitModal from './CreatorSubmitModal';
 import { Capacitor } from '@capacitor/core';
 import { App as CapApp } from '@capacitor/app';
 import { fetchLiveManifest, fetchLiveQuestionBank } from './dataClient';
@@ -193,6 +194,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
   const [selectedVendor, setSelectedVendor] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCert, setSelectedCert] = useState(null);
+  const [creatorModalOpen, setCreatorModalOpen] = useState(false);
   const { totalLive, certLiveCounts } = useLivePresence(selectedCert?.id);
   const [allQuestions, setAllQuestions] = useState([]);
   const [sessionQuestions, setSessionQuestions] = useState([]);
@@ -3064,6 +3066,35 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
         user={user}
         pageContext={selectedCert ? selectedCert.id : activeTab}
         onSelectCert={openBlueprint}
+      />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
+        <div className="rounded-2xl bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 border border-emerald-800/80 px-5 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-rose-300">
+              <span>YouTube Creators</span>
+            </div>
+            <p className="text-sm font-bold text-white">
+              Creating crash courses for AI, Cloud, Salesforce, or DevOps certifications?
+            </p>
+            <p className="text-xs text-emerald-200/90">
+              Embed your YouTube video or playlist alongside our free mock exams and get targeted views from active learners.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setCreatorModalOpen(true)}
+            className="shrink-0 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs shadow-xs transition cursor-pointer"
+          >
+            Submit Your Course →
+          </button>
+        </div>
+      </div>
+
+      <CreatorSubmitModal
+        isOpen={creatorModalOpen}
+        onClose={() => setCreatorModalOpen(false)}
+        catalog={catalog}
       />
 
       <FooterPolicies totalLive={totalLive} />
