@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 const LIVE_URL = process.env.LIVE_URL || 'http://localhost:5173';
 
 test.describe('AI Mock Certs Live Verification', () => {
-  test('1. Homepage loads hero, 19 certifications, and zero runtime errors', async ({ page }) => {
+  test('1. Homepage loads hero, 37 certifications, and zero runtime errors', async ({ page }) => {
     const pageErrors = [];
     page.on('pageerror', (err) => pageErrors.push(err.message));
 
@@ -13,16 +13,16 @@ test.describe('AI Mock Certs Live Verification', () => {
     await expect(
       page.getByRole('heading', { name: /Practice until you pass\./i })
     ).toBeVisible();
-    await expect(page.getByText(/Showing 19 certification tracks/i)).toBeVisible();
+    await expect(page.getByText(/Showing 37 certification tracks/i)).toBeVisible();
 
     expect(pageErrors).toEqual([]);
   });
 
-  test('2. All 19 certification JSON banks return HTTP 200 with valid questions', async ({ request }) => {
+  test('2. All 37 certification JSON banks return HTTP 200 with valid questions', async ({ request }) => {
     const catalogRes = await request.get(`${LIVE_URL}/data/catalog.json`);
     expect(catalogRes.ok()).toBeTruthy();
     const catalog = await catalogRes.json();
-    expect(catalog.length).toBe(19);
+    expect(catalog.length).toBe(37);
 
     for (const cert of catalog) {
       const bankRes = await request.get(`${LIVE_URL}/data/${cert.id}.json`);
@@ -236,7 +236,7 @@ test.describe('AI Mock Certs Live Verification', () => {
     const recapsRes = await request.get(`${LIVE_URL}/data/recaps.json`);
     expect(recapsRes.ok()).toBeTruthy();
     const recaps = await recapsRes.json();
-    expect(Object.keys(recaps).length).toBe(19);
+    expect(Object.keys(recaps).length).toBe(37);
     for (const key of Object.keys(recaps)) {
       expect(recaps[key].numbersToMemorize?.length).toBeGreaterThanOrEqual(4);
       expect(recaps[key].preExamChecklist?.length).toBeGreaterThanOrEqual(3);
@@ -338,12 +338,12 @@ test.describe('AI Mock Certs Live Verification', () => {
     });
 
     await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
-    await expect(page.getByText(/Showing 19 certification tracks/i)).toBeVisible();
+    await expect(page.getByText(/Showing 37 certification tracks/i)).toBeVisible();
     await expect(page.locator('#catalog-section').getByText(/\battempted\b/i)).toHaveCount(0);
     await expect(page.locator('#catalog-section').getByText(/Mastery:/i)).toHaveCount(0);
   });
 
-  test('17. Global Candidate Tracks card displays all 8 vendors summing to 16 and filters catalog', async ({ page }) => {
+  test('17. Global Candidate Tracks card displays all vendors summing to 37 and filters catalog', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 720 });
     await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
 
@@ -351,16 +351,25 @@ test.describe('AI Mock Certs Live Verification', () => {
     await expect(card).toBeVisible();
 
     const buttons = card.locator('button');
-    await expect(buttons).toHaveCount(8);
+    await expect(buttons).toHaveCount(10);
 
     const texts = await buttons.allInnerTexts();
     const totalCount = texts.reduce((sum, txt) => {
       const m = txt.match(/(\d+)\s+Cert/i);
       return sum + (m ? Number(m[1]) : 0);
     }, 0);
-    expect(totalCount).toBe(19);
+    expect(totalCount).toBe(37);
 
     await card.getByRole('button', { name: /Salesforce/i }).click();
-    await expect(page.getByText(/Showing 2 certification tracks/i)).toBeVisible();
+    await expect(page.getByText(/Showing 7 certification tracks/i)).toBeVisible();
+  });
+
+  test('18. YouTube Creators banner & modal open cleanly', async ({ page }) => {
+    await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
+    await expect(page.getByText('YouTube Creators')).toBeVisible();
+    await page.getByRole('button', { name: /Submit Your Course/i }).click();
+    await expect(page.getByText('Feature Your YouTube Crash Course')).toBeVisible();
+    await page.getByRole('button', { name: /Close/i }).click();
+    await expect(page.getByText('Feature Your YouTube Crash Course')).toHaveCount(0);
   });
 });
