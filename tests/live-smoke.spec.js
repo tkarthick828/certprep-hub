@@ -366,6 +366,9 @@ test.describe('AI Mock Certs Live Verification', () => {
 
   test('18. YouTube Creators banner & modal submit to /api/notify cleanly', async ({ page }) => {
     let notifyPayload = null;
+    await page.route('**/rest/v1/creator_submissions**', async (route) => {
+      await route.fulfill({ status: 201, contentType: 'application/json', body: '[]' });
+    });
     await page.route('**/api/notify', async (route) => {
       notifyPayload = route.request().postDataJSON();
       await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true }) });
