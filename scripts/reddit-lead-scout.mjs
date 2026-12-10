@@ -66,9 +66,12 @@ async function getRedditOAuthToken() {
 
 async function fetchArcticShift(sub) {
   const url = `https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=${encodeURIComponent(sub)}&limit=25&sort=desc`;
-  const res = await fetch(url, {
-    headers: { 'User-Agent': 'AIMockCerts-LeadScout/1.0 (https://aimockcerts.com)' },
-  });
+  const headers = { 'User-Agent': 'aimockcerts-lead-scout/1.0 (+https://aimockcerts.com)' };
+  let res = await fetch(url, { headers });
+  if (res.status === 429 || res.status === 503) {
+    await new Promise((r) => setTimeout(r, 4000));
+    res = await fetch(url, { headers });
+  }
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const json = await res.json();
   const rows = Array.isArray(json?.data) ? json.data : [];
@@ -204,7 +207,9 @@ async function main() {
   const drafts = [];
   const summaryRows = [];
 
-  for (const sub of SUBREDDITS) {
+  for (let i = 0; i < SUBREDDITS.length; i++) {
+    const sub = SUBREDDITS[i];
+    if (i > 0) await new Promise((r) => setTimeout(r, 2000));
     const { source, posts } = await fetchSubredditResilient(sub, oauthToken);
     let skipped = 0;
     let matched = 0;
