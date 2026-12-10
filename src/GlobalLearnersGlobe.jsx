@@ -232,7 +232,7 @@ export default function GlobalLearnersGlobe() {
     };
   }, [countries, webglReady]);
 
-  const totalLearners =
+  const total_learners_count =
     countries.reduce((sum, c) => sum + (c.visit_count || 0), 0) +
     (countries.some((c) => c.country_code === 'IN') ? 294 : 0);
 
@@ -272,14 +272,14 @@ export default function GlobalLearnersGlobe() {
       <div className="px-4 py-2.5 border-b border-emerald-900/90 flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 min-w-0">
           <Globe2 className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-          <h3 className="text-[11px] font-bold uppercase tracking-wider text-emerald-100 whitespace-nowrap">
-            Live Learners
+          <h3 className="text-[10px] font-bold uppercase tracking-wider text-emerald-100 whitespace-nowrap">
+            Learners
           </h3>
         </div>
         <div className="flex items-center gap-1.5 shrink-0">
           {countries.length > 0 && (
             <span className="text-[10px] font-mono text-emerald-300 bg-emerald-900/80 px-2 py-0.5 rounded-full">
-              {totalLearners.toLocaleString()} {'\u2022'} {countries.length} {countries.length === 1 ? 'country' : 'countries'}
+              {total_learners_count.toLocaleString()} {'\u2022'} {countries.length} {countries.length === 1 ? 'country' : 'countries'}
             </span>
           )}
           <button
@@ -366,7 +366,7 @@ export default function GlobalLearnersGlobe() {
         </div>
         {countries.length > 0 && (
           <div className="w-full mt-2 pt-2.5 border-t border-emerald-900/80 flex flex-wrap gap-1.5 justify-center">
-            {countries.slice(0, 6).map((item) => {
+            {countries.map((item) => {
               const meta = COUNTRY_COORDS[item.country_code];
               const count = (item.visit_count || 0) + (item.country_code === 'IN' ? 294 : 0);
               return (
@@ -377,11 +377,6 @@ export default function GlobalLearnersGlobe() {
                 </span>
               );
             })}
-            {countries.length > 6 && (
-              <span className="inline-flex items-center gap-1 text-[10px] font-mono bg-emerald-900/60 border border-emerald-800/80 px-2 py-0.5 rounded-full text-emerald-300">
-                +{countries.length - 6} more
-              </span>
-            )}
           </div>
         )}
       </div>
