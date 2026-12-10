@@ -1881,7 +1881,30 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
               </aside>
 
               {/* Main 3-Column Certification Grid */}
-              <div id="catalog-section" ref={catalogSectionRef} className="lg:col-span-9 min-w-0 space-y-3.5 scroll-mt-20">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+        <div className="rounded-2xl bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 border border-emerald-800/80 px-5 py-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
+          <div className="space-y-0.5">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-rose-300">
+              <span>YouTube Creators</span>
+            </div>
+            <p className="text-sm font-bold text-white">
+              Creating crash courses for AI, Cloud, Salesforce, or DevOps certifications?
+            </p>
+            <p className="text-xs text-emerald-200/90">
+              Embed your YouTube video or playlist alongside our free mock exams and get targeted views from active learners.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setCreatorModalOpen(true)}
+            className="shrink-0 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs shadow-xs transition cursor-pointer"
+          >
+            Submit Your Course →
+          </button>
+        </div>
+      </div>
+
+      <div id="catalog-section" ref={catalogSectionRef} className="lg:col-span-9 min-w-0 space-y-3.5 scroll-mt-20">
                 {/* Active Vendor Track Banner when a specific provider menu is clicked */}
                 {selectedVendor !== 'All' && (
                   <div className="bg-white dark:bg-[#0B1F17] border border-slate-200 dark:border-emerald-800 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 shadow-2xs">
@@ -3067,29 +3090,6 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
         pageContext={selectedCert ? selectedCert.id : activeTab}
         onSelectCert={openBlueprint}
       />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
-        <div className="rounded-2xl bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 border border-emerald-800/80 px-5 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-rose-300">
-              <span>YouTube Creators</span>
-            </div>
-            <p className="text-sm font-bold text-white">
-              Creating crash courses for AI, Cloud, Salesforce, or DevOps certifications?
-            </p>
-            <p className="text-xs text-emerald-200/90">
-              Embed your YouTube video or playlist alongside our free mock exams and get targeted views from active learners.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => setCreatorModalOpen(true)}
-            className="shrink-0 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs shadow-xs transition cursor-pointer"
-          >
-            Submit Your Course →
-          </button>
-        </div>
-      </div>
 
       <CreatorSubmitModal
         isOpen={creatorModalOpen}
