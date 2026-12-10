@@ -1318,8 +1318,17 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
           isQuizActive ? 'pb-24 sm:pb-14' : 'pb-14'
         }`}
       >
+        {showPuzzlesPage && (
+          <PuzzlesHub
+            onBackHome={() => {
+              window.history.pushState({}, '', '/');
+              setShowPuzzlesPage(false);
+            }}
+          />
+        )}
+
         {/* FULL-WIDTH WEBSITE CATALOG PORTAL */}
-        {activeTab === 'certs' && !selectedCert && (
+        {!showPuzzlesPage && activeTab === 'certs' && !selectedCert && (
           <div className="space-y-6">
             {/* Editorial Midnight-Forest Hero Banner with Angled Study Deck Backdrop & Global Radar */}
             <section className="relative bg-gradient-to-br from-[#05140E] via-[#09241A] to-[#061B15] text-white rounded-3xl p-6 sm:p-9 shadow-xl border border-emerald-800/80">
@@ -2217,15 +2226,6 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
         )}
 
         {/* COMPARE & ROADMAPS TAB (Full max-w-7xl width) */}
-        {showPuzzlesPage && (
-          <PuzzlesHub
-            onBackHome={() => {
-              window.history.pushState({}, '', '/');
-              setShowPuzzlesPage(false);
-            }}
-          />
-        )}
-
         {!showPuzzlesPage && activeTab === 'compare' && (
           <CompareTab catalog={catalog} onSelectCert={openBlueprint} />
         )}
