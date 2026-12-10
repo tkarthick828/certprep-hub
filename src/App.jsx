@@ -1723,22 +1723,33 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                 </div>
               </div>
 
-              <div className="rounded-2xl bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 border border-emerald-800/80 px-5 py-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
-                <div className="space-y-0.5">
-                  <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-rose-300">
-                    <span>YouTube Creators</span>
+              <div className="rounded-2xl bg-gradient-to-r from-[#05140E] via-[#0B291E] to-[#05140E] border border-amber-400/30 px-5 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-md">
+                <div className="flex items-start sm:items-center gap-3.5">
+                  <div className="shrink-0 w-11 h-11 rounded-xl bg-rose-500/15 border border-rose-400/30 flex items-center justify-center shadow-inner">
+                    <svg viewBox="0 0 24 24" className="w-6 h-6" aria-hidden="true">
+                      <path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8z" />
+                      <path fill="#FFFFFF" d="M9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
+                    </svg>
                   </div>
-                  <p className="text-sm font-bold text-white">
-                    Creating crash courses for AI, Cloud, Salesforce, or DevOps certifications?
-                  </p>
-                  <p className="text-xs text-emerald-200/90">
-                    Embed your YouTube video or playlist alongside our free mock exams and get targeted views from active learners.
-                  </p>
+                  <div className="space-y-0.5">
+                    <div className="inline-flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-wider text-rose-300">
+                      <span>YouTube Creators</span>
+                      <span className="px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30 text-[10px]">
+                        Free Learner Traffic
+                      </span>
+                    </div>
+                    <p className="text-sm sm:text-base font-extrabold text-white">
+                      Creating crash courses for AI, Cloud, Salesforce, or DevOps certifications?
+                    </p>
+                    <p className="text-xs text-emerald-200/90">
+                      Embed your YouTube video or playlist alongside our free mock exams and get targeted views from active learners.
+                    </p>
+                  </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setCreatorModalOpen(true)}
-                  className="shrink-0 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs shadow-xs transition cursor-pointer"
+                  className="shrink-0 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-xs shadow-sm transition cursor-pointer"
                 >
                   Submit Your Course →
                 </button>
