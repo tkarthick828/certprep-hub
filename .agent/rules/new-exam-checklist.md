@@ -43,6 +43,10 @@ Whenever new certifications/exams are added or major features are updated in `ce
 - **Build & Sitemap**:
   - Run `npm run build` (runs `node scripts/build-seo.js && vite build`) to regenerate `public/exams/<exam-id>/index.html`, `public/sitemap.xml`, and `dist/`.
 
-## 5. Git & Search Indexing
+## 5. Mandatory Local Smoke Testing & Git Push
+- **Always run local Playwright smoke tests before pushing:**
+  1. Run `npm run build`
+  2. Start preview server: `npm run preview -- --port 5173`
+  3. Run `npx playwright test` and confirm **100% pass** (all tests green).
 - Commit and push all changes (`git add -A`, `git commit`, `git push`).
 - After deployment, optionally resubmit `sitemap.xml` or request indexing for new `/exams/<exam-id>/` URLs in Google Search Console.
