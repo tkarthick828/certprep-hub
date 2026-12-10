@@ -2059,7 +2059,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
 
                             {/* Vendor-Tinted Card Header */}
                             <div
-                              className={`${theme.headerBg} border-b dark:border-emerald-900/50 px-4 py-2.5 flex items-center justify-between gap-2`}
+                              className={`${theme.headerBg} border-b dark:border-emerald-900/50 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2`}
                             >
                               <span
                                 className={`text-[11px] font-bold px-2.5 py-0.5 rounded-md whitespace-nowrap shrink-0 ${theme.badge}`}
