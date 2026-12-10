@@ -91,7 +91,7 @@ async function getRedditOAuthToken() {
 }
 
 async function fetchArcticShift(sub) {
-  const url = `https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=${encodeURIComponent(sub)}&limit=25&sort=desc`;
+  const url = `https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=${encodeURIComponent(sub)}&limit=25&sort=desc&fields=id,title,selftext,permalink,subreddit,created_utc`;
   const headers = { 'User-Agent': 'aimockcerts-lead-scout/1.0 (+https://aimockcerts.com)' };
   const backoffs = [4000, 8000];
   let lastErr;
@@ -112,7 +112,7 @@ async function fetchArcticShift(sub) {
         }));
       }
       lastErr = new Error(`HTTP ${res.status}`);
-      if (attempt < backoffs.length && (res.status === 429 || res.status >= 500)) {
+      if (attempt < backoffs.length && (res.status === 422 || res.status === 429 || res.status >= 500)) {
         await new Promise((r) => setTimeout(r, backoffs[attempt]));
         continue;
       }
@@ -240,7 +240,7 @@ async function draftReplyWithGemini(post, catalog) {
 
 async function main() {
   if (TEST_TELEGRAM) {
-    await sendTelegramPlain('AI Mock Certs Reddit Lead Scout: Telegram test message OK.');
+    await sendTelegramPlain('AI Mock Certs Reddit Scout connected!');
     return;
   }
 
