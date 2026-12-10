@@ -26,16 +26,35 @@ export default function CreatorSubmitModal({ isOpen, onClose, catalog = [] }) {
     setSubmitting(true);
     try {
       if (supabase) {
-        const { error: dbErr } = await supabase.from('creator_submissions').insert([
-          {
-            name: name.trim(),
-            email: email.trim(),
-            channel_name: channelName.trim(),
-            cert_id: certId,
-            youtube_url: youtubeUrl.trim(),
-          },
-        ]);
-        if (dbErr) throw dbErr;
+        try {
+          await supabase.from('creator_submissions').insert([
+            {
+              name: name.trim(),
+              email: email.trim(),
+              channel_name: channelName.trim(),
+              cert_id: certId,
+              youtube_url: youtubeUrl.trim(),
+            },
+          ]);
+        } catch {
+          // ignore if table not created yet
+        }
+      }
+      const notifyRes = await fetch('/api/notify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'youtube_submission',
+          name: name.trim(),
+          email: email.trim(),
+          channelName: channelName.trim(),
+          certId,
+          youtubeUrl: youtubeUrl.trim(),
+        }),
+      });
+      if (!notifyRes.ok) {
+        const data = await notifyRes.json().catch(() => ({}));
+        throw new Error(data.error || 'Could not send notification.');
       }
       setSubmitted(true);
     } catch (err) {

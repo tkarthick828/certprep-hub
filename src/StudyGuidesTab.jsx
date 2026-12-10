@@ -474,6 +474,13 @@ export default function StudyGuidesTab({
                       <Clock className="w-4 h-4 text-amber-300 shrink-0" />
                       <h3 className="text-sm sm:text-base font-extrabold">
                         60-Second Exam-Day Cheat Sheet — {recap.code}
+                        <button
+                          type="button"
+                          onClick={() => window.print()}
+                          className="no-print ml-3 px-2.5 py-1 rounded-lg border border-emerald-700 text-[11px] font-bold text-emerald-800 dark:text-emerald-200 hover:bg-emerald-50 dark:hover:bg-emerald-900 cursor-pointer"
+                        >
+                          Print / Save as PDF
+                        </button>
                       </h3>
                     </div>
                     <div className="flex items-center gap-2">

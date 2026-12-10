@@ -364,12 +364,58 @@ test.describe('AI Mock Certs Live Verification', () => {
     await expect(page.getByText(/Showing 7 certification tracks/i)).toBeVisible();
   });
 
-  test('18. YouTube Creators banner & modal open cleanly', async ({ page }) => {
+  test('18. YouTube Creators banner & modal submit to /api/notify cleanly', async ({ page }) => {
+    let notifyPayload = null;
+    await page.route('**/api/notify', async (route) => {
+      notifyPayload = route.request().postDataJSON();
+      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true }) });
+    });
+
     await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
     await expect(page.getByText('YouTube Creators')).toBeVisible();
     await page.getByRole('button', { name: /Submit Your Course/i }).click();
     await expect(page.getByText('Feature Your YouTube Crash Course')).toBeVisible();
+
+    await page.getByPlaceholder('e.g. Karthick T').fill('Test Creator');
+    await page.getByPlaceholder('you@example.com').fill('creator@example.com');
+    await page.getByPlaceholder('e.g. CloudWithKarthick').fill('TestChannel');
+    await page.getByPlaceholder(/youtube\.com\/watch/i).fill('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
+    await page.getByRole('button', { name: /Submit Course/i }).click();
+
+    await expect(page.getByText('Submission Received!')).toBeVisible();
+    expect(notifyPayload?.type).toBe('youtube_submission');
+  });
+
+  test('19. Homepage Today\'s Puzzles widget, /puzzles/ hub, and 20s Cert Finder work cleanly', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
+
+    await expect(page.getByText(/TODAY'S PUZZLES #/i)).toBeVisible();
+    await page.getByRole('button', { name: /Find Your Cert in 20s/i }).click();
+    await expect(page.getByText(/Which Cert Should I Take\?/i)).toBeVisible();
     await page.getByRole('button', { name: /Close/i }).click();
-    await expect(page.getByText('Feature Your YouTube Crash Course')).toHaveCount(0);
+
+    await page.getByRole('link', { name: /View All & Streaks/i }).click();
+    await expect(page.getByText(/Today's 60-Second Cert Puzzles/i)).toBeVisible();
+    await expect(page.getByRole('button', { name: /ArchMatch #/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /TechWend #/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /FlowZip #/i })).toBeVisible();
+
+    const hasOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2);
+    expect(hasOverflow).toBe(false);
+  });
+
+  test('20. Prerendered /compare/ pages and sitemap.xml include all 37 tracks, /puzzles/, and /compare/', async ({ request }) => {
+    const comp1 = await request.get(`${LIVE_URL}/compare/ccdv-f-vs-cca-f/`);
+    expect(comp1.status()).toBe(200);
+    const comp2 = await request.get(`${LIVE_URL}/compare/saa-c03-vs-az-104/`);
+    expect(comp2.status()).toBe(200);
+
+    const sitemap = await (await request.get(`${LIVE_URL}/sitemap.xml`)).text();
+    expect(sitemap).toContain('/puzzles/');
+    expect(sitemap).toContain('/compare/');
+    expect(sitemap).toContain('/compare/saa-c03-vs-az-104/');
+    expect(sitemap).toContain('/exams/az-305/');
+    expect(sitemap).toContain('/exams/pmp/');
   });
 });

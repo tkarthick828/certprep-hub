@@ -1,12 +1,12 @@
 # AI Mock Certs (aimockcerts.com)
 
-> Free, independent certification practice platform offering 8,000+ original scenario-based questions, domain-weighted timed mock exams, per-option distractor explanations, 216 study flashcards, and 60-second exam-day cheat sheets across 37 AI, Cloud, Data & Security certifications — no paywalls.
+> Free, independent certification practice platform offering 8,000+ original scenario-based questions, domain-weighted timed mock exams, per-option distractor explanations, 373 study flashcards, and 60-second exam-day cheat sheets across 37 AI, Cloud, Data & Security certifications — no paywalls.
 
 ## Core Platform Capabilities
 - Free 10-question baseline pre-mock diagnostic without signup
 - Stratified timed mock exams weighted to official vendor blueprint percentages (~500 scenarios per track)
 - Practice Mode with immediate answer explanations and wrong-option rationales for all distractors
-- Interactive Study Guides (216 flashcards + 1-minute exam-day cheat sheets)
+- Interactive Study Guides (373 flashcards + 1-minute exam-day cheat sheets)
 - Automated bank quality audits (~25% A/B/C/D answer distribution and option-length parity checks)
 - Web app (https://aimockcerts.com/) and Android companion APK with live data sync
 

@@ -20,3 +20,13 @@
     font-family: var(--font-mono);
   }
 }
+
+@media print {
+  header, nav, footer, button, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}

@@ -51,6 +51,18 @@ export default function FeedbackWidget({ user, pageContext = '', compact = false
         localStorage.setItem('certprep_feedback_queue', JSON.stringify(existing));
       }
 
+      await fetch('/api/notify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'feedback',
+          category,
+          message: payload.message,
+          email: payload.contact_email || '',
+          pageUrl: typeof window !== 'undefined' ? window.location.href : '',
+        }),
+      }).catch(() => {});
+
       setSubmitted(true);
       setMessage('');
       setTimeout(() => {

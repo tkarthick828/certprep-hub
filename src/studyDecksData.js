@@ -1,5 +1,3 @@
-// Auto-curated exam-ready study flashcard decks aligned 1:1 with public/data/catalog.json domains.
-
 export const STUDY_DECKS = [
   {
     "id": "ccao-f",
@@ -141,6 +139,40 @@ export const STUDY_DECKS = [
         "quickCheck": {
           "question": "An insurance claims copilot drafts claim denials directly from policy PDFs. What governance controls are mandatory before sending notices?",
           "answer": "Attach verified source Citations to policy clauses and route denials through a mandatory human adjudicator approval step before external delivery."
+        }
+      },
+      {
+        "id": "ccaof-09",
+        "domain": "Output Evaluation and Quality Control",
+        "title": "Automated Guardrails & Output Sanitization",
+        "definition": "The systematic filtering of model responses to prevent injection attacks, toxicity, and hallucinations before reaching downstream systems.",
+        "characteristics": [
+          "Operates as a post-generation proxy layer",
+          "Executes regex and semantic checks on model strings",
+          "Triggers automated fallbacks on threshold breaches"
+        ],
+        "examTip": "Always evaluate safety guardrails as a secondary middleware layer, never as a replacement for robust system prompting.",
+        "commonTrap": "Assuming native model safety settings eliminate the need for deterministic output regex validation.",
+        "quickCheck": {
+          "question": "What is the primary function of an output guardrail in a production workflow?",
+          "answer": "To intercept and filter toxic or malformed responses before they reach end users."
+        }
+      },
+      {
+        "id": "ccaof-10",
+        "domain": "Workflow Design and Integration",
+        "title": "Cyclic Agentic Loops & State Management",
+        "definition": "The architectural pattern of feeding model outputs back into the input context dynamically to execute multi-step problem solving.",
+        "characteristics": [
+          "Requires explicit loop termination criteria",
+          "Maintains conversation history across state transitions",
+          "Tracks token accumulation to prevent context overflow"
+        ],
+        "examTip": "Always implement a maximum iteration counter in agentic loops to prevent infinite API call recursion.",
+        "commonTrap": "Treating agent state like stateless request-response APIs, leading to broken conversation contexts.",
+        "quickCheck": {
+          "question": "What safety mechanism is mandatory when designing a cyclic agentic loop?",
+          "answer": "A hard-stop iteration limit to prevent infinite loops."
         }
       }
     ]
@@ -515,6 +547,23 @@ export const STUDY_DECKS = [
           "question": "After adding a dynamic `current_time` string at line 1 of the system prompt, input token costs jumped 4x. Why?",
           "answer": "Putting a dynamic timestamp at the start invalidated the prefix cache on every single call; move dynamic values to the last user message."
         }
+      },
+      {
+        "id": "ccdvp-10",
+        "domain": "Cost and Latency Optimization at Scale",
+        "title": "Token Budget Allocation & Context Window Pruning",
+        "definition": "Techniques for dynamically managing prompt token consumption in high-volume production architectures to minimize latency and inference expenditure.",
+        "characteristics": [
+          "Prunes intermediate multi-turn tool outputs beyond the last three iterations.",
+          "Enforces strict system prompt compression strategies.",
+          "Utilizes sliding window buffers for conversational history."
+        ],
+        "examTip": "When asked to reduce inference cost without sacrificing reasoning depth in multi-turn agents, always prioritize context window pruning of old tool outputs before downgrading model tiers.",
+        "commonTrap": "Assuming that enabling prompt caching alone completely solves token inflation in deep, recursive agent loops.",
+        "quickCheck": {
+          "question": "What is the most effective way to lower token costs in an agent loop that accumulates verbose tool outputs over 20 turns?",
+          "answer": "Implement aggressive sliding-window context pruning or summarize intermediate tool outputs before appending them to the message history."
+        }
       }
     ]
   },
@@ -853,6 +902,23 @@ export const STUDY_DECKS = [
         "quickCheck": {
           "question": "Why does active-active 50/50 DNS splitting between AWS Bedrock us-east-1 and Google Vertex hurt prompt cache ROI?",
           "answer": "Prompt caches are local to each provider/region backend, so alternating backends doubles cold cache writes and cuts cache hits; use sticky primary + failover."
+        }
+      },
+      {
+        "id": "ccarp-10",
+        "domain": "Evaluation, Testing, and Optimization",
+        "title": "LLM-as-a-Judge Calibration & Golden Dataset Drift Detection",
+        "definition": "A systematic approach to validating automated scoring rubrics against human annotators while monitoring ground-truth drift in production.",
+        "characteristics": [
+          "Requires baseline alignment with human expert raters achieving Cohen kappa greater than 0.8.",
+          "Involves automated regression testing suites run against immutable golden evaluation datasets on every prompt change.",
+          "Tracks semantic drift and distribution shifts in user inputs to trigger automatic prompt or model tuning."
+        ],
+        "examTip": "If the scenario asks how to validate an automated grading pipeline, always select human-in-the-loop calibration datasets before deploying LLM-as-a-judge at scale.",
+        "commonTrap": "Assuming an uncalibrated Claude model acting as a judge is 100% objective without checking system prompt biases or self-enhancement tendencies.",
+        "quickCheck": {
+          "question": "What statistical measure is primarily used to align LLM-as-a-judge scoring with human annotator baselines?",
+          "answer": "Cohen kappa coefficient"
         }
       }
     ]
@@ -1193,6 +1259,23 @@ export const STUDY_DECKS = [
           "question": "A workflow takes up to 3 days waiting on manual compliance verification and cannot double-execute a payment step. Which Step Functions type should you pick?",
           "answer": "AWS Step Functions Standard Workflow (supports up to 1 year and exactly-once workflow execution)."
         }
+      },
+      {
+        "id": "dvac03-10",
+        "domain": "Deployment",
+        "title": "AWS Elastic Beanstalk Deployment Policies",
+        "definition": "Elastic Beanstalk deployment policies determine how application updates are rolled out to instances in your environment, balancing deployment speed with availability.",
+        "characteristics": [
+          "All at Once updates deploy the new version to all instances simultaneously, causing complete downtime during the update.",
+          "Rolling updates deploy changes in batches, reducing capacity temporarily but maintaining partial application availability.",
+          "Immutable deployments launch a brand-new set of instances with the new version behind a separate Auto Scaling group before terminating old instances."
+        ],
+        "examTip": "Choose Immutable deployment when zero downtime and instant rollback capabilities are mandatory without reducing capacity.",
+        "commonTrap": "Confusing Rolling with Immutable; remember that Rolling updates reuse existing instances and reduce capacity, whereas Immutable provisions fresh instances.",
+        "quickCheck": {
+          "question": "Which Beanstalk deployment policy guarantees zero capacity reduction and zero downtime?",
+          "answer": "Immutable"
+        }
       }
     ]
   },
@@ -1353,6 +1436,23 @@ export const STUDY_DECKS = [
         "quickCheck": {
           "question": "A hospital needs to convert 10,000 audio doctor notes into redacted text transcripts identifying medical entities with zero ML team. Which AWS services fit?",
           "answer": "Amazon Transcribe Medical (speech-to-text) paired with Amazon Comprehend Medical (clinical entity & PHI extraction)."
+        }
+      },
+      {
+        "id": "aifc01-10",
+        "domain": "Fundamentals of AI and ML",
+        "title": "Core AWS ML Infrastructure and SageMaker Concepts",
+        "definition": "Understanding the foundational machine learning lifecycle and the core managed components of Amazon SageMaker used to build, train, and deploy models.",
+        "characteristics": [
+          "SageMaker Training Jobs spin up ephemeral infrastructure, consume data from S3, and persist model artifacts back to S3 upon completion.",
+          "SageMaker Model Registry tracks model versions, approval status, and lineage for governance.",
+          "SageMaker Endpoints provide fully managed, scalable hosting for real-time inference using instance types like GPU or CPU."
+        ],
+        "examTip": "If the question asks for the fastest way to deploy a custom model for real-time inference with managed autoscaling, choose SageMaker Hosting Endpoints.",
+        "commonTrap": "Confusing SageMaker Processing jobs with Training jobs; use Processing for feature engineering/data validation and Training specifically for optimizing model weights.",
+        "quickCheck": {
+          "question": "Which SageMaker component should you use to store and version trained model artifacts alongside approval metadata?",
+          "answer": "SageMaker Model Registry"
         }
       }
     ]
@@ -1515,6 +1615,23 @@ export const STUDY_DECKS = [
           "question": "A finance team wants SQL-queryable daily cost breakdowns by `env` label across 25 GCP projects. What should you enable?",
           "answer": "Enable Cloud Billing Export to BigQuery (Standard/Detailed usage cost data) and query by `labels.key = \"env\"`."
         }
+      },
+      {
+        "id": "gcpace-10",
+        "domain": "Planning and configuring a cloud solution",
+        "title": "Pricing Calculators & Cost Estimation",
+        "definition": "Tools and strategies used to project and estimate monthly Google Cloud expenditure based on expected resource utilization.",
+        "characteristics": [
+          "The Google Cloud Pricing Calculator supports custom resource definitions for Compute Engine, GKE, and Cloud Storage.",
+          "Estimates can be exported, shared, or saved for architectural budget reviews.",
+          "SKU-level pricing must account for network egress, persistent disk types, and sustained use discounts."
+        ],
+        "examTip": "When asked to optimize or predict costs for a planned architecture, always select the official Google Cloud Pricing Calculator.",
+        "commonTrap": "Confusing Cloud Billing Budgets (used for alerts and spending caps) with the Pricing Calculator (used for upfront cost estimation).",
+        "quickCheck": {
+          "question": "Which tool should you use to estimate the monthly cost of running a multi-tier application on Compute Engine before deployment?",
+          "answer": "The Google Cloud Pricing Calculator."
+        }
       }
     ]
   },
@@ -1676,6 +1793,23 @@ export const STUDY_DECKS = [
           "question": "A bank requires a hybrid connection from its datacenter to Azure that guarantees strict bandwidth SLAs and NEVER traverses the public internet. Which service meets this?",
           "answer": "Azure ExpressRoute (private Layer 3 connectivity through a connectivity provider)."
         }
+      },
+      {
+        "id": "az900-10",
+        "domain": "Describe cloud concepts",
+        "title": "Cloud Deployment Models (Public, Private, Hybrid, Multi-cloud)",
+        "definition": "Cloud deployment models define where your data is stored and who controls the infrastructure, categorizing environments based on ownership and accessibility.",
+        "characteristics": [
+          "Public cloud is owned by a third-party provider and shared across multiple tenants",
+          "Private cloud is exclusively used by a single business entity for maximum security and control",
+          "Hybrid cloud connects public and private infrastructures to allow data and app sharing"
+        ],
+        "examTip": "If a scenario asks for a model that maintains an on-premises legacy system while utilizing cloud bursting, always choose Hybrid cloud.",
+        "commonTrap": "Confusing private cloud with a traditional on-premises datacenter; a private cloud still incorporates cloud operating principles like self-service and virtualization.",
+        "quickCheck": {
+          "question": "Which deployment model involves utilizing cloud services from more than one public cloud provider?",
+          "answer": "Multi-cloud"
+        }
       }
     ]
   },
@@ -1819,6 +1953,40 @@ export const STUDY_DECKS = [
         "quickCheck": {
           "question": "Which GitHub Copilot tier is required so developers can chat on GitHub.com grounded in cross-repository internal Markdown Knowledge Bases?",
           "answer": "GitHub Copilot Enterprise."
+        }
+      },
+      {
+        "id": "gh300-09",
+        "domain": "Responsible AI",
+        "title": "Mitigating Bias and Ensuring Fairness in AI-Generated Code",
+        "definition": "Responsible AI principles require developers to actively evaluate GitHub Copilot outputs for algorithmic bias, systemic inequities, and unintended stereotypes present in training data.",
+        "characteristics": [
+          "Requires active human oversight and review for all generated code suggestions",
+          "Identifies potential security vulnerabilities and non-inclusive language in prompts",
+          "Encourages diversity in prompt crafting to avoid skewed or narrow code implementations"
+        ],
+        "examTip": "Always select answers that position the human developer as the ultimate decision-maker responsible for code correctness and ethical compliance.",
+        "commonTrap": "Assuming that GitHub Copilot automatically screens out all biased patterns or that the AI possesses moral intent.",
+        "quickCheck": {
+          "question": "Who holds ultimate responsibility for verifying the ethical compliance and correctness of Copilot-generated code?",
+          "answer": "The human developer."
+        }
+      },
+      {
+        "id": "gh300-10",
+        "domain": "GitHub Copilot plans and features",
+        "title": "GitHub Copilot Business Seat Management and Provisioning",
+        "definition": "Copilot Business requires organization or enterprise administrators to explicitly assign and manage seats for individual members to grant access to the extension.",
+        "characteristics": [
+          "Licenses are managed via organization settings under the Copilot tab",
+          "Seats can be assigned to individual users or entire security groups depending on policy",
+          "Removing a seat immediately revokes the user's access to Copilot features across all IDEs"
+        ],
+        "examTip": "Remember that purchasing a Copilot Business subscription does not automatically assign seats; explicit assignment by an admin is mandatory.",
+        "commonTrap": "Confusing Enterprise organization-wide automatic seat assignment with Business manual seat allocation.",
+        "quickCheck": {
+          "question": "What must an administrator do after purchasing GitHub Copilot Business licenses for an organization?",
+          "answer": "Explicitly assign the seats to individual organization members or teams."
         }
       }
     ]
@@ -2158,6 +2326,23 @@ export const STUDY_DECKS = [
         "quickCheck": {
           "question": "A customer asks for an immediate fraud chargeback that requires human supervisor review. How should Agentforce handle this smoothly?",
           "answer": "Trigger the Topic’s Escalate transition routed through an Omni-Channel Flow passing conversation context directly to a live agent queue."
+        }
+      },
+      {
+        "id": "sfagentforce-10",
+        "domain": "Governance and Observability",
+        "title": "Agentic Audit Logs and Observability Metrics",
+        "definition": "The systematic tracking and analysis of agent actions, user interactions, and token usage to maintain compliance and debug execution paths.",
+        "characteristics": [
+          "Captures raw prompt inputs and model responses for compliance review.",
+          "Tracks token consumption per agent session to manage operational costs.",
+          "Logs tool execution successes, failures, and latency metrics in real time."
+        ],
+        "examTip": "When asked how to trace why an agent took a specific incorrect action, always select the Einstein Trust Layer audit logs and session event tracking.",
+        "commonTrap": "Confusing standard Salesforce debug logs with Agentforce observability tools, which require specialized Einstein Trust Layer tracking views.",
+        "quickCheck": {
+          "question": "Where should an administrator look to audit exact prompt texts sent to a Large Language Model?",
+          "answer": "Einstein Trust Layer audit logs."
         }
       }
     ]
@@ -2693,6 +2878,23 @@ export const STUDY_DECKS = [
           "question": "Where should sensitive source PDFs and Markdown documents be stored before ingestion into a governed Databricks RAG pipeline?",
           "answer": "Inside Unity Catalog Volumes governed by Unity Catalog RBAC policies and lineage tracking."
         }
+      },
+      {
+        "id": "dbgenai-10",
+        "domain": "Evaluation and Monitoring",
+        "title": "LLM Guardrails and Inference Monitoring",
+        "definition": "Techniques and tools used to inspect input prompts and output generations for toxicity, PII leaks, and hallucination drift in production.",
+        "characteristics": [
+          "Monitors token usage, latency, and throughput in real-time",
+          "Leverages Inference Tables to capture payload requests and responses automatically",
+          "Applies deterministic regex filters alongside LLM-as-a-judge patterns"
+        ],
+        "examTip": "Always select Mosaic AI Inference Tables combined with MLflow monitoring when questions ask for production auditing and logging.",
+        "commonTrap": "Assuming unit tests run during training are sufficient for catching live prompt injection attacks in production.",
+        "quickCheck": {
+          "question": "Which Databricks feature automatically logs model inputs and outputs to a Delta table for monitoring?",
+          "answer": "Inference Tables"
+        }
       }
     ]
   },
@@ -3210,6 +3412,23 @@ export const STUDY_DECKS = [
           "question": "What happens when a Grounded RAG application indexes three outdated versions of the same HR policy alongside today's policy?",
           "answer": "Retrieval pulls stale conflicting chunks—fixing source data curation and versioning is required for reliable answers."
         }
+      },
+      {
+        "id": "gcpgal-10",
+        "domain": "Google Cloud's Generative AI Offerings",
+        "title": "Vertex AI Studio & Generative AI Development Workflows",
+        "definition": "Vertex AI Studio is an enterprise-ready prototyping tool designed for developers to rapidly test, customize, and deploy generative AI models without heavy infrastructure management.",
+        "characteristics": [
+          "Provides rapid prototyping interfaces for text, multimodal, and code generation tasks.",
+          "Allows direct configuration of generation parameters like temperature, top-K, and top-P.",
+          "Enables seamless transition of validated prompts directly into production-ready API code."
+        ],
+        "examTip": "Choose Vertex AI Studio when the question asks about a low-code UI for rapid model experimentation and prompt tuning before writing production code.",
+        "commonTrap": "Confusing Vertex AI Studio with the Model Garden; Studio is for prototyping and prompt tuning, whereas Model Garden is the catalog for discovering and selecting base models.",
+        "quickCheck": {
+          "question": "Which Google Cloud tool provides a user interface for prototyping prompts and adjusting generation parameters without coding?",
+          "answer": "Vertex AI Studio"
+        }
       }
     ]
   },
@@ -3285,6 +3504,108 @@ export const STUDY_DECKS = [
         "quickCheck": {
           "question": "An app builder creates a custom field in Schema Builder, but users report they cannot see it on the Page Layout or in Reports. Why?",
           "answer": "Schema Builder does not automatically grant Field-Level Security (FLS) or add the field to Page Layouts."
+        }
+      },
+      {
+        "id": "sfappbuilder-05",
+        "domain": "App Deployment",
+        "title": "Change Sets vs. Unmanaged Packages",
+        "definition": "Change sets allow direct metadata migration between connected Salesforce environments, whereas unmanaged packages are used to distribute and install complete applications on the AppExchange.",
+        "characteristics": [
+          "Change sets require a inbound and outbound deployment connection setup.",
+          "Unmanaged packages have no namespace prefix and components can be edited after installation.",
+          "Change sets cannot delete components from a target org; they only add or update."
+        ],
+        "examTip": "If the scenario asks to migrate configuration from Sandbox to Production, always choose Outbound Change Sets.",
+        "commonTrap": "Thinking change sets can be used to move configuration from a Production org down to a Developer sandbox.",
+        "quickCheck": {
+          "question": "Which deployment tool should you use to migrate metadata from a Developer Sandbox to Production?",
+          "answer": "Outbound Change Sets"
+        }
+      },
+      {
+        "id": "sfappbuilder-06",
+        "domain": "App Deployment",
+        "title": "Managed Packages and Upgradeability",
+        "definition": "Managed packages are tailored for AppExchange ISVs, featuring strict version control, intellectual property protection, and automated upgrades.",
+        "characteristics": [
+          "Includes a namespace prefix appended to all custom object and field API names.",
+          "Subscriber modifications to locked components are blocked during upgrades.",
+          "Must be created and uploaded exclusively from a Salesforce Developer Edition org."
+        ],
+        "examTip": "Look for namespace prefixes and IP protection requirements in the question prompt to identify managed packages.",
+        "commonTrap": "Assuming administrators can edit underlying Apex code or custom fields inside a locked managed package.",
+        "quickCheck": {
+          "question": "What type of package enforces IP protection and provides automatic upgrades for AppExchange apps?",
+          "answer": "Managed package"
+        }
+      },
+      {
+        "id": "sfappbuilder-07",
+        "domain": "App Deployment",
+        "title": "Sandbox Types and Storage Limits",
+        "definition": "Sandboxes are isolated environments used for development, testing, and training, each with distinct copy frequencies and data storage quotas.",
+        "characteristics": [
+          "Developer and Developer Pro sandboxes include limited data storage and no production data copies.",
+          "Partial Copy sandboxes include a sample of production data based on a sandbox template.",
+          "Full sandboxes replicate entire production metadata and data, but have a 29-day refresh interval."
+        ],
+        "examTip": "For user acceptance testing (UAT) requiring a full volume of production records, Full Sandbox is always the correct choice.",
+        "commonTrap": "Confusing Partial Copy sandbox storage capacity with Full sandbox storage capacity limits.",
+        "quickCheck": {
+          "question": "Which sandbox type includes a template-based subset of production data for testing?",
+          "answer": "Partial Copy sandbox"
+        }
+      },
+      {
+        "id": "sfappbuilder-08",
+        "domain": "App Deployment",
+        "title": "Declarative Deployment Tools: Unmanaged Packages & Sandboxes",
+        "definition": "App deployment involves moving built functionality across environments using native platform tools without writing custom deployment scripts.",
+        "characteristics": [
+          "Sandboxes isolate configuration work from live users to prevent operational disruption.",
+          "Deployment connections must be explicitly validated and authorized before sending change sets.",
+          "Target orgs must explicitly accept incoming inbound change sets before deployment execution."
+        ],
+        "examTip": "Always ensure dependent components (like custom fields used in validation rules) are included together in a change set.",
+        "commonTrap": "Forgetting that outbound change sets must be validated in the target production org prior to actual deployment.",
+        "quickCheck": {
+          "question": "What must be established between two enterprise orgs before you can send an outbound change set?",
+          "answer": "A deployment connection"
+        }
+      },
+      {
+        "id": "sfappbuilder-09",
+        "domain": "Salesforce Fundamentals",
+        "title": "Profiles vs. Permission Sets & Permission Set Groups",
+        "definition": "Security architecture models built to grant users access to objects, fields, tabs, and functionality across the Salesforce platform.",
+        "characteristics": [
+          "Every user must be assigned to exactly one profile, which defines baseline object permissions.",
+          "Permission sets extend user access beyond their profile baseline without altering the profile itself.",
+          "Permission Set Groups bundle multiple permission sets together for simplified assignment."
+        ],
+        "examTip": "Remember the golden rule of declarative security: Profiles define what you MUST have, Permission Sets define what you CAN have.",
+        "commonTrap": "Assigning multiple profiles to a single user account to grant temporary elevated access privileges.",
+        "quickCheck": {
+          "question": "What feature allows you to bundle multiple permission sets into a single assignable unit?",
+          "answer": "Permission Set Group"
+        }
+      },
+      {
+        "id": "sfappbuilder-10",
+        "domain": "Data Modeling and Management",
+        "title": "External Objects & Salesforce Connect",
+        "definition": "Features that allow users to view, search, and modify data stored outside of the core Salesforce database in real time.",
+        "characteristics": [
+          "External objects map to external data tables without consuming Salesforce data storage limits.",
+          "Requires an OData adapter or custom Apex connector via Salesforce Connect.",
+          "Supports standard lookup relationships connecting external objects to standard or custom objects."
+        ],
+        "examTip": "If an exam question mentions accessing legacy ERP data without storing it in Salesforce, choose External Objects / Salesforce Connect.",
+        "commonTrap": "Believing that external objects support roll-up summary fields and master-detail relationships.",
+        "quickCheck": {
+          "question": "Do external objects count against your organization's core Salesforce data storage limits?",
+          "answer": "No"
         }
       }
     ]
@@ -3362,6 +3683,108 @@ export const STUDY_DECKS = [
           "question": "A batch job needs to chain a second asynchronous job after completion and pass a List of custom SObjects. Which async Apex feature should be used?",
           "answer": "Queueable Apex (`System.enqueueJob`), because it supports SObject parameters and job chaining."
         }
+      },
+      {
+        "id": "sfpd1-05",
+        "domain": "Developer Fundamentals",
+        "title": "Custom Metadata Types vs. Custom Settings",
+        "definition": "Custom Metadata Types are developer-controlled configuration objects deployable via metadata, whereas Custom Settings are application data structures utilized for profile- or organization-specific caching.",
+        "characteristics": [
+          "Custom Metadata Types support record migration via packages and change sets.",
+          "Custom Settings load into application cache for high-frequency access.",
+          "Custom Metadata Types do not count against SOQL governor limits when queried."
+        ],
+        "examTip": "When the scenario requires configuration data to be migrated seamlessly across environments in packages, always choose Custom Metadata Types.",
+        "commonTrap": "Assuming Custom Settings automatically support packaging deployment for developer configurations without post-install scripts.",
+        "quickCheck": {
+          "question": "Which configuration feature allows records to be included in managed packages and migrated via change sets?",
+          "answer": "Custom Metadata Types"
+        }
+      },
+      {
+        "id": "sfpd1-06",
+        "domain": "Developer Fundamentals",
+        "title": "Apex Exception Handling & Custom Exceptions",
+        "definition": "Apex handles runtime errors using try-catch-finally blocks and allows developers to extend the built-in Exception class to build domain-specific error handling.",
+        "characteristics": [
+          "Custom exceptions must extend the built-in Exception class.",
+          "The finally block always executes regardless of whether an exception was thrown.",
+          "DML operations require proper handling of DmlException to inspect individual record failure results."
+        ],
+        "examTip": "Always inspect specific exception types (like QueryException or DmlException) rather than catching generic Exception blocks unless necessary.",
+        "commonTrap": "Catching a generic Exception and failing to log or rethrow, which masks critical failures and complicates debugging.",
+        "quickCheck": {
+          "question": "What must a custom exception class extend in Apex?",
+          "answer": "The built-in Exception class"
+        }
+      },
+      {
+        "id": "sfpd1-07",
+        "domain": "Process Automation and Logic",
+        "title": "Invocable Methods in Apex",
+        "definition": "Invocable methods allow Apex code to be called from declarative automation tools like Flows and REST APIs by annotating methods with @InvocableMethod.",
+        "characteristics": [
+          "Methods must be public or global and static.",
+          "Parameters and return types must support Lists of primitive types, sObjects, or custom wrapper classes.",
+          "Each Flow can invoke a single invocable method that processes lists to support bulk execution."
+        ],
+        "examTip": "Look for answers that use List<T> as input and output parameters when designing @InvocableMethod to prevent bulkification runtime faults.",
+        "commonTrap": "Using single non-list variables as parameters for invocable methods, which fails when Flows process multiple records in bulk.",
+        "quickCheck": {
+          "question": "What annotation exposes an Apex method to Salesforce Flow?",
+          "answer": "@InvocableMethod"
+        }
+      },
+      {
+        "id": "sfpd1-08",
+        "domain": "Process Automation and Logic",
+        "title": "Scheduled Apex & System.schedule",
+        "definition": "Scheduled Apex allows developers to run Apex classes at specified intervals using the Schedulable interface and CRON expressions.",
+        "characteristics": [
+          "The class must implement the Schedulable interface with a single execute method.",
+          "Scheduled jobs are scheduled using the System.schedule method.",
+          "Asynchronous callouts cannot be made directly from a scheduled apex execute method without queuing an asynchronous job."
+        ],
+        "examTip": "If a scheduled job needs to perform an HTTP callout, it must chain or call a Queueable class implementing Database.AllowsCallouts.",
+        "commonTrap": "Attempting a direct web service callout inside the execute method of a Schedulable class.",
+        "quickCheck": {
+          "question": "What interface must an Apex class implement to be executed via a cron schedule?",
+          "answer": "Schedulable"
+        }
+      },
+      {
+        "id": "sfpd1-09",
+        "domain": "User Interface",
+        "title": "LWC Component Communication: PubSub & LMS",
+        "definition": "Lightning Message Service (LMS) and custom PubSub patterns allow disparate components on a page to communicate across DOM boundaries without direct parent-child relationships.",
+        "characteristics": [
+          "Lightning Message Service works across standard pages, custom LWC, and Aura components.",
+          "PubSub patterns rely on standard JavaScript event dispatching or custom pub-sub utility libraries.",
+          "LMS requires an XML metadata configuration file to define message channels."
+        ],
+        "examTip": "Use Lightning Message Service when communication needs to span across Visualforce, Aura, and LWC on the same Lightning page.",
+        "commonTrap": "Using complex custom PubSub modules when Lightning Message Service is natively supported and recommended across mixed component models.",
+        "quickCheck": {
+          "question": "What feature enables communication between Visualforce, Aura, and LWC?",
+          "answer": "Lightning Message Service (LMS)"
+        }
+      },
+      {
+        "id": "sfpd1-10",
+        "domain": "Testing, Debugging, and Deployment",
+        "title": "Platform Cache Partitions & Test Setup",
+        "definition": "Platform Cache allows temporary storage of values to improve transaction performance, requiring careful handling during unit testing since cache partitions may be empty.",
+        "characteristics": [
+          "Cache partitions must be allocated organization space before use.",
+          "Unit tests cannot rely on pre-populated cache data without explicit initialization.",
+          "Cache.OrgPartition methods are used to put and get cached session or org data."
+        ],
+        "examTip": "Ensure unit tests handle cache misses gracefully by providing fallback logic to query the database when cache retrieval returns null.",
+        "commonTrap": "Assuming cache partitions contain data in test context without explicit setup, causing unexpected null pointer exceptions.",
+        "quickCheck": {
+          "question": "How must unit tests handle Platform Cache data that may not exist in test context?",
+          "answer": "With fallback logic that queries the database upon a cache miss"
+        }
       }
     ]
   },
@@ -3420,6 +3843,125 @@ export const STUDY_DECKS = [
         "quickCheck": {
           "question": "A consultant tries to add a Product to a Regional Custom Price Book, but the system blocks it. What is the prerequisite?",
           "answer": "The Product must first have an active Price Book Entry in the Standard Price Book."
+        }
+      },
+      {
+        "id": "sfsalescloud-04",
+        "domain": "Sales Practices",
+        "title": "Sales Methodology Alignment",
+        "definition": "The structural approach organizations use to guide interactions with prospects throughout the sales cycle, aligning Salesforce features to specific qualification criteria.",
+        "characteristics": [
+          "Standardizes qualifying frameworks like BANT or MEDDPICC",
+          "Translates stages into mandatory criteria and dependent fields",
+          "Aligns sales enablement tools directly with buyer journeys"
+        ],
+        "examTip": "When asked how to enforce a specific sales methodology in Salesforce, look for solutions using dependent picklists, validation rules, or guided visual flows rather than custom code.",
+        "commonTrap": "Assuming Sales Cloud enforces complex methodologies out of the box without customization.",
+        "quickCheck": {
+          "question": "What declarative feature enforces required fields when moving an Opportunity to Closed Won?",
+          "answer": "Validation Rules combined with stage-dependent fields or Guidance for Success."
+        }
+      },
+      {
+        "id": "sfsalescloud-05",
+        "domain": "Implementation Strategies",
+        "title": "Phased Implementation Planning",
+        "definition": "A deployment strategy that delivers core Sales Cloud functionality in manageable increments to reduce risk and secure early user adoption.",
+        "characteristics": [
+          "Prioritizes high-impact, low-complexity requirements for Phase 1",
+          "Establishes a change management and user feedback loop",
+          "Defines clear milestone gates before moving to subsequent phases"
+        ],
+        "examTip": "For global implementations, always recommend a phased rollout starting with a single pilot region or business unit to validate configurations.",
+        "commonTrap": "Choosing a Big Bang approach for complex global enterprises with multiple disparate legacy systems.",
+        "quickCheck": {
+          "question": "What is the primary benefit of a phased implementation over a Big Bang approach?",
+          "answer": "Lower risk and higher user adoption through early feedback loops."
+        }
+      },
+      {
+        "id": "sfsalescloud-06",
+        "domain": "Account and Contact Management",
+        "title": "Account Hierarchies & Data Access",
+        "definition": "The parent-child relationship modeling of business accounts that aggregates roll-up metrics and establishes organizational structures.",
+        "characteristics": [
+          "Supports multi-level parent-child account associations",
+          "Does not automatically inherit sharing access down the hierarchy",
+          "Enables roll-up reporting of child opportunity amounts to parent accounts"
+        ],
+        "examTip": "Remember that account hierarchies do NOT share child records up or down automatically; use sharing rules or enterprise territory management for access.",
+        "commonTrap": "Confusing Account Teams with Account Hierarchies regarding record-level sharing.",
+        "quickCheck": {
+          "question": "Do parent accounts automatically gain read access to child account opportunities through the standard hierarchy?",
+          "answer": "No, standard account hierarchies only provide structural roll-up views, not automatic record sharing."
+        }
+      },
+      {
+        "id": "sfsalescloud-07",
+        "domain": "Sales Productivity and Integration",
+        "title": "Email and Calendar Integration with Einstein Activity Capture",
+        "definition": "The automated synchronization of emails, events, and contacts between Microsoft or Google environments and Salesforce.",
+        "characteristics": [
+          "Stores email and event data outside standard Salesforce objects",
+          "Limits standard reporting capabilities on captured activities without Data Cloud",
+          "Matches activities to Salesforce records using backend heuristics"
+        ],
+        "examTip": "If the exam asks for activities that must be permanently stored in standard Salesforce storage for reporting, choose Lightning Sync or manual logging over Einstein Activity Capture.",
+        "commonTrap": "Assuming Einstein Activity Capture emails and events are standard Salesforce tasks and events available in standard reports.",
+        "quickCheck": {
+          "question": "Where are Einstein Activity Capture emails and events stored for reporting purposes?",
+          "answer": "Activity Metrics, which have limited standard reporting capabilities compared to standard tasks and events."
+        }
+      },
+      {
+        "id": "sfsalescloud-08",
+        "domain": "Consulting Practices",
+        "title": "Requirement Gathering & Gap Analysis",
+        "definition": "The consultative process of identifying business needs, contrasting them with standard Salesforce capabilities, and documenting technical gaps.",
+        "characteristics": [
+          "Involves stakeholder workshops and process mapping",
+          "Separates business needs ('Wants') from technical solutions ('How')",
+          "Identifies constraints related to user licensing and governor limits"
+        ],
+        "examTip": "Always evaluate declarative configuration (Point-and-Click) before considering custom development (Code) during gap analysis.",
+        "commonTrap": "Accepting custom code solutions when standard declarative features can meet the business requirement.",
+        "quickCheck": {
+          "question": "What should be prioritized first when addressing a functional gap during solution design?",
+          "answer": "Declarative out-of-the-box Salesforce configuration."
+        }
+      },
+      {
+        "id": "sfsalescloud-09",
+        "domain": "Sales Metrics, Reports, and Dashboards",
+        "title": "Dynamic Dashboards and Security Context",
+        "definition": "Dashboards configured to display real-time data tailored to the specific user viewing the dashboard based on their security permissions.",
+        "characteristics": [
+          "Executes queries using the running user's security settings for dynamic views",
+          "Reduces the total number of required dashboards across different territories",
+          "Supports scheduled dashboard refreshes restricted to specific running users"
+        ],
+        "examTip": "To show managers data only for their specific team without building individual dashboards, use a dynamic dashboard set to 'The logged-in user'.",
+        "commonTrap": "Believing dynamic dashboards can be scheduled to refresh automatically when set to the logged-in user.",
+        "quickCheck": {
+          "question": "Can a dynamic dashboard set to the logged-in user be scheduled for automatic refresh?",
+          "answer": "No, dynamic dashboards running as the logged-in user must be refreshed manually."
+        }
+      },
+      {
+        "id": "sfsalescloud-10",
+        "domain": "Data Management",
+        "title": "Data Migration Strategy & External ID",
+        "definition": "The systematic planning and execution of moving historical data into Salesforce while maintaining data integrity and relational mapping.",
+        "characteristics": [
+          "Uses External ID fields to prevent duplicates and link parent-child records",
+          "Deactivates validation rules, triggers, and workflow rules during massive loads",
+          "Requires careful mapping of legacy picklist values to restricted Salesforce picklists"
+        ],
+        "examTip": "When importing related objects (e.g., Accounts and Contacts) in a single pass or sequence, always map using an External ID field for relational integrity.",
+        "commonTrap": "Using Salesforce Record IDs from a sandbox during production data migration.",
+        "quickCheck": {
+          "question": "Which field attribute is required on a target object to perform an upsert operation during data migration?",
+          "answer": "External ID"
         }
       }
     ]
@@ -3480,6 +4022,125 @@ export const STUDY_DECKS = [
           "question": "A contact center receives 12,000 web support submissions daily. Why will Web-to-Case fail?",
           "answer": "Web-to-Case has a hard limit of 5,000 Cases per 24-hour period; use Experience Cloud or the Salesforce REST API instead."
         }
+      },
+      {
+        "id": "sfservicecloud-04",
+        "domain": "Industry Knowledge",
+        "title": "Contact Center KPI Framework",
+        "definition": "The standard set of performance metrics used to measure operational efficiency, agent productivity, and customer satisfaction in service operations.",
+        "characteristics": [
+          "First Contact Resolution (FCR) measures issues resolved on the first interaction",
+          "Average Handle Time (AHT) tracks total talk time plus hold and wrap-up time",
+          "Customer Satisfaction (CSAT) gauges direct feedback following case closure"
+        ],
+        "examTip": "When questions mention balancing speed with quality, prioritize metrics that reflect customer success over pure efficiency.",
+        "commonTrap": "Assuming AHT is the primary indicator of a successful contact center, whereas reducing AHT can actually harm FCR and CSAT.",
+        "quickCheck": {
+          "question": "Which metric evaluates the percentage of customer issues resolved without requiring follow-up interactions?",
+          "answer": "First Contact Resolution (FCR)"
+        }
+      },
+      {
+        "id": "sfservicecloud-05",
+        "domain": "Implementation Strategies",
+        "title": "Contact Center Phased Deployment",
+        "definition": "A structured project management approach that rolls out Salesforce Service Cloud capabilities incrementally to mitigate risk and manage change.",
+        "characteristics": [
+          "Phase 1 typically focuses on core Case Management and standard agent Console setup",
+          "Phase 2 introduces advanced automation such as Omni-Channel, Macros, and Entitlements",
+          "Phase 3 incorporates complex integrations, CTI adapters, and customer-facing digital channels"
+        ],
+        "examTip": "Always recommend launching with standard out-of-the-box features before introducing custom code or complex integrations.",
+        "commonTrap": "Proposing an all-at-once big bang implementation for a global enterprise with multiple disparate legacy systems.",
+        "quickCheck": {
+          "question": "What is the primary benefit of deploying Service Cloud features in incremental phases?",
+          "answer": "Mitigating risk and ensuring user adoption through manageable change management."
+        }
+      },
+      {
+        "id": "sfservicecloud-06",
+        "domain": "Service Cloud Solution Design",
+        "title": "Entitlement Management Architecture",
+        "definition": "A framework that determines whether a customer is eligible for support based on service contracts, warranties, or specific assets.",
+        "characteristics": [
+          "Entitlement Processes define the step-by-step service levels using milestones",
+          "Milestones represent mandatory service steps like First Response and Resolution Time",
+          "Entitlement Templates automatically apply entitlements to cases based on products or account coverage"
+        ],
+        "examTip": "Use Entitlement Processes when you need time-dependent actions and automated milestone tracking based on business hours.",
+        "commonTrap": "Confusing Entitlement Processes with standard Case Assignment Rules or Escalation Rules.",
+        "quickCheck": {
+          "question": "Which feature tracks mandatory service steps and enforces time-dependent actions on a case?",
+          "answer": "Milestones within an Entitlement Process"
+        }
+      },
+      {
+        "id": "sfservicecloud-07",
+        "domain": "Contact Center Analytics",
+        "title": "Service Cloud Einstein Analytics and Reports",
+        "definition": "Advanced reporting and dashboard tools that provide deep visibility into contact center performance, workload trends, and agent metrics.",
+        "characteristics": [
+          "Standard reports track Case creation trends, closure rates, and agent workload distribution",
+          "Einstein Conversation Insights analyzes voice and video interactions to surface key customer sentiment",
+          "Dashboards can be filtered dynamically using running user attributes or dashboard filters"
+        ],
+        "examTip": "When analyzing agent performance and operational bottlenecks, recommend out-of-the-box Service Cloud reports and dashboards before custom reporting solutions.",
+        "commonTrap": "Creating custom reporting objects when standard Salesforce report types for Cases, Activities, and Entitlements already meet the business requirement.",
+        "quickCheck": {
+          "question": "What tool analyzes voice and video interactions to identify customer sentiment and keywords?",
+          "answer": "Einstein Conversation Insights"
+        }
+      },
+      {
+        "id": "sfservicecloud-08",
+        "domain": "Integration and Data Management",
+        "title": "CTI and Telephony Integration",
+        "definition": "The architecture connecting telephony systems with Salesforce Service Cloud to enable voice interactions directly within the workspace.",
+        "characteristics": [
+          "Open CTI allows integration with third-party telephony providers without installing client-side software",
+          "Softphone layouts control screen pops, call controls, and record matching rules",
+          "Voice Call objects store native telephony metadata and transcript data for reporting"
+        ],
+        "examTip": "For scenarios requiring screen pops upon incoming calls, configure Softphone layouts and matching rules linked to Contact or Case records.",
+        "commonTrap": "Assuming native telephony requires heavy custom API development instead of utilizing Open CTI framework components.",
+        "quickCheck": {
+          "question": "Which framework enables integration with third-party telephony systems entirely within the browser using JavaScript?",
+          "answer": "Open CTI"
+        }
+      },
+      {
+        "id": "sfservicecloud-09",
+        "domain": "Service Console",
+        "title": "Console Navigation Rules and Customization",
+        "definition": "The multi-tab interface configuration that allows service agents to manage multiple records and related information on a single screen.",
+        "characteristics": [
+          "Subtab components open related records directly underneath a parent primary tab",
+          "Utility bar hosts persistent productivity tools like History, Omni-Channel, and Softphone",
+          "Navigation Rules control how child records open when clicked from primary lists or reports"
+        ],
+        "examTip": "Prioritize the Service Console configuration when the scenario emphasizes reducing agent click fatigue and switching between tabs.",
+        "commonTrap": "Building custom Lightning pages to display related records instead of leveraging the native Console subtab and workspace architecture.",
+        "quickCheck": {
+          "question": "Where should persistent, bottom-of-the-screen productivity widgets like Omni-Channel be placed in the Console?",
+          "answer": "Utility Bar"
+        }
+      },
+      {
+        "id": "sfservicecloud-10",
+        "domain": "Service Cloud Solution Design",
+        "title": "Swarming and Collaboration Design",
+        "definition": "A team-oriented support model that brings cross-functional experts together to resolve complex customer issues rapidly.",
+        "characteristics": [
+          "Service Swarming utilizes Slack or native collaboration tools to gather specialized stakeholders",
+          "Swarm requests allow agents to request specific skills without transferring case ownership",
+          "Swarm metrics track time-to-engage and participation effectiveness across departments"
+        ],
+        "examTip": "Select Swarming when complex enterprise cases require multi-tier collaboration rather than traditional linear case escalation.",
+        "commonTrap": "Transferring ownership of the case repeatedly down a tier-based chain instead of keeping the owner intact while inviting experts via a swarm.",
+        "quickCheck": {
+          "question": "What support model enables agents to rapidly engage cross-functional experts without losing case ownership?",
+          "answer": "Service Swarming"
+        }
       }
     ]
   },
@@ -3539,6 +4200,125 @@ export const STUDY_DECKS = [
           "question": "A global enterprise must keep EMEA and AMER customer data strictly separated for compliance within one Data Cloud instance. Which feature provides this?",
           "answer": "Data Spaces."
         }
+      },
+      {
+        "id": "sfdatacloud-04",
+        "domain": "Data Cloud Overview and Setup",
+        "title": "Data Cloud Provisioning",
+        "definition": "The foundational setup process that links a Salesforce Org to a Data Cloud instance to enable cross-platform data processing.",
+        "characteristics": [
+          "Requires an active Salesforce Org with Data Cloud license",
+          "Provisioning creates a dedicated Data Cloud tenant environment",
+          "Must enable Data Cloud permission sets for users"
+        ],
+        "examTip": "Always verify that the Data Cloud connector user has the appropriate system permissions before troubleshooting ingestion issues.",
+        "commonTrap": "Assuming Data Cloud is automatically active in all Production orgs without manual provisioning.",
+        "quickCheck": {
+          "question": "What is the primary prerequisite for Data Cloud provisioning?",
+          "answer": "A Salesforce Org with the Data Cloud license enabled."
+        }
+      },
+      {
+        "id": "sfdatacloud-05",
+        "domain": "Data Cloud Overview and Setup",
+        "title": "Data Spaces",
+        "definition": "Logical partitions within Data Cloud that allow organizations to isolate data, metadata, and processes for different business units.",
+        "characteristics": [
+          "Default data space is provided automatically",
+          "Data streams are assigned to a specific data space",
+          "Segments and activations are scoped to a single data space"
+        ],
+        "examTip": "If a user cannot see a segment in an activation target, check if they are in the correct data space.",
+        "commonTrap": "Thinking that data in different data spaces can be easily joined or unified without cross-space configurations.",
+        "quickCheck": {
+          "question": "Can a single segment span multiple data spaces?",
+          "answer": "No, segments are scoped to a single data space."
+        }
+      },
+      {
+        "id": "sfdatacloud-06",
+        "domain": "Act on Data",
+        "title": "Activation Targets",
+        "definition": "The destination endpoints where segmented data is sent to perform marketing activities or personalized engagement.",
+        "characteristics": [
+          "Can be Salesforce CRM, Marketing Cloud, or external platforms",
+          "Requires an authenticated connection to the target system",
+          "Supports various activation types like Contact Points or Leads"
+        ],
+        "examTip": "If the activation target is not appearing in the list, verify the Connector status and credentials.",
+        "commonTrap": "Confusing Activation Targets with Data Streams; targets are for outbound flow, streams are for inbound.",
+        "quickCheck": {
+          "question": "What entity defines where the segment data is delivered?",
+          "answer": "Activation Target."
+        }
+      },
+      {
+        "id": "sfdatacloud-07",
+        "domain": "Act on Data",
+        "title": "Activation Membership",
+        "definition": "The process of determining which individual profiles belong to a specific segment at the time of activation execution.",
+        "characteristics": [
+          "Evaluated based on the segment criteria",
+          "Can be configured to run on a schedule or triggered",
+          "Includes profile attributes selected during activation creation"
+        ],
+        "examTip": "Always select 'Include All Attributes' or specific attributes carefully to avoid hitting payload limits for external systems.",
+        "commonTrap": "Expecting real-time segment membership updates without configuring a streaming activation.",
+        "quickCheck": {
+          "question": "What determines the frequency of segment updates to an activation target?",
+          "answer": "The activation schedule."
+        }
+      },
+      {
+        "id": "sfdatacloud-08",
+        "domain": "Data Cloud Governance and Administration",
+        "title": "Permission Sets",
+        "definition": "The mechanism used to grant granular access to Data Cloud features, data streams, and administrative functions.",
+        "characteristics": [
+          "Uses standard and custom permission sets",
+          "Controls access to Data Explorer and Segment Builder",
+          "Required for both setup and daily operational tasks"
+        ],
+        "examTip": "Use the principle of least privilege; do not assign 'Data Cloud Admin' unless the user is performing system-wide configuration.",
+        "commonTrap": "Assigning 'Data Cloud User' and expecting full administrative control over data stream deletion.",
+        "quickCheck": {
+          "question": "Which permission is required to create a new Data Stream?",
+          "answer": "Data Cloud Admin or a custom set with 'Create Data Streams' permission."
+        }
+      },
+      {
+        "id": "sfdatacloud-09",
+        "domain": "Data Cloud Governance and Administration",
+        "title": "Data Privacy and Consent",
+        "definition": "Governance framework to ensure that customer data usage complies with regulations by respecting consent flags.",
+        "characteristics": [
+          "Integrates with Consent API and objects",
+          "Supports honoring 'Do Not Process' flags",
+          "Enforces data retention policies on specific objects"
+        ],
+        "examTip": "When designing data models, always map the Consent objects to ensure segmentation respects user preferences.",
+        "commonTrap": "Ignoring consent objects and assuming Data Cloud handles compliance automatically without mapping.",
+        "quickCheck": {
+          "question": "What is the primary way to respect user consent in Data Cloud?",
+          "answer": "Mapping source consent data to the Data Cloud Consent data model objects."
+        }
+      },
+      {
+        "id": "sfdatacloud-10",
+        "domain": "Data Cloud Governance and Administration",
+        "title": "Data Explorer",
+        "definition": "An administrative tool used to verify data ingestion and model mapping by inspecting raw data at the stream or model level.",
+        "characteristics": [
+          "Displays records from Data Lake Objects (DLOs)",
+          "Displays records from Data Model Objects (DMOs)",
+          "Does not allow modification of source data"
+        ],
+        "examTip": "Use Data Explorer as your first line of defense to verify if a Data Stream is successfully pulling records.",
+        "commonTrap": "Trying to use Data Explorer to edit or delete data records directly.",
+        "quickCheck": {
+          "question": "Can you use Data Explorer to update a record in the source system?",
+          "answer": "No, Data Explorer is read-only."
+        }
       }
     ]
   },
@@ -3580,6 +4360,142 @@ export const STUDY_DECKS = [
         "quickCheck": {
           "question": "A startup needs 24/7 access to Cloud Support Engineers and full AWS Trusted Advisor checks at the lowest cost. Which Support Plan should they choose?",
           "answer": "AWS Business Support."
+        }
+      },
+      {
+        "id": "clfc02-03",
+        "domain": "Cloud Concepts",
+        "title": "Economies of Scale",
+        "definition": "The ability to lower costs by leveraging massive global infrastructure and purchasing power from a cloud provider.",
+        "characteristics": [
+          "Lower variable costs per unit",
+          "Bulk hardware purchasing discounts",
+          "Shared infrastructure across millions of customers"
+        ],
+        "examTip": "Always link Economies of Scale to the AWS benefit of 'Lower variable costs' in the Cloud Value Proposition.",
+        "commonTrap": "Confusing Economies of Scale with High Availability; one is about cost efficiency, the other about uptime.",
+        "quickCheck": {
+          "question": "Does AWS pass the savings from Economies of Scale to customers?",
+          "answer": "Yes, through regular price reductions."
+        }
+      },
+      {
+        "id": "clfc02-04",
+        "domain": "Cloud Concepts",
+        "title": "Cloud Deployment Models",
+        "definition": "The methods by which cloud infrastructure is hosted and accessed by organizations.",
+        "characteristics": [
+          "Public Cloud: Owned/operated by AWS",
+          "Private Cloud: Dedicated infrastructure for one organization",
+          "Hybrid Cloud: Connectivity between on-premises and AWS"
+        ],
+        "examTip": "If the question mentions 'keeping legacy data on-premises' while using cloud for bursting, it is always Hybrid.",
+        "commonTrap": "Assuming 'Private Cloud' means the cloud provider owns the hardware; it refers to dedicated access.",
+        "quickCheck": {
+          "question": "Which model provides the most control over hardware?",
+          "answer": "Private Cloud."
+        }
+      },
+      {
+        "id": "clfc02-05",
+        "domain": "Cloud Technology and Services",
+        "title": "AWS Elastic Load Balancing (ELB)",
+        "definition": "A service that automatically distributes incoming application traffic across multiple targets like EC2 instances.",
+        "characteristics": [
+          "Supports Application, Network, and Gateway types",
+          "Increases fault tolerance of applications",
+          "Health checks monitor target status"
+        ],
+        "examTip": "If an exam question mentions 'distributing traffic' or 'improving availability', think ELB.",
+        "commonTrap": "Confusing ELB with Auto Scaling; ELB routes traffic, Auto Scaling adds/removes instances.",
+        "quickCheck": {
+          "question": "Does ELB work across multiple Availability Zones?",
+          "answer": "Yes."
+        }
+      },
+      {
+        "id": "clfc02-06",
+        "domain": "Cloud Technology and Services",
+        "title": "Amazon RDS (Relational Database Service)",
+        "definition": "A managed service that makes it easy to set up, operate, and scale a relational database in the cloud.",
+        "characteristics": [
+          "Automated backups and patching",
+          "Supports MySQL, PostgreSQL, Oracle, SQL Server",
+          "Multi-AZ deployment for disaster recovery"
+        ],
+        "examTip": "RDS is 'managed'; you do not have SSH access to the underlying OS of the database server.",
+        "commonTrap": "Thinking RDS is for unstructured data; it is strictly for relational databases.",
+        "quickCheck": {
+          "question": "Who is responsible for patching the OS in RDS?",
+          "answer": "AWS."
+        }
+      },
+      {
+        "id": "clfc02-07",
+        "domain": "Cloud Technology and Services",
+        "title": "Amazon S3 Storage Classes",
+        "definition": "Different tiers of storage designed for specific access patterns and cost optimization.",
+        "characteristics": [
+          "S3 Standard for frequent access",
+          "S3 Glacier for long-term archival",
+          "S3 Intelligent-Tiering for automatic movement"
+        ],
+        "examTip": "Choose Glacier when the scenario mentions 'archival' or 'data rarely accessed'.",
+        "commonTrap": "Selecting S3 Standard for archival data; this is the most expensive option for long-term storage.",
+        "quickCheck": {
+          "question": "Which S3 class is best for unpredictable access patterns?",
+          "answer": "S3 Intelligent-Tiering."
+        }
+      },
+      {
+        "id": "clfc02-08",
+        "domain": "Cloud Technology and Services",
+        "title": "AWS Lambda",
+        "definition": "A serverless compute service that lets you run code without provisioning or managing servers.",
+        "characteristics": [
+          "Event-driven execution",
+          "Pay-per-request pricing",
+          "Automatic scaling"
+        ],
+        "examTip": "Lambda is the go-to answer for 'event-driven' or 'serverless' compute tasks.",
+        "commonTrap": "Thinking you need to manage the runtime environment; AWS handles the underlying infrastructure entirely.",
+        "quickCheck": {
+          "question": "Does Lambda have a maximum execution time?",
+          "answer": "Yes, 15 minutes."
+        }
+      },
+      {
+        "id": "clfc02-09",
+        "domain": "Cloud Concepts",
+        "title": "Fault Tolerance",
+        "definition": "The ability of a system to remain operational even if some components fail.",
+        "characteristics": [
+          "Redundant components prevent single points of failure",
+          "Automatic failover capabilities",
+          "Often spans multiple Availability Zones"
+        ],
+        "examTip": "Fault tolerance implies the system 'continues to function' during a failure, not just recovers.",
+        "commonTrap": "Confusing Fault Tolerance with High Availability; High Availability is the goal, Fault Tolerance is the design method.",
+        "quickCheck": {
+          "question": "Is a single EC2 instance fault tolerant?",
+          "answer": "No."
+        }
+      },
+      {
+        "id": "clfc02-10",
+        "domain": "Cloud Technology and Services",
+        "title": "Amazon VPC (Virtual Private Cloud)",
+        "definition": "A logically isolated section of the AWS Cloud where you can launch resources in a virtual network.",
+        "characteristics": [
+          "User-defined IP address range",
+          "Subnets define network boundaries",
+          "Security Groups act as virtual firewalls"
+        ],
+        "examTip": "VPC is the foundational network layer; always think of it as your 'private data center' in the cloud.",
+        "commonTrap": "Thinking VPCs are global; VPCs are regional resources.",
+        "quickCheck": {
+          "question": "Can a VPC span multiple Regions?",
+          "answer": "No."
         }
       }
     ]
@@ -3623,6 +4539,142 @@ export const STUDY_DECKS = [
           "question": "An engineer suspects someone manually modified a Security Group created by CloudFormation. How do you verify?",
           "answer": "Run CloudFormation Drift Detection on the stack."
         }
+      },
+      {
+        "id": "dopc02-03",
+        "domain": "Resilient Cloud Solutions",
+        "title": "Route 53 Application Recovery Controller",
+        "definition": "A service that helps you manage and coordinate failover for applications across multiple AWS Regions to achieve high availability.",
+        "characteristics": [
+          "Uses routing controls to shift traffic between regions",
+          "Provides readiness checks to ensure resources are prepared for failover",
+          "Integrates with Route 53 health checks for automated or manual recovery"
+        ],
+        "examTip": "If the scenario asks for the fastest way to shift traffic between regions during a regional outage, prioritize Routing Controls.",
+        "commonTrap": "Confusing ARC with simple Route 53 failover records; ARC handles complex multi-resource state management.",
+        "quickCheck": {
+          "question": "Does ARC replace standard health checks?",
+          "answer": "No, it works alongside them to provide granular control over regional traffic routing."
+        }
+      },
+      {
+        "id": "dopc02-04",
+        "domain": "Resilient Cloud Solutions",
+        "title": "DynamoDB Global Tables",
+        "definition": "A fully managed, multi-region, and multi-active database that provides fast local read and write performance for globally distributed applications.",
+        "characteristics": [
+          "Uses multi-master replication across selected AWS regions",
+          "Resolves conflicts using a last-writer-wins reconciliation policy",
+          "Automatically handles continuous replication of data"
+        ],
+        "examTip": "When asked for low-latency global writes, always choose Global Tables over manual cross-region replication.",
+        "commonTrap": "Assuming you need to manage the replication logic; DynamoDB handles all underlying infrastructure.",
+        "quickCheck": {
+          "question": "What is the conflict resolution strategy for Global Tables?",
+          "answer": "Last-writer-wins based on the timestamp."
+        }
+      },
+      {
+        "id": "dopc02-05",
+        "domain": "Monitoring and Logging",
+        "title": "CloudWatch Contributor Insights",
+        "definition": "A feature that analyzes log data to create time-series visualizations of the top contributors influencing system performance.",
+        "characteristics": [
+          "Identifies top N talkers in network traffic or application logs",
+          "Uses automated rules to parse log streams",
+          "Reduces MTTR by pinpointing specific IP addresses or user IDs causing spikes"
+        ],
+        "examTip": "If the scenario mentions 'finding the top X resources causing an issue' in logs, Contributor Insights is the correct tool.",
+        "commonTrap": "Configuring standard CloudWatch Metrics when you need to parse log content for specific patterns.",
+        "quickCheck": {
+          "question": "Can Contributor Insights monitor custom log formats?",
+          "answer": "Yes, by defining custom log patterns using JSON or regex."
+        }
+      },
+      {
+        "id": "dopc02-06",
+        "domain": "Monitoring and Logging",
+        "title": "CloudWatch ServiceLens",
+        "definition": "A tool that visualizes the health and performance of your microservices by integrating metrics, logs, and traces.",
+        "characteristics": [
+          "Maps dependencies between services using X-Ray data",
+          "Correlates CloudWatch alarms with specific trace segments",
+          "Provides a unified view of application performance bottlenecks"
+        ],
+        "examTip": "Use ServiceLens when you need to visualize the 'entire request flow' across multiple services.",
+        "commonTrap": "Thinking it is only for infrastructure metrics; it is primarily for distributed tracing and service correlation.",
+        "quickCheck": {
+          "question": "What is the primary prerequisite for ServiceLens?",
+          "answer": "X-Ray instrumentation and CloudWatch logging."
+        }
+      },
+      {
+        "id": "dopc02-07",
+        "domain": "Incident and Event Response",
+        "title": "AWS Systems Manager Incident Manager",
+        "definition": "An incident management service that helps you prepare for and respond to operational incidents by automating runbooks.",
+        "characteristics": [
+          "Automatically engages responders via SNS or phone calls",
+          "Uses SSM Automation documents to execute recovery steps",
+          "Tracks incident timelines and provides post-incident analysis reports"
+        ],
+        "examTip": "If you see 'automated remediation' and 'on-call escalation', Incident Manager is the target service.",
+        "commonTrap": "Confusing it with standard CloudWatch Alarms; Incident Manager is for the workflow *after* an alarm fires.",
+        "quickCheck": {
+          "question": "What triggers an Incident Manager response plan?",
+          "answer": "CloudWatch Alarms or EventBridge events."
+        }
+      },
+      {
+        "id": "dopc02-08",
+        "domain": "Incident and Event Response",
+        "title": "EventBridge Pipes",
+        "definition": "A service that creates point-to-point integrations between event producers and consumers with optional filtering and enrichment.",
+        "characteristics": [
+          "Provides built-in transformation and filtering capabilities",
+          "Reduces code overhead by removing the need for Lambda glue code",
+          "Supports various targets like SQS, Kinesis, or Step Functions"
+        ],
+        "examTip": "If asked to integrate two services with minimal code, choose Pipes over a Lambda-based event bridge.",
+        "commonTrap": "Over-engineering with Lambda when Pipes can perform the transformation natively.",
+        "quickCheck": {
+          "question": "Can Pipes enrich data before sending it to a target?",
+          "answer": "Yes, via Lambda or API Destinations."
+        }
+      },
+      {
+        "id": "dopc02-09",
+        "domain": "Security and Compliance",
+        "title": "AWS Secrets Manager Rotation",
+        "definition": "A service that protects access to your applications and services by automatically rotating, managing, and retrieving database credentials and API keys.",
+        "characteristics": [
+          "Uses Lambda functions to orchestrate the secret rotation process",
+          "Supports custom rotation logic for non-RDS databases",
+          "Enforces fine-grained IAM policies for secret access"
+        ],
+        "examTip": "Always choose Secrets Manager over Parameter Store if the requirement includes 'automatic rotation'.",
+        "commonTrap": "Manually updating secrets in code; always use the SDK to fetch the latest version dynamically.",
+        "quickCheck": {
+          "question": "Where does the rotation logic reside?",
+          "answer": "In an AWS Lambda function associated with the secret."
+        }
+      },
+      {
+        "id": "dopc02-10",
+        "domain": "Security and Compliance",
+        "title": "AWS Config Remediation",
+        "definition": "A feature of AWS Config that automatically corrects non-compliant resources by executing SSM Automation documents.",
+        "characteristics": [
+          "Triggers based on configuration change or periodic evaluation",
+          "Uses SSM documents to apply corrective actions",
+          "Supports auto-remediation or manual approval workflows"
+        ],
+        "examTip": "If the requirement is 'continuous compliance' and 'self-healing', AWS Config Remediation is the answer.",
+        "commonTrap": "Enabling Config rules without remediation; the rule only flags, it does not fix unless remediation is configured.",
+        "quickCheck": {
+          "question": "What is the primary mechanism for auto-remediation?",
+          "answer": "SSM Automation Documents."
+        }
       }
     ]
   },
@@ -3664,6 +4716,142 @@ export const STUDY_DECKS = [
         "quickCheck": {
           "question": "A team wants every Pull Request into `main` to automatically run unit tests and block merging if tests fail. What should be enabled?",
           "answer": "A Build Validation policy on the `main` branch."
+        }
+      },
+      {
+        "id": "az400-03",
+        "domain": "Design and Implement Processes and Communications",
+        "title": "Work Item Integration and GitHub Pull Request Linking",
+        "definition": "The mechanism of connecting Azure Boards work items directly to Git commits and pull requests to ensure automated traceability and status updates across the development lifecycle.",
+        "characteristics": [
+          "Use AB#<id> syntax in commit messages to automatically link work items",
+          "Configure branch policies to require an associated work item before merging",
+          "Transition work item states automatically upon pull request completion"
+        ],
+        "examTip": "Look for keywords like 'traceability' or 'automatic state transition' when questions ask how to connect planning to source control.",
+        "commonTrap": "Assuming work items update automatically without configuring the specific trigger or pipeline integration rules.",
+        "quickCheck": {
+          "question": "What syntax is used in a commit message to link an Azure Boards work item ID 42?",
+          "answer": "AB#42"
+        }
+      },
+      {
+        "id": "az400-04",
+        "domain": "Design and Implement Processes and Communications",
+        "title": "Service Hooks and Webhook Integration",
+        "definition": "Event-driven integration features that allow Azure DevOps to notify external systems like Slack, Microsoft Teams, or Jira when specific project events occur.",
+        "characteristics": [
+          "Triggers on events such as build completion, code pushed, or pull request created",
+          "Uses HTTPS payloads to securely transmit event data to target webhooks",
+          "Supports authentication tokens and basic auth for endpoint security"
+        ],
+        "examTip": "When the exam asks for external real-time chat notifications based on CI/CD events, select Service Hooks.",
+        "commonTrap": "Confusing Service Hooks with Service Connections, which are used to securely connect Azure DevOps to external cloud subscriptions.",
+        "quickCheck": {
+          "question": "Which Azure DevOps feature sends real-time HTTP payloads to external tools when an event occurs?",
+          "answer": "Service Hooks"
+        }
+      },
+      {
+        "id": "az400-05",
+        "domain": "Design and Implement Processes and Communications",
+        "title": "Azure DevOps Dashboard and Widget Customization",
+        "definition": "Configurable visual workspace panes providing team members real-time visibility into project health, build status, velocity, and code quality metrics.",
+        "characteristics": [
+          "Supports out-of-the-box widgets like Burn-down, Query Results, and Build History",
+          "Allows team-specific or project-wide dashboard views with scoped permissions",
+          "Integrates markdown widgets for team documentation and release notes"
+        ],
+        "examTip": "If a scenario asks to provide stakeholders with a consolidated view of burndown and pipeline health without accessing raw code, recommend Dashboards.",
+        "commonTrap": "Thinking dashboards update instantly without acknowledging query caching or refresh intervals.",
+        "quickCheck": {
+          "question": "Which widget allows you to display custom text and instructions on an Azure DevOps dashboard?",
+          "answer": "Markdown widget"
+        }
+      },
+      {
+        "id": "az400-06",
+        "domain": "Develop a Security and Compliance Plan",
+        "title": "Azure Key Vault Integration and Secret Management",
+        "definition": "A centralized cloud service for securely storing secrets, certificates, and encryption keys, injected into pipelines without exposing plain-text values.",
+        "characteristics": [
+          "Accessed in pipelines using the Azure Key Vault task with a service principal or managed identity",
+          "Supports secret versioning to handle credential rotation seamlessly",
+          "Limits access scope through Azure RBAC and Key Vault access policies"
+        ],
+        "examTip": "Always choose Managed Identity or Service Connection linked to Azure Key Vault over passing passwords as pipeline variables.",
+        "commonTrap": "Storing secrets in Azure DevOps library variable groups without marking them as secret, which logs them in plaintext.",
+        "quickCheck": {
+          "question": "What is the most secure way to authenticate a pipeline to Azure Key Vault without storing credentials?",
+          "answer": "Managed Identity"
+        }
+      },
+      {
+        "id": "az400-07",
+        "domain": "Develop a Security and Compliance Plan",
+        "title": "Dependabot and Secret Scanning in GitHub",
+        "definition": "Automated security features designed to detect vulnerable dependencies and accidentally leaked credentials in source code repositories.",
+        "characteristics": [
+          "Dependabot alerts repository owners and creates pull requests for security patches",
+          "Secret scanning detects exposed keys like Azure connection strings and API tokens",
+          "GitHub Advanced Security enables push protection to block commits containing secrets"
+        ],
+        "examTip": "Remember that Secret Scanning and Push Protection actively block risky commits before they enter the repository.",
+        "commonTrap": "Confusing Dependabot version updates with Dependabot security alerts; alerts specifically target known vulnerabilities.",
+        "quickCheck": {
+          "question": "What GitHub feature prevents a developer from pushing code containing an exposed API key?",
+          "answer": "Push protection"
+        }
+      },
+      {
+        "id": "az400-08",
+        "domain": "Develop a Security and Compliance Plan",
+        "title": "Container Vulnerability Scanning with Microsoft Defender for Cloud",
+        "definition": "An integrated security solution that scans container images stored in registries like Azure Container Registry (ACR) for known vulnerabilities.",
+        "characteristics": [
+          "Scans images upon push or on a regular scheduled basis",
+          "Integrates findings directly into Microsoft Defender for Cloud dashboard",
+          "Provides Common Vulnerabilities and Exposures (CVE) ratings for discovered flaws"
+        ],
+        "examTip": "When asked how to scan Docker images in ACR before deployment, use Microsoft Defender for Cloud integration.",
+        "commonTrap": "Assuming Azure DevOps pipeline tasks alone can replace registry-level vulnerability management and compliance auditing.",
+        "quickCheck": {
+          "question": "Where does Microsoft Defender for Cloud check container images for vulnerabilities in Azure?",
+          "answer": "Azure Container Registry (ACR)"
+        }
+      },
+      {
+        "id": "az400-09",
+        "domain": "Implement an Instrumentation Strategy",
+        "title": "Application Insights and Log Analytics Integration",
+        "definition": "An extensible Application Performance Management (APM) service that collects telemetry, exception data, and usage metrics from live web applications.",
+        "characteristics": [
+          "Aggregates logs into Azure Monitor Log Analytics workspaces using Kusto Query Language (KQL)",
+          "Supports automatic instrumentation for .NET, Node.js, Java, and Python apps",
+          "Enables continuous monitoring and alert rule generation based on failure rates or latency"
+        ],
+        "examTip": "Expect questions featuring KQL queries when troubleshooting live application telemetry or tracing distributed microservices.",
+        "commonTrap": "Confusing infrastructure metrics (CPU/Memory) with application performance telemetry captured by Application Insights.",
+        "quickCheck": {
+          "question": "What query language is used to analyze logs stored in Azure Monitor Log Analytics?",
+          "answer": "Kusto Query Language (KQL)"
+        }
+      },
+      {
+        "id": "az400-10",
+        "domain": "Implement an Instrumentation Strategy",
+        "title": "Health Probes and Synthetic Monitoring",
+        "definition": "Proactive testing mechanisms that evaluate the operational readiness and availability of deployed web applications from external geographic locations.",
+        "characteristics": [
+          "Utilizes availability tests in Application Insights to ping endpoints periodically",
+          "Supports multi-step web tests to simulate user login and checkout workflows",
+          "Triggers action groups to alert engineering teams when availability drops below thresholds"
+        ],
+        "examTip": "If a requirement states you must test app availability from multiple global regions, configure Application Insights availability tests.",
+        "commonTrap": "Relying solely on internal server-up checks instead of synthetic end-user transaction monitoring.",
+        "quickCheck": {
+          "question": "Which Application Insights feature simulates user requests globally to check endpoint availability?",
+          "answer": "Availability tests"
         }
       }
     ]
@@ -3707,6 +4895,142 @@ export const STUDY_DECKS = [
           "question": "Which GCP service enforces that only cryptographically signed container images can be deployed to a production GKE cluster?",
           "answer": "Binary Authorization."
         }
+      },
+      {
+        "id": "gcpdevops-03",
+        "domain": "Bootstrapping a Google Cloud Organization for DevOps",
+        "title": "Resource Hierarchy and IAM Best Practices",
+        "definition": "The structural framework of an enterprise Google Cloud deployment consisting of Organizations, Folders, Projects, and Resources designed for policy inheritance and separation of duties.",
+        "characteristics": [
+          "Policies set at parent nodes inherit down to all child nodes automatically.",
+          "Principle of Least Privilege should be applied using custom roles or predefined roles rather than primitive roles.",
+          "Service accounts must not be granted excessive cross-project admin permissions."
+        ],
+        "examTip": "When asked how to apply a policy across all development environments, always apply it at the corresponding Folder level rather than individual projects.",
+        "commonTrap": "Assigning primitive roles (Owner, Editor, Viewer) at the Organization level, which grants overly broad access across all projects.",
+        "quickCheck": {
+          "question": "At which level of the resource hierarchy should company-wide compliance constraints be applied?",
+          "answer": "Organization level."
+        }
+      },
+      {
+        "id": "gcpdevops-04",
+        "domain": "Bootstrapping a Google Cloud Organization for DevOps",
+        "title": "VPC Service Controls and Perimeter Security",
+        "definition": "A security feature that lets organizations create security perimeters around Google Cloud service resources to mitigate data exfiltration risks.",
+        "characteristics": [
+          "Protects data within managed services like Cloud Storage buckets and BigQuery datasets.",
+          "Allows controlled context-aware access using access levels based on IP or device policy.",
+          "Enforces boundary controls without requiring complex network routing modifications like VPNs."
+        ],
+        "examTip": "If an exam question asks how to prevent authorized users from exfiltrating data to external personal Google Cloud storage buckets, choose VPC Service Controls.",
+        "commonTrap": "Confusing VPC Service Controls with standard VPC Firewalls, which only control network-level IP traffic to Compute Engine instances, not API-based service calls.",
+        "quickCheck": {
+          "question": "Which tool prevents data exfiltration via API calls from Google Cloud managed services?",
+          "answer": "VPC Service Controls."
+        }
+      },
+      {
+        "id": "gcpdevops-05",
+        "domain": "Bootstrapping a Google Cloud Organization for DevOps",
+        "title": "Shared VPC and Network Admin Separation",
+        "definition": "An architecture pattern that allows an organization to connect resources from multiple projects to a common Virtual Private Cloud network, promoting centralized network administration.",
+        "characteristics": [
+          "A Host Project houses the shared VPC network and subnets managed by network admins.",
+          "Service Projects contain application workloads managed by separate service project developers.",
+          "Enables secure, low-latency internal communication between different projects without external IP addresses."
+        ],
+        "examTip": "Choose Shared VPC when distinct development and production teams need secure intra-network communication while keeping network administration centrally controlled.",
+        "commonTrap": "Using VPC Network Peering when centralized security administration and subnet management are strictly required by enterprise compliance.",
+        "quickCheck": {
+          "question": "Who manages the VPC network and subnets in a Shared VPC setup?",
+          "answer": "Network administrators in the Host Project."
+        }
+      },
+      {
+        "id": "gcpdevops-06",
+        "domain": "Implementing Service Monitoring Strategies",
+        "title": "Cloud Monitoring Uptime Checks and Alerting Policies",
+        "definition": "Automated black-box probes that test the external availability and responsiveness of endpoints across global locations.",
+        "characteristics": [
+          "Supports HTTP, HTTPS, and TCP checks targeting URLs, load balancers, or IP addresses.",
+          "Triggers notifications based on conditions such as failure from multiple locations or latency thresholds.",
+          "Integrates directly with notification channels like PagerDuty, Slack, Webhooks, and Email."
+        ],
+        "examTip": "Use Uptime Checks combined with alerting policies for simple black-box availability monitoring, but pair them with Cloud Monitoring custom metrics for white-box visibility.",
+        "commonTrap": "Relying solely on single-location uptime checks, which can result in false positives due to transient regional public internet routing anomalies.",
+        "quickCheck": {
+          "question": "What type of monitoring do Cloud Monitoring Uptime Checks represent?",
+          "answer": "Black-box monitoring."
+        }
+      },
+      {
+        "id": "gcpdevops-07",
+        "domain": "Implementing Service Monitoring Strategies",
+        "title": "Cloud Logging Log-Based Metrics and Sinks",
+        "definition": "Features that extract numeric data from incoming log streams in real time and export log entries to external storage destinations.",
+        "characteristics": [
+          "Log-based metrics can be counter metrics or distribution metrics used in Cloud Monitoring dashboards.",
+          "Log sinks route specific log streams to BigQuery, Cloud Storage, or Pub/Sub for long-term retention and analysis.",
+          "Exclusion filters can be applied to high-volume debug logs to reduce ingestion costs."
+        ],
+        "examTip": "When tasked with alerting on specific application error strings found inside log text payloads, create a log-based counter metric and build an alert policy on top of it.",
+        "commonTrap": "Storing all verbose application logs indefinitely in Cloud Logging without applying log sinks or exclusion filters, leading to excessive billing costs.",
+        "quickCheck": {
+          "question": "How do you route logs to BigQuery for long-term analytics?",
+          "answer": "By creating a Cloud Logging sink."
+        }
+      },
+      {
+        "id": "gcpdevops-08",
+        "domain": "Implementing Service Monitoring Strategies",
+        "title": "Cloud Trace and Distributed Tracing",
+        "definition": "A latency analysis tool that collects latency data from applications and displays it in near-real-time to help developers debug performance bottlenecks in microservices.",
+        "characteristics": [
+          "Automatically gathers latency profiles from Google Cloud managed environments like App Engine and Cloud Run.",
+          "Uses distributed context propagation headers to track requests across multiple service boundaries.",
+          "Integrates with OpenTelemetry standards for cross-platform and multi-cloud telemetry collection."
+        ],
+        "examTip": "If an exam question focuses on diagnosing which specific microservice API call is introducing latency into a user request flow, recommend Cloud Trace.",
+        "commonTrap": "Using Cloud Logging to debug distributed latency issues instead of Cloud Trace, which is specifically engineered for call-stack timing analysis.",
+        "quickCheck": {
+          "question": "Which tool is best for analyzing latency bottlenecks across a multi-tier microservices architecture?",
+          "answer": "Cloud Trace."
+        }
+      },
+      {
+        "id": "gcpdevops-09",
+        "domain": "Optimizing Service Performance",
+        "title": "Compute Engine Rightsizing and Autoscaling",
+        "definition": "The practice of matching instance types and sizes to workload performance requirements to maximize resource utilization and minimize costs.",
+        "characteristics": [
+          "Managed Instance Groups (MIGs) support autoscaling based on CPU utilization, load balancing capacity, or custom metrics.",
+          "Recommender API provides automated, data-driven rightsizing suggestions based on historical utilization metrics.",
+          "Preemptible VMs or Spot VMs offer steep discounts for fault-tolerant, batch-processing workloads."
+        ],
+        "examTip": "When an exam scenario highlights under-utilized production instances with low CPU and memory usage, always suggest analyzing Recommender insights to downsize instances.",
+        "commonTrap": "Autoscaling solely based on hardcoded time schedules when traffic patterns are highly unpredictable and demand dynamic metric-based scaling.",
+        "quickCheck": {
+          "question": "What GCP service analyzes historical usage to suggest smaller instance types?",
+          "answer": "Recommender (or Recommender API)."
+        }
+      },
+      {
+        "id": "gcpdevops-10",
+        "domain": "Optimizing Service Performance",
+        "title": "Cloud CDN and Caching Strategies",
+        "definition": "A content delivery network that accelerates content delivery for websites and applications served from Google Cloud by caching content at edge locations globally.",
+        "characteristics": [
+          "Integrates natively with HTTP(S) Load Balancing without requiring complex proxy configurations.",
+          "Supports cache invalidation to purge outdated static assets or dynamic content immediately.",
+          "Utilizes signed URLs and signed cookies to grant time-limited access to private content."
+        ],
+        "examTip": "If a scenario mentions high egress costs and high latency for static web assets requested by users worldwide, implement Cloud CDN behind an HTTP(S) Load Balancer.",
+        "commonTrap": "Placing Cloud CDN in front of backends without proper Cache-Control response headers, resulting in zero cache hits and no performance improvement.",
+        "quickCheck": {
+          "question": "Which GCP service accelerates content delivery by caching assets at network edge locations?",
+          "answer": "Cloud CDN."
+        }
       }
     ]
   },
@@ -3748,6 +5072,142 @@ export const STUDY_DECKS = [
         "quickCheck": {
           "question": "A user belongs to a group with no IAM Policies attached. What access do they have to OCI resources?",
           "answer": "None—OCI IAM denies all access by default."
+        }
+      },
+      {
+        "id": "ocifoundations-03",
+        "domain": "Cloud Concepts",
+        "title": "CAPEX vs OPEX in Cloud Computing",
+        "definition": "Cloud computing shifts financial models from Capital Expenditure (upfront hardware investments) to Operational Expenditure (pay-as-you-go utility billing).",
+        "characteristics": [
+          "No upfront hardware capacity planning required",
+          "Billing scales linearly with actual consumption",
+          "Eliminates data center maintenance overhead"
+        ],
+        "examTip": "If a question asks about avoiding upfront data center costs, choose OPEX or Pay-as-you-go.",
+        "commonTrap": "Confusing OpEx with fixed yearly maintenance contracts.",
+        "quickCheck": {
+          "question": "Which financial model describes OCI subscription pricing?",
+          "answer": "Operational Expenditure (OPEX)"
+        }
+      },
+      {
+        "id": "ocifoundations-04",
+        "domain": "Cloud Concepts",
+        "title": "Cloud Deployment Models",
+        "definition": "Classification models defining how cloud infrastructure is hosted, managed, and shared among users.",
+        "characteristics": [
+          "Public Cloud infrastructure is owned and operated by a third-party provider like OCI",
+          "Private Cloud is dedicated solely to a single organization, offering maximum control",
+          "Hybrid Cloud combines on-premises environments with public cloud services for workload portability"
+        ],
+        "examTip": "OCI operates primarily as a public cloud provider while supporting hybrid extensions via Dedicated Region Cloud@Customer.",
+        "commonTrap": "Assuming a hybrid cloud implies running two completely separate public clouds without integration.",
+        "quickCheck": {
+          "question": "Which cloud deployment model features dedicated hardware managed on-premises by a public cloud vendor?",
+          "answer": "Hybrid Cloud (Cloud at Customer)"
+        }
+      },
+      {
+        "id": "ocifoundations-05",
+        "domain": "Getting Started with OCI",
+        "title": "OCI Tenancy and Console",
+        "definition": "A tenancy is the root secure and isolated partition of your OCI account, managed via a web-based administrative console.",
+        "characteristics": [
+          "Created automatically by Oracle when you sign up for an account",
+          "Assigned a unique cloud home region upon creation",
+          "Serves as the ultimate container for all your organization cloud resources"
+        ],
+        "examTip": "Remember that a tenancy equates to your root compartment and cannot be deleted directly without Oracle support.",
+        "commonTrap": "Thinking a tenancy is just a single project folder rather than the entire enterprise account root.",
+        "quickCheck": {
+          "question": "What is the highest-level container for your resources in OCI?",
+          "answer": "Tenancy"
+        }
+      },
+      {
+        "id": "ocifoundations-06",
+        "domain": "Getting Started with OCI",
+        "title": "OCI CLI and Cloud Shell",
+        "definition": "Developer tools that provide programmatic and command-line interfaces to manage OCI services without installing local software.",
+        "characteristics": [
+          "OCI Cloud Shell is a free, browser-based Linux terminal pre-configured with the OCI CLI",
+          "Cloud Shell provides 5 GB of persistent storage in your home region root directory",
+          "The OCI CLI enables automation of resource creation using standard command syntax"
+        ],
+        "examTip": "Cloud Shell requires no local configuration because it authenticates automatically using your console login credentials.",
+        "commonTrap": "Believing Cloud Shell storage is ephemeral and gets erased immediately when closing the browser tab.",
+        "quickCheck": {
+          "question": "How much persistent storage is provided for free with OCI Cloud Shell?",
+          "answer": "5 GB"
+        }
+      },
+      {
+        "id": "ocifoundations-07",
+        "domain": "Governance, Pricing, and Billing",
+        "title": "OCI Free Tier and Always Free Resources",
+        "definition": "A program offering perpetual access to specific low-capacity cloud resources alongside a trial credit period.",
+        "characteristics": [
+          "Always Free resources never expire and include up to 2 Autonomous Databases and 4 Ampere ARM compute VMs",
+          "Promotion credits expire after 30 days if not upgraded to a Paid Pay As You Go account",
+          "Always Free resources are subject to capacity limits and reclamation if idle"
+        ],
+        "examTip": "Always Free resources will not incur charges, but exceeding their caps requires an explicit account upgrade.",
+        "commonTrap": "Assuming trial credits automatically roll over into free tier limits without user action.",
+        "quickCheck": {
+          "question": "Do Always Free OCI resources expire after a specific trial duration?",
+          "answer": "No"
+        }
+      },
+      {
+        "id": "ocifoundations-08",
+        "domain": "Governance, Pricing, and Billing",
+        "title": "OCI Budgets and Cost Tracking Tags",
+        "definition": "Governance features allowing organizations to monitor spending thresholds and allocate cloud costs granularly by department or project.",
+        "characteristics": [
+          "Budgets trigger automated email alerts when spending reaches specified percentage thresholds",
+          "Cost Tracking Tags are specialized metadata tags used to aggregate billing data across compartments",
+          "Tag namespaces must be defined before creating individual free-form or defined tags"
+        ],
+        "examTip": "Use Cost Tracking Tags when finance needs to allocate cloud bills across multiple non-hierarchical business units.",
+        "commonTrap": "Confusing standard free-form tags with Cost Tracking Tags for billing aggregation.",
+        "quickCheck": {
+          "question": "What feature allows you to set spending limits and receive email alerts before costs get too high?",
+          "answer": "OCI Budgets"
+        }
+      },
+      {
+        "id": "ocifoundations-09",
+        "domain": "Governance, Pricing, and Billing",
+        "title": "OCI Support Levels",
+        "definition": "Tiered technical assistance plans determining response times, available proactive services, and developer support channels.",
+        "characteristics": [
+          "Basic Support is included for free with all tenancies, offering documentation and community forums",
+          "Developer Support is designed for small teams with a 24-hour response time for non-technical issues",
+          "Enterprise and Premier Support provide 24/7 coverage for severe production outages with 15-minute response targets"
+        ],
+        "examTip": "For critical production environments requiring rapid incident response, always select Enterprise or Premier Support.",
+        "commonTrap": "Assuming Basic Support includes guaranteed phone or chat SLAs for emergency production issues.",
+        "quickCheck": {
+          "question": "Which OCI support tier is included at no additional cost for all customer accounts?",
+          "answer": "Basic Support"
+        }
+      },
+      {
+        "id": "ocifoundations-10",
+        "domain": "Governance, Pricing, and Billing",
+        "title": "Universal Credits Pricing Model",
+        "definition": "A flexible payment model where customers purchase cloud credits upfront and spend them across any eligible IaaS or PaaS service.",
+        "characteristics": [
+          "Provides steep discounts compared to standard pay-as-you-go hourly rates",
+          "Allows seamless switching between cloud services without renegotiating contracts",
+          "Enables predictable budgeting through upfront commitment pricing"
+        ],
+        "examTip": "Universal Credits give you full access to all current and future OCI cloud services under a single contract.",
+        "commonTrap": "Thinking Universal Credits lock you into using only a single specific service like Compute or Storage.",
+        "quickCheck": {
+          "question": "What OCI pricing model provides discounts for committing to a fixed spending amount upfront?",
+          "answer": "Universal Credits"
         }
       }
     ]
@@ -3791,6 +5251,142 @@ export const STUDY_DECKS = [
           "question": "What is the difference between Data Drift and Concept Drift?",
           "answer": "Data Drift is a change in the distribution of input features; Concept Drift is a change in the underlying relationship between inputs and the target outcome."
         }
+      },
+      {
+        "id": "pmicpmai-03",
+        "domain": "AI & ML Fundamentals and Business Understanding",
+        "title": "Supervised vs Unsupervised vs Reinforcement Learning",
+        "definition": "The core machine learning paradigms categorized by the nature of the training data and the learning feedback loop.",
+        "characteristics": [
+          "Supervised learning requires labeled training data to predict discrete classes or continuous values.",
+          "Unsupervised learning discovers hidden patterns or intrinsic structures in unlabeled datasets.",
+          "Reinforcement learning trains agents to make sequences of decisions via trial and error using rewards and penalties."
+        ],
+        "examTip": "If a scenario involves predicting a continuous target or category with historical ground truth labels, always select supervised learning.",
+        "commonTrap": "Confusing clustering (unsupervised) with classification (supervised) simply because both group data points.",
+        "quickCheck": {
+          "question": "Which learning paradigm is best suited for customer segmentation using unlabeled transaction data?",
+          "answer": "Unsupervised learning"
+        }
+      },
+      {
+        "id": "pmicpmai-04",
+        "domain": "AI & ML Fundamentals and Business Understanding",
+        "title": "AI Use Case Feasibility and Business Value Assessment",
+        "definition": "The rigorous process of evaluating proposed AI initiatives against technical feasibility, financial return, and strategic alignment before project kickoff.",
+        "characteristics": [
+          "Requires assessing data availability, quality, and readiness before committing resources.",
+          "Demands clear alignment with key business metrics and measurable operational KPIs.",
+          "Involves analyzing regulatory hurdles, implementation complexity, and potential organizational friction."
+        ],
+        "examTip": "Always prioritize use cases that offer high business impact combined with low-to-medium technical complexity in early project phases.",
+        "commonTrap": "Initiating an AI project purely because a technology is trendy without validating if historical data actually exists to support it.",
+        "quickCheck": {
+          "question": "What is the primary criteria to evaluate before greenlighting an AI use case?",
+          "answer": "Data readiness and strategic business value alignment"
+        }
+      },
+      {
+        "id": "pmicpmai-05",
+        "domain": "AI & ML Fundamentals and Business Understanding",
+        "title": "Generative AI vs Discriminative AI Models",
+        "definition": "The distinction between models that create new content and those that classify or discriminate between existing data categories.",
+        "characteristics": [
+          "Discriminative models focus on the boundary between classes to output a probability or label.",
+          "Generative models learn the joint probability distribution of the input data to synthesize novel artifacts.",
+          "Generative AI typically requires massive pre-trained foundation models and extensive prompt engineering or fine-tuning."
+        ],
+        "examTip": "Look for keywords like 'synthesize', 'generate', or 'create' for generative models, and 'classify', 'predict', or 'categorize' for discriminative models.",
+        "commonTrap": "Assuming generative models are inherently superior for all enterprise tasks, ignoring that discriminative models are often more efficient for structured tabular predictions.",
+        "quickCheck": {
+          "question": "Which model type is designed to distinguish between spam and non-spam emails?",
+          "answer": "Discriminative model"
+        }
+      },
+      {
+        "id": "pmicpmai-06",
+        "domain": "Data Understanding, Preparation, and Governance",
+        "title": "Data Quality, Imputation, and Feature Engineering",
+        "definition": "The essential data engineering practices applied to raw data to ensure machine learning models ingest clean, relevant, and robust inputs.",
+        "characteristics": [
+          "Data imputation handles missing values through statistical replacement or predictive modeling without introducing severe bias.",
+          "Feature engineering transforms raw variables into informative representations that highlight underlying problem patterns.",
+          "Data normalization and scaling ensure features with larger numeric ranges do not disproportionately dominate model training."
+        ],
+        "examTip": "Always perform data splitting before applying imputation or scaling to prevent severe data leakage from the validation set into the training set.",
+        "commonTrap": "Applying normalization across the entire dataset prior to splitting, which artificially contaminates test performance metrics.",
+        "quickCheck": {
+          "question": "When should feature scaling and data imputation occur relative to data splitting?",
+          "answer": "After splitting the data into training and testing sets"
+        }
+      },
+      {
+        "id": "pmicpmai-07",
+        "domain": "Data Understanding, Preparation, and Governance",
+        "title": "Data Governance, Lineage, and Data Quality Dimensions",
+        "definition": "The organizational framework and technical controls ensuring data assets are accurate, secure, compliant, and traceable throughout their lifecycle.",
+        "characteristics": [
+          "Data lineage tracks the origin, movement, and transformation of data across systems for auditing purposes.",
+          "Core quality dimensions include accuracy, completeness, consistency, timeliness, and uniqueness.",
+          "Robust governance assigns clear data ownership, access policies, and stewardship responsibilities."
+        ],
+        "examTip": "In governance failure scenarios involving unauthorized data access or missing audit trails, look for answers that implement strict data lineage and role-based access control.",
+        "commonTrap": "Treating data governance as a purely IT function rather than a cross-functional business requirement.",
+        "quickCheck": {
+          "question": "What mechanism allows an organization to trace a model's prediction back to the original source records?",
+          "answer": "Data lineage"
+        }
+      },
+      {
+        "id": "pmicpmai-08",
+        "domain": "Data Understanding, Preparation, and Governance",
+        "title": "Data Splitting Strategies: Train, Validation, and Test Sets",
+        "definition": "The systematic partitioning of historical datasets to train algorithms, tune hyperparameters, and evaluate final generalization performance.",
+        "characteristics": [
+          "The training set is used directly by the algorithm to learn weights and patterns.",
+          "The validation set is used during iterative development to tune hyperparameters and prevent overfitting.",
+          "The test set is kept completely isolated until final evaluation to gauge real-world generalization."
+        ],
+        "examTip": "If a question mentions evaluating model performance during hyperparameter tuning, the validation set is always the correct answer, never the test set.",
+        "commonTrap": "Using the test set during model development or hyperparameter tuning, which leads to overly optimistic performance estimates and data leakage.",
+        "quickCheck": {
+          "question": "Which dataset partition must remain completely untouched until the absolute final evaluation phase?",
+          "answer": "The test set"
+        }
+      },
+      {
+        "id": "pmicpmai-09",
+        "domain": "AI Model Development, Evaluation, and Operationalization",
+        "title": "Overfitting, Underfitting, and Regularization Techniques",
+        "definition": "The common performance imbalances in machine learning where models either fail to capture underlying trends or memorize noise in training data.",
+        "characteristics": [
+          "Underfitting occurs when a model is too simple, showing high error on both training and validation sets.",
+          "Overfitting happens when a model learns training noise too well, showing low training error but high validation error.",
+          "Regularization methods like L1 (Lasso) and L2 (Ridge) add penalty terms to model complexity to prevent overfitting."
+        ],
+        "examTip": "High training accuracy paired with poor validation accuracy is the textbook signature of overfitting; look for regularization or acquiring more training data as the fix.",
+        "commonTrap": "Assuming that achieving 100% accuracy on the training dataset means the model is ready for enterprise deployment.",
+        "quickCheck": {
+          "question": "What technique penalizes overly complex models during training to improve generalization?",
+          "answer": "Regularization"
+        }
+      },
+      {
+        "id": "pmicpmai-10",
+        "domain": "AI Model Development, Evaluation, and Operationalization",
+        "title": "Model Evaluation Metrics: Precision, Recall, F1, and ROC-AUC",
+        "definition": "Quantitative measures used to assess the predictive capability, accuracy, and operational tradeoffs of classification models.",
+        "characteristics": [
+          "Precision measures the proportion of positive identifications that were actually correct.",
+          "Recall measures the proportion of actual positives that were correctly identified by the model.",
+          "F1-score calculates the harmonic mean of precision and recall to provide a balanced evaluation metric."
+        ],
+        "examTip": "In medical diagnosis or fraud detection where false negatives are catastrophic, prioritize maximizing Recall; in spam filtering where false positives ruin user experience, prioritize Precision.",
+        "commonTrap": "Relying solely on overall accuracy as an evaluation metric when dealing with severely imbalanced datasets.",
+        "quickCheck": {
+          "question": "Which metric should be prioritized when the cost of a false negative is extremely high?",
+          "answer": "Recall"
+        }
       }
     ]
   },
@@ -3815,6 +5411,159 @@ export const STUDY_DECKS = [
         "quickCheck": {
           "question": "An architect must prevent teams from creating Public IP addresses across 15 subscriptions. What is the cleanest solution?",
           "answer": "Assign a Deny Azure Policy at the parent Management Group."
+        }
+      },
+      {
+        "id": "az305-02",
+        "domain": "Design Data Storage Solutions",
+        "title": "Azure Blob Storage Tiering Strategies",
+        "definition": "Automating the movement of blob data across Hot, Cool, Cold, and Archive tiers based on access patterns to minimize storage costs.",
+        "characteristics": [
+          "Hot and Cool tiers support real-time data access with varying latency and storage versus transaction costs.",
+          "Cold tier is optimized for infrequently accessed data that needs to be stored for at least 90 days.",
+          "Archive tier provides lowest storage cost but requires rehydration taking up to 15 hours before reading."
+        ],
+        "examTip": "If the question asks for long-term compliance data that is rarely accessed, select Archive tier with Lifecycle Management policies.",
+        "commonTrap": "Assuming immediate read access for Archive data without accounting for the mandatory rehydration time and associated retrieval costs.",
+        "quickCheck": {
+          "question": "What is the minimum storage duration required for data placed in the Azure Blob Cold tier?",
+          "answer": "90 days"
+        }
+      },
+      {
+        "id": "az305-03",
+        "domain": "Design Data Storage Solutions",
+        "title": "Azure SQL Database Service Tiers and Deployment Options",
+        "definition": "Selecting the right deployment model (Single Database, Elastic Pool, or Managed Instance) and purchasing model (DTU vs vCore) for application workloads.",
+        "characteristics": [
+          "Elastic Pools share resources among multiple databases, ideal for multi-tenant SaaS applications with fluctuating usage.",
+          "Azure SQL Managed Instance provides near 100% compatibility with SQL Server on-premises for lift-and-shift migrations.",
+          "Hyperscale tier scales storage up to 100 TB independently of compute resources using a distributed storage architecture."
+        ],
+        "examTip": "Choose Azure SQL Managed Instance when the application requires cross-database queries, CLR, or SQL Agent jobs.",
+        "commonTrap": "Proposing a standard single Azure SQL database when multiple databases with unpredictable spikes need to share a pooled resource budget.",
+        "quickCheck": {
+          "question": "Which Azure SQL deployment option supports native cross-database queries and SQL Agent jobs?",
+          "answer": "Azure SQL Managed Instance"
+        }
+      },
+      {
+        "id": "az305-04",
+        "domain": "Design Data Storage Solutions",
+        "title": "Azure Cosmos DB Consistency Models",
+        "definition": "Choosing the appropriate consistency level to balance data read performance, availability, and global latency in distributed NoSQL workloads.",
+        "characteristics": [
+          "Strong consistency guarantees linearizability and monotonic reads but increases latency and reduces availability.",
+          "Eventual consistency offers the lowest latency and highest availability with out-of-order reads possible.",
+          "Bounded Staleness ensures reads lag behind writes by a maximum of K operations or T time intervals."
+        ],
+        "examTip": "Session consistency is the default and best choice for user-profile applications, balancing strong single-client guarantees with high performance.",
+        "commonTrap": "Selecting Strong consistency by default for global applications, which severely harms global write latency and multi-region availability.",
+        "quickCheck": {
+          "question": "Which Cosmos DB consistency level guarantees that reads will never lag behind writes by more than a specified time interval?",
+          "answer": "Bounded Staleness"
+        }
+      },
+      {
+        "id": "az305-05",
+        "domain": "Design Business Continuity Solutions",
+        "title": "Azure Backup and Recovery Services Vaults",
+        "definition": "Designing comprehensive backup strategies for Azure VMs, SQL databases, and file shares using Recovery Services or Backup vaults.",
+        "characteristics": [
+          "Recovery Services Vault manages backups for Azure VMs, SQL in Azure VMs, Azure Files, and on-premises workloads via MARS.",
+          "Backup Vault is a newer resource type designed for backing up operational data sources like Azure Disks and Azure Blobs.",
+          "Cross-Region Restore (CRR) allows restoring backed-up data in a secondary paired Azure region during an outage."
+        ],
+        "examTip": "Always verify if the exam scenario requires backing up newer operational data sources like Azure Managed Disks, which require a Backup Vault rather than a Recovery Services Vault.",
+        "commonTrap": "Assuming Recovery Services Vault supports all modern operational backup targets without checking vault compatibility limits.",
+        "quickCheck": {
+          "question": "Which vault type must be used to configure backups for Azure Managed Disks?",
+          "answer": "Backup Vault"
+        }
+      },
+      {
+        "id": "az305-06",
+        "domain": "Design Business Continuity Solutions",
+        "title": "Azure Site Recovery (ASR) Disaster Recovery Architecture",
+        "definition": "Replicating workloads from a primary site to a secondary target region to ensure business continuity during catastrophic infrastructure failures.",
+        "characteristics": [
+          "ASR supports replication of physical servers, VMware, Hyper-V, and Azure Virtual Machines to another Azure region.",
+          "Recovery Plan objects allow sequencing the startup order of multi-tier applications using custom scripts or manual actions.",
+          "Test failover operations can be performed anytime without impacting active production replication or application uptime."
+        ],
+        "examTip": "Test failovers do not impact ongoing replication; always recommend regular test failovers to validate disaster recovery readiness and compliance.",
+        "commonTrap": "Confusing Backup (snapshots and vault storage) with Site Recovery (near-continuous live replication and orchestration).",
+        "quickCheck": {
+          "question": "Does running a test failover in Azure Site Recovery interrupt ongoing production data replication?",
+          "answer": "No"
+        }
+      },
+      {
+        "id": "az305-07",
+        "domain": "Design Business Continuity Solutions",
+        "title": "Azure Database Geo-Replication and Failover Groups",
+        "definition": "Configuring automatic and manual replication channels across Azure regions for relational and NoSQL databases to achieve low RPO and RTO.",
+        "characteristics": [
+          "Active geo-replication allows creating up to four readable secondary databases in the same or different Azure regions.",
+          "Auto-failover groups manage replication and failover of a group of databases across regions with a single DNS endpoint listener.",
+          "Cosmos DB supports automatic multi-region writes with multi-master replication for sub-10ms global latency."
+        ],
+        "examTip": "When designing high availability across regions for Azure SQL, recommend Auto-Failover Groups over manual geo-replication to automate failover logic.",
+        "commonTrap": "Designing complex custom application logic for database failover instead of using built-in Azure SQL Auto-Failover Groups.",
+        "quickCheck": {
+          "question": "What feature provides automated failover management for a collection of Azure SQL databases across regions?",
+          "answer": "Auto-Failover Groups"
+        }
+      },
+      {
+        "id": "az305-08",
+        "domain": "Design Infrastructure Solutions",
+        "title": "Azure Virtual Network Peering and Transit Routing",
+        "definition": "Connecting virtual networks privately across regions or subscriptions using high-speed Microsoft backbone routing.",
+        "characteristics": [
+          "VNet peering is non-transitive by default; spoke VNets cannot communicate through a hub VNet unless gateway transit or custom routing is configured.",
+          "Global VNet peering enables low-latency connectivity between virtual networks in different Azure regions.",
+          "Network Security Groups (NSGs) and User Defined Routes (UDRs) remain fully effective across peered virtual networks."
+        ],
+        "examTip": "If a hub-and-spoke architecture requires spoke-to-spoke communication via the hub, you must enable Gateway Transit on the hub and Remote Gateways on the spokes, or deploy an Azure Firewall/NVA.",
+        "commonTrap": "Assuming VNet peering is automatically transitive and allows all spokes to reach each other without a hub transit configuration.",
+        "quickCheck": {
+          "question": "Is Azure Virtual Network peering transitive by default?",
+          "answer": "No"
+        }
+      },
+      {
+        "id": "az305-09",
+        "domain": "Design Infrastructure Solutions",
+        "title": "Azure Load Balancer vs Azure Application Gateway vs Azure Front Door",
+        "definition": "Selecting the correct load balancing and traffic routing service based on OSI layer, protocol, and global versus regional scope.",
+        "characteristics": [
+          "Azure Load Balancer operates at Layer 4 (TCP/UDP) providing high-performance, ultra-low latency regional load balancing.",
+          "Azure Application Gateway operates at Layer 7 (HTTP/HTTPS) offering WAF, cookie-based session affinity, and URL path-based routing.",
+          "Azure Front Door is a global Layer 7 load balancer with integrated CDN, anycast routing, and Web Application Firewall."
+        ],
+        "examTip": "Use Application Gateway for regional web apps needing SSL termination and path routing; use Front Door for global multi-region web applications.",
+        "commonTrap": "Using Azure Load Balancer for HTTP/S traffic when URL path-based routing or SSL termination is required.",
+        "quickCheck": {
+          "question": "Which Azure load balancing service provides global Layer 7 routing with built-in CDN capabilities?",
+          "answer": "Azure Front Door"
+        }
+      },
+      {
+        "id": "az305-10",
+        "domain": "Design Infrastructure Solutions",
+        "title": "Azure Compute Selection: VMs, Container Apps, and AKS",
+        "definition": "Choosing the appropriate compute workload abstraction based on operational complexity, scaling requirements, and application architecture.",
+        "characteristics": [
+          "Azure Virtual Machines provide maximum control and are ideal for lift-and-shift of legacy monolithic applications.",
+          "Azure Container Apps (ACA) provides serverless container hosting powered by Kubernetes without requiring direct cluster management.",
+          "Azure Kubernetes Service (AKS) offers full control over enterprise-grade Kubernetes clusters for complex microservices orchestration."
+        ],
+        "examTip": "For modern microservices where the team wants containerization without managing underlying nodes, choose Azure Container Apps over AKS.",
+        "commonTrap": "Proposing full AKS clusters for simple containerized web apps that could easily run on Azure Container Apps or App Service.",
+        "quickCheck": {
+          "question": "Which Azure compute service offers serverless container orchestration without direct management of Kubernetes master nodes?",
+          "answer": "Azure Container Apps"
         }
       }
     ]
@@ -3841,6 +5590,159 @@ export const STUDY_DECKS = [
           "question": "A company wants to share a centralized inspection VPC's Transit Gateway across all accounts in AWS Organizations. Which service shares the TGW?",
           "answer": "AWS Resource Access Manager (RAM)."
         }
+      },
+      {
+        "id": "sapc02-02",
+        "domain": "Design for New Solutions",
+        "title": "Multi-Region Active-Active with DynamoDB Global Tables",
+        "definition": "A high-availability architecture utilizing globally distributed databases and latency-based routing to serve users from the nearest region with multi-master replication.",
+        "characteristics": [
+          "Provides sub-10-millisecond read and write performance globally",
+          "Uses DynamoDB streams under the hood for asynchronous multi-way replication",
+          "Requires conflict resolution strategies like Last-Writer-Wins or custom application logic"
+        ],
+        "examTip": "Choose DynamoDB Global Tables when sub-10ms global reads and writes are mandatory without regional failover downtime.",
+        "commonTrap": "Assuming Global Tables provide strong consistency globally; they offer eventual consistency across regions within one second.",
+        "quickCheck": {
+          "question": "What is the primary replication mechanism used by DynamoDB Global Tables?",
+          "answer": "DynamoDB Streams"
+        }
+      },
+      {
+        "id": "sapc02-03",
+        "domain": "Design for New Solutions",
+        "title": "Serverless Event-Driven Architecture with EventBridge",
+        "definition": "A decoupled integration pattern using Amazon EventBridge to route events from various sources to targets based on declarative routing rules.",
+        "characteristics": [
+          "Supports schema registry and discovery for payload validation",
+          "Integrates natively with over 200 AWS services and third-party SaaS partners",
+          "Handles up to millions of events per second with automatic scaling"
+        ],
+        "examTip": "Select EventBridge when building decoupled architectures that need content-based filtering across multiple third-party and custom event buses.",
+        "commonTrap": "Confusing SNS/SQS point-to-point messaging with EventBridge content-based filtering and multi-destination fan-out buses.",
+        "quickCheck": {
+          "question": "Which service should you use for content-based event routing between decoupled SaaS applications?",
+          "answer": "Amazon EventBridge"
+        }
+      },
+      {
+        "id": "sapc02-04",
+        "domain": "Design for New Solutions",
+        "title": "Secure Microservices with Amazon ECS and Service Connect",
+        "definition": "A networking feature for Amazon ECS that simplifies service-to-service communication, service discovery, and traffic telemetry without sidecar proxies.",
+        "characteristics": [
+          "Manages traffic routing using an Envoy-based infrastructure managed natively by ECS",
+          "Provides automatic service discovery across different Amazon VPCs and clusters",
+          "Encrypts in-transit traffic automatically using AWS-managed certificates"
+        ],
+        "examTip": "Look for ECS Service Connect when questions require simplified inter-service communication and traffic telemetry without managing complex App Mesh setups.",
+        "commonTrap": "Assuming AWS App Mesh is still the recommended default for simple ECS-only multi-service traffic management over newer native options like Service Connect.",
+        "quickCheck": {
+          "question": "What proxy technology powers ECS Service Connect under the hood?",
+          "answer": "Envoy"
+        }
+      },
+      {
+        "id": "sapc02-05",
+        "domain": "Continuous Improvement for Existing Solutions",
+        "title": "Cost Optimization with Compute Savings Plans and Spot",
+        "definition": "A flexible pricing model offering lower rates on compute usage in exchange for a commitment to a consistent amount of usage over a 1 or 3-year term.",
+        "characteristics": [
+          "Applies across EC2, Fargate, and AWS Lambda based on hourly spend commitment",
+          "Automatically applies to the most cost-effective instances regardless of region, family, or size",
+          "Can be combined with EC2 Spot Instances for fault-tolerant batch workloads to maximize savings"
+        ],
+        "examTip": "Recommend Savings Plans over Reserved Instances when workload architectures require flexibility to change instance families or regions.",
+        "commonTrap": "Confusing Instance Savings Plans with Compute Savings Plans; Instance Savings Plans lock you into a specific instance family within a region.",
+        "quickCheck": {
+          "question": "Which Savings Plan offers the highest degree of flexibility across instance families and regions?",
+          "answer": "Compute Savings Plans"
+        }
+      },
+      {
+        "id": "sapc02-06",
+        "domain": "Continuous Improvement for Existing Solutions",
+        "title": "Automated Remediation with AWS Config and Systems Manager",
+        "definition": "A continuous compliance framework that assesses resource configurations against desired policies using automated Systems Manager Automation documents.",
+        "characteristics": [
+          "Triggers automatic remediation via SSM documents within seconds of a non-compliant event",
+          "Supports custom AWS Config rules written in Python or Node.js via AWS Lambda",
+          "Aggregates compliance data across multiple accounts and regions into a single dashboard"
+        ],
+        "examTip": "When asked for automated security posture correction, pair AWS Config non-compliant triggers directly with SSM Automation documents.",
+        "commonTrap": "Relying solely on AWS Trusted Advisor for real-time automated resource remediation instead of AWS Config rules and SSM.",
+        "quickCheck": {
+          "question": "Which AWS service executes the remediation actions triggered by AWS Config?",
+          "answer": "AWS Systems Manager Automation"
+        }
+      },
+      {
+        "id": "sapc02-07",
+        "domain": "Continuous Improvement for Existing Solutions",
+        "title": "Disaster Recovery with Pilot Light and Pilot Light Failover",
+        "definition": "A disaster recovery strategy where a minimal version of an environment is always running in the secondary region, ready to be scaled up during an outage.",
+        "characteristics": [
+          "Core data infrastructure is continuously replicated from the primary to the secondary region",
+          "Compute resources are kept turned off or scaled down to minimal capacity until a failover occurs",
+          "Offers a lower Recovery Time Objective than Backup-and-Restore but higher than Warm Standby"
+        ],
+        "examTip": "Choose Pilot Light when the exam asks for a balance between low cost and a faster RTO than basic backup-and-restore approaches.",
+        "commonTrap": "Confusing Pilot Light with Warm Standby; Warm Standby keeps a scaled-down fully functional production fleet running at all times.",
+        "quickCheck": {
+          "question": "Which DR strategy replicates core data constantly while keeping minimal compute infrastructure off until disaster strikes?",
+          "answer": "Pilot Light"
+        }
+      },
+      {
+        "id": "sapc02-08",
+        "domain": "Accelerate Workload Migration and Modernization",
+        "title": "Database Migration with AWS DMS and SCT",
+        "definition": "A managed service migration pattern using AWS Database Migration Service for data replication and the Schema Conversion Tool for database engine translation.",
+        "characteristics": [
+          "Supports heterogeneous migrations such as Oracle to Amazon Aurora PostgreSQL",
+          "Enables continuous change data capture (CDC) for minimal downtime cutovers",
+          "Replicates data securely using AWS Snowball Edge for petabyte-scale initial loads over high-latency networks"
+        ],
+        "examTip": "Always use AWS SCT for schema and code conversion first, followed by AWS DMS for the actual data migration and live CDC sync.",
+        "commonTrap": "Trying to use AWS DMS to convert stored procedures, triggers, and PL/SQL code structure directly without using SCT.",
+        "quickCheck": {
+          "question": "Which tool should be used to convert Oracle database schemas and PL/SQL code to Amazon Aurora PostgreSQL?",
+          "answer": "AWS Schema Conversion Tool (SCT)"
+        }
+      },
+      {
+        "id": "sapc02-09",
+        "domain": "Accelerate Workload Migration and Modernization",
+        "title": "Large-Scale Data Transfer with AWS Snow Family",
+        "definition": "A collection of physical hardware devices utilized to securely transport petabytes of data into and out of AWS when network bandwidth is a bottleneck.",
+        "characteristics": [
+          "Snowcone offers ultra-portable edge computing, Snowball Edge provides storage and compute, and Snowmobile moves exabytes via semi-trailer truck",
+          "Includes built-in hardware encryption (256-bit) and TPM tamper-evident seals",
+          "Runs local AWS Lambda functions and Amazon EC2 instances via nested AMIs at the edge"
+        ],
+        "examTip": "Choose Snowball Edge Storage Optimized when migrating hundreds of terabytes where network upload times exceed one week.",
+        "commonTrap": "Proposing AWS Direct Connect or Site-to-Site VPN for petabyte-scale data migration when time constraints make physical appliances mandatory.",
+        "quickCheck": {
+          "question": "What is the physical device used for exabyte-scale data migration to AWS?",
+          "answer": "AWS Snowmobile"
+        }
+      },
+      {
+        "id": "sapc02-10",
+        "domain": "Accelerate Workload Migration and Modernization",
+        "title": "Legacy Modernization with AWS Application Discovery Service",
+        "definition": "A discovery agent tool suite that gathers system configuration, usage, and behavior data from on-premises data centers to plan migration paths.",
+        "characteristics": [
+          "Integrates directly with AWS Migration Hub to track the status of application migrations",
+          "Agentless discovery collects basic inventory data via VMware vCenter connections",
+          "Agent-based discovery tracks detailed process-level network dependencies and performance metrics"
+        ],
+        "examTip": "Use Application Discovery Service and Migration Hub when asked to inventory, dependency-map, and plan large on-prem datacenter migrations.",
+        "commonTrap": "Assuming AWS Config can map on-premises data center server dependencies prior to establishing connectivity with AWS.",
+        "quickCheck": {
+          "question": "Which tool helps track and manage the status of application migrations across multiple AWS and on-premises tools?",
+          "answer": "AWS Migration Hub"
+        }
       }
     ]
   },
@@ -3865,6 +5767,159 @@ export const STUDY_DECKS = [
         "quickCheck": {
           "question": "Which GCP feature creates a service perimeter around BigQuery and Cloud Storage to block data exfiltration?",
           "answer": "VPC Service Controls."
+        }
+      },
+      {
+        "id": "gcppca-02",
+        "domain": "Managing and Provisioning a Solution Infrastructure",
+        "title": "Deployment Manager and Terraform State",
+        "definition": "Infrastructure as Code (IaC) tools used for orchestrating Google Cloud resources declaratively and repeatably.",
+        "characteristics": [
+          "Terraform uses a remote state file to map real-world resources to configuration.",
+          "Deployment Manager uses Jinja2 and Python templates for native GCP resource orchestration.",
+          "Cloud Build can be integrated with triggers to automatically execute IaC deployments on git push."
+        ],
+        "examTip": "When asked for multi-cloud or platform-agnostic IaC, always choose Terraform over native Deployment Manager.",
+        "commonTrap": "Assuming Deployment Manager supports AWS or Azure resources natively like Terraform does.",
+        "quickCheck": {
+          "question": "Which tool is recommended for multi-cloud infrastructure orchestration on GCP?",
+          "answer": "Terraform"
+        }
+      },
+      {
+        "id": "gcppca-03",
+        "domain": "Managing and Provisioning a Solution Infrastructure",
+        "title": "Managed Instance Groups (MIGs) and Autoscaling",
+        "definition": "Groups of identical VM instances managed as a single entity with built-in automated scaling and healing.",
+        "characteristics": [
+          "Autoscaling can be triggered by CPU utilization, load balancer capacity, or Cloud Monitoring metrics.",
+          "Autohealing replaces unhealthy instances based on load balancer health check signals.",
+          "Regional MIGs spread instances across multiple zones for high availability."
+        ],
+        "examTip": "Always select Regional MIGs over Zonal MIGs for high availability production architectures.",
+        "commonTrap": "Relying solely on internal VM heartbeats for autohealing instead of configured HTTP/S health checks.",
+        "quickCheck": {
+          "question": "What type of MIG provides high availability across multiple zones?",
+          "answer": "Regional MIG"
+        }
+      },
+      {
+        "id": "gcppca-04",
+        "domain": "Designing for Security and Compliance",
+        "title": "Identity and Access Management (IAM) and Service Accounts",
+        "definition": "A security framework that enables granular access control and resource authorization across Google Cloud services.",
+        "characteristics": [
+          "Follows the principle of least privilege using predefined, custom, and primitive roles.",
+          "Service accounts provide programmatic access for applications and VMs to interact with GCP APIs.",
+          "Policy Troubleshooter helps diagnose why a specific user or service account lacks permission."
+        ],
+        "examTip": "Never assign primitive roles (Owner, Editor, Viewer) in production; always use granular predefined roles.",
+        "commonTrap": "Attaching user-managed service account keys directly to instances instead of using instance service account scoping.",
+        "quickCheck": {
+          "question": "What is the recommended alternative to downloading long-lived service account keys?",
+          "answer": "Attached service accounts and Workload Identity"
+        }
+      },
+      {
+        "id": "gcppca-05",
+        "domain": "Designing for Security and Compliance",
+        "title": "Cloud Key Management Service (Cloud KMS)",
+        "definition": "A cloud-hosted cryptographic key management service that lets you manage encryption keys for your cloud services.",
+        "characteristics": [
+          "Supports customer-managed encryption keys (CMEK) and customer-supplied encryption keys (CSEK).",
+          "Cloud HSM provides FIPS 140-2 Level 3 hardware security modules for highest compliance.",
+          "Automatically rotates keys based on a configured rotation schedule."
+        ],
+        "examTip": "Choose CMEK when the business requires ownership and control over the rotation and lifecycle of encryption keys.",
+        "commonTrap": "Confusing CSEK (where you provide and manage the raw key material) with CMEK (where GCP manages it via KMS).",
+        "quickCheck": {
+          "question": "Which service allows the use of dedicated hardware security modules for encryption keys?",
+          "answer": "Cloud HSM"
+        }
+      },
+      {
+        "id": "gcppca-06",
+        "domain": "Analyzing and Optimizing Technical and Business Processes",
+        "title": "Cloud Billing Budgets, Alerts, and Exports",
+        "definition": "Financial governance tools designed to track, forecast, and optimize Google Cloud spend across projects and departments.",
+        "characteristics": [
+          "Budgets can trigger automated Pub/Sub notifications to Cloud Functions for cost mitigation.",
+          "BigQuery billing export provides granular, hourly raw data for deep financial analysis.",
+          "Labels and tags allow cost allocation and attribution to specific teams or cost centers."
+        ],
+        "examTip": "For advanced cost analysis and custom dashboarding, recommend exporting billing data directly to BigQuery.",
+        "commonTrap": "Using project IDs exclusively for billing allocation when labels provide multi-dimensional grouping.",
+        "quickCheck": {
+          "question": "Where should you export detailed billing data for complex SQL-based cost analysis?",
+          "answer": "BigQuery"
+        }
+      },
+      {
+        "id": "gcppca-07",
+        "domain": "Analyzing and Optimizing Technical and Business Processes",
+        "title": "Migration Planning and Database Transfer",
+        "definition": "Methodologies and services used to assess, plan, and execute workload migrations from on-premises to GCP.",
+        "characteristics": [
+          "Database Migration Service (DMS) enables schema and data migration for MySQL, PostgreSQL, and Oracle with minimal downtime.",
+          "Migrate to Virtual Machines (formerly Velostrata) provides live migration of VMs with cutover windows.",
+          "Transfer Service for On-Premises moves large datasets from local network file systems to Cloud Storage."
+        ],
+        "examTip": "For migrating active relational databases with near-zero downtime, always choose Database Migration Service (DMS).",
+        "commonTrap": "Using manual database dumps and imports for large live databases instead of native replication via DMS.",
+        "quickCheck": {
+          "question": "Which service should be used for migrating PostgreSQL databases with minimal downtime?",
+          "answer": "Database Migration Service"
+        }
+      },
+      {
+        "id": "gcppca-08",
+        "domain": "Managing Implementation",
+        "title": "Cloud Logging and Error Reporting",
+        "definition": "Unified monitoring and log management tools that capture system events, application outputs, and runtime errors.",
+        "characteristics": [
+          "Log sinks allow exporting log streams to BigQuery, Cloud Storage, or Pub/Sub for long-term retention.",
+          "Error Reporting automatically analyzes and aggregates crash stack traces from applications.",
+          "Log-based metrics convert log entries into custom Cloud Monitoring metrics for alerting."
+        ],
+        "examTip": "To retain compliance logs for years cost-effectively, set up a log sink routing to Cloud Storage with bucket retention policies.",
+        "commonTrap": "Storing high-volume debug logs indefinitely in default Cloud Logging storage without filtering or routing.",
+        "quickCheck": {
+          "question": "What feature should you use to export logs out of Cloud Logging to BigQuery?",
+          "answer": "Log sinks"
+        }
+      },
+      {
+        "id": "gcppca-09",
+        "domain": "Ensuring Solution and Operations Reliability",
+        "title": "Cloud Monitoring, Uptime Checks, and Alerting",
+        "definition": "Observability suite providing visibility into performance, availability, and health of cloud applications.",
+        "characteristics": [
+          "Uptime checks test the availability of web services from multiple global locations.",
+          "Alerting policies combine multiple metric thresholds using logical conditions (AND/OR).",
+          "Notification channels support PagerDuty, Slack, Webhooks, and SMS."
+        ],
+        "examTip": "When designing high availability architectures, always configure uptime checks combined with alerting policies tied to notification channels.",
+        "commonTrap": "Creating overly sensitive alert thresholds that result in alert fatigue without checking metric anomaly detection.",
+        "quickCheck": {
+          "question": "What feature tests the external availability of your web application from global endpoints?",
+          "answer": "Uptime checks"
+        }
+      },
+      {
+        "id": "gcppca-10",
+        "domain": "Ensuring Solution and Operations Reliability",
+        "title": "Disaster Recovery (DR) and RTO/RPO Strategy",
+        "definition": "Architectural strategies determining how quickly systems can recover (RTO) and how much data loss is acceptable (RPO).",
+        "characteristics": [
+          "Backup and Recovery (cold standby) has high RTO and RPO, but lowest cost.",
+          "Warm standby keeps a scaled-down version running in a secondary region for faster failover.",
+          "Multi-region active-active architectures achieve near-zero RTO and RPO."
+        ],
+        "examTip": "Balance business continuity requirements against budget: lower RTO/RPO always increases infrastructure cost.",
+        "commonTrap": "Selecting an active-active multi-region database replication strategy when the business only requires a warm standby with higher RPO.",
+        "quickCheck": {
+          "question": "What does RPO stand for in disaster recovery planning?",
+          "answer": "Recovery Point Objective"
         }
       }
     ]
@@ -3891,6 +5946,159 @@ export const STUDY_DECKS = [
           "question": "Which OCI GenAI deployment option is required for fine-tuning a foundation model with T-Few?",
           "answer": "A Dedicated AI Cluster."
         }
+      },
+      {
+        "id": "ocigenai-02",
+        "domain": "Large Language Models (LLM) Fundamentals",
+        "title": "Transformer Attention Mechanism",
+        "definition": "The core architectural foundation of modern LLMs that computes relationships between tokens across input sequences simultaneously.",
+        "characteristics": [
+          "Relies on self-attention to weigh contextual importance.",
+          "Eliminates sequential processing limits of RNNs.",
+          "Enables parallel training on large GPU clusters."
+        ],
+        "examTip": "If an exam question asks how models process long-range dependencies without sequential degradation, the correct answer always points to self-attention mechanisms.",
+        "commonTrap": "Confusing attention mechanisms with simple memory caching or assuming attention only looks at immediately preceding tokens.",
+        "quickCheck": {
+          "question": "What primary architectural innovation allows Transformers to process input sequences in parallel rather than sequentially?",
+          "answer": "Self-attention mechanism"
+        }
+      },
+      {
+        "id": "ocigenai-03",
+        "domain": "Large Language Models (LLM) Fundamentals",
+        "title": "Tokenization and Context Window",
+        "definition": "The process of converting raw text strings into numerical token IDs and the strict limit on total input-plus-output tokens a model can process.",
+        "characteristics": [
+          "Subword tokenization breaks rare words into smaller fragments.",
+          "Context window includes both prompt and generated completion tokens.",
+          "Exceeding the context window results in truncation errors."
+        ],
+        "examTip": "Always verify whether an application error stems from exceeding the model context window limits versus exceeding rate limits.",
+        "commonTrap": "Assuming word count equals token count; remember that average English text yields roughly 0.75 words per token.",
+        "quickCheck": {
+          "question": "Does the maximum context window of an LLM count only input tokens or both input and output tokens?",
+          "answer": "Both input and output tokens combined"
+        }
+      },
+      {
+        "id": "ocigenai-04",
+        "domain": "Large Language Models (LLM) Fundamentals",
+        "title": "Prompt Engineering Strategies",
+        "definition": "The practice of structuring natural language instructions to guide LLMs toward producing desired accurate outputs without modifying model weights.",
+        "characteristics": [
+          "Zero-shot prompting provides tasks without prior examples.",
+          "Few-shot prompting includes exemplar input-output pairs.",
+          "Chain-of-thought prompting forces step-by-step logical reasoning."
+        ],
+        "examTip": "When asked how to improve model reasoning accuracy on complex math or logic tasks without retraining, choose Chain-of-Thought prompting.",
+        "commonTrap": "Thinking few-shot prompting performs weight updates like fine-tuning; it only influences the immediate inference context.",
+        "quickCheck": {
+          "question": "Which prompt engineering technique encourages the model to explain intermediate reasoning steps before giving a final answer?",
+          "answer": "Chain-of-Thought (CoT) prompting"
+        }
+      },
+      {
+        "id": "ocigenai-05",
+        "domain": "OCI Generative AI Service",
+        "title": "Managed Service Architecture & Hosting",
+        "definition": "OCI Generative AI is a fully managed service providing customizable large language models for text generation, summarization, and embeddings.",
+        "characteristics": [
+          "Offers pre-trained foundational models from providers like Cohere and Meta.",
+          "Deploys models on Dedicated AI Clusters for guaranteed throughput.",
+          "Integrates natively with OCI IAM, Vault, and Object Storage."
+        ],
+        "examTip": "Remember that Dedicated AI Clusters are required for hosting fine-tuned custom models and maintaining isolated enterprise workloads.",
+        "commonTrap": "Assuming you can fine-tune models directly on shared, multi-tenant endpoints without provisioning a Dedicated AI Cluster.",
+        "quickCheck": {
+          "question": "What OCI resource must you provision to host custom fine-tuned models or guarantee dedicated GPU capacity?",
+          "answer": "Dedicated AI Cluster"
+        }
+      },
+      {
+        "id": "ocigenai-06",
+        "domain": "OCI Generative AI Service",
+        "title": "Fine-Tuning Custom Models",
+        "definition": "The supervised training process of adapting a base foundation model using domain-specific datasets stored in OCI Object Storage.",
+        "characteristics": [
+          "Requires training and validation datasets formatted in JSONlines.",
+          "Executed on dedicated cluster units designated for hosting and tuning.",
+          "Produces a custom model endpoint for targeted inference calls."
+        ],
+        "examTip": "When a business requirement mandates training an LLM on proprietary internal HR data, select fine-tuning using OCI Generative AI custom models.",
+        "commonTrap": "Confusing fine-tuning with RAG; fine-tuning modifies weights for style/format, whereas RAG supplies external factual knowledge.",
+        "quickCheck": {
+          "question": "Where must your training dataset be stored when initiating a custom fine-tuning job in OCI Generative AI?",
+          "answer": "OCI Object Storage"
+        }
+      },
+      {
+        "id": "ocigenai-07",
+        "domain": "OCI Generative AI Service",
+        "title": "API Endpoints and Inference Parameters",
+        "definition": "The runtime controls used when invoking OCI Generative AI service endpoints to dictate response creativity, length, and randomness.",
+        "characteristics": [
+          "Temperature controls the randomness of token selection.",
+          "Top-p limits token sampling to a cumulative probability threshold.",
+          "Maximum token limits constrain the length of the generated response."
+        ],
+        "examTip": "If an exam question mentions needing highly deterministic, factual answers (e.g., code generation or data extraction), set Temperature close to 0.",
+        "commonTrap": "Setting both temperature and top-p to maximum values when precision is required, leading to incoherent hallucinations.",
+        "quickCheck": {
+          "question": "Which inference parameter should you lower to make model outputs more deterministic and repetitive?",
+          "answer": "Temperature"
+        }
+      },
+      {
+        "id": "ocigenai-08",
+        "domain": "Security, Governance, and Evaluation",
+        "title": "Data Privacy and Compliance in OCI",
+        "definition": "Security measures ensuring customer data isolation, encryption at rest and in transit, and adherence to enterprise compliance standards.",
+        "characteristics": [
+          "Customer prompts and training data are never used to retrain base models.",
+          "Data encrypted using keys managed via OCI Vault and KMS.",
+          "Role-Based Access Control (RBAC) enforced strictly via OCI IAM policies."
+        ],
+        "examTip": "Whenever the exam asks if cloud providers use your enterprise prompts to train public models, the correct security stance for enterprise tiers is absolute isolation.",
+        "commonTrap": "Assuming public API endpoints keep data secure without configuring proper OCI IAM compartment boundaries and encryption keys.",
+        "quickCheck": {
+          "question": "Are customer prompts and fine-tuning datasets used by Oracle to train base foundation models?",
+          "answer": "No, data isolation is strictly maintained"
+        }
+      },
+      {
+        "id": "ocigenai-09",
+        "domain": "Security, Governance, and Evaluation",
+        "title": "LLM Guardrails and Toxicity Filtering",
+        "definition": "Mechanisms implemented to detect and block harmful, toxic, biased, or prompt-injection content before processing or responding.",
+        "characteristics": [
+          "Evaluates incoming user prompts for malicious jailbreak attempts.",
+          "Filters outgoing model completions for hate speech or PII leaks.",
+          "Configurable thresholds to balance strictness and usability."
+        ],
+        "examTip": "When designing secure enterprise chatbots that must prevent users from extracting system prompts, prioritize input guardrails and moderation filters.",
+        "commonTrap": "Relying solely on system prompt instructions to stop malicious jailbreaks instead of implementing programmatic guardrail filters.",
+        "quickCheck": {
+          "question": "What mechanism intercepts and blocks malicious user prompts or toxic model responses?",
+          "answer": "Guardrails / Content moderation filters"
+        }
+      },
+      {
+        "id": "ocigenai-10",
+        "domain": "Security, Governance, and Evaluation",
+        "title": "LLM Evaluation Frameworks",
+        "definition": "Systematic methodologies and metrics used to assess model performance, accuracy, hallucination rates, and alignment.",
+        "characteristics": [
+          "Utilizes automated evaluation benchmarks like Ragas or TruLens.",
+          "Measures faithfulness, answer relevance, and context precision in RAG.",
+          "Combines human-in-the-loop review with LLM-as-a-judge approaches."
+        ],
+        "examTip": "In RAG pipeline evaluations, if generated answers contain facts not present in the retrieved source documents, the model fails the faithfulness metric.",
+        "commonTrap": "Measuring only raw response speed while ignoring semantic accuracy, hallucination frequency, and grounding metrics.",
+        "quickCheck": {
+          "question": "Which evaluation metric measures whether the generated answer is strictly derived from the retrieved context?",
+          "answer": "Faithfulness"
+        }
       }
     ]
   },
@@ -3915,6 +6123,159 @@ export const STUDY_DECKS = [
         "quickCheck": {
           "question": "Two senior developers disagree on an architecture approach, delaying a sprint. What should the project manager do first?",
           "answer": "Facilitate a collaborative problem-solving session with both developers to evaluate options objectively."
+        }
+      },
+      {
+        "id": "pmp-02",
+        "domain": "Process",
+        "title": "Critical Path Method",
+        "definition": "A schedule network analysis technique used to estimate the minimum project duration and determine the amount of scheduling flexibility on logical network paths.",
+        "characteristics": [
+          "Calculates the longest path through the project network",
+          "Has zero or negative total float on critical path activities",
+          "Uses forward pass for early dates and backward pass for late dates"
+        ],
+        "examTip": "If a question asks how to shorten a schedule, always evaluate crashing and fast-tracking on the critical path first.",
+        "commonTrap": "Assuming the critical path is always the one with the most expensive tasks or that it can never change during execution.",
+        "quickCheck": {
+          "question": "What is the total float of any activity on the critical path in a standard schedule?",
+          "answer": "Zero or negative."
+        }
+      },
+      {
+        "id": "pmp-03",
+        "domain": "Process",
+        "title": "Earned Value Management",
+        "definition": "An industry standard method that combines scope, schedule, and resource measurements to assess project performance and progress.",
+        "characteristics": [
+          "Compares Planned Value, Earned Value, and Actual Cost",
+          "Calculates Schedule Variance and Cost Variance to measure deviations",
+          "Computes SPI and CPI to forecast future project performance"
+        ],
+        "examTip": "Values greater than 1.0 for CPI and SPI are favorable; values less than 1.0 indicate poor performance.",
+        "commonTrap": "Confusing Schedule Variance (EV - PV) with Cost Variance (EV - AC). Remember that variance is always Earned minus Actual/Planned.",
+        "quickCheck": {
+          "question": "If EV is 500 and AC is 600, what is the Cost Performance Index (CPI)?",
+          "answer": "0.83"
+        }
+      },
+      {
+        "id": "pmp-04",
+        "domain": "Process",
+        "title": "Risk Response Strategies",
+        "definition": "Actions taken by the project team to address individual and overall project risks by enhancing opportunities and reducing threats.",
+        "characteristics": [
+          "Threat strategies include: Escalate, Avoid, Transfer, Mitigate, and Accept",
+          "Opportunity strategies include: Escalate, Exploit, Share, Enhance, and Accept",
+          "Contingent response strategies are designed for specific trigger conditions"
+        ],
+        "examTip": "Transfer shifts the financial impact of a risk to a third party (like insurance or warranties), but does not eliminate the risk.",
+        "commonTrap": "Confusing Mitigation (reducing probability or impact) with Avoidance (eliminating the threat entirely by changing the plan).",
+        "quickCheck": {
+          "question": "Which risk response strategy involves purchasing insurance?",
+          "answer": "Transfer"
+        }
+      },
+      {
+        "id": "pmp-05",
+        "domain": "Process",
+        "title": "Agile Release Planning",
+        "definition": "A high-level timeline for releasing software or deliverables, typically spanning three to six months, driven by product backlog prioritization.",
+        "characteristics": [
+          "Based on product roadmap and team velocity",
+          "Defines feature sets for upcoming iterations or releases",
+          "Adjusts scope and timeline iteratively based on feedback"
+        ],
+        "examTip": "In agile, when scope increases, the timeline or budget is generally fixed, so features must be re-prioritized in the backlog.",
+        "commonTrap": "Treating agile release planning as an unchangeable baseline like a traditional predictive project management schedule.",
+        "quickCheck": {
+          "question": "What primary metric is used to forecast delivery capacity in agile release planning?",
+          "answer": "Velocity"
+        }
+      },
+      {
+        "id": "pmp-06",
+        "domain": "Process",
+        "title": "Quality Management vs Control",
+        "definition": "The distinction between processes that ensure quality standards are met throughout the project lifecycle and those that verify specific deliverables meet requirements.",
+        "characteristics": [
+          "Manage Quality (QA) focuses on process improvement and quality audits",
+          "Control Quality (QC) inspects specific deliverables for defects before client acceptance",
+          "Design for X and root cause analysis are common quality management tools"
+        ],
+        "examTip": "Quality assurance is process-oriented (prevent defects), while quality control is product-oriented (find defects).",
+        "commonTrap": "Selecting a quality control inspection when the scenario asks how to improve overall organizational project processes.",
+        "quickCheck": {
+          "question": "Which process uses quality audits to ensure the team is following organizational guidelines?",
+          "answer": "Manage Quality"
+        }
+      },
+      {
+        "id": "pmp-07",
+        "domain": "Process",
+        "title": "Procurement Contract Types",
+        "definition": "Legal agreements defining the relationship between a buyer and seller, allocating financial risk and incentives.",
+        "characteristics": [
+          "Fixed-Price contracts place maximum financial risk on the seller",
+          "Cost-Reimbursable contracts place maximum financial risk on the buyer",
+          "Time and Materials contracts are a hybrid useful for indeterminate scope"
+        ],
+        "examTip": "Choose Fixed-Price when scope is well-defined; choose Cost-Reimbursable or Agile contracts when scope is highly uncertain.",
+        "commonTrap": "Assuming the buyer has no responsibility to monitor costs under a Cost-Plus-Fixed-Fee contract.",
+        "quickCheck": {
+          "question": "Which contract type carries the highest financial risk for the seller?",
+          "answer": "Fixed-Price"
+        }
+      },
+      {
+        "id": "pmp-08",
+        "domain": "Business Environment",
+        "title": "Benefits Realization Management",
+        "definition": "A practice that ensures project outcomes and deliverables translate into tangible business value and strategic goals.",
+        "characteristics": [
+          "Outlines how and when project benefits will be delivered",
+          "Maintained in a benefits management plan",
+          "Evaluates long-term success well after project closure"
+        ],
+        "examTip": "Deliverables prove project completion, but benefits prove project value and business success.",
+        "commonTrap": "Stopping project measurement immediately upon handing over the final deliverable without tracking operational value.",
+        "quickCheck": {
+          "question": "Who is primarily accountable for realizing the benefits outlined in the business case?",
+          "answer": "The Project Sponsor"
+        }
+      },
+      {
+        "id": "pmp-09",
+        "domain": "Business Environment",
+        "title": "Organizational Governance",
+        "definition": "The framework, functions, and processes that guide project management activities to align with organizational strategic objectives.",
+        "characteristics": [
+          "Sets decision-making hierarchies and escalation paths",
+          "Ensures compliance with legal, ethical, and regulatory standards",
+          "Provides alignment between portfolio management and business strategy"
+        ],
+        "examTip": "When faced with an ethical dilemma or organizational policy violation, always follow organizational governance and compliance frameworks.",
+        "commonTrap": "Assuming the project manager has autonomous authority to bypass corporate governance for schedule speed.",
+        "quickCheck": {
+          "question": "What document defines the high-level alignment between the project and organizational strategy?",
+          "answer": "The Business Case"
+        }
+      },
+      {
+        "id": "pmp-10",
+        "domain": "Business Environment",
+        "title": "Project Compliance",
+        "definition": "Ensuring the project adheres to internal and external regulations, laws, standards, and environmental constraints.",
+        "characteristics": [
+          "Involves compliance categories like financial, safety, and environmental",
+          "Requires proactive identification of regulatory changes",
+          "Integrated into quality assurance and project governance"
+        ],
+        "examTip": "Compliance issues are non-negotiable; if a regulation changes, the project plan must adapt immediately to maintain compliance.",
+        "commonTrap": "Treating regulatory compliance requirements as optional constraints that can be traded off for lower costs.",
+        "quickCheck": {
+          "question": "How should a project manager handle a newly introduced government regulation impacting the project?",
+          "answer": "Assess the impact and update the project plan to ensure compliance."
         }
       }
     ]
@@ -3941,6 +6302,159 @@ export const STUDY_DECKS = [
           "question": "Which Azure Key Vault setting prevents an administrator from permanently deleting a key before its retention period expires?",
           "answer": "Purge Protection (alongside Soft Delete)."
         }
+      },
+      {
+        "id": "az500-02",
+        "domain": "Secure Networking",
+        "title": "Azure Firewall vs Network Security Groups",
+        "definition": "Azure Firewall is a managed, stateful network security service that protects Azure Virtual Network resources, whereas Network Security Groups filter network traffic to and from Azure resources within a virtual network.",
+        "characteristics": [
+          "Azure Firewall supports FQDN-based outbound network traffic filtering",
+          "NSGs operate at layer 4 using IP addresses, ports, and protocols",
+          "Azure Firewall can be deployed in a Hub-and-Spoke architecture as a centralized firewall"
+        ],
+        "examTip": "When the question requires filtering traffic based on domain names (FQDN) or requires centralized logging across spokes, choose Azure Firewall over NSGs.",
+        "commonTrap": "Assuming NSGs can inspect application-layer traffic or filter outbound traffic based on website domain names.",
+        "quickCheck": {
+          "question": "Which service should you use to restrict outbound VM traffic to specific FQDNs like *.update.microsoft.com?",
+          "answer": "Azure Firewall"
+        }
+      },
+      {
+        "id": "az500-03",
+        "domain": "Secure Networking",
+        "title": "Azure DDoS Protection Standard",
+        "definition": "A managed network protection service tuned specifically to defend Azure resources against distributed denial of service attacks.",
+        "characteristics": [
+          "Provides always-on traffic monitoring and automatic mitigation",
+          "Integrated natively into Azure Virtual Networks and applied per VNet",
+          "Generates mitigation reports, metrics, and flow logs for forensic analysis"
+        ],
+        "examTip": "DDoS IP Protection is for single public IPs, while DDoS Network Protection covers an entire VNet and offers cost protection during attacks.",
+        "commonTrap": "Thinking Azure DDoS Standard must be manually triggered or configured with explicit thresholds for every backend virtual machine.",
+        "quickCheck": {
+          "question": "Does Azure DDoS Protection Standard require manual activation of mitigation rules during an active attack?",
+          "answer": "No, mitigation is applied automatically based on traffic profiling."
+        }
+      },
+      {
+        "id": "az500-04",
+        "domain": "Secure Networking",
+        "title": "Microsegmentation with Application Security Groups",
+        "definition": "ASGs enable you to group network security policies logically by application structure, allowing you to reuse NSG rules without explicit IP addresses.",
+        "characteristics": [
+          "ASGs are referenced directly inside Network Security Group rules",
+          "VMs can be added to or removed from an ASG without modifying NSG rules",
+          "Both source and destination can be defined using ASGs in a single rule"
+        ],
+        "examTip": "Use ASGs whenever the exam scenario asks to secure multi-tier applications (e.g., Web tier talking to DB tier) where VMs scale up and down frequently.",
+        "commonTrap": "Creating individual NSG rules for every new backend database VM IP address instead of leveraging ASGs.",
+        "quickCheck": {
+          "question": "What object allows you to group virtual machines together to apply unified NSG rules without managing explicit IP addresses?",
+          "answer": "Application Security Group (ASG)"
+        }
+      },
+      {
+        "id": "az500-05",
+        "domain": "Secure Compute, Storage, and Databases",
+        "title": "Azure Disk Encryption and Confidential Computing",
+        "definition": "Azure Disk Encryption secures OS and data disks using BitLocker for Windows and DM-Crypt for Linux, while Confidential Computing protects data in use.",
+        "characteristics": [
+          "Integrates with Azure Key Vault to safeguard disk encryption keys and secrets",
+          "Confidential VMs use hardware-based Trusted Execution Environments (TEEs)",
+          "Supports encryption of both unmanaged and managed virtual machine disks"
+        ],
+        "examTip": "If the exam emphasizes protecting data while it is actively being processed by the CPU, select Confidential Computing / AMD SEV-SNP.",
+        "commonTrap": "Confusing storage-at-rest encryption (SSE) with disk-level encryption (ADE) or memory encryption (Confidential VMs).",
+        "quickCheck": {
+          "question": "Which technology protects data in use within the virtual machine memory from hypervisor-level inspection?",
+          "answer": "Azure Confidential Computing"
+        }
+      },
+      {
+        "id": "az500-06",
+        "domain": "Secure Compute, Storage, and Databases",
+        "title": "Storage Account Security and Shared Access Signatures",
+        "definition": "Azure Storage security involves disabling public access, enforcing HTTPS-only, and utilizing Managed Identities or RBAC alongside time-bound Shared Access Signatures.",
+        "characteristics": [
+          "Account-level public blob access can be completely disabled via configuration",
+          "User Delegation SAS tokens are secured using Azure AD credentials rather than storage account keys",
+          "Storage Firewall restricts access based on specific virtual networks and IP address ranges"
+        ],
+        "examTip": "Always prefer Azure AD authentication and RBAC for storage access over Account Access Keys or stored access policies.",
+        "commonTrap": "Using account access keys in application code when managing service-to-service authentication.",
+        "quickCheck": {
+          "question": "What type of SAS token provides the highest security by tying permissions directly to an Azure AD user identity?",
+          "answer": "User Delegation SAS"
+        }
+      },
+      {
+        "id": "az500-07",
+        "domain": "Secure Compute, Storage, and Databases",
+        "title": "Azure SQL Database Security Features",
+        "definition": "A comprehensive suite of features including Transparent Data Encryption (TDE), Dynamic Data Masking, and Advanced Threat Protection to secure databases.",
+        "characteristics": [
+          "Transparent Data Encryption protects data at rest in real time using Customer-Managed Keys (CMK)",
+          "Advanced Threat Protection detects anomalous database activities like SQL injection",
+          "Vulnerability Assessment scans databases for security misconfigurations"
+        ],
+        "examTip": "To hide sensitive user data (like credit card numbers) from non-privileged application users without altering backend tables, use Dynamic Data Masking.",
+        "commonTrap": "Assuming Transparent Data Encryption protects data while it is in transit or during query execution.",
+        "quickCheck": {
+          "question": "Which Azure SQL feature automatically masks sensitive data in query result sets for non-admin users?",
+          "answer": "Dynamic Data Masking"
+        }
+      },
+      {
+        "id": "az500-08",
+        "domain": "Manage Security Operations",
+        "title": "Microsoft Defender for Cloud Architecture",
+        "definition": "A Cloud Workstation Protection Platform (CWPP) and Cloud Security Posture Management (CSPM) solution that strengthens cloud resource security.",
+        "characteristics": [
+          "Calculates an overall Secure Score based on applied security recommendations",
+          "Enables automatic provisioning of the Microsoft Defender agent on new virtual machines",
+          "Provides multi-cloud protection covering AWS and GCP environments"
+        ],
+        "examTip": "Remember that Defender for Cloud provides both posture management (hardening) and threat protection (alerts) across hybrid resources.",
+        "commonTrap": "Confusing Microsoft Defender for Cloud recommendations (posture) with security alerts (active threats).",
+        "quickCheck": {
+          "question": "What metric in Microsoft Defender for Cloud measures your progress in implementing recommended security controls?",
+          "answer": "Secure Score"
+        }
+      },
+      {
+        "id": "az500-09",
+        "domain": "Manage Security Operations",
+        "title": "Microsoft Sentinel Incident Response and Automation",
+        "definition": "A cloud-native SIEM and SOAR solution that ingests security telemetry and orchestrates automated incident response using playbooks.",
+        "characteristics": [
+          "Playbooks are powered by Azure Logic Apps to execute automated remediation steps",
+          "Analytics rules detect threats and automatically generate security incidents",
+          "Fusion engine correlates disparate alerts using machine learning to reduce alert fatigue"
+        ],
+        "examTip": "When the exam asks how to automatically remediate an isolated compromised VM, look for Microsoft Sentinel Playbooks using Logic Apps.",
+        "commonTrap": "Thinking Sentinel data connectors are used for active packet inspection instead of log ingestion and normalization.",
+        "quickCheck": {
+          "question": "Which Azure service executes automated remediation workflows triggered by Microsoft Sentinel security alerts?",
+          "answer": "Azure Logic Apps (via Sentinel Playbooks)"
+        }
+      },
+      {
+        "id": "az500-10",
+        "domain": "Manage Security Operations",
+        "title": "Just-In-Time VM Access",
+        "definition": "A Defender for Cloud feature that locks down inbound traffic to Azure VMs, reducing exposure to brute-force attacks by granting temporary access.",
+        "characteristics": [
+          "Temporarily opens Network Security Group rules upon authorized user request",
+          "Access is automatically revoked after a configurable expiration time window",
+          "Requires appropriate Azure RBAC permissions to request access"
+        ],
+        "examTip": "If an exam question asks how to eliminate permanent open management ports (like RDP 3389 or SSH 22) on VMs, select Just-In-Time (JIT) VM access.",
+        "commonTrap": "Configuring static inbound NSG rules for administrative access instead of implementing JIT access.",
+        "quickCheck": {
+          "question": "How does JIT VM access protect management ports on Azure virtual machines?",
+          "answer": "By keeping management ports closed in NSGs and only opening them temporarily upon approved request."
+        }
       }
     ]
   },
@@ -3965,6 +6479,159 @@ export const STUDY_DECKS = [
         "quickCheck": {
           "question": "Account B has full S3 read permissions to an encrypted bucket in Account A, but `GetObject` fails with AccessDenied. What is missing?",
           "answer": "Permission for Account B's IAM principal in Account A's KMS Key Policy (`kms:Decrypt`)."
+        }
+      },
+      {
+        "id": "scsc02-02",
+        "domain": "Threat Detection and Incident Response",
+        "title": "Amazon GuardDuty Automated Forensics",
+        "definition": "Amazon GuardDuty is a continuous security monitoring service that analyzes CloudTrail logs, VPC Flow Logs, and DNS logs to identify unauthorized behavior and potential compromises.",
+        "characteristics": [
+          "Integrates directly with AWS Security Hub and Amazon EventBridge",
+          "Analyzes S3 data events and EKS audit logs for threat patterns",
+          "Uses machine learning, anomaly detection, and integrated threat intelligence"
+        ],
+        "examTip": "When asked to automatically isolate a compromised EC2 instance or trigger a remediation workflow upon a threat finding, combine GuardDuty with EventBridge and AWS Systems Manager Automation.",
+        "commonTrap": "Assuming GuardDuty requires manual log parsing or agent installation on EC2 instances; it operates entirely out-of-band via hypervisor and service logs.",
+        "quickCheck": {
+          "question": "What AWS service can be paired with GuardDuty to automatically trigger a Lambda remediation function upon finding generation?",
+          "answer": "Amazon EventBridge"
+        }
+      },
+      {
+        "id": "scsc02-03",
+        "domain": "Threat Detection and Incident Response",
+        "title": "AWS Detective Graph Analysis",
+        "definition": "Amazon Detective analyzes log data from multiple AWS sources to help security teams rapidly investigate and identify the root cause of security findings or suspicious activities.",
+        "characteristics": [
+          "Automatically aggregates and normalizes VPC Flow Logs, CloudTrail, and GuardDuty findings",
+          "Builds a unified, interactive graph model representing resource behaviors over a year",
+          "Simplifies forensic timelines by visualizing entity interactions like IP addresses and IAM roles"
+        ],
+        "examTip": "Use GuardDuty to detect the threat, Security Hub to aggregate findings, and Amazon Detective to investigate the 'blast radius' and root cause.",
+        "commonTrap": "Confusing Detective with GuardDuty; GuardDuty finds threats, whereas Detective investigates how and why the threat occurred.",
+        "quickCheck": {
+          "question": "Which service uses machine learning to automatically build a linked graph of AWS resource interactions for forensics?",
+          "answer": "Amazon Detective"
+        }
+      },
+      {
+        "id": "scsc02-04",
+        "domain": "Security Logging and Monitoring",
+        "title": "AWS CloudTrail Multi-Region Trails & Log Validation",
+        "definition": "CloudTrail records AWS API calls and related events for governance, compliance, operational auditing, and risk auditing across your AWS infrastructure.",
+        "characteristics": [
+          "Supports log file integrity validation using SHA-256 cryptographic hashing",
+          "Enables multi-region trails by default to capture activities globally",
+          "Integrates with Amazon CloudWatch Logs for real-time alerting and metric filtering"
+        ],
+        "examTip": "If an exam question asks how to prove that CloudTrail log files have not been modified or tampered with since creation, enable log file validation.",
+        "commonTrap": "Believing that a standard S3 bucket versioning configuration alone protects against sophisticated log tampering without using CloudTrail built-in digest files.",
+        "quickCheck": {
+          "question": "What feature should you enable on CloudTrail to verify that log files were not modified after delivery?",
+          "answer": "Log file validation"
+        }
+      },
+      {
+        "id": "scsc02-05",
+        "domain": "Security Logging and Monitoring",
+        "title": "Amazon CloudWatch Metric Filters and Alarms",
+        "definition": "CloudWatch Metric Filters convert log data from CloudWatch Logs into numeric CloudWatch metrics that can trigger alarms and automated response actions.",
+        "characteristics": [
+          "Extracts specific patterns like unauthorized API calls or root login events from log streams",
+          "Triggers CloudWatch Alarms based on threshold violations over defined evaluation periods",
+          "Publishes alarm state changes to Amazon SNS topics for notification or incident ticketing"
+        ],
+        "examTip": "For real-time security alerts on specific CloudTrail events, use CloudWatch Log Metric Filters coupled with CloudWatch Alarms.",
+        "commonTrap": "Relying solely on AWS Trusted Advisor for real-time security incident detection instead of event-driven CloudWatch log monitoring.",
+        "quickCheck": {
+          "question": "What component is required to turn a text pattern found in CloudWatch Logs into a value that an alarm can monitor?",
+          "answer": "Metric filter"
+        }
+      },
+      {
+        "id": "scsc02-06",
+        "domain": "Infrastructure Security",
+        "title": "AWS Network Firewall Stateless and Stateful Rules",
+        "definition": "AWS Network Firewall is a managed network security service that makes it easy to deploy essential network protections for all your Amazon VPCs.",
+        "characteristics": [
+          "Supports stateful rule groups that inspect traffic context across multiple packets",
+          "Supports stateless rule groups for quick drop or pass actions based on single packets",
+          "Integrates with Suricata-compatible open-source rule syntax for advanced payload inspection"
+        ],
+        "examTip": "Use AWS Network Firewall when you need centralized traffic inspection (domain name filtering, intrusion prevention) across multiple VPCs via Transit Gateway.",
+        "commonTrap": "Confusing Security Groups (stateful instance-level firewalls), Network ACLs (stateless subnet-level firewalls), and AWS Network Firewall (centralized VPC-level firewall).",
+        "quickCheck": {
+          "question": "Which firewall rule type evaluates packets independently without regard to the packet context or connection state?",
+          "answer": "Stateless rule"
+        }
+      },
+      {
+        "id": "scsc02-07",
+        "domain": "Infrastructure Security",
+        "title": "AWS Shield Advanced and WAF Integration",
+        "definition": "AWS Shield Advanced is a managed DDoS protection service that safeguards applications running on AWS against volumetric, state exhaustion, and application-layer attacks.",
+        "characteristics": [
+          "Provides 24/7 access to the AWS DDoS Response Team (DRT)",
+          "Protects Elastic Load Balancers, CloudFront distributions, and Route 53 zones",
+          "Offers cost protection against scaling spikes resulting from DDoS attacks"
+        ],
+        "examTip": "Always pair AWS Shield Advanced with AWS WAF for Layer 7 protection (like SQL injection or HTTP floods) to achieve comprehensive mitigation.",
+        "commonTrap": "Thinking AWS Shield Advanced is automatically configured to block all application-layer attacks without attaching a Web ACL.",
+        "quickCheck": {
+          "question": "What specialized AWS team can assist customers directly during an active, severe DDoS attack?",
+          "answer": "AWS DDoS Response Team (DRT)"
+        }
+      },
+      {
+        "id": "scsc02-08",
+        "domain": "Identity and Access Management",
+        "title": "IAM Access Analyzer and External Access Findings",
+        "definition": "IAM Access Analyzer helps you identify resources in your organization that are shared with external entities, utilizing automated logic-based reasoning.",
+        "characteristics": [
+          "Analyzes resource policies for S3 buckets, KMS keys, IAM roles, and secrets",
+          "Generates findings for active external access without requiring historical access logs",
+          "Validates new IAM policies against custom security policies before deployment"
+        ],
+        "examTip": "If a question asks how to continuously audit resource policies to ensure S3 buckets or IAM roles are not accidentally exposed to external accounts, enable IAM Access Analyzer.",
+        "commonTrap": "Confusing IAM Access Analyzer with CloudTrail or GuardDuty; Access Analyzer inspects static resource-based policies using automated reasoning, not runtime behavior.",
+        "quickCheck": {
+          "question": "What mathematical technique does IAM Access Analyzer use to analyze resource policies for unintended access?",
+          "answer": "Automated reasoning"
+        }
+      },
+      {
+        "id": "scsc02-09",
+        "domain": "Identity and Access Management",
+        "title": "AWS IAM Identity Center Cross-Account Architecture",
+        "definition": "AWS IAM Identity Center is the central place to set up and manage SSO access to your AWS accounts and cloud applications securely.",
+        "characteristics": [
+          "Integrates with external identity providers (IdPs) via SAML 2.0 (e.g., Azure AD, Okta)",
+          "Provisions pre-configured permission sets directly to target accounts via AWS Organizations",
+          "Replaces the need for managing static IAM users or cross-account access keys"
+        ],
+        "examTip": "When a question requires centralized workforce authentication and fine-grained role assignment across hundreds of AWS accounts, recommend IAM Identity Center.",
+        "commonTrap": "Using legacy cross-account IAM roles with static credentials instead of modern federated access through IAM Identity Center.",
+        "quickCheck": {
+          "question": "What protocol does IAM Identity Center use to integrate with enterprise third-party identity providers?",
+          "answer": "SAML 2.0"
+        }
+      },
+      {
+        "id": "scsc02-10",
+        "domain": "Management and Security Governance",
+        "title": "AWS Control Tower Guardrails and Account Factory",
+        "definition": "AWS Control Tower automates the setup of a new, secure multi-account AWS environment based on best practices and predefined governance rules called guardrails.",
+        "characteristics": [
+          "Deploys Preventative guardrails via Service Control Policies (SCPs)",
+          "Deploys Detective guardrails via AWS Config rules and automated remediation",
+          "Uses Account Factory to provision pre-configured, standardized AWS accounts"
+        ],
+        "examTip": "Choose Control Tower when an enterprise needs an automated landing zone with mandatory security guardrails across an entire AWS Organization.",
+        "commonTrap": "Modifying Control Tower managed SCPs directly in the AWS Organizations console instead of updating them via Control Tower customization mechanisms.",
+        "quickCheck": {
+          "question": "What type of Control Tower guardrail blocks non-compliant actions from occurring using Service Control Policies?",
+          "answer": "Preventative guardrail"
         }
       }
     ]

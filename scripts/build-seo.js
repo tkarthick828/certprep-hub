@@ -721,9 +721,130 @@ const adsTxtContent = ADSENSE_CLIENT_ID
 
 fs.writeFileSync(path.join(publicDir, 'ads.txt'), adsTxtContent, 'utf-8');
 
-// 4. Generate public/sitemap.xml (Home + Policy pages + All Exam landing pages)
+// 3b. Generate /puzzles/ and /compare/ + 16 /compare/<slugA>-vs-<slugB>/ pages
+const wrapPage = ({ title, description, canonical, mainHtml }) => `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${title}</title>
+  <meta name="description" content="${description}" />
+  <link rel="canonical" href="${canonical}" />
+  <style>body{font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;color:#0f172a;margin:0;padding:24px;line-height:1.6}.card{max-width:860px;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px}table{width:100%;border-collapse:collapse;margin:16px 0}th,td{border:1px solid #e2e8f0;padding:10px;text-align:left}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.btn-primary{background:#064e3b;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700}.btn-secondary{border:1px solid #064e3b;color:#064e3b;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700}</style>
+</head>
+<body>${mainHtml}</body>
+</html>`;
+const puzzlesDir = path.join(publicDir, 'puzzles');
+fs.mkdirSync(puzzlesDir, { recursive: true });
+fs.writeFileSync(
+  path.join(puzzlesDir, 'index.html'),
+  wrapPage({
+    title: `Daily Cloud & AI Puzzles (ArchMatch, TechWend, FlowZip) | ${BRAND_NAME}`,
+    description: `Play 60-second daily Cloud, AI, and Security puzzles mapped to ${catalog.length} certification tracks on ${BRAND_NAME}.`,
+    canonical: `${SITE_URL}/puzzles/`,
+    mainHtml: `
+      <article class="card">
+        <h1>Today's Cloud &amp; AI Puzzles</h1>
+        <p>Sharpen your certification readiness in 60 seconds a day with <strong>ArchMatch</strong> (4x4 grouping), <strong>TechWend</strong> (5-letter term), and <strong>FlowZip</strong> (architecture ordering).</p>
+        <div class="actions">
+          <a class="btn-primary" href="${SITE_URL}/?puzzles=1">Play Today's Puzzles →</a>
+          <a class="btn-secondary" href="${SITE_URL}/">Browse All ${catalog.length} Mock Exams</a>
+        </div>
+      </article>
+    `,
+  }),
+  'utf-8'
+);
+
+const COMPARE_PAIRS = [
+  ['ccdv-f', 'cca-f'],
+  ['cca-f', 'ccar-p'],
+  ['aif-c01', 'ai-103'],
+  ['saa-c03', 'sap-c02'],
+  ['saa-c03', 'az-104'],
+  ['az-104', 'az-305'],
+  ['gcp-ace', 'gcp-pca'],
+  ['pmp', 'pmi-cpmai'],
+  ['sf-admin', 'sf-app-builder'],
+  ['clf-c02', 'az-900'],
+  ['dva-c03', 'dop-c02'],
+  ['scs-c02', 'az-500'],
+  ['gh-300', 'ccdv-f'],
+  ['oci-foundations', 'oci-genai'],
+  ['sy0-701', 'scs-c02'],
+  ['sf-pd1', 'sf-agentforce'],
+];
+
+const certById = new Map(catalog.map((c) => [c.id, c]));
+const compareUrls = [];
+const compareIndexDir = path.join(publicDir, 'compare');
+fs.mkdirSync(compareIndexDir, { recursive: true });
+
+const compareCardsHtml = [];
+for (const [idA, idB] of COMPARE_PAIRS) {
+  const a = certById.get(idA);
+  const b = certById.get(idB);
+  if (!a || !b) continue;
+  const slug = `${idA}-vs-${idB}`;
+  const dir = path.join(compareIndexDir, slug);
+  fs.mkdirSync(dir, { recursive: true });
+  const loc = `${SITE_URL}/compare/${slug}/`;
+  compareUrls.push(loc);
+  compareCardsHtml.push(`<li><a href="/compare/${slug}/">${a.code} vs ${b.code}: ${a.title} vs ${b.title}</a></li>`);
+
+  const compHtml = wrapPage({
+    title: `${a.code} vs ${b.code} (2026 Comparison) — ${a.title} vs ${b.title} | ${BRAND_NAME}`,
+    description: `Side-by-side comparison of ${a.code} vs ${b.code}: exam questions, duration, pass mark, domain weights, and free 500-question mock exams.`,
+    canonical: loc,
+    mainHtml: `
+      <article class="card">
+        <h1>${a.code} vs ${b.code}: Which Certification Should You Take?</h1>
+        <p>Compare <strong>${a.title} (${a.code})</strong> and <strong>${b.title} (${b.code})</strong> side by side.</p>
+        <table>
+          <thead><tr><th>Metric</th><th>${a.code}</th><th>${b.code}</th></tr></thead>
+          <tbody>
+            <tr><td>Provider</td><td>${a.provider}</td><td>${b.provider}</td></tr>
+            <tr><td>Exam Questions</td><td>${a.examQuestionCount}</td><td>${b.examQuestionCount}</td></tr>
+            <tr><td>Duration</td><td>${a.durationMinutes} mins</td><td>${b.durationMinutes} mins</td></tr>
+            <tr><td>Pass Mark</td><td>${a.passMarkDisplay}</td><td>${b.passMarkDisplay}</td></tr>
+            <tr><td>Top Domain</td><td>${a.domains?.[0]?.name || ''} (${a.domains?.[0]?.weight || 0}%)</td><td>${b.domains?.[0]?.name || ''} (${b.domains?.[0]?.weight || 0}%)</td></tr>
+          </tbody>
+        </table>
+        <div class="actions">
+          <a class="btn-primary" href="${SITE_URL}/exams/${a.id}/">Practice ${a.code} Mock Exam →</a>
+          <a class="btn-secondary" href="${SITE_URL}/exams/${b.id}/">Practice ${b.code} Mock Exam →</a>
+        </div>
+      </article>
+    `,
+  });
+  fs.writeFileSync(path.join(dir, 'index.html'), compHtml, 'utf-8');
+}
+
+fs.writeFileSync(
+  path.join(compareIndexDir, 'index.html'),
+  wrapPage({
+    title: `Compare Cloud, AI & Security Certifications (2026) | ${BRAND_NAME}`,
+    description: `Side-by-side certification comparisons across AWS, Azure, GCP, Claude AI, Salesforce, Oracle, and PMI.`,
+    canonical: `${SITE_URL}/compare/`,
+    mainHtml: `
+      <article class="card">
+        <h1>Side-by-Side Certification Comparisons</h1>
+        <ul>${compareCardsHtml.join('\n')}</ul>
+      </article>
+    `,
+  }),
+  'utf-8'
+);
+
+// 4. Generate public/sitemap.xml (Home + Policy pages + Puzzles + Compare + All Exam landing pages)
 const urlEntries = [
   `  <url>\n    <loc>${SITE_URL}/</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>`,
+  `  <url>\n    <loc>${SITE_URL}/puzzles/</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.9</priority>\n  </url>`,
+  `  <url>\n    <loc>${SITE_URL}/compare/</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`,
+  ...compareUrls.map(
+    (loc) =>
+      `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`
+  ),
   `  <url>\n    <loc>${guideUrl}</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>`,
   ...policyPages.map(
     (p) =>

@@ -13,6 +13,10 @@ import {
 import { supabase } from './supabaseClient';
 import { useLivePresence } from './useLivePresence';
 import CreatorSubmitModal from './CreatorSubmitModal';
+import PuzzlesHub from './PuzzlesHub';
+import CertFinderModal from './CertFinderModal';
+import ReadinessCardActions from './ReadinessCardCanvas';
+import { getDailyPuzzleNumber } from './data/dailyPuzzles';
 import { Capacitor } from '@capacitor/core';
 import { App as CapApp } from '@capacitor/app';
 import { fetchLiveManifest, fetchLiveQuestionBank } from './dataClient';
@@ -195,6 +199,11 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCert, setSelectedCert] = useState(null);
   const [creatorModalOpen, setCreatorModalOpen] = useState(false);
+  const [certFinderOpen, setCertFinderOpen] = useState(false);
+  const [showPuzzlesPage, setShowPuzzlesPage] = useState(() =>
+    typeof window !== 'undefined' && window.location.pathname.startsWith('/puzzles')
+  );
+  const puzzleNumber = getDailyPuzzleNumber();
   const { totalLive, certLiveCounts } = useLivePresence(selectedCert?.id);
   const [allQuestions, setAllQuestions] = useState([]);
   const [sessionQuestions, setSessionQuestions] = useState([]);
@@ -1881,7 +1890,43 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
               </aside>
 
               {/* Main 3-Column Certification Grid */}
-              <div className="col-span-full w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
+              <div className="col-span-full w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 space-y-3">
+        {/* Compact LinkedIn-Style Today's Puzzles Widget */}
+        <div className="rounded-2xl bg-white dark:bg-emerald-950/70 border border-stone-200 dark:border-emerald-800 px-5 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 shadow-xs">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="px-2.5 py-1 rounded-lg bg-emerald-950 text-amber-300 font-mono text-[11px] font-bold">
+              TODAY&apos;S PUZZLES #{puzzleNumber}
+            </span>
+            <span className="text-xs font-semibold text-stone-700 dark:text-emerald-100">
+              ArchMatch (4×4) • TechWend (5-Letter) • FlowZip (Order)
+            </span>
+            <span className="text-[11px] font-mono text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-900/60 px-2 py-0.5 rounded-full">
+              60s daily brain warm-up
+            </span>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setCertFinderOpen(true)}
+              className="px-3.5 py-2 rounded-xl border border-emerald-700 text-emerald-800 dark:text-emerald-200 hover:bg-emerald-50 dark:hover:bg-emerald-900 font-bold text-xs transition cursor-pointer"
+            >
+              Find Your Cert in 20s →
+            </button>
+            <a
+              href="/puzzles/"
+              onClick={(e) => {
+                e.preventDefault();
+                window.history.pushState({}, '', '/puzzles/');
+                setShowPuzzlesPage(true);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs transition cursor-pointer"
+            >
+              View All &amp; Streaks →
+            </a>
+          </div>
+        </div>
+
         <div className="rounded-2xl bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 border border-emerald-800/80 px-5 py-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
           <div className="space-y-0.5">
             <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-rose-300">
@@ -2161,7 +2206,16 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
         )}
 
         {/* COMPARE & ROADMAPS TAB (Full max-w-7xl width) */}
-        {activeTab === 'compare' && (
+        {showPuzzlesPage && (
+          <PuzzlesHub
+            onBackHome={() => {
+              window.history.pushState({}, '', '/');
+              setShowPuzzlesPage(false);
+            }}
+          />
+        )}
+
+        {!showPuzzlesPage && activeTab === 'compare' && (
           <CompareTab catalog={catalog} onSelectCert={openBlueprint} />
         )}
 
@@ -2967,7 +3021,25 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                         {selectedCert.passMarkDisplay}
                       </p>
 
-                      <div className="mt-3">
+                      <div className="mt-3 flex flex-wrap items-center gap-2">
+                        <ReadinessCardActions
+                          certTitle={selectedCert.title}
+                          certCode={selectedCert.code}
+                          scorePct={report.pct}
+                          passed={report.passed}
+                          domainStats={report.domainStats}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const seed = Math.floor(100000 + Math.random() * 900000);
+                            const duelUrl = `${window.location.origin}/exams/${selectedCert.id}/?duel=${seed}:${report.pct}`;
+                            navigator.clipboard?.writeText(duelUrl);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-bold cursor-pointer"
+                        >
+                          Challenge a Colleague (10-Q Duel)
+                        </button>
                         <button
                           onClick={() => handleCopyScorecard(report)}
                           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950 hover:bg-emerald-100 dark:hover:bg-emerald-900 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800 text-xs font-semibold transition"
@@ -3095,6 +3167,16 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
         isOpen={creatorModalOpen}
         onClose={() => setCreatorModalOpen(false)}
         catalog={catalog}
+      />
+
+      <CertFinderModal
+        isOpen={certFinderOpen}
+        onClose={() => setCertFinderOpen(false)}
+        catalog={catalog}
+        onSelectCert={(cert) => {
+          setSelectedCert(cert);
+          setShowPuzzlesPage(false);
+        }}
       />
 
       <FooterPolicies totalLive={totalLive} />
