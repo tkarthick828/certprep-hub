@@ -17,12 +17,38 @@ const INTENT_KEYWORDS = [
   'practice',
   'resource',
   'study guide',
+  'study',
   'prep',
   'prepare',
   'blueprint',
   'advice',
   'tips',
   'exam',
+  'test',
+  'cert',
+  'certification',
+  'course',
+  'udemy',
+  'score',
+  'domain',
+  'scenario',
+  'how to',
+  'recommend',
+  'worth it',
+  'ccdv',
+  'ccar',
+  'saa-c03',
+  'sap-c02',
+  'dva-c02',
+  'clf-c02',
+  'az-104',
+  'az-305',
+  'az-900',
+  'ai-102',
+  'gcp',
+  'pmp',
+  'sy0-701',
+  'oci',
 ];
 
 const DRY_RUN = process.argv.includes('--dry-run');
@@ -67,22 +93,39 @@ async function getRedditOAuthToken() {
 async function fetchArcticShift(sub) {
   const url = `https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=${encodeURIComponent(sub)}&limit=25&sort=desc`;
   const headers = { 'User-Agent': 'aimockcerts-lead-scout/1.0 (+https://aimockcerts.com)' };
-  let res = await fetch(url, { headers });
-  if (res.status === 429 || res.status === 503) {
-    await new Promise((r) => setTimeout(r, 4000));
-    res = await fetch(url, { headers });
+  const backoffs = [4000, 8000];
+  let lastErr;
+
+  for (let attempt = 0; attempt <= backoffs.length; attempt++) {
+    try {
+      const res = await fetch(url, { headers, signal: AbortSignal.timeout(15000) });
+      if (res.ok) {
+        const json = await res.json();
+        const rows = Array.isArray(json?.data) ? json.data : [];
+        return rows.map((p) => ({
+          id: p.id,
+          title: p.title || '',
+          selftext: p.selftext || '',
+          permalink: p.permalink || `/r/${sub}/comments/${p.id}/`,
+          subreddit: p.subreddit || sub,
+          created_utc: p.created_utc || 0,
+        }));
+      }
+      lastErr = new Error(`HTTP ${res.status}`);
+      if (attempt < backoffs.length && (res.status === 429 || res.status >= 500)) {
+        await new Promise((r) => setTimeout(r, backoffs[attempt]));
+        continue;
+      }
+      throw lastErr;
+    } catch (err) {
+      lastErr = err;
+      if (attempt < backoffs.length) {
+        await new Promise((r) => setTimeout(r, backoffs[attempt]));
+        continue;
+      }
+      throw lastErr;
+    }
   }
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const json = await res.json();
-  const rows = Array.isArray(json?.data) ? json.data : [];
-  return rows.map((p) => ({
-    id: p.id,
-    title: p.title || '',
-    selftext: p.selftext || '',
-    permalink: p.permalink || `/r/${sub}/comments/${p.id}/`,
-    subreddit: p.subreddit || sub,
-    created_utc: p.created_utc || 0,
-  }));
 }
 
 async function fetchOAuthSubreddit(sub, token) {
