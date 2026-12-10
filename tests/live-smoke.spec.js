@@ -421,4 +421,9 @@ test.describe('AI Mock Certs Live Verification', () => {
     expect(sitemap).toContain('/exams/az-305/');
     expect(sitemap).toContain('/exams/pmp/');
   });
+
+  test('21. Legacy #/guides hash URL redirects cleanly to /guides', async ({ page }) => {
+    await page.goto(`${LIVE_URL}/#/guides`, { waitUntil: 'networkidle' });
+    await expect(page).toHaveURL(/\/guides$/);
+  });
 });
