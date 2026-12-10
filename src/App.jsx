@@ -16,6 +16,7 @@ import CreatorSubmitModal from './CreatorSubmitModal';
 import PuzzlesHub from './PuzzlesHub';
 import CertFinderModal from './CertFinderModal';
 import ReadinessCardActions from './ReadinessCardCanvas';
+import BookmarkPrompt from './BookmarkPrompt';
 import { getDailyPuzzleNumber } from './data/dailyPuzzles';
 import { Capacitor } from '@capacitor/core';
 import { App as CapApp } from '@capacitor/app';
@@ -3227,6 +3228,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
       />
 
       <FooterPolicies totalLive={totalLive} />
+      <BookmarkPrompt />
       <FeedbackWidget
         user={user}
         compact={isQuizActive}
