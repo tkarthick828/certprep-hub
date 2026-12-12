@@ -1,4 +1,4 @@
-{
+﻿{
   "examId": "ai-103",
   "questions": [
     {
@@ -304,7 +304,7 @@
     {
       "id": "ai-103-0016",
       "domain": "Implement generative AI and agentic solutions",
-      "question": "You are tasked with hardening an enterprise generative AI solution hosted in Azure AI Foundry. The development team needs to restrict access to model deployment management planes so that only designated security administrators can modify safety classifiers and rate limits. What is the recommended Azure RBAC strategy?",
+      "question": "You are tasked with hardening an enterprise generative AI solution hosted in Microsoft Foundry. The development team needs to restrict access to model deployment management planes so that only designated security administrators can modify safety classifiers and rate limits. What is the recommended Azure RBAC strategy?",
       "options": [
         "Assign granular built-in roles such as Cognitive Services OpenAI Contributor strictly to authorized security administrators.",
         "Grant all engineering staff global Owner access across the entire subscription to streamline operational deployment workflows.",
@@ -504,7 +504,7 @@
     {
       "id": "ai-103-0026",
       "domain": "Implement generative AI and agentic solutions",
-      "question": "A financial institution is deploying an advanced agentic workflow using Azure AI Foundry. The compliance team mandates that every decision path taken by the agent must be fully auditable and reproducible during quarterly reviews. Which architectural practice should you enforce in your deployment pipeline to meet this requirement?",
+      "question": "A financial institution is deploying an advanced agentic workflow using Microsoft Foundry. The compliance team mandates that every decision path taken by the agent must be fully auditable and reproducible during quarterly reviews. Which architectural practice should you enforce in your deployment pipeline to meet this requirement?",
       "options": [
         "Record short video screencasts of developer testing sessions and archive them in compressed local storage folders.",
         "Capture complete execution traces using distributed tracing SDKs, storing prompt inputs, tool calls, and responses securely.",
@@ -544,7 +544,7 @@
     {
       "id": "ai-103-0028",
       "domain": "Implement generative AI and agentic solutions",
-      "question": "A global retail firm is building an AI agent to assist warehouse staff with inventory lookups. The agent must interact with a legacy SQL database that lacks modern APIs. The architecture must minimize latency while ensuring that the agent does not perform unauthorized write operations on the inventory database. Which approach provides the most secure and performant integration for this specific read-only requirement while leveraging native Azure AI Foundry capabilities?",
+      "question": "A global retail firm is building an AI agent to assist warehouse staff with inventory lookups. The agent must interact with a legacy SQL database that lacks modern APIs. The architecture must minimize latency while ensuring that the agent does not perform unauthorized write operations on the inventory database. Which approach provides the most secure and performant integration for this specific read-only requirement while leveraging native Microsoft Foundry capabilities?",
       "options": [
         "Utilize an Azure API Management gateway to wrap the legacy database with a RESTful interface and secure it using OAuth2 authentication flows.",
         "Deploy a custom function calling tool that uses a dedicated connection string to execute raw SQL queries directly against the database.",
@@ -664,10 +664,10 @@
     {
       "id": "ai-103-0034",
       "domain": "Implement generative AI and agentic solutions",
-      "question": "A healthcare analytics agent built on Azure AI Foundry retrieves sensitive patient records via a secured REST API tool. During security reviews, auditors discover that raw patient identifiers are being logged in plain text within downstream monitoring sinks. What remediation step is required?",
+      "question": "A healthcare analytics agent built on Microsoft Foundry retrieves sensitive patient records via a secured REST API tool. During security reviews, auditors discover that raw patient identifiers are being logged in plain text within downstream monitoring sinks. What remediation step is required?",
       "options": [
         "Instruct system operators to manually review and redact log files daily using custom regular expression search scripts.",
-        "Disable all logging across the entire Azure AI Foundry deployment to eliminate the risk of storing sensitive data artifacts.",
+        "Disable all logging across the entire Microsoft Foundry deployment to eliminate the risk of storing sensitive data artifacts.",
         "Encrypt the downstream monitoring log storage account using customer-managed cryptographic keys without modifying application code.",
         "Implement robust token masking and automated PII redaction policies within the tool output interceptors before logging occurs."
       ],
@@ -704,17 +704,17 @@
     {
       "id": "ai-103-0036",
       "domain": "Implement generative AI and agentic solutions",
-      "question": "Your engineering team is configuring an automated CI/CD deployment pipeline for a critical enterprise AI agent on Azure AI Foundry. The deployment must execute comprehensive regression and safety evaluations against a golden dataset before promoting the model to the production environment. Which exact pipeline step configuration should you implement to satisfy these rigorous enterprise quality gate requirements?",
+      "question": "Your engineering team is configuring an automated CI/CD deployment pipeline for a critical enterprise AI agent on Microsoft Foundry. The deployment must execute comprehensive regression and safety evaluations against a golden dataset before promoting the model to the production environment. Which exact pipeline step configuration should you implement to satisfy these rigorous enterprise quality gate requirements?",
       "options": [
         "Execute a standard unit testing framework script that validates database connection strings and confirms environment variable configuration.",
-        "Integrate an automated evaluation task using the Azure AI Foundry SDK to run regression tests and safety metrics against the golden dataset.",
+        "Integrate an automated evaluation task using the Microsoft Foundry SDK to run regression tests and safety metrics against the golden dataset.",
         "Manually trigger a secondary staging deployment slot swap after reviewing general web server availability metrics and network latency logs.",
         "Deploy the application package directly to production nodes and monitor runtime telemetry using Azure Application Insights live metrics streams."
       ],
       "correctAnswers": [
         "B"
       ],
-      "explanation": "Integrating an automated evaluation task via the Azure AI Foundry SDK ensures that safety and quality gates are programmatically executed against a golden dataset within the pipeline. This directly satisfies the enterprise requirement for pre-promotion validation.",
+      "explanation": "Integrating an automated evaluation task via the Microsoft Foundry SDK ensures that safety and quality gates are programmatically executed against a golden dataset within the pipeline. This directly satisfies the enterprise requirement for pre-promotion validation.",
       "wrongOptionNotes": {
         "A": "Unit tests validating connection strings fail to execute AI-specific regression and safety evaluations.",
         "C": "Manual staging slot swaps violate the automated CI/CD pipeline requirement for deployment gates.",
@@ -724,17 +724,17 @@
     {
       "id": "ai-103-0037",
       "domain": "Implement generative AI and agentic solutions",
-      "question": "Your organization is establishing a robust multi-environment promotion strategy for generative AI applications hosted on Azure AI Foundry. Development, staging, and production workspaces must maintain strictly isolated data stores and model endpoints while sharing unified evaluation scripts. How should you architect the workspace configuration to support this strategy effectively?",
+      "question": "Your organization is establishing a robust multi-environment promotion strategy for generative AI applications hosted on Microsoft Foundry. Development, staging, and production workspaces must maintain strictly isolated data stores and model endpoints while sharing unified evaluation scripts. How should you architect the workspace configuration to support this strategy effectively?",
       "options": [
         "Deploy a single shared workspace across all environments and rely on internal namespace tags to separate production and staging data.",
-        "Provision separate Azure AI Foundry workspaces for each environment while utilizing a shared code repository for pipeline definitions.",
+        "Provision separate Microsoft Foundry workspaces for each environment while utilizing a shared code repository for pipeline definitions.",
         "Utilize local file storage volumes on the build agents to store environment-specific model weights and execution configuration data.",
         "Configure identical model endpoints within one shared workspace and dynamically alter connection strings using client-side proxy servers."
       ],
       "correctAnswers": [
         "B"
       ],
-      "explanation": "Provisioning separate Azure AI Foundry workspaces per environment ensures strict isolation for data and endpoints while allowing version-controlled pipeline definitions to remain unified. This is the gold standard for enterprise multi-environment promotion.",
+      "explanation": "Provisioning separate Microsoft Foundry workspaces per environment ensures strict isolation for data and endpoints while allowing version-controlled pipeline definitions to remain unified. This is the gold standard for enterprise multi-environment promotion.",
       "wrongOptionNotes": {
         "A": "Sharing a single workspace compromises environment isolation and risks exposing production data to staging tests.",
         "C": "Relying on local file storage on build agents fails to provide managed, scalable storage for multi-environment needs.",
@@ -784,7 +784,7 @@
     {
       "id": "ai-103-0040",
       "domain": "Implement generative AI and agentic solutions",
-      "question": "An enterprise development team is optimizing a multi-agent system deployed on Azure AI Foundry. The agents frequently exchange complex execution states and conversational histories across boundary tasks, causing noticeable communication latency. How should you restructure the architecture to minimize state-passing overhead and improve overall throughput?",
+      "question": "An enterprise development team is optimizing a multi-agent system deployed on Microsoft Foundry. The agents frequently exchange complex execution states and conversational histories across boundary tasks, causing noticeable communication latency. How should you restructure the architecture to minimize state-passing overhead and improve overall throughput?",
       "options": [
         "Configure each agent instance with a dedicated local disk storage mount point and synchronize state changes asynchronously via FTP protocols.",
         "Serialize all execution state objects into XML strings and append them directly to the system prompt of every downstream agent in the topology.",
@@ -904,7 +904,7 @@
     {
       "id": "ai-103-0046",
       "domain": "Implement generative AI and agentic solutions",
-      "question": "Your engineering team is optimizing the token consumption and execution latency of a multi-agent system on Azure AI Foundry. Agents frequently repeat identical tool invocation patterns during complex multi-step reasoning tasks. Which optimization technique should you implement to reduce latency and API costs?",
+      "question": "Your engineering team is optimizing the token consumption and execution latency of a multi-agent system on Microsoft Foundry. Agents frequently repeat identical tool invocation patterns during complex multi-step reasoning tasks. Which optimization technique should you implement to reduce latency and API costs?",
       "options": [
         "Disable all conversation history tracking so every agent turn starts completely fresh without prior context memory.",
         "Increase the system temperature parameter to maximum values to encourage diverse exploratory tool calling strategies.",
@@ -924,7 +924,7 @@
     {
       "id": "ai-103-0047",
       "domain": "Implement generative AI and agentic solutions",
-      "question": "An insurance enterprise is deploying a multi-agent system across development, staging, and production environments on Azure AI Foundry. Configuration parameters such as model deployment names, endpoint URIs, and temperature settings vary by environment. How should these environment-specific values be managed?",
+      "question": "An insurance enterprise is deploying a multi-agent system across development, staging, and production environments on Microsoft Foundry. Configuration parameters such as model deployment names, endpoint URIs, and temperature settings vary by environment. How should these environment-specific values be managed?",
       "options": [
         "Hardcode the production configuration values directly into the core source code files to prevent runtime errors.",
         "Externalize configurations into environment-specific variable groups injected via the CI/CD deployment pipeline.",
@@ -1064,7 +1064,7 @@
     {
       "id": "ai-103-0054",
       "domain": "Implement generative AI and agentic solutions",
-      "question": "Your organization is implementing an Azure AI Foundry evaluation pipeline to measure the groundedness and relevance of responses generated by a customer service agent. The evaluation dataset contains thousands of conversational turns. Which optimization should you apply to minimize evaluation costs and execution time?",
+      "question": "Your organization is implementing an Microsoft Foundry evaluation pipeline to measure the groundedness and relevance of responses generated by a customer service agent. The evaluation dataset contains thousands of conversational turns. Which optimization should you apply to minimize evaluation costs and execution time?",
       "options": [
         "Execute batch evaluation jobs using asynchronous processing APIs combined with smaller, specialized judge models for scoring.",
         "Perform synchronous evaluation for every single conversational turn inside the primary real-time user request processing thread.",
@@ -1104,7 +1104,7 @@
     {
       "id": "ai-103-0056",
       "domain": "Implement generative AI and agentic solutions",
-      "question": "Your team is building a generative AI solution on Azure AI Foundry that utilizes function calling to execute enterprise database queries. During execution, the model occasionally generates malformed JSON arguments, causing the tool execution layer to crash. How should you update your implementation to ensure reliable schema adherence?",
+      "question": "Your team is building a generative AI solution on Microsoft Foundry that utilizes function calling to execute enterprise database queries. During execution, the model occasionally generates malformed JSON arguments, causing the tool execution layer to crash. How should you update your implementation to ensure reliable schema adherence?",
       "options": [
         "Increase the model generation temperature to allow the neural network greater flexibility when formulating complex tool calls.",
         "Add custom regex parsing logic within the middleware to automatically correct syntax errors in the generated argument strings.",
@@ -1266,7 +1266,7 @@
       "domain": "Implement generative AI and agentic solutions",
       "question": "An enterprise is integrating Azure AI Agent Service with its existing CI/CD pipeline for automated testing of new agent capabilities. You need to ensure that every agent update is automatically evaluated against a set of 'golden' test cases before it is promoted to production. Which service should you integrate into your pipeline to automate the evaluation of the agent's reasoning quality and tool-calling accuracy effectively?",
       "options": [
-        "Integrate Azure AI Foundry evaluation tools to run automated tests that measure the agent's performance against predefined benchmarks and datasets.",
+        "Integrate Microsoft Foundry evaluation tools to run automated tests that measure the agent's performance against predefined benchmarks and datasets.",
         "Use standard unit testing frameworks to check if the agent code compiles correctly and ensure that the deployment scripts function without errors.",
         "Rely on manual QA reviews after the deployment to production to verify that the agent behaves correctly in the real-world environment.",
         "Configure a simple script that checks if the agent responds to a single 'Hello World' message to confirm the service is live and reachable."
@@ -1274,7 +1274,7 @@
       "correctAnswers": [
         "A"
       ],
-      "explanation": "Azure AI Foundry provides specialized evaluation tools designed to measure generative AI performance against ground truth datasets. This allows for rigorous automated quality assurance before production deployment.",
+      "explanation": "Microsoft Foundry provides specialized evaluation tools designed to measure generative AI performance against ground truth datasets. This allows for rigorous automated quality assurance before production deployment.",
       "wrongOptionNotes": {
         "B": "Unit testing only checks code structure and does not evaluate the agent's complex reasoning and tool accuracy.",
         "C": "Manual QA is slow, error-prone, and does not support the requirement for automated testing in a CI/CD pipeline.",
@@ -2769,7 +2769,7 @@
         "Deploy separate Azure OpenAI resources for each project and configure specific TPM quotas for each deployment.",
         "Use Azure RBAC roles to limit the number of API calls each developer can make to the shared resource endpoint.",
         "Implement a custom middleware that counts tokens per request and blocks users who exceed their daily assigned limit.",
-        "Configure the Azure AI Studio 'Quota' tab to set a hard limit on the total tokens consumed by the subscription per day."
+        "Configure the Microsoft Foundry 'Quota' tab to set a hard limit on the total tokens consumed by the subscription per day."
       ],
       "correctAnswers": [
         "A"
@@ -2789,12 +2789,12 @@
         "Move the deployment to a different geographical region where the default content filtering rules are less restrictive.",
         "Utilize the GPT-4o-vision model which has naturally higher thresholds for clinical terminology and medical data.",
         "Increase the temperature setting of the model to 0.0 to make the output more deterministic and avoid filter triggers.",
-        "Apply the approved 'Modified Content Filtering' policy to the deployment via the Azure AI Studio management interface."
+        "Apply the approved 'Modified Content Filtering' policy to the deployment via the Microsoft Foundry management interface."
       ],
       "correctAnswers": [
         "D"
       ],
-      "explanation": "Once Microsoft approves modified content filtering for a subscription, the user must create and apply a custom policy in Azure AI Studio. This allows the model to process sensitive but legitimate clinical data without being blocked by default safety filters.",
+      "explanation": "Once Microsoft approves modified content filtering for a subscription, the user must create and apply a custom policy in Microsoft Foundry. This allows the model to process sensitive but legitimate clinical data without being blocked by default safety filters.",
       "wrongOptionNotes": {
         "A": "Content filtering standards are generally consistent across Azure regions and are not a valid way to bypass filters.",
         "B": "GPT-4o-vision is for multimodal tasks and does not have different default clinical content filtering thresholds.",
@@ -3208,7 +3208,7 @@
       "options": [
         "Create connections with identical names in each workspace and use environment-specific YAML files for the deployment.",
         "Configure a pre-deployment script that dynamically updates the flow definition with hardcoded production resource identifiers.",
-        "Manually update the connection names in the production Azure AI Studio workspace after each automated deployment completes.",
+        "Manually update the connection names in the production Microsoft Foundry workspace after each automated deployment completes.",
         "Hardcode the workspace-specific endpoint in the flow's YAML file and use a global variable to toggle between environments."
       ],
       "correctAnswers": [
@@ -3228,7 +3228,7 @@
       "options": [
         "Configure a custom Python logging wrapper that filters sensitive data before sending logs directly to a regional Event Hub.",
         "Implement the Azure Monitor OpenTelemetry exporter within the agent code to send custom performance metrics to Application Insights.",
-        "Use Azure AI Studio’s built-in monitoring dashboard and export raw logs to a central Storage Account for offline processing.",
+        "Use Microsoft Foundryâ€™s built-in monitoring dashboard and export raw logs to a central Storage Account for offline processing.",
         "Enable Diagnostic Settings on the AI Service to export traces to a shared Log Analytics workspace with PII masking enabled."
       ],
       "correctAnswers": [
@@ -3244,7 +3244,7 @@
     {
       "id": "ai-103-0163",
       "domain": "Implement generative AI and agentic solutions",
-      "question": "Your team is implementing a CI/CD pipeline for an Azure AI Agent. The pipeline must execute a batch evaluation of the agent’s responses against a ground-truth dataset before merging changes to the main branch. The evaluation must specifically measure Groundedness and Relevance using an AI-assisted metric. If any metric falls below a predefined threshold, the pipeline must fail the build and prevent the deployment to the staging environment.",
+      "question": "Your team is implementing a CI/CD pipeline for an Azure AI Agent. The pipeline must execute a batch evaluation of the agentâ€™s responses against a ground-truth dataset before merging changes to the main branch. The evaluation must specifically measure Groundedness and Relevance using an AI-assisted metric. If any metric falls below a predefined threshold, the pipeline must fail the build and prevent the deployment to the staging environment.",
       "options": [
         "Configure a manual approval gate in Azure DevOps that requires a human reviewer to check the evaluation scores in AI Studio.",
         "Set up a Logic App that monitors the AI Studio evaluation run and sends a Slack notification if the Groundedness score is too low.",
@@ -3269,7 +3269,7 @@
         "Manually update the production agent's configuration settings during low-traffic hours to minimize the impact of potential failures.",
         "Use Azure API Management to route a percentage of traffic to the new agent endpoint while monitoring for tool errors.",
         "Use Azure Container Apps to host both agent versions and configure a traffic split using the built-in ingress weight settings.",
-        "Overwrite the existing agent deployment in Azure AI Studio and use the built-in rollback button if the tool execution fails."
+        "Overwrite the existing agent deployment in Microsoft Foundry and use the built-in rollback button if the tool execution fails."
       ],
       "correctAnswers": [
         "B"
@@ -3286,7 +3286,7 @@
       "domain": "Implement generative AI and agentic solutions",
       "question": "A developer is configuring an Azure AI Agent to connect to different backend APIs depending on whether it is running in the Sandbox, QA, or Production environment. The API keys and endpoints must be managed securely and should not be stored in the code repository. You need to implement a solution that allows the agent to retrieve the correct configuration at runtime based on its deployment environment.",
       "options": [
-        "Hardcode the environment variables in the agent’s source code and create separate branches for development, staging, and production.",
+        "Hardcode the environment variables in the agentâ€™s source code and create separate branches for development, staging, and production.",
         "Store environment-specific values in Azure App Configuration and retrieve them using the agent identity at runtime.",
         "Use a local .env file that is included in the deployment package and manually updated via FTP after the agent is deployed to Azure.",
         "Create a single global configuration file in a public GitHub repository that the agent downloads and parses every time it starts up."
@@ -3464,7 +3464,7 @@
     {
       "id": "ai-103-0174",
       "domain": "Plan and manage an Azure AI solution",
-      "question": "Your development team is using Azure AI Studio to build a generative AI application. You need to allow a data scientist to evaluate model performance and view project assets without allowing them to modify the project infrastructure or delete any resources. Which built-in role should you assign to the data scientist at the Azure AI Studio project level to meet this requirement?",
+      "question": "Your development team is using Microsoft Foundry to build a generative AI application. You need to allow a data scientist to evaluate model performance and view project assets without allowing them to modify the project infrastructure or delete any resources. Which built-in role should you assign to the data scientist at the Microsoft Foundry project level to meet this requirement?",
       "options": [
         "Grant the Contributor role at the project level so the data scientist can manage the lifecycle of the AI models.",
         "Assign the Azure AI Inference Specialist role to the user to allow model testing and performance monitoring.",
@@ -3604,7 +3604,7 @@
     {
       "id": "ai-103-0181",
       "domain": "Plan and manage an Azure AI solution",
-      "question": "A developer needs to create and manage model deployments in Azure AI Studio but should not be able to create new AI Studio Hubs or modify subscription-level networking. Which role provides the most restricted access that still allows the developer to perform their tasks?",
+      "question": "A developer needs to create and manage model deployments in Microsoft Foundry but should not be able to create new AI Studio Hubs or modify subscription-level networking. Which role provides the most restricted access that still allows the developer to perform their tasks?",
       "options": [
         "Grant the Contributor role at the Resource Group level to ensure the developer has all necessary permissions for AI.",
         "Assign the Azure AI Developer role at the AI Studio project level to allow for model management and deployments.",
@@ -3648,7 +3648,7 @@
       "options": [
         "Deploy the model as a container image to an Azure Container Registry and manually update the Kubernetes manifest files for each new release.",
         "Implement manual deployment scripts via the Azure CLI to push model files directly into the production environment storage accounts.",
-        "Configure Azure AI Studio deployment endpoints to automatically pull model weights from a public GitHub repository during each CI cycle.",
+        "Configure Microsoft Foundry deployment endpoints to automatically pull model weights from a public GitHub repository during each CI cycle.",
         "Use Azure Machine Learning registries to version control the model assets and utilize Azure DevOps pipelines for automated deployment."
       ],
       "correctAnswers": [
@@ -3784,7 +3784,7 @@
     {
       "id": "ai-103-0190",
       "domain": "Plan and manage an Azure AI solution",
-      "question": "An enterprise developer is troubleshooting an Azure AI Studio workspace deployment where managed identities fail to access a registered Azure Blob Storage account. The error logs indicate an authorization failure when the model evaluation pipeline attempts to read validation datasets.",
+      "question": "An enterprise developer is troubleshooting an Microsoft Foundry workspace deployment where managed identities fail to access a registered Azure Blob Storage account. The error logs indicate an authorization failure when the model evaluation pipeline attempts to read validation datasets.",
       "options": [
         "Disable Azure Role-Based Access Control on the storage account and configure public anonymous read access for all blobs.",
         "Hardcode storage account access keys directly into the evaluation pipeline Python script configuration dictionary parameters.",
@@ -3904,11 +3904,11 @@
     {
       "id": "ai-103-0196",
       "domain": "Plan and manage an Azure AI solution",
-      "question": "An enterprise audit requires proof that no unauthorized users have administrative access to your production Azure AI Studio hub and associated project workspaces. You need to review recent role assignments and security changes. Which Azure tool provides this governance audit trail?",
+      "question": "An enterprise audit requires proof that no unauthorized users have administrative access to your production Microsoft Foundry hub and associated project workspaces. You need to review recent role assignments and security changes. Which Azure tool provides this governance audit trail?",
       "options": [
         "Query the Azure Monitor application insights telemetry table to extract user authentication tokens and active session parameters.",
         "Use Azure Activity Log to inspect control plane operations, administrative grants, and role-based access control assignment modifications.",
-        "Review the Azure AI Studio diagnostic settings metrics dashboard to audit real-time model invocation latency and throughput.",
+        "Review the Microsoft Foundry diagnostic settings metrics dashboard to audit real-time model invocation latency and throughput.",
         "Inspect the Azure Key Vault audit logs to trace secret access patterns and verify administrative certificate rotation schedules."
       ],
       "correctAnswers": [
@@ -3944,7 +3944,7 @@
     {
       "id": "ai-103-0198",
       "domain": "Plan and manage an Azure AI solution",
-      "question": "Your development team needs to deploy custom fine-tuned models in Azure AI Studio without exposing the underlying training datasets to public storage accounts or external networks. Which security configuration ensures secure data isolation during model training?",
+      "question": "Your development team needs to deploy custom fine-tuned models in Microsoft Foundry without exposing the underlying training datasets to public storage accounts or external networks. Which security configuration ensures secure data isolation during model training?",
       "options": [
         "Provision a secured Azure Machine Learning workspace with a managed virtual network and disable public outbound internet access.",
         "Store the training datasets in a publicly accessible Azure Blob Storage container protected by an expiring shared access signature.",
@@ -3954,7 +3954,7 @@
       "correctAnswers": [
         "A"
       ],
-      "explanation": "A secured workspace with a managed virtual network and disabled public outbound access isolates training data and jobs within a controlled boundary. This prevents data exfiltration during fine-tuning operations in Azure AI Studio.",
+      "explanation": "A secured workspace with a managed virtual network and disabled public outbound access isolates training data and jobs within a controlled boundary. This prevents data exfiltration during fine-tuning operations in Microsoft Foundry.",
       "wrongOptionNotes": {
         "B": "Publicly accessible storage containers expose training datasets to the internet, violating enterprise data security and isolation rules.",
         "C": "Custom domains and basic authentication secure endpoint transport, but do not isolate internal storage or training data processing pipelines.",
@@ -4324,17 +4324,17 @@
     {
       "id": "ai-103-0217",
       "domain": "Plan and manage an Azure AI solution",
-      "question": "A research team is using Azure AI Studio to manage a project involving multiple fine-tuned models. They need a way to track the experiments, log the parameters, and compare the performance of different model versions. The team requires a centralized environment where they can register models, track lineage, and deploy these models to production endpoints securely. Which Azure AI capability should they leverage to achieve full lifecycle management of their machine learning models?",
+      "question": "A research team is using Microsoft Foundry to manage a project involving multiple fine-tuned models. They need a way to track the experiments, log the parameters, and compare the performance of different model versions. The team requires a centralized environment where they can register models, track lineage, and deploy these models to production endpoints securely. Which Azure AI capability should they leverage to achieve full lifecycle management of their machine learning models?",
       "options": [
         "Utilize Azure Blob Storage containers to store model artifacts and keep a spreadsheet to track the training configurations and results.",
         "Use Azure DevOps pipelines to manually version control the model weights and track the training parameters in a shared database.",
-        "Leverage the Azure AI Studio Model Catalog and Model Registry to manage versioning, lineage, and deployment of fine-tuned models.",
+        "Leverage the Microsoft Foundry Model Catalog and Model Registry to manage versioning, lineage, and deployment of fine-tuned models.",
         "Configure an Azure Kubernetes Service cluster to host the models and use a custom script to log the performance metrics for comparison."
       ],
       "correctAnswers": [
         "C"
       ],
-      "explanation": "The Model Catalog and Registry in Azure AI Studio are designed specifically for the lifecycle management, lineage tracking, and deployment of models. This provides a unified, enterprise-grade solution for the team's requirements.",
+      "explanation": "The Model Catalog and Registry in Microsoft Foundry are designed specifically for the lifecycle management, lineage tracking, and deployment of models. This provides a unified, enterprise-grade solution for the team's requirements.",
       "wrongOptionNotes": {
         "A": "Storing artifacts in Blob Storage without a registry is an anti-pattern that lacks versioning, lineage, and deployment management.",
         "B": "Manual version control is prone to error and does not offer the integrated model lineage or deployment capabilities of AI Studio.",
@@ -4667,14 +4667,14 @@
       "question": "A healthcare startup is deploying an Azure AI custom model training pipeline that processes sensitive patient records. Compliance regulations mandate that all training datasets and intermediate model artifacts remain isolated within a customer-controlled storage account. How should you configure the training workflow?",
       "options": [
         "Upload all confidential datasets directly to public GitHub repositories to allow seamless access for training cluster nodes.",
-        "Use managed identities and service endpoints to connect Azure AI Studio securely to a private customer storage account.",
+        "Use managed identities and service endpoints to connect Microsoft Foundry securely to a private customer storage account.",
         "Disable all encryption protocols on the training storage containers to maximize data ingestion throughput speeds.",
         "Route training data through unencrypted third-party integration servers hosted outside the secure enterprise perimeter."
       ],
       "correctAnswers": [
         "B"
       ],
-      "explanation": "Using managed identities and service endpoints allows Azure AI Studio to securely access private customer storage accounts without exposing data. This preserves strict isolation and complies with healthcare regulatory data governance mandates.",
+      "explanation": "Using managed identities and service endpoints allows Microsoft Foundry to securely access private customer storage accounts without exposing data. This preserves strict isolation and complies with healthcare regulatory data governance mandates.",
       "wrongOptionNotes": {
         "A": "Uploading confidential datasets to public repositories violates fundamental healthcare data privacy regulations.",
         "C": "Disabling encryption protocols on storage containers directly violates mandatory data security compliance frameworks.",
