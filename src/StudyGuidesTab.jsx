@@ -8,6 +8,65 @@ import {
 import { STUDY_DECKS } from './studyDecksData';
 import { fetchLiveManifest } from './dataClient';
 
+function getTermComparisons(certId = '', provider = '') {
+  const id = certId.toLowerCase();
+  const prov = provider.toLowerCase();
+  if (prov.includes('anthropic') || id.startsWith('cc')) {
+    return [
+      { pair: 'Context Management vs. Prompt Caching', left: 'Controls what stays in the active window (compaction, summaries)', right: 'Caches static system/doc prefixes for up to 90% cost & latency reduction' },
+      { pair: 'MCP Tools vs. MCP Resources', left: 'Model-invoked actions/functions with side effects', right: 'Read-only, URI-addressed context data exposed to the model' },
+      { pair: 'System Prompt vs. Few-Shot', left: 'Sets global role, rules, and output schema', right: 'Shows concrete input/output examples to lock formatting' },
+    ];
+  }
+  if (prov.includes('salesforce') || id.startsWith('sf-')) {
+    return [
+      { pair: 'Before-Save vs. After-Save Flow', left: 'Fast same-record field updates before DB commit (0 extra DML)', right: 'Cross-object updates, emails, and async callouts after commit' },
+      { pair: 'Master-Detail vs. Lookup', left: 'Cascade delete, inherited sharing, Roll-Up Summary support', right: 'Independent ownership/sharing, optional parent' },
+      { pair: 'SOQL vs. SOSL', left: 'Structured query on a single object + related parents/children', right: 'Full-text search across multiple objects at once' },
+    ];
+  }
+  if (prov.includes('azure') || id.startsWith('az-') || id === 'ai-103') {
+    return [
+      { pair: 'Azure RBAC vs. Azure Policy', left: 'Controls WHO can perform actions on resources', right: 'Controls WHAT configurations/SKUs/regions are allowed' },
+      { pair: 'NSG vs. Azure Firewall', left: 'L3/L4 stateful packet filtering on subnets/NICs', right: 'Managed L3–L7 threat-intel firewall with FQDN filtering' },
+      { pair: 'Defender for Cloud vs. Sentinel', left: 'CSPM (Secure Score) & workload protection', right: 'Cloud-native SIEM/SOAR for log correlation & playbooks' },
+    ];
+  }
+  if (prov.includes('google') || id.startsWith('gcp-')) {
+    return [
+      { pair: 'Shared VPC vs. VPC Peering', left: 'Centralized Host Project networking across Service Projects', right: 'Decentralized private IP connectivity between separate VPCs' },
+      { pair: 'SLI vs. SLO vs. Error Budget', left: 'SLI = measured metric; SLO = reliability target %', right: 'Error Budget = 100% − SLO (allowed unreliability)' },
+      { pair: 'Cloud Run vs. GKE', left: 'Serverless stateless containers with scale-to-zero', right: 'Full Kubernetes orchestration & custom node pools' },
+    ];
+  }
+  if (prov.includes('oracle') || id.startsWith('oci-')) {
+    return [
+      { pair: 'NAT Gateway vs. Service Gateway', left: 'Outbound-only internet access for private subnets', right: 'Private OCI backbone access to Object Storage/services' },
+      { pair: 'Availability Domain vs. Fault Domain', left: 'Isolated data center within an OCI Region', right: 'Anti-affinity hardware group (3 FDs per AD)' },
+      { pair: 'On-Demand vs. Dedicated AI Cluster', left: 'Pay-per-token shared inference endpoints', right: 'Isolated GPUs required for T-Few fine-tuning & SLA throughput' },
+    ];
+  }
+  if (prov.includes('pmi') || id === 'pmp' || id === 'pmi-cpmai') {
+    return [
+      { pair: 'Data Drift vs. Concept Drift', left: 'Input feature distribution shifts over time', right: 'Relationship between inputs and target outcome changes' },
+      { pair: 'Risk vs. Issue', left: 'Uncertain future event (manage proactively)', right: 'Event that has already occurred (execute workaround/fix)' },
+      { pair: 'Predictive vs. Agile', left: 'Fixed scope, upfront plan, phase-gate delivery', right: 'Iterative value delivery, adaptive backlog, frequent feedback' },
+    ];
+  }
+  if (id === 'sy0-701' || id === 'scs-c02') {
+    return [
+      { pair: 'OAuth 2.0 vs. OIDC vs. SAML', left: 'OAuth 2.0 = delegated API authorization', right: 'OIDC / SAML = user authentication & SSO identity' },
+      { pair: 'SIEM vs. SOAR', left: 'Aggregates & correlates security logs/alerts', right: 'Automates incident response playbooks & containment' },
+      { pair: 'Symmetric (AES) vs. Asymmetric (RSA)', left: 'Fast bulk data encryption with a single shared key', right: 'Key exchange & digital signatures with public/private pairs' },
+    ];
+  }
+  return [
+    { pair: 'SQS vs. SNS vs. EventBridge', left: 'SQS = pull queue; SNS = pub/sub fan-out', right: 'EventBridge = content-based event routing & SaaS rules' },
+    { pair: 'Security Group vs. NACL', left: 'Stateful instance-level firewall (Allow rules only)', right: 'Stateless subnet-level firewall (Allow + explicit Deny)' },
+    { pair: 'SCP vs. IAM Policy', left: 'Organization guardrail (sets max permissions, never grants)', right: 'Grants actual permissions to principals inside an account' },
+  ];
+}
+
 function renderBoldText(text) {
   if (typeof text !== 'string') return text;
   const parts = text.split(/(\*\*[^*]+\*\*)/g);
@@ -614,6 +673,38 @@ export default function StudyGuidesTab({
                     )}
 
                     {/* Final Pre-Exam Checklist + CTAs */}
+                    {/* X vs Y Quick Term Comparisons */}
+                    {(() => {
+                      const pairs = getTermComparisons(activeDeck.id, activeDeck.provider);
+                      return (
+                        <div className="rounded-xl border border-stone-200 dark:border-emerald-800 overflow-hidden">
+                          <div className="bg-emerald-950 text-amber-300 px-4 py-2 text-[11px] font-mono font-bold uppercase tracking-wider">
+                            X vs Y • Quick Term Comparisons
+                          </div>
+                          <div className="overflow-x-auto">
+                            <table className="w-full text-left text-xs">
+                              <thead className="bg-stone-50 dark:bg-emerald-900/50 text-stone-700 dark:text-emerald-200 border-b border-stone-200 dark:border-emerald-800">
+                                <tr>
+                                  <th className="px-3 py-2 font-bold">Comparison</th>
+                                  <th className="px-3 py-2 font-bold">First Term</th>
+                                  <th className="px-3 py-2 font-bold">Second Term</th>
+                                </tr>
+                              </thead>
+                              <tbody className="divide-y divide-stone-200 dark:divide-emerald-800/60">
+                                {pairs.map((row, idx) => (
+                                  <tr key={idx} className="bg-white dark:bg-[#0B1F17]">
+                                    <td className="px-3 py-2 font-bold text-emerald-900 dark:text-amber-300 whitespace-nowrap">{row.pair}</td>
+                                    <td className="px-3 py-2 text-stone-700 dark:text-emerald-100">{row.left}</td>
+                                    <td className="px-3 py-2 text-stone-700 dark:text-emerald-100">{row.right}</td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      );
+                    })()}
+
                     {Array.isArray(recap.preExamChecklist) && recap.preExamChecklist.length > 0 && (
                       <div className="rounded-xl bg-emerald-50/75 dark:bg-emerald-950/60 border border-emerald-200/90 dark:border-emerald-800 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                         <div className="space-y-2">
