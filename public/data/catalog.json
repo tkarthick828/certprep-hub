@@ -52,7 +52,7 @@
     "scoringType": "Scaled (100\u20131000)",
     "scoringNote": "70 total questions (60 scored + 10 unscored pretest items) in 120 minutes. Scaled score from 100 to 1,000 with a passing mark of 720.",
     "blueprintVersion": "v1.1 \u2022 Updated for Dec 7, 2026 Blueprint",
-    "lastVerifiedDate": "2026-11-29",
+    "lastVerifiedDate": "2026-12-15",
     "officialSourceUrl": "https://www.pearsonvue.com/us/en/anthropic.html",
     "domains": [
       {
@@ -101,7 +101,7 @@
     "scoringType": "Scaled (100\u20131000)",
     "scoringNote": "70 total questions (60 scored + 10 unscored pretest items) in 120 minutes. Scaled score from 100 to 1,000 with a passing mark of 720.",
     "blueprintVersion": "v1.0 \u2022 Latest Dec 2026 Blueprint",
-    "lastVerifiedDate": "2026-11-29",
+    "lastVerifiedDate": "2026-12-15",
     "officialSourceUrl": "https://www.pearsonvue.com/us/en/anthropic.html",
     "domains": [
       {
@@ -150,7 +150,7 @@
     "scoringType": "Scaled (100\u20131000)",
     "scoringNote": "60 scenario-based multiple-choice questions in 120 minutes. Scaled score from 100 to 1,000 with a passing mark of 720.",
     "blueprintVersion": "v1.1 \u2022 Verified Current for Dec 7, 2026",
-    "lastVerifiedDate": "2026-11-29",
+    "lastVerifiedDate": "2026-12-15",
     "officialSourceUrl": "https://www.pearsonvue.com/us/en/anthropic.html",
     "domains": [
       {
@@ -187,7 +187,7 @@
     "scoringType": "Scaled (100\u20131000)",
     "scoringNote": "70 total questions (60 scored + 10 unscored pretest items) in 120 minutes. Scaled score from 100 to 1,000 with a passing mark of 720.",
     "blueprintVersion": "v1.1 \u2022 Updated for Dec 7, 2026 Blueprint",
-    "lastVerifiedDate": "2026-11-29",
+    "lastVerifiedDate": "2026-12-15",
     "officialSourceUrl": "https://www.pearsonvue.com/us/en/anthropic.html",
     "domains": [
       {
@@ -232,7 +232,7 @@
     "scoringType": "Scaled (100\u20131000)",
     "scoringNote": "65 questions (50 scored + 15 unscored) in 130 minutes. Compensatory scaled scoring from 100 to 1,000; 720 required to pass.",
     "blueprintVersion": "Current Official Blueprint \u2022 Verified Dec 2026",
-    "lastVerifiedDate": "2026-11-29",
+    "lastVerifiedDate": "2026-12-15",
     "officialSourceUrl": "https://aws.amazon.com/certification/certified-solutions-architect-associate/",
     "domains": [
       {
@@ -265,7 +265,7 @@
     "scoringType": "Scaled (100\u20131000)",
     "scoringNote": "65 questions (50 scored + 15 unscored) in 130 minutes. Compensatory scaled scoring from 100 to 1,000; 720 required to pass.",
     "blueprintVersion": "Current Official Blueprint \u2022 Verified Dec 2026",
-    "lastVerifiedDate": "2026-11-29",
+    "lastVerifiedDate": "2026-12-15",
     "officialSourceUrl": "https://aws.amazon.com/certification/certified-developer-associate/",
     "domains": [
       {
@@ -372,7 +372,7 @@
     "scoringType": "Scaled (100\u20131000)",
     "scoringNote": "40\u201360 questions in 45 minutes. Scaled score out of 1,000 with 700 required to pass.",
     "blueprintVersion": "Current Official Blueprint \u2022 Verified Dec 2026",
-    "lastVerifiedDate": "2026-11-29",
+    "lastVerifiedDate": "2026-12-15",
     "officialSourceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/",
     "domains": [
       {
@@ -401,7 +401,7 @@
     "scoringType": "Scaled (100\u20131000)",
     "scoringNote": "50 multiple-choice and scenario questions in 100 minutes. Scaled score out of 1,000 with 700 required to pass.",
     "blueprintVersion": "Current Official Blueprint \u2022 Verified Dec 2026",
-    "lastVerifiedDate": "2026-11-29",
+    "lastVerifiedDate": "2026-12-15",
     "officialSourceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/github-copilot/",
     "domains": [
       {
@@ -446,7 +446,7 @@
     "scoringType": "Scaled (100\u2013900)",
     "scoringNote": "Up to 90 multiple-choice and performance-based questions in 90 minutes. Scaled score from 100 to 900; 750 required to pass.",
     "blueprintVersion": "Current Official Blueprint \u2022 Verified Dec 2026",
-    "lastVerifiedDate": "2026-11-29",
+    "lastVerifiedDate": "2026-12-15",
     "officialSourceUrl": "https://www.comptia.org/certifications/security",
     "domains": [
       {
@@ -482,8 +482,8 @@
     "passMarkDisplay": "72%",
     "scoringType": "Percentage (Minimum 72%)",
     "scoringNote": "60 scored multiple-choice questions (+ up to 5 unscored pretest items) in 105 minutes. Minimum passing score is 72%.",
-    "blueprintVersion": "v1.0 • 2026 Official Exam Guide",
-    "lastVerifiedDate": "2026-12-03",
+    "blueprintVersion": "v1.0 \u2022 2026 Official Exam Guide",
+    "lastVerifiedDate": "2026-12-15",
     "officialSourceUrl": "https://trailhead.salesforce.com/en/credentials/agentforcespecialist",
     "domains": [
       {
@@ -521,9 +521,9 @@
     "examQuestionCount": 55,
     "durationMinutes": 100,
     "passMarkDisplay": "700 / 1000",
-    "scoringType": "Scaled (100–1000)",
-    "scoringNote": "40–60 scenario questions including case studies and multi-select items in 100 minutes. Scaled score of 700 / 1000 required to pass.",
-    "blueprintVersion": "v1.0 • 2026 Study Guide",
+    "scoringType": "Scaled (100\u20131000)",
+    "scoringNote": "40\u201360 scenario questions including case studies and multi-select items in 100 minutes. Scaled score of 700 / 1000 required to pass.",
+    "blueprintVersion": "v1.0 \u2022 2026 Study Guide",
     "lastVerifiedDate": "2026-12-03",
     "officialSourceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/exams/az-104/",
     "domains": [
@@ -560,7 +560,7 @@
     "passMarkDisplay": "68%",
     "scoringType": "Percentage (Minimum 68%)",
     "scoringNote": "60 scored multiple-choice/multiple-select questions (+ up to 5 unscored pretest items) in 105 minutes. Passing score is 68%.",
-    "blueprintVersion": "v1.0 • 2026 Exam Guide",
+    "blueprintVersion": "v1.0 \u2022 2026 Exam Guide",
     "lastVerifiedDate": "2026-12-03",
     "officialSourceUrl": "https://trailhead.salesforce.com/en/credentials/administrator",
     "domains": [
@@ -609,7 +609,7 @@
     "passMarkDisplay": "~70% (Pass/Fail)",
     "scoringType": "Pass / Fail",
     "scoringNote": "45 scored questions (+ up to 10 unscored items) in 90 minutes. Unofficial passing threshold ~70%.",
-    "blueprintVersion": "v1.0 • 2026 Exam Guide",
+    "blueprintVersion": "v1.0 \u2022 2026 Exam Guide",
     "lastVerifiedDate": "2026-12-03",
     "officialSourceUrl": "https://www.databricks.com/learn/certification/generative-ai-engineer-associate",
     "domains": [
@@ -650,8 +650,8 @@
     "passMarkDisplay": "700 / 1000",
     "scoringType": "Scaled (100 - 1000, Min 700)",
     "scoringNote": "40-60 questions including case studies and multi-part scenarios in 100 minutes. Succeeds retired AI-102 with a focus on Microsoft Foundry and Agents.",
-    "blueprintVersion": "v1.0 • 2026 Exam Guide",
-    "lastVerifiedDate": "2026-12-07",
+    "blueprintVersion": "v1.0 \u2022 2026 Exam Guide",
+    "lastVerifiedDate": "2026-12-15",
     "officialSourceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-103/",
     "domains": [
       {
@@ -681,14 +681,14 @@
     "provider": "AWS",
     "code": "AIP-C01",
     "hashtag": "#AWSGenAIDev",
-    "title": "AWS Certified Generative AI Developer – Professional",
+    "title": "AWS Certified Generative AI Developer \u2013 Professional",
     "examQuestionCount": 75,
     "durationMinutes": 180,
     "passMarkDisplay": "750 / 1000",
     "scoringType": "Scaled (100 - 1000, Min 750)",
     "scoringNote": "75 questions (65 scored + 10 unscored pretest items) in 180 minutes covering Amazon Bedrock, Agents, MCP, Guardrails, and GenAI optimization.",
-    "blueprintVersion": "v1.0 • 2026 Exam Guide",
-    "lastVerifiedDate": "2026-12-07",
+    "blueprintVersion": "v1.0 \u2022 2026 Exam Guide",
+    "lastVerifiedDate": "2026-12-15",
     "officialSourceUrl": "https://aws.amazon.com/certification/certified-generative-ai-developer-professional/",
     "domains": [
       {
@@ -724,8 +724,8 @@
     "passMarkDisplay": "~70% (Pass/Fail)",
     "scoringType": "Pass / Fail",
     "scoringNote": "50-60 multiple-choice and multiple-select questions in 90 minutes covering Gemini Enterprise, Agent Platform, grounding/RAG, and GenAI business strategy.",
-    "blueprintVersion": "v1.0 • 2026 Exam Guide",
-    "lastVerifiedDate": "2026-12-07",
+    "blueprintVersion": "v1.0 \u2022 2026 Exam Guide",
+    "lastVerifiedDate": "2026-12-15",
     "officialSourceUrl": "https://cloud.google.com/learn/certification/generative-ai-leader",
     "domains": [
       {
@@ -758,7 +758,7 @@
     "scoringType": "Percentage (Minimum 63%)",
     "scoringNote": "60 scored multiple-choice/multiple-select questions (+ up to 5 unscored pretest items) in 105 minutes. Passing score is 63%.",
     "blueprintVersion": "v1.0 \u2022 2026 Exam Guide",
-    "lastVerifiedDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-15",
     "officialSourceUrl": "https://trailhead.salesforce.com/en/credentials/platformappbuilder",
     "domains": [
       {
@@ -885,7 +885,7 @@
     "scoringType": "Percentage (Minimum 67%)",
     "scoringNote": "60 scored multiple-choice/multiple-select questions (+ up to 5 unscored pretest items) in 105 minutes. Passing score is 67%.",
     "blueprintVersion": "v1.0 \u2022 2026 Exam Guide",
-    "lastVerifiedDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-15",
     "officialSourceUrl": "https://trailhead.salesforce.com/en/credentials/servicecloudconsultant",
     "domains": [
       {
@@ -976,16 +976,28 @@
     "examQuestionCount": 65,
     "durationMinutes": 90,
     "passMarkDisplay": "700 / 1000",
-    "scoringType": "Scaled (100–1000)",
-    "scoringNote": "65 questions (50 scored + 15 unscored pretest) in 90 minutes. Scaled score 100–1,000 with passing mark of 700.",
-    "blueprintVersion": "v1.0 • 2026 Exam Guide",
+    "scoringType": "Scaled (100\u20131000)",
+    "scoringNote": "65 questions (50 scored + 15 unscored pretest) in 90 minutes. Scaled score 100\u20131,000 with passing mark of 700.",
+    "blueprintVersion": "v1.0 \u2022 2026 Exam Guide",
     "lastVerifiedDate": "2026-12-09",
     "officialSourceUrl": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
     "domains": [
-      { "name": "Cloud Concepts", "weight": 24 },
-      { "name": "Security and Compliance", "weight": 30 },
-      { "name": "Cloud Technology and Services", "weight": 34 },
-      { "name": "Billing, Pricing, and Support", "weight": 12 }
+      {
+        "name": "Cloud Concepts",
+        "weight": 24
+      },
+      {
+        "name": "Security and Compliance",
+        "weight": 30
+      },
+      {
+        "name": "Cloud Technology and Services",
+        "weight": 34
+      },
+      {
+        "name": "Billing, Pricing, and Support",
+        "weight": 12
+      }
     ]
   },
   {
@@ -993,22 +1005,40 @@
     "provider": "AWS",
     "code": "DOP-C02",
     "hashtag": "#AWSDevOpsPro",
-    "title": "AWS Certified DevOps Engineer – Professional",
+    "title": "AWS Certified DevOps Engineer \u2013 Professional",
     "examQuestionCount": 75,
     "durationMinutes": 180,
     "passMarkDisplay": "750 / 1000",
-    "scoringType": "Scaled (100–1000)",
-    "scoringNote": "75 scenario-based questions in 180 minutes. Scaled score 100–1,000 with passing mark of 750.",
-    "blueprintVersion": "v1.0 • 2026 Exam Guide",
-    "lastVerifiedDate": "2026-12-09",
+    "scoringType": "Scaled (100\u20131000)",
+    "scoringNote": "75 scenario-based questions in 180 minutes. Scaled score 100\u20131,000 with passing mark of 750.",
+    "blueprintVersion": "v1.0 \u2022 2026 Exam Guide",
+    "lastVerifiedDate": "2026-12-15",
     "officialSourceUrl": "https://aws.amazon.com/certification/certified-devops-engineer-professional/",
     "domains": [
-      { "name": "SDLC Automation", "weight": 22 },
-      { "name": "Configuration Management and IaC", "weight": 17 },
-      { "name": "Resilient Cloud Solutions", "weight": 15 },
-      { "name": "Monitoring and Logging", "weight": 15 },
-      { "name": "Incident and Event Response", "weight": 14 },
-      { "name": "Security and Compliance", "weight": 17 }
+      {
+        "name": "SDLC Automation",
+        "weight": 22
+      },
+      {
+        "name": "Configuration Management and IaC",
+        "weight": 17
+      },
+      {
+        "name": "Resilient Cloud Solutions",
+        "weight": 15
+      },
+      {
+        "name": "Monitoring and Logging",
+        "weight": 15
+      },
+      {
+        "name": "Incident and Event Response",
+        "weight": 14
+      },
+      {
+        "name": "Security and Compliance",
+        "weight": 17
+      }
     ]
   },
   {
@@ -1020,17 +1050,32 @@
     "examQuestionCount": 60,
     "durationMinutes": 120,
     "passMarkDisplay": "700 / 1000",
-    "scoringType": "Scaled (100–1000)",
-    "scoringNote": "40–60 questions in 120 minutes. Scaled score 100–1,000 with passing mark of 700.",
-    "blueprintVersion": "v1.0 • 2026 Exam Guide",
+    "scoringType": "Scaled (100\u20131000)",
+    "scoringNote": "40\u201360 questions in 120 minutes. Scaled score 100\u20131,000 with passing mark of 700.",
+    "blueprintVersion": "v1.0 \u2022 2026 Exam Guide",
     "lastVerifiedDate": "2026-12-09",
     "officialSourceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/devops-engineer/",
     "domains": [
-      { "name": "Design and Implement Processes and Communications", "weight": 15 },
-      { "name": "Design and Implement a Source Control Strategy", "weight": 15 },
-      { "name": "Design and Implement Build and Release Pipelines", "weight": 45 },
-      { "name": "Develop a Security and Compliance Plan", "weight": 15 },
-      { "name": "Implement an Instrumentation Strategy", "weight": 10 }
+      {
+        "name": "Design and Implement Processes and Communications",
+        "weight": 15
+      },
+      {
+        "name": "Design and Implement a Source Control Strategy",
+        "weight": 15
+      },
+      {
+        "name": "Design and Implement Build and Release Pipelines",
+        "weight": 45
+      },
+      {
+        "name": "Develop a Security and Compliance Plan",
+        "weight": 15
+      },
+      {
+        "name": "Implement an Instrumentation Strategy",
+        "weight": 10
+      }
     ]
   },
   {
@@ -1044,15 +1089,30 @@
     "passMarkDisplay": "70%",
     "scoringType": "Pass / Fail (~70%)",
     "scoringNote": "50 multiple-choice and multiple-select questions in 120 minutes.",
-    "blueprintVersion": "v1.0 • 2026 Exam Guide",
+    "blueprintVersion": "v1.0 \u2022 2026 Exam Guide",
     "lastVerifiedDate": "2026-12-09",
     "officialSourceUrl": "https://cloud.google.com/learn/certification/cloud-devops-engineer",
     "domains": [
-      { "name": "Bootstrapping a Google Cloud Organization for DevOps", "weight": 17 },
-      { "name": "Building and Implementing CI/CD Pipelines", "weight": 23 },
-      { "name": "Applying Site Reliability Engineering Practices", "weight": 23 },
-      { "name": "Implementing Service Monitoring Strategies", "weight": 19 },
-      { "name": "Optimizing Service Performance", "weight": 18 }
+      {
+        "name": "Bootstrapping a Google Cloud Organization for DevOps",
+        "weight": 17
+      },
+      {
+        "name": "Building and Implementing CI/CD Pipelines",
+        "weight": 23
+      },
+      {
+        "name": "Applying Site Reliability Engineering Practices",
+        "weight": 23
+      },
+      {
+        "name": "Implementing Service Monitoring Strategies",
+        "weight": 19
+      },
+      {
+        "name": "Optimizing Service Performance",
+        "weight": 18
+      }
     ]
   },
   {
@@ -1066,15 +1126,30 @@
     "passMarkDisplay": "65%",
     "scoringType": "Percentage (Minimum 65%)",
     "scoringNote": "55 multiple-choice questions in 90 minutes. Minimum passing score is 65%.",
-    "blueprintVersion": "v1.0 • 2026 Exam Guide",
+    "blueprintVersion": "v1.0 \u2022 2026 Exam Guide",
     "lastVerifiedDate": "2026-12-09",
     "officialSourceUrl": "https://education.oracle.com/oracle-cloud-infrastructure-2025-foundations-associate/pexam_1Z0-1085-25",
     "domains": [
-      { "name": "Cloud Concepts", "weight": 10 },
-      { "name": "Getting Started with OCI", "weight": 15 },
-      { "name": "Core OCI Services (Compute, Storage, Networking)", "weight": 35 },
-      { "name": "Security and Identity", "weight": 20 },
-      { "name": "Governance, Pricing, and Billing", "weight": 20 }
+      {
+        "name": "Cloud Concepts",
+        "weight": 10
+      },
+      {
+        "name": "Getting Started with OCI",
+        "weight": 15
+      },
+      {
+        "name": "Core OCI Services (Compute, Storage, Networking)",
+        "weight": 35
+      },
+      {
+        "name": "Security and Identity",
+        "weight": 20
+      },
+      {
+        "name": "Governance, Pricing, and Billing",
+        "weight": 20
+      }
     ]
   },
   {
@@ -1088,15 +1163,30 @@
     "passMarkDisplay": "70%",
     "scoringType": "Percentage (Minimum 70%)",
     "scoringNote": "120 scenario-based questions in 150 minutes covering the CPMAI methodology and AI project lifecycle.",
-    "blueprintVersion": "v1.0 • 2026 Exam Guide",
+    "blueprintVersion": "v1.0 \u2022 2026 Exam Guide",
     "lastVerifiedDate": "2026-12-09",
     "officialSourceUrl": "https://www.pmi.org/certifications/ai-project-management-cpmai",
     "domains": [
-      { "name": "AI & ML Fundamentals and Business Understanding", "weight": 20 },
-      { "name": "Data Understanding, Preparation, and Governance", "weight": 25 },
-      { "name": "AI Model Development, Evaluation, and Operationalization", "weight": 25 },
-      { "name": "Trustworthy AI, Ethics, Risk, and Compliance", "weight": 15 },
-      { "name": "CPMAI Iterative AI Project Management", "weight": 15 }
+      {
+        "name": "AI & ML Fundamentals and Business Understanding",
+        "weight": 20
+      },
+      {
+        "name": "Data Understanding, Preparation, and Governance",
+        "weight": 25
+      },
+      {
+        "name": "AI Model Development, Evaluation, and Operationalization",
+        "weight": 25
+      },
+      {
+        "name": "Trustworthy AI, Ethics, Risk, and Compliance",
+        "weight": 15
+      },
+      {
+        "name": "CPMAI Iterative AI Project Management",
+        "weight": 15
+      }
     ]
   },
   {
@@ -1108,16 +1198,28 @@
     "examQuestionCount": 60,
     "durationMinutes": 120,
     "passMarkDisplay": "700 / 1000",
-    "scoringType": "Scaled (100–1000)",
-    "scoringNote": "40–60 scenario-based questions in 120 minutes. Scaled score 100–1,000 with passing mark of 700.",
-    "blueprintVersion": "v1.0 • 2026 Exam Guide",
+    "scoringType": "Scaled (100\u20131000)",
+    "scoringNote": "40\u201360 scenario-based questions in 120 minutes. Scaled score 100\u20131,000 with passing mark of 700.",
+    "blueprintVersion": "v1.0 \u2022 2026 Exam Guide",
     "lastVerifiedDate": "2026-12-09",
     "officialSourceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/azure-solutions-architect/",
     "domains": [
-      { "name": "Design Identity, Governance, and Monitoring Solutions", "weight": 27 },
-      { "name": "Design Data Storage Solutions", "weight": 22 },
-      { "name": "Design Business Continuity Solutions", "weight": 18 },
-      { "name": "Design Infrastructure Solutions", "weight": 33 }
+      {
+        "name": "Design Identity, Governance, and Monitoring Solutions",
+        "weight": 27
+      },
+      {
+        "name": "Design Data Storage Solutions",
+        "weight": 22
+      },
+      {
+        "name": "Design Business Continuity Solutions",
+        "weight": 18
+      },
+      {
+        "name": "Design Infrastructure Solutions",
+        "weight": 33
+      }
     ]
   },
   {
@@ -1125,20 +1227,32 @@
     "provider": "AWS",
     "code": "SAP-C02",
     "hashtag": "#AWSArchitectPro",
-    "title": "AWS Certified Solutions Architect – Professional",
+    "title": "AWS Certified Solutions Architect \u2013 Professional",
     "examQuestionCount": 75,
     "durationMinutes": 180,
     "passMarkDisplay": "750 / 1000",
-    "scoringType": "Scaled (100–1000)",
-    "scoringNote": "75 scenario-based questions in 180 minutes. Scaled score 100–1,000 with passing mark of 750.",
-    "blueprintVersion": "v1.0 • 2026 Exam Guide",
+    "scoringType": "Scaled (100\u20131000)",
+    "scoringNote": "75 scenario-based questions in 180 minutes. Scaled score 100\u20131,000 with passing mark of 750.",
+    "blueprintVersion": "v1.0 \u2022 2026 Exam Guide",
     "lastVerifiedDate": "2026-12-09",
     "officialSourceUrl": "https://aws.amazon.com/certification/certified-solutions-architect-professional/",
     "domains": [
-      { "name": "Design Solutions for Organizational Complexity", "weight": 26 },
-      { "name": "Design for New Solutions", "weight": 29 },
-      { "name": "Continuous Improvement for Existing Solutions", "weight": 25 },
-      { "name": "Accelerate Workload Migration and Modernization", "weight": 20 }
+      {
+        "name": "Design Solutions for Organizational Complexity",
+        "weight": 26
+      },
+      {
+        "name": "Design for New Solutions",
+        "weight": 29
+      },
+      {
+        "name": "Continuous Improvement for Existing Solutions",
+        "weight": 25
+      },
+      {
+        "name": "Accelerate Workload Migration and Modernization",
+        "weight": 20
+      }
     ]
   },
   {
@@ -1152,16 +1266,34 @@
     "passMarkDisplay": "70%",
     "scoringType": "Pass / Fail (~70%)",
     "scoringNote": "50 multiple-choice and multiple-select questions (including case studies) in 120 minutes.",
-    "blueprintVersion": "v1.0 • 2026 Exam Guide",
+    "blueprintVersion": "v1.0 \u2022 2026 Exam Guide",
     "lastVerifiedDate": "2026-12-09",
     "officialSourceUrl": "https://cloud.google.com/learn/certification/cloud-architect",
     "domains": [
-      { "name": "Designing and Planning a Cloud Solution Architecture", "weight": 24 },
-      { "name": "Managing and Provisioning a Solution Infrastructure", "weight": 15 },
-      { "name": "Designing for Security and Compliance", "weight": 18 },
-      { "name": "Analyzing and Optimizing Technical and Business Processes", "weight": 18 },
-      { "name": "Managing Implementation", "weight": 12 },
-      { "name": "Ensuring Solution and Operations Reliability", "weight": 13 }
+      {
+        "name": "Designing and Planning a Cloud Solution Architecture",
+        "weight": 24
+      },
+      {
+        "name": "Managing and Provisioning a Solution Infrastructure",
+        "weight": 15
+      },
+      {
+        "name": "Designing for Security and Compliance",
+        "weight": 18
+      },
+      {
+        "name": "Analyzing and Optimizing Technical and Business Processes",
+        "weight": 18
+      },
+      {
+        "name": "Managing Implementation",
+        "weight": 12
+      },
+      {
+        "name": "Ensuring Solution and Operations Reliability",
+        "weight": 13
+      }
     ]
   },
   {
@@ -1175,14 +1307,26 @@
     "passMarkDisplay": "68%",
     "scoringType": "Percentage (Minimum 68%)",
     "scoringNote": "50 multiple-choice questions in 90 minutes covering OCI GenAI, RAG, LangChain, and fine-tuning.",
-    "blueprintVersion": "v1.0 • 2026 Exam Guide",
+    "blueprintVersion": "v1.0 \u2022 2026 Exam Guide",
     "lastVerifiedDate": "2026-12-09",
     "officialSourceUrl": "https://education.oracle.com/oracle-cloud-infrastructure-2025-generative-ai-professional/pexam_1Z0-1127-25",
     "domains": [
-      { "name": "Large Language Models (LLM) Fundamentals", "weight": 20 },
-      { "name": "OCI Generative AI Service", "weight": 30 },
-      { "name": "Building RAG & LangChain Applications on OCI", "weight": 35 },
-      { "name": "Security, Governance, and Evaluation", "weight": 15 }
+      {
+        "name": "Large Language Models (LLM) Fundamentals",
+        "weight": 20
+      },
+      {
+        "name": "OCI Generative AI Service",
+        "weight": 30
+      },
+      {
+        "name": "Building RAG & LangChain Applications on OCI",
+        "weight": 35
+      },
+      {
+        "name": "Security, Governance, and Evaluation",
+        "weight": 15
+      }
     ]
   },
   {
@@ -1196,13 +1340,22 @@
     "passMarkDisplay": "Above Target",
     "scoringType": "Psychometric (Above/On Target)",
     "scoringNote": "180 questions (175 scored + 5 pretest) in 230 minutes across People, Process, and Business Environment.",
-    "blueprintVersion": "v1.0 • 2026 Exam Guide",
+    "blueprintVersion": "v1.0 \u2022 2026 Exam Guide",
     "lastVerifiedDate": "2026-12-09",
     "officialSourceUrl": "https://www.pmi.org/certifications/project-management-pmp",
     "domains": [
-      { "name": "People", "weight": 42 },
-      { "name": "Process", "weight": 50 },
-      { "name": "Business Environment", "weight": 8 }
+      {
+        "name": "People",
+        "weight": 42
+      },
+      {
+        "name": "Process",
+        "weight": 50
+      },
+      {
+        "name": "Business Environment",
+        "weight": 8
+      }
     ]
   },
   {
@@ -1214,16 +1367,28 @@
     "examQuestionCount": 60,
     "durationMinutes": 120,
     "passMarkDisplay": "700 / 1000",
-    "scoringType": "Scaled (100–1000)",
-    "scoringNote": "40–60 questions in 120 minutes. Scaled score 100–1,000 with passing mark of 700.",
-    "blueprintVersion": "v1.0 • 2026 Exam Guide",
-    "lastVerifiedDate": "2026-12-09",
+    "scoringType": "Scaled (100\u20131000)",
+    "scoringNote": "40\u201360 questions in 120 minutes. Scaled score 100\u20131,000 with passing mark of 700.",
+    "blueprintVersion": "v1.0 \u2022 2026 Exam Guide",
+    "lastVerifiedDate": "2026-12-15",
     "officialSourceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/azure-security-engineer/",
     "domains": [
-      { "name": "Manage Identity and Access", "weight": 27 },
-      { "name": "Secure Networking", "weight": 22 },
-      { "name": "Secure Compute, Storage, and Databases", "weight": 22 },
-      { "name": "Manage Security Operations", "weight": 29 }
+      {
+        "name": "Manage Identity and Access",
+        "weight": 27
+      },
+      {
+        "name": "Secure Networking",
+        "weight": 22
+      },
+      {
+        "name": "Secure Compute, Storage, and Databases",
+        "weight": 22
+      },
+      {
+        "name": "Manage Security Operations",
+        "weight": 29
+      }
     ]
   },
   {
@@ -1231,22 +1396,40 @@
     "provider": "AWS",
     "code": "SCS-C02",
     "hashtag": "#AWSSecurity",
-    "title": "AWS Certified Security – Specialty",
+    "title": "AWS Certified Security \u2013 Specialty",
     "examQuestionCount": 65,
     "durationMinutes": 170,
     "passMarkDisplay": "750 / 1000",
-    "scoringType": "Scaled (100–1000)",
-    "scoringNote": "65 scenario-based questions in 170 minutes. Scaled score 100–1,000 with passing mark of 750.",
-    "blueprintVersion": "v1.0 • 2026 Exam Guide",
+    "scoringType": "Scaled (100\u20131000)",
+    "scoringNote": "65 scenario-based questions in 170 minutes. Scaled score 100\u20131,000 with passing mark of 750.",
+    "blueprintVersion": "v1.0 \u2022 2026 Exam Guide",
     "lastVerifiedDate": "2026-12-09",
     "officialSourceUrl": "https://aws.amazon.com/certification/certified-security-specialty/",
     "domains": [
-      { "name": "Threat Detection and Incident Response", "weight": 14 },
-      { "name": "Security Logging and Monitoring", "weight": 18 },
-      { "name": "Infrastructure Security", "weight": 20 },
-      { "name": "Identity and Access Management", "weight": 16 },
-      { "name": "Data Protection", "weight": 18 },
-      { "name": "Management and Security Governance", "weight": 14 }
+      {
+        "name": "Threat Detection and Incident Response",
+        "weight": 14
+      },
+      {
+        "name": "Security Logging and Monitoring",
+        "weight": 18
+      },
+      {
+        "name": "Infrastructure Security",
+        "weight": 20
+      },
+      {
+        "name": "Identity and Access Management",
+        "weight": 16
+      },
+      {
+        "name": "Data Protection",
+        "weight": 18
+      },
+      {
+        "name": "Management and Security Governance",
+        "weight": 14
+      }
     ]
   }
 ]
