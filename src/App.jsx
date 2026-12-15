@@ -2401,6 +2401,23 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                       <span className="text-slate-400 dark:text-emerald-300/70">{user ? 'Weight • Accuracy' : 'Est. Qs'}</span>
                     </div>
 
+                    <div className="rounded-2xl bg-emerald-950 text-white p-4 border border-emerald-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div>
+                        <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-300">
+                          Exam-Day Readiness Predictor
+                        </div>
+                        <p className="text-xs text-emerald-100 mt-0.5">
+                          Target <strong>{selectedCert.passMarkDisplay}</strong> • Priority domains to drill:{' '}
+                          <span className="text-amber-300 font-semibold">
+                            {[...selectedCert.domains].sort((a, b) => b.weight - a.weight).slice(0, 2).map((d) => `${d.name} (${d.weight}%)`).join(' & ')}
+                          </span>
+                        </p>
+                      </div>
+                      <span className="shrink-0 px-3 py-1 rounded-full bg-emerald-900 border border-emerald-700 text-[11px] font-mono font-bold text-emerald-200">
+                        {selectedCert.examQuestionCount} Qs • {selectedCert.durationMinutes}m
+                      </span>
+                    </div>
+
                     <ExamNotesBox certId={selectedCert.id} certCode={selectedCert.code} />
 
                     <div className="space-y-3">
@@ -2419,6 +2436,23 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                                 <span className="text-slate-500 dark:text-emerald-200/80">
                                   {dom.weight}% (~{estQs} Qs)
                                 </span>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    const domQs = (questions || []).filter((q) => q.domain === dom.name);
+                                    const picked = shuffleArray(domQs.length ? domQs : questions || []).slice(0, 15);
+                                    if (picked.length) {
+                                      setSessionQuestions(picked);
+                                      setCurrentIndex(0);
+                                      setUserAnswers({});
+                                      setShowExplanation({});
+                                      setMode('practice');
+                                    }
+                                  }}
+                                  className="px-2 py-0.5 rounded-md bg-emerald-100 hover:bg-emerald-200 dark:bg-emerald-900 dark:hover:bg-emerald-800 text-emerald-800 dark:text-emerald-200 font-bold text-[10px] cursor-pointer"
+                                >
+                                  Drill 15 Qs →
+                                </button>
                                 {user &&
                                   (acc !== null && acc !== undefined ? (
                                     <span
