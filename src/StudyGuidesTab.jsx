@@ -967,17 +967,14 @@ export default function StudyGuidesTab({
                         {planDays}-Day Study Plan — {activeDeck.code}
                       </h3>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => downloadStudyPlanIcs(activeDeck, schedule)}
-                      className="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-bold cursor-pointer"
-                    >
-                      Add to Calendar (.ics)
-                    </button>
-                        {planDays}-Day Study Plan — {activeDeck.code}
-                      </h3>
-                    </div>
                     <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => downloadStudyPlanIcs(activeDeck, schedule)}
+                        className="px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-emerald-950 text-[11px] font-bold cursor-pointer"
+                      >
+                        Add to Calendar (.ics)
+                      </button>
                       {[7, 14, 30].map((d) => (
                         <button
                           key={d}
