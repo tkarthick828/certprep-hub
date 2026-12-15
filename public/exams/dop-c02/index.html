@@ -169,6 +169,21 @@
               <p>Local caching combined with exponential backoff significantly reduces direct API calls to Secrets Manager during concurrent deployments. This prevents throttling while maintaining strict enterprise security standards for credential management.</p>
             </details>
           </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 3 · Configuration Management and IaC</span></div>
+            <p><strong>Your team runs large Terraform apply operations that generate hundreds of concurrent requests to the AWS EC2 API, frequently hitting rate limits. You need to optimize the Terraform configuration to prevent these HTTP 429 throttling errors during large infrastructure scale-outs.</strong></p>
+            <ol type="A">
+              <li>Increase the Terraform parallel execution count to maximum levels so that all API requests are dispatched simultaneously in a single burst.</li>
+              <li>Tune the AWS provider retry configuration blocks and decrease the parallelism parameter value during high-load terraform apply runs.</li>
+              <li>Delete all existing EC2 security groups before every apply to clear out API request queues and speed up subsequent calls.</li>
+              <li>Migrate all Terraform infrastructure definitions to use local mocking providers that never communicate with real AWS endpoints.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (B) &amp; Explanation</summary>
+              <p>Tuning provider retries and decreasing the parallelism parameter spreads out API requests over a longer window, effectively staying beneath AWS service rate limits. This resolves HTTP 429 throttling errors cleanly.</p>
+            </details>
+          </div>
       </section>
       <section class="card">
         <h2>Explore Related Certification Tracks</h2>

@@ -168,6 +168,21 @@
               <p>Batching CI builds and using selective path filters minimizes unnecessary webhook invocations and pipeline executions, directly resolving platform throttling. This targeted approach prevents wasted compute resources while maintaining rapid feedback loops for modified source code paths.</p>
             </details>
           </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 3 · Design and Implement a Source Control Strategy</span></div>
+            <p><strong>An enterprise development team running large-scale monorepos in Azure Repos experiences severe clone performance degradation and unexpected storage quota alerts on developer workstations. Security compliance mandates that developers retain access to full commit histories while minimizing local disk footprint and network bandwidth consumption during initial repository initialization. Which Git clone strategy best satisfies these strict performance and storage requirements?</strong></p>
+            <ol type="A">
+              <li>Disable the garbage collection background maintenance daemon across all developer workstations to optimize local disk caching.</li>
+              <li>Perform a standard full clone operation every single morning before starting development work to guarantee total revision history.</li>
+              <li>Convert the entire monorepository architecture into multiple isolated submodules managed through external shell scripts.</li>
+              <li>Execute a shallow clone using the depth parameter combined with sparse checkout rules to download only necessary files.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (D) &amp; Explanation</summary>
+              <p>Using a shallow clone with a limited commit depth drastically reduces initial download times and storage utilization. Combining this with sparse checkout ensures developers only pull the exact folder trees required for their specific workload.</p>
+            </details>
+          </div>
       </section>
       <section class="card">
         <h2>Explore Related Certification Tracks</h2>

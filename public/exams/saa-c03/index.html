@@ -167,6 +167,21 @@
               <p>For regional disaster recovery scenarios requiring low RTO and RPO without the high cost of active-active configurations, a pilot light or warm standby approach is ideal. Cross-region database replication ensures the RPO target is met, while automation tools allow rapid compute deployment to achieve the RTO target.</p>
             </details>
           </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 3 · Design Resilient Architectures</span></div>
+            <p><strong>An enterprise financial application runs on a fleet of Amazon EC2 instances managed by an Auto Scaling group behind an Application Load Balancer. The application is stateless, but generating user session tokens is computationally expensive. During sudden traffic spikes, instances are overwhelmed before they can initialize local caches. How should a Solutions Architect redesign the architecture to ensure high availability and smooth traffic handling during scale-out events?</strong></p>
+            <ol type="A">
+              <li>Offload session storage and frequently accessed lookup data to Amazon ElastiCache for Redis, and configure an Amazon SQS queue to buffer incoming client requests for all instances.</li>
+              <li>Attach an Amazon Elastic File System (EFS) file system configured in Max I/O mode to all EC2 instances to store local application session state and caches for the entire fleet.</li>
+              <li>Store user session data in Amazon ElastiCache for Redis shared across the Auto Scaling group, and use Amazon EC2 instance warm pools with pre-initialized application caches.</li>
+              <li>Increase the minimum and desired capacity of the Auto Scaling group to match peak load hours permanently, and scale up the instance types to larger sizes to handle spikes.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (C) &amp; Explanation</summary>
+              <p>To maintain high availability and prevent cold-start latency during scaling events, stateless applications should externalize session data to a managed in-memory store like Amazon ElastiCache, while using EC2 Auto Scaling warm pools to keep instances pre-warmed.</p>
+            </details>
+          </div>
       </section>
       <section class="card">
         <h2>Explore Related Certification Tracks</h2>

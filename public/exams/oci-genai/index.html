@@ -167,6 +167,21 @@
               <p>OCI Generative AI fine-tuning datasets require JSONL (JSON Lines) format where each line is a valid, independent JSON object containing the required prompt and completion keys. Standard multi-line JSON arrays will cause immediate validation parsing failures.</p>
             </details>
           </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 3 · OCI Generative AI Service</span></div>
+            <p><strong>Your organization requires strict auditing and compliance tracking for all user interactions with the OCI Generative AI service to detect potential prompt injection attacks and unauthorized data exfiltration. Which OCI service should you integrate with Generative AI to capture immutable logs of all API invocations and administrative actions?</strong></p>
+            <ol type="A">
+              <li>OCI Audit service to automatically record all API calls, service events, and administrative actions.</li>
+              <li>OCI Logging Analytics to perform real-time sentiment analysis on user chat transcripts.</li>
+              <li>OCI Events service to trigger automated remediation scripts whenever prompt latency exceeds thresholds.</li>
+              <li>OCI Application Performance Monitoring to trace microservice execution paths across the cluster.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (A) &amp; Explanation</summary>
+              <p>OCI Audit automatically records API calls and administrative events for OCI Generative AI, providing the required immutable audit trail for compliance. This natively captures who made requests and when without needing custom instrumentation.</p>
+            </details>
+          </div>
       </section>
       <section class="card">
         <h2>Explore Related Certification Tracks</h2>

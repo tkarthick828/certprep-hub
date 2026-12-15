@@ -171,6 +171,21 @@
               <p>Placing critical hierarchical chunks at the extreme beginning and end of the prompt window harnesses positional awareness while keeping the static prefix cacheable. This directly solves the lost-in-the-middle problem without violating the strict latency SLA.</p>
             </details>
           </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 3 · Model Selection and Optimization</span></div>
+            <p><strong>A quantitative risk engine processes 15,000 independent compliance classification prompts hourly. To minimize infrastructure expenditure and maximize throughput under a 1.2-second response latency cap without altering existing prompt templates, which architectural integration pattern should the systems engineering team adopt?</strong></p>
+            <ol type="A">
+              <li>Submit high-volume classification requests asynchronously using the Anthropic Message Batches API for fifty percent cost reduction</li>
+              <li>Deploy a distributed cluster of local open-source proxy nodes to front-end synchronous API endpoints with heavy load shedding during peak hours</li>
+              <li>Implement client-side multi-threading with aggressive exponential backoff algorithms over standard synchronous API connections to boost throughput</li>
+              <li>Construct a complex multi-stage MapReduce pipeline utilizing intermediate Redis caching layers for redundant payload queries across all the nodes</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (A) &amp; Explanation</summary>
+              <p>The Message Batches API natively handles asynchronous high-throughput workloads at half the cost while adhering to non-blocking SLA requirements. It requires zero prompt modifications and decouples non-urgent classification jobs from synchronous bottlenecks.</p>
+            </details>
+          </div>
       </section>
       <section class="card">
         <h2>Explore Related Certification Tracks</h2>

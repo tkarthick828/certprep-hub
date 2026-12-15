@@ -167,6 +167,21 @@
               <p>Read Scale-Out offloads read-intensive reporting traffic to a secondary replica, effectively reducing the compute load on the primary node. This approach resolves the 40501 throttling errors without requiring an upgrade to a more expensive service tier.</p>
             </details>
           </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 3 · Design Data Storage Solutions</span></div>
+            <p><strong>An enterprise application stores millions of small JSON documents in Azure Cosmos DB using the SQL API. Recently, latency has spiked during peak hours, and monitoring indicates that the workload is frequently exceeding the provisioned Request Units (RUs) per second, causing 429 errors. The data access pattern is highly uniform across all partition keys. What architectural adjustment should you perform to resolve these throughput limitations while minimizing additional operational costs?</strong></p>
+            <ol type="A">
+              <li>Enable Autoscale provisioned throughput on the container to allow the system to automatically adjust RUs based on the current load.</li>
+              <li>Switch the Cosmos DB account consistency level from Strong to Eventual to reduce the computational overhead of the replication process.</li>
+              <li>Implement a synthetic partition key strategy to distribute the workload more effectively across available physical partitions.</li>
+              <li>Deploy a secondary Azure Cache for Redis instance to store frequently accessed JSON documents and reduce direct database query frequency.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (A) &amp; Explanation</summary>
+              <p>Autoscale provisioned throughput is the most efficient way to handle variable workloads by dynamically scaling RUs based on demand. This prevents 429 errors during peaks while scaling down during idle times to keep overall costs within the budget.</p>
+            </details>
+          </div>
       </section>
       <section class="card">
         <h2>Explore Related Certification Tracks</h2>

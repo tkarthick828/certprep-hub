@@ -169,6 +169,21 @@
               <p>Implementing dynamic prompt trimming and semantic caching directly reduces redundant token consumption and avoids rate limits while preserving essential context. This approach protects system quotas and stabilizes performance during high-volume enterprise traffic spikes.</p>
             </details>
           </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 3 · Prompt Engineering</span></div>
+            <p><strong>An Agentforce deployment is experiencing severe latency and intermittent throttling during peak business hours. The application processes massive customer transcripts that frequently exceed the maximum context window limits of the underlying foundation models. You must resolve these throughput bottlenecks while strictly adhering to enterprise data retention policies and minimizing operational costs.</strong></p>
+            <ol type="A">
+              <li>Deploy a sliding-window summarization mechanism to compress prior conversation turns before injecting them into active prompts.</li>
+              <li>Permanently upgrade the underlying foundation model tier to a significantly larger model architecture with higher token pricing.</li>
+              <li>Store all raw chat transcripts inside uncompressed prompt string variables to guarantee complete historical conversational visibility.</li>
+              <li>Disable all asynchronous execution flows and force every incoming customer service request to process on a single dedicated thread.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (A) &amp; Explanation</summary>
+              <p>Sliding-window summarization compresses older conversational history into concise summaries, fitting securely within context windows and reducing token consumption. This effectively eliminates throttling and latency while preserving essential contextual information.</p>
+            </details>
+          </div>
       </section>
       <section class="card">
         <h2>Explore Related Certification Tracks</h2>

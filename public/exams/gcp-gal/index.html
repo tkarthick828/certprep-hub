@@ -167,6 +167,21 @@
               <p>Granting the fine-grained roles/aiplatform.user role directly on the specific endpoint resource enforces strict least privilege. This prevents excessive global permissions across your entire project while securely authorizing only the designated service accounts.</p>
             </details>
           </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 3 · Fundamentals of Generative AI</span></div>
+            <p><strong>Compliance regulations require your financial services firm to maintain immutable audit trails for all generative AI model decisions, capturing exact prompt inputs, model parameters, and output responses. Which Google Cloud service combination should you configure to satisfy these strict forensic requirements?</strong></p>
+            <ol type="A">
+              <li>Enable Cloud Audit Logs for Data Access alongside Vertex AI model monitoring and secure long-term export into Cloud Storage buckets.</li>
+              <li>Store all incoming user prompts and outgoing model answers in a temporary local volatile memory cache on the client application server.</li>
+              <li>Rely on ephemeral console output logs that automatically flush and disappear every time the virtual machine instance restarts.</li>
+              <li>Disable all logging and monitoring features to optimize inference latency and reduce total cloud storage consumption overhead.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (A) &amp; Explanation</summary>
+              <p>Enabling Data Access Cloud Audit Logs alongside secure long-term export provides an immutable, verifiable record of all interactions. This satisfies rigorous financial regulatory frameworks for model explainability and compliance auditing.</p>
+            </details>
+          </div>
       </section>
       <section class="card">
         <h2>Explore Related Certification Tracks</h2>

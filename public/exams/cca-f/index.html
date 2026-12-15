@@ -168,6 +168,21 @@
               <p>A semantic tool router reduces the search space for the model, significantly improving tool selection accuracy while enforcing schema compliance at the gateway level. This pattern minimizes runtime failures and mitigates injection risks by strictly controlling the available tool surface.</p>
             </details>
           </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 3 · Claude Code Configuration &amp; Workflows</span></div>
+            <p><strong>Your engineering org of 50 developers uses Claude Code across a complex monorepo. You must enforce uniform linting, test patterns, and architectural constraints during automated refactoring sessions without manual prompt entry. The solution must be version-controlled, immutable, and automatically applied to all local developer environments to prevent drift from established standards. Which configuration architecture ensures global consistency while maintaining developer velocity and strict adherence to repository-level coding standards?</strong></p>
+            <ol type="A">
+              <li>Implement a centralized .claude/config.json with strict schema validation enforced by a Git-hook that blocks commits violating the repository rules.</li>
+              <li>Distribute a custom CLI wrapper that injects environment-specific system prompts into the Claude Code session based on the current working directory.</li>
+              <li>Deploy a global .claude-config.yaml file at the monorepo root that is automatically ingested by the Claude Code CLI at the start of every session.</li>
+              <li>Utilize a remote configuration service that fetches architectural constraints via API and dynamically updates local session prompts during initialization.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (C) &amp; Explanation</summary>
+              <p>A root-level .claude-config.yaml file provides a native, version-controlled mechanism that Claude Code automatically discovers and applies to all sessions. This pattern ensures consistent enforcement across the monorepo without requiring custom wrappers or external API dependencies.</p>
+            </details>
+          </div>
       </section>
       <section class="card">
         <h2>Explore Related Certification Tracks</h2>

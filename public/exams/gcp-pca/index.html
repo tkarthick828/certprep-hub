@@ -169,6 +169,21 @@
               <p>Using a connection pooler like PgBouncer effectively manages the number of active connections to Cloud SQL, preventing the exhaustion of the connection limit. This architecture allows the application to scale efficiently without requiring expensive, constant database upgrades.</p>
             </details>
           </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 3 · Managing and Provisioning a Solution Infrastructure</span></div>
+            <p><strong>A global retail firm is migrating a legacy batch processing system to Google Cloud. The architecture uses Cloud Storage buckets for raw data ingestion, but the processing jobs frequently trigger 'Quota Exceeded' errors on API requests. The team needs to optimize throughput for thousands of small files while staying within project quotas. They require a solution that manages request rate limits and reduces the latency of file access without increasing infrastructure management overhead significantly.</strong></p>
+            <ol type="A">
+              <li>Deploy a dedicated Cloud Dataflow job to act as an intermediary buffer for all file operations to ensure requests are throttled and queued properly.</li>
+              <li>Increase the global API quota limit for the Google Cloud Storage service by requesting a quota adjustment through the Google Cloud console IAM.</li>
+              <li>Reorganize the bucket naming structure into a hierarchical prefix pattern to distribute load and avoid hitting object rate limits per directory path.</li>
+              <li>Implement exponential backoff with request batching in the application code to handle transient rate limits and optimize API call efficiency.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (D) &amp; Explanation</summary>
+              <p>Exponential backoff with jitter is the recommended practice for handling transient API rate limits, while batching reduces the total number of individual requests. This approach directly addresses the root cause of 'Quota Exceeded' errors without incurring additional costs.</p>
+            </details>
+          </div>
       </section>
       <section class="card">
         <h2>Explore Related Certification Tracks</h2>

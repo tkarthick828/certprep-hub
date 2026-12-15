@@ -168,6 +168,21 @@
               <p>Bulk API 2.0 is specifically architected to process millions of records asynchronously with parallel processing, which prevents governor limit exceptions during large data loads. It handles heavy enterprise data volumes far more efficiently than synchronous REST calls or manual UI workflows.</p>
             </details>
           </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 3 · Data Modeling and Management</span></div>
+            <p><strong>A retail corporation needs to track inventory levels across multiple warehouses. Each warehouse must maintain a master relationship with specific product inventory line items, but inventory line items must also be able to exist independently and be reassigned to different warehouses if facility closures occur. Which relationship type should the Platform App Builder implement between the Warehouse object and the Inventory Item object?</strong></p>
+            <ol type="A">
+              <li>Implement a master-detail relationship with reparenting enabled, ensuring that inventory line items can be seamlessly moved between different parent warehouses.</li>
+              <li>Create a lookup relationship on the Inventory Item object pointing to the Warehouse object, allowing records to remain independent during warehouse updates.</li>
+              <li>Establish a junction object with dual master-detail relationships connecting the warehouse catalog directly to the isolated inventory line items.</li>
+              <li>Deploy a hierarchical relationship field that links inventory records together in a recursive tree structure across multiple enterprise facilities.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (B) &amp; Explanation</summary>
+              <p>A lookup relationship allows the detail records to exist independently of the parent and permits reassigning the parent easily without strict cascading deletion behaviors. This directly fulfills the requirement for independent existence and facility reassignment.</p>
+            </details>
+          </div>
       </section>
       <section class="card">
         <h2>Explore Related Certification Tracks</h2>

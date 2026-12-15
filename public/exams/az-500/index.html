@@ -167,6 +167,21 @@
               <p>Azure Firewall acts as a stateful filter; therefore, explicit network rules are required to permit inter-spoke traffic traversing the hub. Defining these rules within a network rule collection ensures the firewall correctly inspects and forwards the traffic packets.</p>
             </details>
           </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 3 · Secure Networking</span></div>
+            <p><strong>A production application hosted on an Azure Virtual Machine uses a public-facing Azure Load Balancer. You recently implemented a Network Security Group on the backend subnet, and now all inbound traffic is being dropped despite having an explicit allow rule for port 443. You observe that the Load Balancer health probes are failing. What is the most likely cause and the necessary remediation step to restore service connectivity while adhering to security best practices?</strong></p>
+            <ol type="A">
+              <li>The NSG is missing a rule to allow traffic from the Internet service tag, which is required for any VM associated with a load balancer.</li>
+              <li>The backend Virtual Machine lacks a public IP address, which prevents the Load Balancer from successfully routing inbound traffic packets.</li>
+              <li>The Load Balancer health probe source IP address is blocked by the NSG, so you must add an allow rule for the AzureLoadBalancer service tag.</li>
+              <li>The backend pool configuration is misaligned with the VM network interface, necessitating a recreation of the entire load balancer resource.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (C) &amp; Explanation</summary>
+              <p>Azure Load Balancer health probes originate from a specific infrastructure IP range; blocking this range causes the load balancer to mark instances as unhealthy. Adding an allow rule for the 'AzureLoadBalancer' service tag ensures probe traffic is permitted, restoring backend availability.</p>
+            </details>
+          </div>
       </section>
       <section class="card">
         <h2>Explore Related Certification Tracks</h2>

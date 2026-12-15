@@ -169,6 +169,21 @@
               <p>Prompt caching enables reusable storage of static document schemas and prefix context, drastically reducing input token costs for high-volume runs. This lowers expenses below budget limits without sacrificing extraction accuracy.</p>
             </details>
           </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 3 · Workflow Design and Integration</span></div>
+            <p><strong>A financial analytics platform processes real-time earnings transcripts through a large language model, experiencing a 500% traffic surge during market volatility. The integration must guarantee delivery within a strict 60-second window while optimizing API expenditure and preventing HTTP 429 rate limit exceptions during peak concurrency loads.</strong></p>
+            <ol type="A">
+              <li>Implement a priority message queue with adaptive token-bucket rate limiting and asynchronous worker pools to smooth out traffic spikes</li>
+              <li>Execute all incoming requests synchronously using multi-threaded client applications that aggressively retry failed calls on HTTP 429</li>
+              <li>Drop excess requests immediately at the API gateway when concurrency exceeds baseline thresholds to protect downstream token budget limits</li>
+              <li>Cache all dynamic financial earnings transcripts in a global static content delivery network edge to bypass model inference entirely</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (A) &amp; Explanation</summary>
+              <p>An asynchronous message queue with adaptive token-bucket throttling smooths traffic spikes, preventing rate limit errors and guaranteeing delivery within the 60-second SLA. This architecture optimizes resource utilization during peak volatility without dropping requests.</p>
+            </details>
+          </div>
       </section>
       <section class="card">
         <h2>Explore Related Certification Tracks</h2>

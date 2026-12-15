@@ -169,6 +169,21 @@
               <p>The AWS CLI validate-logs command uses the public key stored in the private key's corresponding file to verify the digital signatures of the log files. This directly confirms whether log files were modified, deleted, or unchanged since delivery.</p>
             </details>
           </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 3 · Security Logging and Monitoring</span></div>
+            <p><strong>A security engineer must configure AWS Config to record resource configurations across an entire AWS Organization. The environment contains hundreds of existing accounts and numerous newly provisioned accounts managed through AWS Control Tower. The compliance team requires that all accounts automatically record all current and future supported regional resource types without manual administrative intervention in each individual spoke account.</strong></p>
+            <ol type="A">
+              <li>Deploy an AWS CloudFormation StackSets template to every spoke account to enable AWS Config recorders and S3 buckets.</li>
+              <li>Create an AWS Config multi-account aggregator in the management account and use service control policies to enforce recording.</li>
+              <li>Configure an organization conformance pack with delegated administrator access enabled for automated recorder deployment.</li>
+              <li>Use AWS CloudTrail Lake to ingest organization-wide API activity and create custom selectors for resource configurations.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (C) &amp; Explanation</summary>
+              <p>Using an organization conformance pack with a delegated administrator allows centralized deployment and automated recording across all existing and future organization accounts. This fulfills the requirement without manual setup.</p>
+            </details>
+          </div>
       </section>
       <section class="card">
         <h2>Explore Related Certification Tracks</h2>

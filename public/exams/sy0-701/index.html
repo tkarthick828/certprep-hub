@@ -168,6 +168,21 @@
               <p>Data exfiltration via command and control (C2) involves compromised internal hosts reaching out to external attacker-controlled infrastructure, frequently using standard ports like HTTPS (443) to blend in with normal enterprise traffic while leaking sensitive data.</p>
             </details>
           </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 3 · Threats, Vulnerabilities, and Mitigations</span></div>
+            <p><strong>An organization is deploying a new web application and wants to protect session cookies from being accessed by malicious JavaScript in the event of an XSS vulnerability. Which of the following cookie flags should the development team implement?</strong></p>
+            <ol type="A">
+              <li>SameSite, which restricts the browser from sending cookies with cross-site requests to prevent cross-site request forgery attacks.</li>
+              <li>Secure, which ensures that the cookie is only transmitted over encrypted HTTPS connections to prevent sniffing on the network.</li>
+              <li>Domain, which defines the specific host or subdomains that are authorized to receive the cookie during an HTTP request cycle.</li>
+              <li>HttpOnly, which prevents client-side scripts from accessing the cookie, effectively mitigating XSS-based token theft.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (D) &amp; Explanation</summary>
+              <p>The HttpOnly attribute instructs the browser that the cookie should not be accessible via client-side scripts (such as document.cookie), providing a strong defense-in-depth mechanism against session hijacking via XSS.</p>
+            </details>
+          </div>
       </section>
       <section class="card">
         <h2>Explore Related Certification Tracks</h2>

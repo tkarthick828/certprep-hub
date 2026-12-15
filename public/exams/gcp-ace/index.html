@@ -168,6 +168,21 @@
               <p>A regional Filestore instance provides fully managed, highly available shared storage accessible across multiple zones with full POSIX compliance. This directly fulfills the architectural requirement for multi-zone Compute Engine file sharing.</p>
             </details>
           </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 3 · Deploying and implementing a cloud solution</span></div>
+            <p><strong>A high-traffic e-commerce platform runs containerized web services on Google Kubernetes Engine (GKE) handling sudden flash sales. The system architecture requires dynamic horizontal scaling driven directly by incoming HTTP requests per second (RPS) and latency metrics rather than lagging CPU or memory utilization thresholds. How should you implement this scaling strategy?</strong></p>
+            <ol type="A">
+              <li>Deploy the Kubernetes Event-driven Autoscaling operator integrated with an Ingress controller emitting request metrics</li>
+              <li>Configure the standard Kubernetes Horizontal Pod Autoscaler using custom metrics exposed by an application monitoring agent</li>
+              <li>Utilize the native Compute Engine managed instance group autoscaler based on load balancer backend utilization levels</li>
+              <li>Implement a cron-based scaling schedule that scales up replica counts aggressively ahead of anticipated traffic spikes</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (A) &amp; Explanation</summary>
+              <p>Deploying the Kubernetes Event-driven Autoscaling operator enables fine-grained pod scaling based on external event metrics like HTTP RPS. This allows the GKE cluster to react instantly to traffic fluctuations rather than waiting for resource saturation.</p>
+            </details>
+          </div>
       </section>
       <section class="card">
         <h2>Explore Related Certification Tracks</h2>

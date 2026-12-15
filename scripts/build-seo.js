@@ -266,7 +266,7 @@ for (const cert of catalog) {
         .join('\n          ')
     : '';
 
-  const samples = pickSampleQuestions(cert.id, 2);
+  const samples = pickSampleQuestions(cert.id, 3);
   const sampleHtml = samples.length
     ? `
       <section class="card">
@@ -447,6 +447,35 @@ const policyPages = [
           <a class="btn-primary" href="${SITE_URL}/">Browse All ${catalog.length} Certifications</a>
           <a class="btn-secondary" href="${SITE_URL}/contact/">Contact Editorial Team</a>
         </div>
+      </article>
+    `,
+  },
+  {
+    slug: 'disclaimer',
+    title: `Disclaimer | ${BRAND_NAME}`,
+    description: `Independent educational disclaimer and trademark notice for ${BRAND_NAME} (aimockcerts.com).`,
+    mainHtml: `
+      <article class="card">
+        <h1>Disclaimer &amp; Trademark Notice</h1>
+        <p><strong>${BRAND_NAME}</strong> (<a href="${SITE_URL}/">${SITE_URL}</a>) is an independent educational study platform and is <strong>not affiliated with, endorsed by, or sponsored by</strong> Anthropic, Amazon Web Services (AWS), Microsoft, Google, Salesforce, Oracle, PMI, CompTIA, Databricks, or GitHub.</p>
+        <p>All certification titles, exam codes, and trademarks belong to their respective owners. All practice questions are original scenario-based simulations designed to align with official 2026 exam blueprints.</p>
+      </article>
+    `,
+  },
+  {
+    slug: 'privacy-policy',
+    title: `Privacy Policy | ${BRAND_NAME}`,
+    description: `Privacy Policy, Google AdSense cookie disclosure, GDPR/CCPA/DPDP rights, and opt-out links for ${BRAND_NAME}.`,
+    mainHtml: `
+      <article class="card">
+        <h1>Privacy Policy</h1>
+        <p><strong>${BRAND_NAME}</strong> (<a href="${SITE_URL}/">${SITE_URL}</a>) respects your privacy. This policy explains how we handle data, cookies, and third-party advertising.</p>
+        <h2>1. Google AdSense &amp; Cookies</h2>
+        <p>We use Google AdSense to display ads. Third-party vendors, including Google, use cookies (including the DoubleClick DART cookie) to serve ads based on your prior visits to this site or other websites. You may opt out of personalized advertising by visiting <a href="https://adssettings.google.com" rel="noopener noreferrer">Google Ads Settings</a>.</p>
+        <h2>2. Local Storage &amp; Telemetry</h2>
+        <p>Your quiz progress, bookmarks, and daily puzzle streaks are stored locally in your browser via <code>localStorage</code>. We do not sell personal information.</p>
+        <h2>3. Your Rights (GDPR / CCPA / DPDP)</h2>
+        <p>You may clear your browser storage at any time or contact <a href="mailto:admin@aimockcerts.com">admin@aimockcerts.com</a> for any privacy inquiries.</p>
       </article>
     `,
   },

@@ -167,6 +167,21 @@
               <p>Native HTTP API JWT authorizers offload cryptographic validation of external OIDC tokens directly to the API Gateway edge, ensuring minimal latency without custom code overhead. Validating the issuer and audience claims natively enforces strict security boundaries while meeting the sub-30ms SLA.</p>
             </details>
           </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 3 · Security</span></div>
+            <p><strong>A microservice deployment on Amazon ECS using the Fargate launch type needs to ingest database connection secrets stored securely in AWS Secrets Manager during container initialization. Security policies prohibit plaintext environment variable definitions in task definitions and require automated secret rotation compatibility. What is the recommended architectural mechanism to provide these credentials?</strong></p>
+            <ol type="A">
+              <li>Hardcode the encrypted connection string inside the application source code bundle and decrypt it dynamically via application logic during the runtime phase</li>
+              <li>Embed a lightweight bootstrap script inside the container entrypoint that queries the AWS CLI to fetch secrets using static IAM keys stored in the task definition</li>
+              <li>Store the database credentials inside an encrypted parameter in Systems Manager and mount it as a volume mapped to the host instance for the container to read</li>
+              <li>Reference the secret ARN directly within the container definition secrets section and grant the execution role read access to the secret</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (D) &amp; Explanation</summary>
+              <p>Referencing the secret ARN in the task definition secrets section allows ECS Fargate to inject the secret securely into the container at startup. Granting the execution role read access ensures compliance without exposing credentials in plaintext configurations.</p>
+            </details>
+          </div>
       </section>
       <section class="card">
         <h2>Explore Related Certification Tracks</h2>

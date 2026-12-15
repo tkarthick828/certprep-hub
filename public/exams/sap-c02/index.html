@@ -167,6 +167,21 @@
               <p>Elastic Beanstalk provides native support for blue/green deployments through environment swapping, which minimizes downtime and operational overhead. It automatically manages the underlying EC2 resources and load balancers, ensuring consistent environment state through configuration templates.</p>
             </details>
           </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 3 · Design for New Solutions</span></div>
+            <p><strong>A financial firm needs to deploy a serverless API on AWS Lambda that must remain compliant with strict regulatory logging requirements. The architecture must ensure that all API calls are logged, and any failed requests trigger an automated alert to the security operations center. The solution must minimize developer intervention for managing log aggregation across multiple AWS accounts while ensuring that the audit trail is immutable and encrypted at rest using a customer-managed KMS key.</strong></p>
+            <ol type="A">
+              <li>Enable AWS CloudTrail in all accounts, stream logs to a centralized S3 bucket, and use AWS Config to enforce encryption for data.</li>
+              <li>Use AWS Lambda function logging to write directly to CloudWatch Logs, then configure a Lambda subscriber to forward logs to S3.</li>
+              <li>Configure Amazon API Gateway to send logs to Amazon CloudWatch, then use Kinesis Data Firehose to aggregate logs to an S3 bucket.</li>
+              <li>Implement a custom sidecar container on AWS Fargate to intercept and forward all application logs to an external security tool.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (C) &amp; Explanation</summary>
+              <p>API Gateway integrates natively with CloudWatch for logging, and Kinesis Data Firehose provides a scalable, managed way to deliver these logs to S3. This architecture meets the requirement for automated, immutable aggregation while maintaining encryption via KMS.</p>
+            </details>
+          </div>
       </section>
       <section class="card">
         <h2>Explore Related Certification Tracks</h2>

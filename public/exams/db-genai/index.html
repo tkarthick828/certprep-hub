@@ -169,6 +169,21 @@
               <p>Databricks Model Serving endpoints require explicit access control list (ACL) assignments like CAN QUERY to enforce least-privilege security. Disabling workspace-wide public accessibility prevents unauthenticated execution by arbitrary users.</p>
             </details>
           </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 3 · Assembling and Deploying Applications</span></div>
+            <p><strong>Your company policy states that fine-tuning datasets containing proprietary code must not be stored in unencrypted locations or accessed by developers without specific clearance. You are preparing to fine-tune a model using Databricks AutoML for LLMs. What security measure must you enforce first?</strong></p>
+            <ol type="A">
+              <li>Upload the sensitive training dataset directly to an unmanaged public DBFS root folder where data scientists have full exploratory access.</li>
+              <li>Store the fine-tuning training dataset inside a Unity Catalog volume secured with customer-managed keys and strict access control privileges.</li>
+              <li>Encode the dataset files into base64 text strings and embed them directly within the static source code of the fine-tuning notebook.</li>
+              <li>Rely on temporary workspace cluster instance profiles with wildcard permissions to grant unrestricted read access across all cloud storage buckets.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (B) &amp; Explanation</summary>
+              <p>Unity Catalog volumes with customer-managed keys and strict access controls provide enterprise-grade encryption and RBAC for unstructured fine-tuning data. This satisfies stringent governance requirements for proprietary training assets.</p>
+            </details>
+          </div>
       </section>
       <section class="card">
         <h2>Explore Related Certification Tracks</h2>

@@ -169,6 +169,21 @@
               <p>The native Marketing Cloud connector leverages optimized streaming and bulk architectures designed to handle high-throughput engagement data natively without custom middleware. This approach ensures low latency and aligns with Salesforce best practices for integrated platform data streams.</p>
             </details>
           </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 3 · Data Ingestion and Modeling</span></div>
+            <p><strong>An architect is designing a Unified Individual data model in Salesforce Data Cloud for a global financial services firm. The client has strict regulatory constraints prohibiting the accidental merge of customer profiles across distinct regional regulatory boundaries. How should the identity resolution ruleset be configured to satisfy this requirement safely?</strong></p>
+            <ol type="A">
+              <li>Incorporate the specific regional country code as a required matching attribute alongside standard identifiers in every distinct match rule definition.</li>
+              <li>Execute manual profile review workflows in the data lake object layer prior to publishing unified individuals to downstream activation targets.</li>
+              <li>Apply global deterministic matching rules across all sources and utilize calculated insights to segregate unified profiles downstream.</li>
+              <li>Deploy completely separate Data Cloud business units with independent identity resolution rulesets isolated strictly by geographic boundaries.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (D) &amp; Explanation</summary>
+              <p>Isolating data into separate Data Cloud tenants or instances enforces strict regulatory compliance boundaries that cannot be guaranteed solely by shared rulesets. Separate business units or instances ensure complete physical and logical separation of sensitive regional consumer records.</p>
+            </details>
+          </div>
       </section>
       <section class="card">
         <h2>Explore Related Certification Tracks</h2>

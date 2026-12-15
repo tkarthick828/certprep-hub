@@ -170,6 +170,21 @@
               <p>Batching multiple logs into a single prompt drastically reduces the overhead of per-request headers and repeated system instructions. Using a structured schema ensures that the model provides parseable output for each individual log entry contained in the batch.</p>
             </details>
           </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 3 · Solution Design and Architecture</span></div>
+            <p><strong>A healthcare platform summarizes 45,000-token longitudinal patient records using Claude 3.5 Sonnet, with clinicians appending new 500-token progress notes several times per hour. Re-sending the entire 45,000-token history on every update is driving unsustainable token costs and pushing p95 latency above 6 seconds. Which architecture minimizes redundant input token billing while keeping clinical summaries accurate?</strong></p>
+            <ol type="A">
+              <li>Place a prompt cache breakpoint after the 45,000-token base record and append only incremental clinical notes in subsequent turns</li>
+              <li>Truncate the oldest 30,000 tokens from the patient history on each update and rely on the previous summary for historical context</li>
+              <li>Split the 45,000-token record into 15 parallel subagent calls on every note update and merge the outputs with a coordinator</li>
+              <li>Store the raw 45,000-token record in a vector database and retrieve only the top three chunks whenever a clinician appends a note</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (A) &amp; Explanation</summary>
+              <p>Placing a prompt cache breakpoint after the 45,000-token base record avoids re-processing the static history on every 500-token note update, slashing both input token costs and time-to-first-token latency. Full clinical context remains intact for accurate summarization.</p>
+            </details>
+          </div>
       </section>
       <section class="card">
         <h2>Explore Related Certification Tracks</h2>

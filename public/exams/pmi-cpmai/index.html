@@ -168,6 +168,21 @@
               <p>Federated learning ensures data sovereignty by keeping raw datasets local, while differential privacy adds noise to prevent weight-based re-identification. This satisfies both the legal requirement for data residency and the technical need to prevent sensitive information leakage.</p>
             </details>
           </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 3 · Data Understanding, Preparation, and Governance</span></div>
+            <p><strong>A financial services firm is deploying a high-frequency trading AI model. After migrating from a batch-processed pipeline to a real-time inference engine, developers notice significant model drift resulting from shifting market volatility. The governance team requires a solution that detects distribution shifts in input features against the training baseline and triggers automated retraining workflows without human intervention. What mechanism should the team implement to satisfy these performance and governance requirements?</strong></p>
+            <ol type="A">
+              <li>Deploy an automated monitoring service that calculates Kolmogorov-Smirnov statistics to trigger pipeline re-execution upon feature drift.</li>
+              <li>Establish a manual review process where data scientists audit daily model performance reports and manually initiate the model retraining job.</li>
+              <li>Implement a simple threshold-based alerting system that notifies engineers via email when inference latency exceeds predefined service SLAs.</li>
+              <li>Configure a continuous integration pipeline that automatically redeploys the model every twenty-four hours regardless of input feature variance.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (A) &amp; Explanation</summary>
+              <p>Statistical drift detection using KS tests provides a rigorous, automated method for identifying distribution shifts in real-time. This approach allows for programmatic triggering of retraining workflows, ensuring the model remains accurate in volatile environments.</p>
+            </details>
+          </div>
       </section>
       <section class="card">
         <h2>Explore Related Certification Tracks</h2>

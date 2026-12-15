@@ -168,6 +168,21 @@
               <p>Exponential backoff with jitter prevents thundering herd problems, while SQS acts as a buffer to smooth out transient traffic spikes. This pattern ensures requests are processed as throughput becomes available without overloading the model endpoint.</p>
             </details>
           </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 3 · Implementation and Integration</span></div>
+            <p><strong>Your team is building a RAG-based knowledge assistant using Amazon Bedrock and Knowledge Bases. The system requires strict data privacy, ensuring that source documents containing PII are redacted before vector embedding. The documents are stored in Amazon S3, and the embedding process must run periodically. Which architectural approach minimizes latency while ensuring compliance with internal data handling policies during the automated ingestion workflow for the vector store?</strong></p>
+            <ol type="A">
+              <li>Configure Amazon S3 Event Notifications to invoke an Amazon SageMaker Processing job that performs redaction prior to the vectorization pipeline.</li>
+              <li>Utilize the native Amazon Bedrock Knowledge Base ingestion pipeline with a custom transformation script that performs PII redaction on all data.</li>
+              <li>Store raw documents in an S3 bucket with Object Lock enabled and use an Amazon EMR cluster to redact data before indexing in OpenSearch Serverless.</li>
+              <li>Deploy an Amazon EventBridge rule that triggers an AWS Lambda function to redact PII via Amazon Comprehend before writing to the target bucket.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (D) &amp; Explanation</summary>
+              <p>EventBridge combined with Lambda provides an event-driven, serverless approach to pre-process data before it hits the Bedrock ingestion pipeline. This ensures PII is removed before it ever reaches the vector store, satisfying security requirements.</p>
+            </details>
+          </div>
       </section>
       <section class="card">
         <h2>Explore Related Certification Tracks</h2>

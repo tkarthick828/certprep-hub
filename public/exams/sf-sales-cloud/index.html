@@ -173,6 +173,21 @@
               <p>The Bulk API 2.0 job results file is the native tool for pinpointing exact record-level failures in large batch operations. It provides the precise error code and message associated with each failed record identifier.</p>
             </details>
           </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 3 · Implementation Strategies</span></div>
+            <p><strong>A Sales Cloud consultant is troubleshooting an issue where Opportunity products are not calculating prices correctly after a custom Price Book entry update. The team uses a multi-currency environment, and the error only occurs for records associated with a specific currency code in a secondary region. The system log shows no Apex errors, yet the total price remains zero. What is the most effective approach to isolate if this is a platform limitation or a configuration error?</strong></p>
+            <ol type="A">
+              <li>Deactivate the current Price Book and recreate all entries to reset the internal cache that might be causing the calculation error in the production instance.</li>
+              <li>Verify the existence of active Price Book entries for the specific currency in the secondary region and check for missing currency conversion rates.</li>
+              <li>Analyze the Organization's default currency settings and confirm that the Price Book is shared with the user profile experiencing the calculation error.</li>
+              <li>Check the field-level security settings for the Opportunity line item fields and perform a full recalculation of the affected records using a batch class.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (B) &amp; Explanation</summary>
+              <p>In multi-currency environments, missing currency conversion rates or missing entries for a specific currency are the most common causes for zero-value calculations. Validating these configuration settings directly addresses the regional discrepancy reported.</p>
+            </details>
+          </div>
       </section>
       <section class="card">
         <h2>Explore Related Certification Tracks</h2>

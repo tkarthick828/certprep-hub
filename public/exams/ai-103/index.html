@@ -168,6 +168,21 @@
               <p>Deploying dedicated service instances with private endpoints ensures complete network isolation and satisfies strict regional data residency requirements. This approach secures sensitive data pipelines while meeting low latency SLAs through localized processing.</p>
             </details>
           </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 3 · Plan and manage an Azure AI solution</span></div>
+            <p><strong>A multinational financial institution is deploying an Azure AI Language service to classify customer support tickets across multiple regional markets. To maintain optimal throughput and comply with regional data governance laws, the solution must distribute workloads across distinct geographic zones without exceeding regional transaction quotas. How should you design this multi-region deployment?</strong></p>
+            <ol type="A">
+              <li>Deploy unmanaged Docker containers across disparate public cloud providers and connect them via unsecured virtual private network tunnels.</li>
+              <li>Create a single global Azure AI Language resource located in the primary headquarters region and scale out client application threads globally.</li>
+              <li>Utilize Azure Functions running in a single region to batch all global language processing requests into a single massive transactional queue.</li>
+              <li>Deploy separate Azure AI Language resources in each required regional data center and use an Azure Traffic Manager profile to route requests.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (D) &amp; Explanation</summary>
+              <p>Deploying regional resources ensures data processing stays within required geographic boundaries, while Traffic Manager distributes load. This design maintains optimal throughput and respects regional transaction quotas and data laws.</p>
+            </details>
+          </div>
       </section>
       <section class="card">
         <h2>Explore Related Certification Tracks</h2>

@@ -168,6 +168,21 @@
               <p>Time-based retention policies locked under compliance mode prevent any user, including the root account holder, from modifying or deleting data until the retention period expires. This directly fulfills the strict regulatory immutability requirement without administrator overrides.</p>
             </details>
           </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 3 · Implement and manage storage</span></div>
+            <p><strong>An Azure Administrator is deploying a secure multi-tier application where Azure Virtual Machines require high-throughput, low-latency file shares mounted via Server Message Block 3.1.1 protocol. The security team insists that data in transit must be encrypted using SMB 3.0 or higher, and the file share must be accessible exclusively from a designated virtual network subnet. Which Azure Files configuration satisfies these specific transport and network isolation requirements?</strong></p>
+            <ol type="A">
+              <li>Deploy an Enterprise File Share tier, activate secure transfer bypass flags, and implement service endpoints on the subnet.</li>
+              <li>Create a Standard General Purpose v2 storage account, enable public network access with selected virtual network rules.</li>
+              <li>Provision a Premium FileStorage account, enable secure transfer required, and configure private endpoints on the subnet.</li>
+              <li>Configure a Blob Storage account with hierarchical namespace enabled, enforcing service principals and managed identities.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (C) &amp; Explanation</summary>
+              <p>Provisioning a Premium FileStorage account delivers high-performance SMB shares, while enabling secure transfer enforces encryption in transit. Adding private endpoints ensures the storage account is exclusively accessible from the designated virtual network subnet.</p>
+            </details>
+          </div>
       </section>
       <section class="card">
         <h2>Explore Related Certification Tracks</h2>

@@ -172,6 +172,21 @@
               <p>Platform Cache reduces redundant database queries, which directly lowers CPU consumption during transaction execution. Optimized SOQL queries minimize processing overhead by offloading data retrieval complexity to the database layer.</p>
             </details>
           </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 3 · Implementation Strategies</span></div>
+            <p><strong>A global service enterprise experiences significant latency during peak hours when thousands of agents simultaneously trigger complex Omni-Channel routing rules and flows. The current implementation uses synchronous Apex triggers on the Case object to validate routing availability against external inventory systems, causing frequent governor limit exceptions. You must redesign the integration architecture to ensure system stability, minimize execution time, and prevent the throttling of concurrent transactions while maintaining real-time routing accuracy for high-priority incoming customer support requests.</strong></p>
+            <ol type="A">
+              <li>Transition all synchronous Apex triggers to a single after-insert trigger that performs a direct callout using the Future annotation method.</li>
+              <li>Implement Platform Events to decouple the routing trigger from the external system validation, allowing for asynchronous processing of data.</li>
+              <li>Utilize the Queueable interface within the Case trigger to perform chained callouts to the inventory system to bypass current heap limits.</li>
+              <li>Migrate the inventory validation logic into a scheduled batch Apex job that runs every hour to update the Case status and routing priority.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (B) &amp; Explanation</summary>
+              <p>Platform Events enable asynchronous event-driven architecture, effectively decoupling the trigger from the callout to prevent synchronous limit exhaustion. This approach ensures high availability and scalability by processing routing logic independently of the initial record creation transaction.</p>
+            </details>
+          </div>
       </section>
       <section class="card">
         <h2>Explore Related Certification Tracks</h2>

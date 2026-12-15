@@ -6,6 +6,7 @@ export default {
     if (url.pathname === '/api/notify' && request.method === 'POST') {
       return notifyPost({ request, env, ctx });
     }
+    // Redirect /privacy-policy -> /privacy-policy/ or serve static assets cleanly
     return env.ASSETS.fetch(request);
   },
 };

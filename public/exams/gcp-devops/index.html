@@ -168,6 +168,21 @@
               <p>Configuring automated retry policies with exponential backoff and jitter directly addresses intermittent network timeouts without requiring infrastructure migrations. This targeted mitigation gracefully handles transient failures while preventing stampede effects on the upstream registry.</p>
             </details>
           </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 3 · Building and Implementing CI/CD Pipelines</span></div>
+            <p><strong>Your software development organization utilizes GitHub Actions for continuous integration and deploys artifacts to Google Cloud Artifact Registry using Workload Identity Federation. Recently, pipeline jobs started failing with authentication errors due to expired static service account keys. How should you remediate this authentication failure securely?</strong></p>
+            <ol type="A">
+              <li>Generate a master organization-level service account key with elevated permissions to bypass token expiration limits</li>
+              <li>Rotate the compromised static service account keys manually and store the new credentials within GitHub repository secrets</li>
+              <li>Upgrade the GitHub Actions runner virtual machine instances to the latest operating system patch level version</li>
+              <li>Remove all static service account keys and configure Workload Identity Federation to exchange short-lived tokens securely</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (D) &amp; Explanation</summary>
+              <p>Removing static keys and leveraging Workload Identity Federation eliminates long-lived credential risks by using short-lived tokens. This aligns with Google Cloud security best practices for external CI/CD tool authentication.</p>
+            </details>
+          </div>
       </section>
       <section class="card">
         <h2>Explore Related Certification Tracks</h2>

@@ -167,6 +167,21 @@
               <p>AWS Security Hub integrates directly with AWS Organizations to allow delegated administrator accounts to automatically aggregate security findings from all member accounts. This native capability eliminates the need for custom scripts or manual cross-account role polling configurations.</p>
             </details>
           </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 3 · Security and Compliance</span></div>
+            <p><strong>An internal compliance audit discovers that an AWS Identity and Access Management user policy contains overly permissive wildcard permissions on production Amazon DynamoDB tables. The security team must immediately enforce the principle of least privilege while ensuring that existing applications maintain access to their specific tables. Which AWS feature should the team utilize to safely identify actual permissions usage?</strong></p>
+            <ol type="A">
+              <li>IAM Access Analyzer to automatically generate scoped-down policies based on historical AWS CloudTrail access activity patterns.</li>
+              <li>Amazon CloudWatch Logs metric filters to scan for unauthorized DynamoDB table access attempts across all active production accounts.</li>
+              <li>IAM Last Accessed Information to review when specific services and actions were last used, identifying unneeded permissions for removal.</li>
+              <li>AWS Trusted Advisor security checks to automatically revoke all wildcard permissions found in identity-based policies across the organization.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (C) &amp; Explanation</summary>
+              <p>IAM Last Accessed Information provides granular data on when services and actions were last used by a principal. This visibility allows administrators to safely prune unused permissions without breaking current application dependencies.</p>
+            </details>
+          </div>
       </section>
       <section class="card">
         <h2>Explore Related Certification Tracks</h2>

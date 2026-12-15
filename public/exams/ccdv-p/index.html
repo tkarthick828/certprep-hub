@@ -171,6 +171,21 @@
               <p>Placing a fast deterministic classifier upstream correctly separates routine tasks from complex reasoning, preserving budget while routing difficult queries to Claude 3.5 Sonnet. This ensures latency remains optimal for high-throughput traffic.</p>
             </details>
           </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 3 · Advanced Agent Architecture and Orchestration</span></div>
+            <p><strong>A customer support integration maintains protracted chat transcripts stretching up to 50 conversational turns per session under heavy concurrent load. Retransmitting the entire history on every user message causes massive token bloat and severe cost escalation. Which Anthropic API optimization feature resolves this bottleneck?</strong></p>
+            <ol type="A">
+              <li>Implement prompt caching by marking stable system instructions and long conversation prefix blocks with cache control breakpoints</li>
+              <li>Truncate all incoming chat histories dynamically at exactly five turns and discard prior user context to maintain flat token usage</li>
+              <li>Compress historical user utterances into a single unstructured string using a secondary regex script before each API transmission</li>
+              <li>Store historical transcripts in an external Redis cache and inject them as dynamic tool outputs during every single model turn</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (A) &amp; Explanation</summary>
+              <p>Prompt caching allows you to cache stable conversation prefixes and system instructions, drastically reducing costs and latency for long multi-turn sessions. It avoids full re-transmission overhead while preserving exact contextual history.</p>
+            </details>
+          </div>
       </section>
       <section class="card">
         <h2>Explore Related Certification Tracks</h2>

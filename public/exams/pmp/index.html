@@ -166,6 +166,21 @@
               <p>Blue-green deployment and canary analysis provide a controlled mechanism to detect performance degradation in production before full traffic exposure. This approach isolates issues early while maintaining the ability to revert instantly if latency thresholds are breached.</p>
             </details>
           </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 3 · Process</span></div>
+            <p><strong>Your team is managing a high-stakes migration of a legacy financial system into a cloud-native architecture. The deployment pipeline consistently passes all unit tests, but integration tests frequently fail during the final promotion phase due to intermittent network configuration mismatches between staging and production environments. The project manager is tasked with ensuring environmental consistency without inflating the budget. What is the most effective strategy to resolve these recurring environment configuration discrepancies?</strong></p>
+            <ol type="A">
+              <li>Manually audit every environment configuration parameter during the weekly sprint review meeting to ensure consistency across the board.</li>
+              <li>Adopt infrastructure-as-code (IaC) templates to programmatically provision and manage environment configurations across all lifecycle stages.</li>
+              <li>Upgrade the networking hardware in the staging environment to match the production hardware specifications for perfect environment parity.</li>
+              <li>Reduce the frequency of production deployments to allow more time for manual validation of network settings by the infrastructure team.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (B) &amp; Explanation</summary>
+              <p>Infrastructure-as-code ensures that environment configurations are version-controlled and immutable, eliminating drift between staging and production. This approach guarantees that environments are identical, reducing the risk of failures caused by manual configuration errors.</p>
+            </details>
+          </div>
       </section>
       <section class="card">
         <h2>Explore Related Certification Tracks</h2>

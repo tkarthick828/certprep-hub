@@ -168,6 +168,21 @@
               <p>Default service limits restrict resource counts per tenancy to control costs and prevent unexpected consumption spikes. Submitting a formal service limit increase request through the OCI Console is the official path to raise these caps.</p>
             </details>
           </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 3 · Getting Started with OCI</span></div>
+            <p><strong>An operations engineer manages a shared Oracle Cloud Infrastructure tenancy supporting diverse corporate departments. Budget overruns occurred last month because development teams accidentally provisioned oversized graphics processing units. Which built-in OCI governance mechanism should the cloud administrator implement to proactively monitor spending and alert stakeholders before limits are breached?</strong></p>
+            <ol type="A">
+              <li>Deploy custom shell scripts executing daily API calls to manually terminate all idle compute instances across tenancies.</li>
+              <li>Configure OCI Budgets with customized threshold alerts to notify financial stakeholders when spending approaches defined caps.</li>
+              <li>Implement identity and access management dynamic groups to automatically restrict compartment write permissions at midnight.</li>
+              <li>Provision dedicated virtual cloud networks with strict ingress security lists blocking unauthorized resource creation requests.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (B) &amp; Explanation</summary>
+              <p>OCI Budgets allow administrators to set spending thresholds on tenancies or compartments and trigger automated email alerts. This provides proactive financial visibility without disrupting active developer workloads.</p>
+            </details>
+          </div>
       </section>
       <section class="card">
         <h2>Explore Related Certification Tracks</h2>

@@ -167,6 +167,21 @@
               <p>Synchronizing the sandbox ensures the testing environment matches the production configuration, which is essential for accurate validation. Updating the test classes addresses the underlying coverage requirement while maintaining the integrity of the release process.</p>
             </details>
           </div>
+        
+          <div class="sample-q">
+            <div><span class="meta-badge">Sample 3 · Process Automation and Logic</span></div>
+            <p><strong>An enterprise Salesforce developer is troubleshooting an Apex trigger failing during bulk account updates. The custom logic updates parent hierarchy records based on security profiles, but throws a System.QueryException when executed under standard user credentials due to strict sharing rules. The development team needs to enforce secure object-level access while bypassing user-specific record-level sharing constraints safely without fully disabling security enforcement globally.</strong></p>
+            <ol type="A">
+              <li>Execute the entire record retrieval and database operation logic by using the UserMode database methods.</li>
+              <li>Implement the business logic inside a class declared with the without sharing keyword modifier explicitly.</li>
+              <li>Wrap all query and DML operations inside an explicit System.runAs block configured with an integration user.</li>
+              <li>Modify the custom trigger context definition to inherit sharing rules automatically from the active profile setup.</li>
+            </ol>
+            <details>
+              <summary>Show Correct Answer (B) &amp; Explanation</summary>
+              <p>Declaring the helper class with the without sharing keyword explicitly allows the execution context to bypass record-level sharing rules while maintaining system context governance. This cleanly resolves the QueryException while preserving standard security controls.</p>
+            </details>
+          </div>
       </section>
       <section class="card">
         <h2>Explore Related Certification Tracks</h2>
