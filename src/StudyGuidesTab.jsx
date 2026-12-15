@@ -8,6 +8,36 @@ import {
 import { STUDY_DECKS } from './studyDecksData';
 import { fetchLiveManifest } from './dataClient';
 
+function downloadStudyPlanIcs(deck, schedule) {
+  const pad = (n) => String(n).padStart(2, '0');
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//AI Mock Certs//Study Plan//EN',
+  ];
+  const base = new Date();
+  schedule.forEach((s, idx) => {
+    const d = new Date(base.getTime() + idx * 86400000);
+    const ymd = `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}`;
+    lines.push(
+      'BEGIN:VEVENT',
+      `UID:${deck.id}-day-${s.dayNum}@aimockcerts.com`,
+      `DTSTART;VALUE=DATE:${ymd}`,
+      `SUMMARY:${deck.code} Day ${s.dayNum}: ${s.title}`,
+      `DESCRIPTION:${s.task} (https://aimockcerts.com/exams/${deck.id}/)`,
+      'END:VEVENT'
+    );
+  });
+  lines.push('END:VCALENDAR');
+  const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${deck.code}-${schedule.length}day-study-plan.ics`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
 function getTermComparisons(certId = '', provider = '') {
   const id = certId.toLowerCase();
   const prov = provider.toLowerCase();
@@ -934,6 +964,16 @@ export default function StudyGuidesTab({
                     <div className="flex items-center gap-2">
                       <ListChecks className="w-4 h-4 text-sky-300 shrink-0" />
                       <h3 className="text-sm sm:text-base font-extrabold">
+                        {planDays}-Day Study Plan — {activeDeck.code}
+                      </h3>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => downloadStudyPlanIcs(activeDeck, schedule)}
+                      className="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-bold cursor-pointer"
+                    >
+                      Add to Calendar (.ics)
+                    </button>
                         {planDays}-Day Study Plan — {activeDeck.code}
                       </h3>
                     </div>
