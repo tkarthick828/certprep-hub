@@ -1,5 +1,5 @@
 import QuizErrorBoundary from './QuizErrorBoundary';
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import {
   BookOpen, Clock, Award, CheckCircle2, XCircle,
   ChevronRight, ChevronLeft, ChevronDown, Flag, Hash, Layers,
@@ -13,7 +13,7 @@ import {
 import { supabase } from './supabaseClient';
 import { useLivePresence } from './useLivePresence';
 import CreatorSubmitModal from './CreatorSubmitModal';
-import PuzzlesHub from './PuzzlesHub';
+const PuzzlesHub = lazy(() => import('./PuzzlesHub'));
 import CertFinderModal from './CertFinderModal';
 import ReadinessCardActions from './ReadinessCardCanvas';
 import BookmarkPrompt from './BookmarkPrompt';
@@ -23,11 +23,11 @@ import { App as CapApp } from '@capacitor/app';
 import { fetchLiveManifest, fetchLiveQuestionBank } from './dataClient';
 import FeedbackWidget from './FeedbackWidget';
 import AuthGate from './AuthGate';
-import ForumTab from './ForumTab';
-import StudyGuidesTab from './StudyGuidesTab';
-import CompareTab from './CompareTab';
+const ForumTab = lazy(() => import('./ForumTab'));
+const StudyGuidesTab = lazy(() => import('./StudyGuidesTab'));
+const CompareTab = lazy(() => import('./CompareTab'));
 import ProfileTab from './ProfileTab';
-import TestimonialsTab from './TestimonialsTab';
+const TestimonialsTab = lazy(() => import('./TestimonialsTab'));
 import AddTestimonialBox from './AddTestimonialBox';
 import PreMockModal from './PreMockModal';
 import RequestCertModal from './RequestCertModal';
@@ -1356,6 +1356,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
           isQuizActive ? 'pb-24 sm:pb-14' : 'pb-14'
         }`}
       >
+        <Suspense fallback={<div className="py-12 text-center text-xs font-semibold text-emerald-700 dark:text-emerald-300">Loading...</div>}>
         {showPuzzlesPage && (
           <PuzzlesHub
             onBackHome={() => {
@@ -3190,6 +3191,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
               })()}
           </div>
         )}
+        </Suspense>
       </main>
 
       {/* Certificate-Specific 10-Question Pre-Mock Test Modal */}
