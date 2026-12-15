@@ -794,6 +794,19 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
   };
 
   const startSession = (chosenMode, overrideFilter = null) => {
+    const pool = questions || [];
+    if (overrideFilter && typeof overrideFilter === 'object' && overrideFilter.domain) {
+      const domQs = shuffleArray(pool.filter((q) => q.domain === overrideFilter.domain)).slice(0, overrideFilter.limit || 15);
+      if (domQs.length > 0) {
+        setSessionQuestions(domQs);
+        setCurrentIndex(0);
+        setUserAnswers({});
+        setShowExplanation({});
+        setExamSubmitted(false);
+        setMode(chosenMode);
+        return;
+      }
+    }
     requireAuth(() => launchSession(chosenMode, overrideFilter));
   };
 
@@ -2438,17 +2451,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                                 </span>
                                 <button
                                   type="button"
-                                  onClick={() => {
-                                    const domQs = (questions || []).filter((q) => q.domain === dom.name);
-                                    const picked = shuffleArray(domQs.length ? domQs : questions || []).slice(0, 15);
-                                    if (picked.length) {
-                                      setSessionQuestions(picked);
-                                      setCurrentIndex(0);
-                                      setUserAnswers({});
-                                      setShowExplanation({});
-                                      setMode('practice');
-                                    }
-                                  }}
+                                  onClick={() => startSession('practice', { domain: dom.name, limit: 15 })}
                                   className="px-2 py-0.5 rounded-md bg-emerald-100 hover:bg-emerald-200 dark:bg-emerald-900 dark:hover:bg-emerald-800 text-emerald-800 dark:text-emerald-200 font-bold text-[10px] cursor-pointer"
                                 >
                                   Drill 15 Qs →

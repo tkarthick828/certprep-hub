@@ -7,7 +7,7 @@ test.describe('AI Mock Certs Live Verification', () => {
     const pageErrors = [];
     page.on('pageerror', (err) => pageErrors.push(err.message));
 
-    await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
+    await page.goto(LIVE_URL, { waitUntil: 'domcontentloaded' });
 
     await expect(page.getByText('AI Mock Certs').first()).toBeVisible();
     await expect(
@@ -34,7 +34,7 @@ test.describe('AI Mock Certs Live Verification', () => {
   });
 
   test('3. Blueprint screen opens and displays domain weightages and quiz buttons', async ({ page }) => {
-    await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
+    await page.goto(LIVE_URL, { waitUntil: 'domcontentloaded' });
     await page.getByText(/Claude Certified Developer.*Foundations/i).first().click();
 
     await expect(page.getByText(/Syllabus Weightage/i)).toBeVisible();
@@ -43,7 +43,7 @@ test.describe('AI Mock Certs Live Verification', () => {
   });
 
   test('4. Study Guides postcard studio flips cards and advances slides', async ({ page }) => {
-    await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
+    await page.goto(LIVE_URL, { waitUntil: 'domcontentloaded' });
     await page.getByRole('button', { name: /Study Guides/i }).click();
 
     await expect(page.getByText(/SLIDE 01/i)).toBeVisible();
@@ -56,7 +56,7 @@ test.describe('AI Mock Certs Live Verification', () => {
   });
 
   test('5. Compare tab renders career roadmaps and comparison matrix', async ({ page }) => {
-    await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
+    await page.goto(LIVE_URL, { waitUntil: 'domcontentloaded' });
     await page.getByRole('button', { name: /^Compare$/i }).click();
 
     await expect(page.getByText(/Recommended Role Roadmaps/i)).toBeVisible();
@@ -64,7 +64,7 @@ test.describe('AI Mock Certs Live Verification', () => {
   });
 
   test('6. Guidance Forum and Footer Policy modals open cleanly', async ({ page }) => {
-    await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
+    await page.goto(LIVE_URL, { waitUntil: 'domcontentloaded' });
     await page.getByRole('button', { name: /Guidance Forum/i }).click();
     await expect(page.getByText(/Certification Hashtag Guidance/i)).toBeVisible();
 
@@ -74,7 +74,7 @@ test.describe('AI Mock Certs Live Verification', () => {
 
   test('7. Mobile viewport (390x844) has no horizontal page overflow', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
+    await page.goto(LIVE_URL, { waitUntil: 'domcontentloaded' });
 
     const hasHorizontalOverflow = await page.evaluate(() => {
       return document.documentElement.scrollWidth > window.innerWidth + 2;
@@ -86,7 +86,7 @@ test.describe('AI Mock Certs Live Verification', () => {
     const pageErrors = [];
     page.on('pageerror', (err) => pageErrors.push(err.message));
 
-    await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
+    await page.goto(LIVE_URL, { waitUntil: 'domcontentloaded' });
     await page.getByText(/Claude Certified Developer.*Foundations/i).first().click();
     await page.getByRole('button', { name: /Practice Mode/i }).click();
 
@@ -114,7 +114,7 @@ test.describe('AI Mock Certs Live Verification', () => {
     const pageErrors = [];
     page.on('pageerror', (err) => pageErrors.push(err.message));
 
-    await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
+    await page.goto(LIVE_URL, { waitUntil: 'domcontentloaded' });
 
     // Toggle Midnight Forest dark mode and verify html.dark class
     await page.getByRole('button', { name: /Toggle dark or light canvas/i }).click();
@@ -165,7 +165,7 @@ test.describe('AI Mock Certs Live Verification', () => {
       await route.fulfill({ status: 201, contentType: 'application/json', body: '{}' });
     });
 
-    await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
+    await page.goto(LIVE_URL, { waitUntil: 'domcontentloaded' });
 
     // Dedicated homepage hero button opens Request Certificate modal and closes via Escape
     await page.getByRole('button', { name: /Request Certificate/i }).first().click();
@@ -248,7 +248,7 @@ test.describe('AI Mock Certs Live Verification', () => {
     const pageErrors = [];
     page.on('pageerror', (err) => pageErrors.push(err.message));
 
-    await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
+    await page.goto(LIVE_URL, { waitUntil: 'domcontentloaded' });
     await page.getByRole('button', { name: /^Testimonials$/i }).click();
 
     await expect(page.getByRole('heading', { name: /Verified Candidate Testimonials/i })).toBeVisible();
@@ -262,7 +262,7 @@ test.describe('AI Mock Certs Live Verification', () => {
       { width: 375, height: 812 },
     ]) {
       await page.setViewportSize(vp);
-      await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
+      await page.goto(LIVE_URL, { waitUntil: 'domcontentloaded' });
       await page.getByRole('button', { name: /^Sign In$/i }).first().click();
       await page.getByRole('button', { name: /^Create Account$/i }).click();
 
@@ -276,7 +276,7 @@ test.describe('AI Mock Certs Live Verification', () => {
 
   test('14. Mobile viewport (375x812) has zero overflow and collapsible mobile nav menu works', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
-    await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
+    await page.goto(LIVE_URL, { waitUntil: 'domcontentloaded' });
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
     expect(overflow).toBeFalsy();
@@ -298,7 +298,7 @@ test.describe('AI Mock Certs Live Verification', () => {
 
   test('15. Search shows instant hero dropdown without scrolling and globe rotates actively', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
-    await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
+    await page.goto(LIVE_URL, { waitUntil: 'domcontentloaded' });
 
     const searchInput = page.getByPlaceholder(/Search exam code or title/i);
     await searchInput.fill('SF-AGENT');
@@ -337,7 +337,7 @@ test.describe('AI Mock Certs Live Verification', () => {
       });
     });
 
-    await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
+    await page.goto(LIVE_URL, { waitUntil: 'domcontentloaded' });
     await expect(page.getByText(/Showing 37 certification tracks/i)).toBeVisible();
     await expect(page.locator('#catalog-section').getByText(/\battempted\b/i)).toHaveCount(0);
     await expect(page.locator('#catalog-section').getByText(/Mastery:/i)).toHaveCount(0);
@@ -345,7 +345,7 @@ test.describe('AI Mock Certs Live Verification', () => {
 
   test('17. Global Candidate Tracks card displays all vendors summing to 37 and filters catalog', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 720 });
-    await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
+    await page.goto(LIVE_URL, { waitUntil: 'domcontentloaded' });
 
     const card = page.getByTestId('global-tracks-card');
     await expect(card).toBeVisible();
@@ -374,7 +374,7 @@ test.describe('AI Mock Certs Live Verification', () => {
       await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true }) });
     });
 
-    await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
+    await page.goto(LIVE_URL, { waitUntil: 'domcontentloaded' });
     await expect(page.getByText('YouTube Creators')).toBeVisible();
     await page.getByRole('button', { name: /Submit Your Course/i }).click();
     await expect(page.getByText('Feature Your YouTube Crash Course')).toBeVisible();
@@ -391,7 +391,7 @@ test.describe('AI Mock Certs Live Verification', () => {
 
   test('19. Homepage Today\'s Puzzles widget, /puzzles/ hub, and 20s Cert Finder work cleanly', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
+    await page.goto(LIVE_URL, { waitUntil: 'domcontentloaded' });
 
     await expect(page.getByText(/TODAY'S PUZZLES #/i)).toBeVisible();
     await page.getByRole('button', { name: /Find Your Cert in 20s/i }).click();
@@ -425,5 +425,13 @@ test.describe('AI Mock Certs Live Verification', () => {
   test('21. Legacy #/guides hash URL redirects cleanly to /guides', async ({ page }) => {
     await page.goto(`${LIVE_URL}/#/guides`, { waitUntil: 'networkidle' });
     await expect(page).toHaveURL(/\/guides$/);
+  });
+
+  test('22. Domain-Only 15-Q Mini-Drill launches Practice Mode from Blueprint', async ({ page }) => {
+    await page.goto(LIVE_URL, { waitUntil: 'domcontentloaded' });
+    await page.locator('#catalog-section').getByText('CCAO-F').first().click();
+    await expect(page.getByRole('button', { name: /Drill 15 Qs/i }).first()).toBeVisible();
+    await page.getByRole('button', { name: /Drill 15 Qs/i }).first().click();
+    await expect(page.getByText(/Question 1 of 15|1 \/ 15/i).first()).toBeVisible();
   });
 });
