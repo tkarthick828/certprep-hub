@@ -17,6 +17,7 @@ const PuzzlesHub = lazy(() => import('./PuzzlesHub'));
 import CertFinderModal from './CertFinderModal';
 import ReadinessCardActions from './ReadinessCardCanvas';
 import BookmarkPrompt from './BookmarkPrompt';
+import ExamNotesBox from './ExamNotesBox';
 import { getDailyPuzzleNumber } from './data/dailyPuzzles';
 import { Capacitor } from '@capacitor/core';
 import { App as CapApp } from '@capacitor/app';
@@ -2399,6 +2400,8 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                       </span>
                       <span className="text-slate-400 dark:text-emerald-300/70">{user ? 'Weight • Accuracy' : 'Est. Qs'}</span>
                     </div>
+
+                    <ExamNotesBox certId={selectedCert.id} certCode={selectedCert.code} />
 
                     <div className="space-y-3">
                       {selectedCert.domains.map((dom) => {
