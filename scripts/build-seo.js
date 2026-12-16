@@ -876,6 +876,10 @@ const urlEntries = [
   ),
   `  <url>\n    <loc>${guideUrl}</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>`,
   `  <url>\n    <loc>${SITE_URL}/cheatsheets/</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>`,
+  ...['anthropic', 'aws', 'azure', 'gcp', 'salesforce', 'oracle', 'pmi', 'comptia', 'databricks', 'github'].map(
+    (eco) =>
+      `  <url>\n    <loc>${SITE_URL}/ecosystems/${eco}/</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>`
+  ),
   ...catalog.map(
     (cert) =>
       `  <url>\n    <loc>${SITE_URL}/cheatsheets/${encodeURIComponent(cert.id)}/</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`

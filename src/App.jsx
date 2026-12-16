@@ -29,6 +29,7 @@ const StudyGuidesTab = lazy(() => import('./StudyGuidesTab'));
 const InteractiveCheatSheet = lazy(() => import('./components/InteractiveCheatSheet'));
 const InterviewPrepBlock = lazy(() => import('./components/InterviewPrepBlock'));
 const CheatSheetsHub = lazy(() => import('./components/CheatSheetsHub'));
+const EcosystemHome = lazy(() => import('./components/EcosystemHome'));
 const CompareTab = lazy(() => import('./CompareTab'));
 import ProfileTab from './ProfileTab';
 const TestimonialsTab = lazy(() => import('./TestimonialsTab'));
@@ -260,7 +261,12 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
   const [preMockOpen, setPreMockOpen] = useState(false);
   const [requestCertOpen, setRequestCertOpen] = useState(false);
   const [requestCertSeed, setRequestCertSeed] = useState('');
-  const [studyGuideTarget, setStudyGuideTarget] = useState({ deckId: null, viewMode: 'deck', nonce: 0 });
+  const [selectedEcosystem, setSelectedEcosystem] = useState(() => {
+    if (typeof window !== 'undefined' && window.location.pathname.startsWith('/ecosystems/')) {
+      return window.location.pathname.replace(/^\/ecosystems\//, '').replace(/\/$/, '') || null;
+    }
+    return null;
+  });
   const [darkSurface, setDarkSurface] = useState(() => {
     try {
       return localStorage.getItem('certprep_surface_theme') === 'dark';
@@ -2267,6 +2273,29 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
             initialViewMode={studyGuideTarget.viewMode}
             initialNonce={studyGuideTarget.nonce}
           />
+        )}
+
+        {/* ECOSYSTEM-FIRST HOME & /ecosystems/:vendor HUB */}
+        {!showPuzzlesPage && !selectedCert && (activeTab === 'home' || activeTab === 'exams') && (
+          <Suspense fallback={null}>
+            <EcosystemHome
+              catalog={catalog}
+              selectedEcosystemSlug={selectedEcosystem}
+              onSelectEcosystem={(slug) => {
+                setSelectedEcosystem(slug);
+                window.history.pushState({}, '', slug ? `/ecosystems/${slug}/` : '/');
+              }}
+              onSelectCert={(cert) => openBlueprint(cert)}
+              onOpenCheatSheets={() => {
+                setActiveTab('cheatsheets');
+                window.history.pushState({}, '', '/cheatsheets/');
+              }}
+              onOpenGuides={() => {
+                setActiveTab('guides');
+                window.history.pushState({}, '', '/guides/');
+              }}
+            />
+          </Suspense>
         )}
 
         {/* CHEAT SHEETS & INTERVIEW PREP HUB */}
