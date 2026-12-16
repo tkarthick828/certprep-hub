@@ -762,8 +762,9 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
   };
 
   const launchSession = (chosenMode, overrideFilter = null) => {
-    const activeFilter = overrideFilter ?? practiceFilter;
-    if (overrideFilter) setPracticeFilter(overrideFilter);
+    const isObjFilter = overrideFilter && typeof overrideFilter === 'object';
+    const activeFilter = isObjFilter ? overrideFilter.domain : (overrideFilter ?? practiceFilter);
+    if (overrideFilter && !isObjFilter) setPracticeFilter(overrideFilter);
 
     setAnswers({});
     setRevealed({});
@@ -784,8 +785,9 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
     } else {
       const stats = getExamStats(selectedCert.id, allQuestions);
       const filtered = shuffleArray(getFilteredPool(activeFilter, stats));
-      const limit =
-        practiceCount === 'ALL'
+      const limit = isObjFilter
+        ? overrideFilter.limit || 15
+        : practiceCount === 'ALL'
           ? filtered.length
           : Math.min(Number(practiceCount), filtered.length);
       setSessionQuestions(filtered.slice(0, limit));
