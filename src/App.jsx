@@ -267,6 +267,22 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
     }
     return null;
   });
+
+  useEffect(() => {
+    const onPopState = () => {
+      const p = window.location.pathname;
+      if (p.startsWith('/ecosystems/')) {
+        setSelectedEcosystem(p.replace(/^\/ecosystems\//, '').replace(/\/$/, '') || null);
+      } else {
+        setSelectedEcosystem(null);
+      }
+      if (p.startsWith('/cheatsheets')) setActiveTab('cheatsheets');
+      else if (p.startsWith('/guides')) setActiveTab('guides');
+      else if (p === '/' || p === '') setActiveTab('certs');
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
   const [darkSurface, setDarkSurface] = useState(() => {
     try {
       return localStorage.getItem('certprep_surface_theme') === 'dark';
