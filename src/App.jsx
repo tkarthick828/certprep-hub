@@ -271,18 +271,30 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
   useEffect(() => {
     const onPopState = () => {
       const p = window.location.pathname;
-      if (p.startsWith('/ecosystems/')) {
-        setSelectedEcosystem(p.replace(/^\/ecosystems\//, '').replace(/\/$/, '') || null);
-      } else {
+      if (p.startsWith('/exams/')) {
+        const slug = p.replace(/^\/exams\//, '').replace(/\/$/, '');
+        const found = catalog.find((c) => c.id === slug);
+        if (found) setSelectedCert(found);
         setSelectedEcosystem(null);
+        setActiveTab('certs');
+      } else {
+        setSelectedCert(null);
+        setMode(null);
+        if (p.startsWith('/ecosystems/')) {
+          setSelectedEcosystem(p.replace(/^\/ecosystems\//, '').replace(/\/$/, '') || null);
+          setActiveTab('certs');
+        } else {
+          setSelectedEcosystem(null);
+          if (p.startsWith('/cheatsheets')) setActiveTab('cheatsheets');
+          else if (p.startsWith('/guides')) setActiveTab('guides');
+          else if (p.startsWith('/compare')) setActiveTab('compare');
+          else setActiveTab('certs');
+        }
       }
-      if (p.startsWith('/cheatsheets')) setActiveTab('cheatsheets');
-      else if (p.startsWith('/guides')) setActiveTab('guides');
-      else if (p === '/' || p === '') setActiveTab('certs');
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
-  }, []);
+  }, [catalog]);
   const [darkSurface, setDarkSurface] = useState(() => {
     try {
       return localStorage.getItem('certprep_surface_theme') === 'dark';
@@ -709,6 +721,9 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
     setPickCertOpen(false);
     setActiveTab('certs');
     setSelectedCert(cert);
+    if (typeof window !== 'undefined' && window.location.pathname !== `/exams/${cert.id}/`) {
+      window.history.pushState({}, '', `/exams/${cert.id}/`);
+    }
     setMode(null);
     setPracticeFilter('All');
     setConfirmFinish(false);
