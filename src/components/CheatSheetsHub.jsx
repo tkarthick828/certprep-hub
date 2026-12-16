@@ -4,8 +4,9 @@ import { TRACKS_INDEX } from '../data/tracks/index.js';
 import InteractiveCheatSheet from './InteractiveCheatSheet.jsx';
 import InterviewPrepBlock from './InterviewPrepBlock.jsx';
 
-export default function CheatSheetsHub({ initialSlug = null, onSelectSlug, onBackHome, onStartMock }) {
+export default function CheatSheetsHub({ initialSlug = null, initialSection = 'cheatsheet', onSelectSlug, onBackHome, onStartMock }) {
   const [selectedSlug, setSelectedSlug] = useState(initialSlug);
+  const [section, setSection] = useState(initialSection);
   const [search, setSearch] = useState('');
 
   const filtered = useMemo(() => {
@@ -58,11 +59,31 @@ export default function CheatSheetsHub({ initialSlug = null, onSelectSlug, onBac
           </h1>
         </div>
 
-        <InteractiveCheatSheet
-          examSlug={activeTrack.slug}
-          onQuizMe={onStartMock ? () => onStartMock(activeTrack.slug) : undefined}
-        />
-        <InterviewPrepBlock examSlug={activeTrack.slug} />
+        <div className="flex gap-2 border-b border-slate-200 pb-3">
+          <button
+            type="button"
+            onClick={() => setSection('cheatsheet')}
+            className={`rounded-full px-4 py-1.5 text-xs font-semibold ${section === 'cheatsheet' ? 'bg-emerald-700 text-white' : 'border border-slate-300 bg-white text-slate-700'}`}
+          >
+            Interactive CLI &amp; Configs
+          </button>
+          <button
+            type="button"
+            onClick={() => setSection('scenarios')}
+            className={`rounded-full px-4 py-1.5 text-xs font-semibold ${section === 'scenarios' ? 'bg-emerald-700 text-white' : 'border border-slate-300 bg-white text-slate-700'}`}
+          >
+            Real-World Interview Scenarios
+          </button>
+        </div>
+
+        {section === 'cheatsheet' ? (
+          <InteractiveCheatSheet
+            examSlug={activeTrack.slug}
+            onQuizMe={onStartMock ? () => onStartMock(activeTrack.slug) : undefined}
+          />
+        ) : (
+          <InterviewPrepBlock examSlug={activeTrack.slug} />
+        )}
       </div>
     );
   }

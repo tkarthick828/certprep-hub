@@ -2305,6 +2305,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
           <Suspense fallback={<div className="p-8 text-center text-sm text-slate-500">Loading cheat sheets...</div>}>
             <CheatSheetsHub
               initialSlug={window.location.pathname.replace(/^\/cheatsheets\/?/, '').replace(/\/$/, '') || null}
+              initialSection={window.location.hash === '#interview-scenarios' ? 'scenarios' : 'cheatsheet'}
               onSelectSlug={(slug) => {
                 const next = slug ? `/cheatsheets/${slug}/` : '/cheatsheets/';
                 window.history.pushState({}, '', next);
