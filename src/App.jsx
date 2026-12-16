@@ -2278,7 +2278,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
         )}
 
         {/* ECOSYSTEM-FIRST HOME & /ecosystems/:vendor HUB */}
-        {!showPuzzlesPage && !selectedCert && (activeTab === 'home' || activeTab === 'exams') && (
+        {!showPuzzlesPage && !selectedCert && (activeTab === 'certs' || activeTab === 'home' || activeTab === 'exams') && (
           <Suspense fallback={null}>
             <EcosystemHome
               catalog={catalog}
