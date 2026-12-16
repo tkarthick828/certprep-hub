@@ -196,8 +196,11 @@ export default function EcosystemHome({
           <button
             type="button"
             onClick={() => {
-              if (feature.id === 'cheatsheets' || feature.id === 'interviews') onOpenCheatSheets();
-              else if (feature.id === 'guides') onOpenGuides();
+              if (feature.id === 'cheatsheets') onOpenCheatSheets('cheatsheet');
+              else if (feature.id === 'interviews') onOpenCheatSheets('scenarios');
+              else if (feature.id === 'drills') {
+                document.getElementById('ecosystems-grid')?.scrollIntoView({ behavior: 'smooth' });
+              } else if (feature.id === 'guides') onOpenGuides();
             }}
             className="shrink-0 rounded-xl bg-emerald-700 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-800"
           >
@@ -207,7 +210,7 @@ export default function EcosystemHome({
       </section>
 
       {/* 10 Ecosystem Cards */}
-      <section className="space-y-3">
+      <section id="ecosystems-grid" className="space-y-3">
         <h2 className="text-lg font-extrabold text-slate-900">Choose Your Certification Ecosystem</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {ECOSYSTEMS.map((eco) => {

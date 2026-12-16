@@ -209,6 +209,14 @@ export default function StudyGuidesTab({
 
   const activeDeckMeta = studyDecks.find((d) => d.id === selectedId) || studyDecks[0];
   const activeDeck = loadedDecks[selectedId] || { ...activeDeckMeta, topics: [] };
+
+  if (isLoadingDeck && activeDeck.topics.length === 0) {
+    return (
+      <div className="mx-auto max-w-5xl px-4 py-12 text-center text-sm text-slate-500">
+        Loading {activeDeckMeta?.code || ''} study guide...
+      </div>
+    );
+  }
   const deckDomains = Array.from(new Set(activeDeck.topics.map((t) => t.domain)));
 
   const baseTopics = shuffledIds

@@ -2478,10 +2478,10 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                     </div>
 
                     <div className="mb-4 flex flex-wrap gap-2 border-b border-slate-200 pb-3 text-xs font-semibold">
-                      <a href="#top" className="rounded-full bg-emerald-700 px-3 py-1.5 text-white">Start Mock Exam</a>
-                      <a href="#interactive-cheatsheet" className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-slate-700 hover:bg-slate-50">Interactive Cheat Sheet</a>
-                      <a href="#interview-scenarios" className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-slate-700 hover:bg-slate-50">Interview Scenarios</a>
-                      <button type="button" onClick={() => setActiveTab('guides')} className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-slate-700 hover:bg-slate-50">Blueprint &amp; Study Guide</button>
+                      <button type="button" onClick={() => startSession('practice')} className="rounded-full bg-emerald-700 px-3 py-1.5 text-white hover:bg-emerald-800">Start Mock Exam</button>
+                      <button type="button" onClick={() => { setActiveTab('cheatsheets'); window.history.pushState({}, '', `/cheatsheets/${selectedCert.id}/`); }} className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-slate-700 hover:bg-slate-50">Interactive Cheat Sheet</button>
+                      <button type="button" onClick={() => { setActiveTab('cheatsheets'); window.history.pushState({}, '', `/cheatsheets/${selectedCert.id}/#interview-scenarios`); }} className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-slate-700 hover:bg-slate-50">Interview Scenarios</button>
+                      <button type="button" onClick={() => openStudyGuideForCert(selectedCert.id)} className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-slate-700 hover:bg-slate-50">Study Guide</button>
                     </div>
 
                     <ExamNotesBox certId={selectedCert.id} certCode={selectedCert.code} />
@@ -2544,16 +2544,6 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                           </div>
                         );
                       })}
-                    </div>
-
-                    <div className="mt-8 space-y-8">
-                      <Suspense fallback={null}>
-                        <InteractiveCheatSheet
-                          examSlug={selectedCert.id}
-                          onQuizMe={() => startSession('practice')}
-                        />
-                        <InterviewPrepBlock examSlug={selectedCert.id} />
-                      </Suspense>
                     </div>
                   </div>
 
@@ -3236,16 +3226,6 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                           </div>
                         );
                       })}
-                    </div>
-
-                    <div className="mt-8 space-y-8">
-                      <Suspense fallback={null}>
-                        <InteractiveCheatSheet
-                          examSlug={selectedCert.id}
-                          onQuizMe={() => startSession('practice')}
-                        />
-                        <InterviewPrepBlock examSlug={selectedCert.id} />
-                      </Suspense>
                     </div>
 
                     <div className="flex flex-col sm:flex-row flex-wrap gap-2.5">
