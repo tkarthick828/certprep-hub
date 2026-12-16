@@ -2020,8 +2020,29 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                 )}
               </aside>
 
-              {/* Main 3-Column Certification Grid */}
+              {/* Ecosystem-First Home & /ecosystems/:vendor Hub */}
               <div id="catalog-section" ref={catalogSectionRef} className="lg:col-span-9 min-w-0 space-y-3.5 scroll-mt-20">
+                <Suspense fallback={null}>
+                  <EcosystemHome
+                    catalog={catalog}
+                    selectedEcosystemSlug={selectedEcosystem}
+                    onSelectEcosystem={(slug) => {
+                      setSelectedEcosystem(slug);
+                      window.history.pushState({}, '', slug ? `/ecosystems/${slug}/` : '/');
+                    }}
+                    onSelectCert={(cert) => openBlueprint(cert)}
+                    onOpenCheatSheets={() => {
+                      setActiveTab('cheatsheets');
+                      window.history.pushState({}, '', '/cheatsheets/');
+                    }}
+                    onOpenGuides={() => {
+                      setActiveTab('guides');
+                      window.history.pushState({}, '', '/guides/');
+                    }}
+                  />
+                </Suspense>
+                {false && (
+                <>
                 {/* Active Vendor Track Banner when a specific provider menu is clicked */}
                 {selectedVendor !== 'All' && (
                   <div className="bg-white dark:bg-[#0B1F17] border border-slate-200 dark:border-emerald-800 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 shadow-2xs">
@@ -2261,6 +2282,8 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                     <span>Request Certificate &amp; Vote</span>
                   </button>
                 </div>
+                </>
+                )}
               </div>
             </div>
           </div>
@@ -2275,29 +2298,6 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
             initialViewMode={studyGuideTarget.viewMode}
             initialNonce={studyGuideTarget.nonce}
           />
-        )}
-
-        {/* ECOSYSTEM-FIRST HOME & /ecosystems/:vendor HUB */}
-        {!showPuzzlesPage && !selectedCert && (activeTab === 'certs' || activeTab === 'home' || activeTab === 'exams') && (
-          <Suspense fallback={null}>
-            <EcosystemHome
-              catalog={catalog}
-              selectedEcosystemSlug={selectedEcosystem}
-              onSelectEcosystem={(slug) => {
-                setSelectedEcosystem(slug);
-                window.history.pushState({}, '', slug ? `/ecosystems/${slug}/` : '/');
-              }}
-              onSelectCert={(cert) => openBlueprint(cert)}
-              onOpenCheatSheets={() => {
-                setActiveTab('cheatsheets');
-                window.history.pushState({}, '', '/cheatsheets/');
-              }}
-              onOpenGuides={() => {
-                setActiveTab('guides');
-                window.history.pushState({}, '', '/guides/');
-              }}
-            />
-          </Suspense>
         )}
 
         {/* CHEAT SHEETS & INTERVIEW PREP HUB */}
