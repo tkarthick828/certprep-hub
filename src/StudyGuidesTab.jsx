@@ -5,7 +5,7 @@ import {
   LayoutGrid, Presentation, Lightbulb, HelpCircle, CheckCircle2,
   Zap, Clock, Shuffle, AlertTriangle, Hash, ListChecks
 } from 'lucide-react';
-import { STUDY_DECKS } from './studyDecksData';
+import { GUIDES_INDEX, loadGuideBySlug } from './data/guides/index.js';
 import { fetchLiveManifest } from './dataClient';
 
 function downloadStudyPlanIcs(deck, schedule) {
@@ -118,10 +118,12 @@ export default function StudyGuidesTab({
   initialViewMode = 'deck',
   initialNonce = 0,
 }) {
-  const [studyDecks, setStudyDecks] = useState(STUDY_DECKS);
+  const [studyDecks] = useState(GUIDES_INDEX);
   const [selectedId, setSelectedId] = useState(
-    initialDeckId && STUDY_DECKS.some((d) => d.id === initialDeckId) ? initialDeckId : STUDY_DECKS[0].id
+    initialDeckId && GUIDES_INDEX.some((d) => d.id === initialDeckId) ? initialDeckId : GUIDES_INDEX[0].id
   );
+  const [loadedDecks, setLoadedDecks] = useState({});
+  const [isLoadingDeck, setIsLoadingDeck] = useState(true);
   const [slideIndex, setSlideIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
   const [viewMode, setViewMode] = useState(initialViewMode || 'deck');
@@ -147,15 +149,31 @@ export default function StudyGuidesTab({
     }).then((initial) => {
       if (!cancelled && initial && typeof initial === 'object') setRecapsMap(initial);
     });
-    fetchLiveManifest('data/study-decks.json', (fresh) => {
-      if (!cancelled && Array.isArray(fresh) && fresh.length > 0) setStudyDecks(fresh);
-    }).then((initial) => {
-      if (!cancelled && Array.isArray(initial) && initial.length > 0) setStudyDecks(initial);
-    });
     return () => {
       cancelled = true;
     };
   }, []);
+
+  useEffect(() => {
+    if (!selectedId) return;
+    if (loadedDecks[selectedId]) {
+      setIsLoadingDeck(false);
+      return;
+    }
+    let cancelled = false;
+    setIsLoadingDeck(true);
+    loadGuideBySlug(selectedId).then((deck) => {
+      if (!cancelled && deck) {
+        setLoadedDecks((prev) => ({ ...prev, [selectedId]: deck }));
+        setIsLoadingDeck(false);
+      } else if (!cancelled) {
+        setIsLoadingDeck(false);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedId, loadedDecks]);
 
   const [filterMode, setFilterMode] = useState('all'); // 'all' | 'unreviewed'
   const [reviewedIds, setReviewedIds] = useState(() => {
@@ -189,7 +207,8 @@ export default function StudyGuidesTab({
     }
   }, [reviewedIds]);
 
-  const activeDeck = studyDecks.find((d) => d.id === selectedId) || studyDecks[0];
+  const activeDeckMeta = studyDecks.find((d) => d.id === selectedId) || studyDecks[0];
+  const activeDeck = loadedDecks[selectedId] || { ...activeDeckMeta, topics: [] };
   const deckDomains = Array.from(new Set(activeDeck.topics.map((t) => t.domain)));
 
   const baseTopics = shuffledIds

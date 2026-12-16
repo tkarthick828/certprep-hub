@@ -26,6 +26,8 @@ import FeedbackWidget from './FeedbackWidget';
 import AuthGate from './AuthGate';
 const ForumTab = lazy(() => import('./ForumTab'));
 const StudyGuidesTab = lazy(() => import('./StudyGuidesTab'));
+const InteractiveCheatSheet = lazy(() => import('./components/InteractiveCheatSheet'));
+const InterviewPrepBlock = lazy(() => import('./components/InterviewPrepBlock'));
 const CompareTab = lazy(() => import('./CompareTab'));
 import ProfileTab from './ProfileTab';
 const TestimonialsTab = lazy(() => import('./TestimonialsTab'));
@@ -794,19 +796,6 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
   };
 
   const startSession = (chosenMode, overrideFilter = null) => {
-    const pool = questions || [];
-    if (overrideFilter && typeof overrideFilter === 'object' && overrideFilter.domain) {
-      const domQs = shuffleArray(pool.filter((q) => q.domain === overrideFilter.domain)).slice(0, overrideFilter.limit || 15);
-      if (domQs.length > 0) {
-        setSessionQuestions(domQs);
-        setCurrentIndex(0);
-        setUserAnswers({});
-        setShowExplanation({});
-        setExamSubmitted(false);
-        setMode(chosenMode);
-        return;
-      }
-    }
     requireAuth(() => launchSession(chosenMode, overrideFilter));
   };
 
@@ -2429,6 +2418,13 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                       <span className="shrink-0 px-3 py-1 rounded-full bg-emerald-900 border border-emerald-700 text-[11px] font-mono font-bold text-emerald-200">
                         {selectedCert.examQuestionCount} Qs • {selectedCert.durationMinutes}m
                       </span>
+                    </div>
+
+                    <div className="mb-4 flex flex-wrap gap-2 border-b border-slate-200 pb-3 text-xs font-semibold">
+                      <a href="#top" className="rounded-full bg-emerald-700 px-3 py-1.5 text-white">Start Mock Exam</a>
+                      <a href="#interactive-cheatsheet" className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-slate-700 hover:bg-slate-50">Interactive Cheat Sheet</a>
+                      <a href="#interview-scenarios" className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-slate-700 hover:bg-slate-50">Interview Scenarios</a>
+                      <button type="button" onClick={() => setActiveTab('guides')} className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-slate-700 hover:bg-slate-50">Blueprint &amp; Study Guide</button>
                     </div>
 
                     <ExamNotesBox certId={selectedCert.id} certCode={selectedCert.code} />
