@@ -199,7 +199,15 @@ function getVendorCardTheme(provider) {
 }
 
 function CertPrepWorkspace({ user, requireAuth, signOut }) {
-  const [activeTab, setActiveTab] = useState('certs'); // 'certs' | 'guides' | 'compare' | 'testimonials' | 'forum' | 'profile'
+  const [activeTab, setActiveTab] = useState(() => {
+    if (typeof window !== 'undefined') {
+      const p = window.location.pathname;
+      if (p.startsWith('/guides')) return 'guides';
+      if (p.startsWith('/cheatsheets')) return 'cheatsheets';
+      if (p.startsWith('/compare')) return 'compare';
+    }
+    return 'certs';
+  }); // 'certs' | 'guides' | 'compare' | 'testimonials' | 'forum' | 'profile' | 'cheatsheets'
   const [catalog, setCatalog] = useState([]);
   const [selectedVendor, setSelectedVendor] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
