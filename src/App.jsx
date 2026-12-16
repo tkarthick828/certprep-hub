@@ -28,6 +28,7 @@ const ForumTab = lazy(() => import('./ForumTab'));
 const StudyGuidesTab = lazy(() => import('./StudyGuidesTab'));
 const InteractiveCheatSheet = lazy(() => import('./components/InteractiveCheatSheet'));
 const InterviewPrepBlock = lazy(() => import('./components/InterviewPrepBlock'));
+const CheatSheetsHub = lazy(() => import('./components/CheatSheetsHub'));
 const CompareTab = lazy(() => import('./CompareTab'));
 import ProfileTab from './ProfileTab';
 const TestimonialsTab = lazy(() => import('./TestimonialsTab'));
@@ -222,6 +223,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
       const cleanPath = window.location.hash.slice(1);
       window.history.replaceState({}, '', cleanPath);
       if (cleanPath.startsWith('/guides')) setActiveTab('guides');
+      else if (cleanPath.startsWith('/cheatsheets')) setActiveTab('cheatsheets');
       else if (cleanPath.startsWith('/compare')) setActiveTab('compare');
       else if (cleanPath.startsWith('/puzzles')) setShowPuzzlesPage(true);
     }
@@ -2267,6 +2269,30 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
           />
         )}
 
+        {/* CHEAT SHEETS & INTERVIEW PREP HUB */}
+        {!showPuzzlesPage && activeTab === 'cheatsheets' && (
+          <Suspense fallback={<div className="p-8 text-center text-sm text-slate-500">Loading cheat sheets...</div>}>
+            <CheatSheetsHub
+              initialSlug={window.location.pathname.replace(/^\/cheatsheets\/?/, '').replace(/\/$/, '') || null}
+              onSelectSlug={(slug) => {
+                const next = slug ? `/cheatsheets/${slug}/` : '/cheatsheets/';
+                window.history.pushState({}, '', next);
+              }}
+              onBackHome={() => {
+                setActiveTab('exams');
+                window.history.pushState({}, '', '/');
+              }}
+              onStartMock={(slug) => {
+                const cert = catalog.find((c) => c.id === slug);
+                if (cert) {
+                  setActiveTab('exams');
+                  openBlueprint(cert);
+                }
+              }}
+            />
+          </Suspense>
+        )}
+
         {/* COMPARE & ROADMAPS TAB (Full max-w-7xl width) */}
         {!showPuzzlesPage && activeTab === 'compare' && (
           <CompareTab catalog={catalog} onSelectCert={openBlueprint} />
@@ -2487,6 +2513,16 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                           </div>
                         );
                       })}
+                    </div>
+
+                    <div className="mt-8 space-y-8">
+                      <Suspense fallback={null}>
+                        <InteractiveCheatSheet
+                          examSlug={selectedCert.id}
+                          onQuizMe={() => startSession('practice')}
+                        />
+                        <InterviewPrepBlock examSlug={selectedCert.id} />
+                      </Suspense>
                     </div>
                   </div>
 
@@ -3169,6 +3205,16 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                           </div>
                         );
                       })}
+                    </div>
+
+                    <div className="mt-8 space-y-8">
+                      <Suspense fallback={null}>
+                        <InteractiveCheatSheet
+                          examSlug={selectedCert.id}
+                          onQuizMe={() => startSession('practice')}
+                        />
+                        <InterviewPrepBlock examSlug={selectedCert.id} />
+                      </Suspense>
                     </div>
 
                     <div className="flex flex-col sm:flex-row flex-wrap gap-2.5">

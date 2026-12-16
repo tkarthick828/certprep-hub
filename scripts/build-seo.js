@@ -875,6 +875,11 @@ const urlEntries = [
       `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`
   ),
   `  <url>\n    <loc>${guideUrl}</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>`,
+  `  <url>\n    <loc>${SITE_URL}/cheatsheets/</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>`,
+  ...catalog.map(
+    (cert) =>
+      `  <url>\n    <loc>${SITE_URL}/cheatsheets/${encodeURIComponent(cert.id)}/</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`
+  ),
   ...policyPages.map(
     (p) =>
       `  <url>\n    <loc>${SITE_URL}/${p.slug}/</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>`
