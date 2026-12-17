@@ -422,7 +422,7 @@ export default function StudyGuidesTab({
                     : 'bg-stone-100 dark:bg-emerald-950 text-stone-600 dark:text-emerald-300'
                 }`}
               >
-                {doneCount}/{deck.topics.length}
+                {doneCount}/{deck.topicCount || deckTopics.length}
               </span>
             </button>
           );
