@@ -401,7 +401,8 @@ export default function StudyGuidesTab({
       {/* Certification Deck Selector Strip */}
       <div className="flex gap-2 overflow-x-auto pb-1">
         {studyDecks.map((deck) => {
-          const doneCount = deck.topics.filter((t) => reviewedIds.has(t.id)).length;
+          const deckTopics = deck.topics || loadedDecks[deck.id]?.topics || [];
+          const doneCount = deckTopics.filter((t) => reviewedIds.has(t.id)).length;
           const isSelected = deck.id === activeDeck.id;
           return (
             <button
