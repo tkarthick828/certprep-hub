@@ -285,6 +285,14 @@ export default function StudyGuidesTab({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [viewMode, currentTopic, safeIndex, visibleTopics.length]);
 
+  if (isLoadingDeck && activeDeck.topics.length === 0) {
+    return (
+      <div className="mx-auto max-w-5xl px-4 py-12 text-center text-sm text-slate-500">
+        Loading {activeDeckMeta?.code || ''} study guide...
+      </div>
+    );
+  }
+
   const reviewedCount = activeDeck.topics.filter((t) => reviewedIds.has(t.id)).length;
   const deckPct = Math.round((reviewedCount / activeDeck.topics.length) * 100);
 
