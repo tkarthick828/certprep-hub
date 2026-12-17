@@ -269,6 +269,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
   const [preMockOpen, setPreMockOpen] = useState(false);
   const [requestCertOpen, setRequestCertOpen] = useState(false);
   const [requestCertSeed, setRequestCertSeed] = useState('');
+  const [studyGuideTarget, setStudyGuideTarget] = useState({ deckId: null, viewMode: 'deck', nonce: 0 });
   const [selectedEcosystem, setSelectedEcosystem] = useState(() => {
     if (typeof window !== 'undefined' && window.location.pathname.startsWith('/ecosystems/')) {
       return window.location.pathname.replace(/^\/ecosystems\//, '').replace(/\/$/, '') || null;
