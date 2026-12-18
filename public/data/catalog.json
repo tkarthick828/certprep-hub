@@ -4,13 +4,13 @@
     "provider": "Anthropic",
     "code": "CCAO-F",
     "hashtag": "#ClaudeAssociate",
-    "title": "Claude Certified Associate \u2013 Foundations",
+    "title": "Claude Certified Associate – Foundations",
     "examQuestionCount": 70,
     "durationMinutes": 120,
     "passMarkDisplay": "720 / 1000",
-    "scoringType": "Scaled (100\u20131000)",
+    "scoringType": "Scaled (100–1000)",
     "scoringNote": "70 total questions (60 scored + 10 unscored pretest items) in 120 minutes. Scaled score from 100 to 1,000 with a passing mark of 720.",
-    "blueprintVersion": "v1.1 \u2022 Updated for Dec 7, 2026 Blueprint",
+    "blueprintVersion": "v1.1 • Updated for Dec 7, 2026 Blueprint",
     "lastVerifiedDate": "2026-11-29",
     "officialSourceUrl": "https://www.pearsonvue.com/us/en/anthropic.html",
     "domains": [
@@ -45,13 +45,13 @@
     "provider": "Anthropic",
     "code": "CCDV-F",
     "hashtag": "#ClaudeDeveloper",
-    "title": "Claude Certified Developer \u2013 Foundations",
+    "title": "Claude Certified Developer – Foundations",
     "examQuestionCount": 70,
     "durationMinutes": 120,
     "passMarkDisplay": "720 / 1000",
-    "scoringType": "Scaled (100\u20131000)",
+    "scoringType": "Scaled (100–1000)",
     "scoringNote": "70 total questions (60 scored + 10 unscored pretest items) in 120 minutes. Scaled score from 100 to 1,000 with a passing mark of 720.",
-    "blueprintVersion": "v1.1 \u2022 Updated for Dec 7, 2026 Blueprint",
+    "blueprintVersion": "v1.1 • Updated for Dec 7, 2026 Blueprint",
     "lastVerifiedDate": "2026-11-29",
     "officialSourceUrl": "https://www.pearsonvue.com/us/en/anthropic.html",
     "domains": [
@@ -94,13 +94,13 @@
     "provider": "Anthropic",
     "code": "CCDV-P",
     "hashtag": "#ClaudeDevPro",
-    "title": "Claude Certified Developer \u2013 Professional",
+    "title": "Claude Certified Developer – Professional",
     "examQuestionCount": 70,
     "durationMinutes": 120,
     "passMarkDisplay": "720 / 1000",
-    "scoringType": "Scaled (100\u20131000)",
+    "scoringType": "Scaled (100–1000)",
     "scoringNote": "70 total questions (60 scored + 10 unscored pretest items) in 120 minutes. Scaled score from 100 to 1,000 with a passing mark of 720.",
-    "blueprintVersion": "v1.0 \u2022 Latest Dec 2026 Blueprint",
+    "blueprintVersion": "v1.0 • Latest Dec 2026 Blueprint",
     "lastVerifiedDate": "2026-11-29",
     "officialSourceUrl": "https://www.pearsonvue.com/us/en/anthropic.html",
     "domains": [
@@ -143,13 +143,13 @@
     "provider": "Anthropic",
     "code": "CCAR-F",
     "hashtag": "#ClaudeArchitect",
-    "title": "Claude Certified Architect \u2013 Foundations",
+    "title": "Claude Certified Architect – Foundations",
     "examQuestionCount": 60,
     "durationMinutes": 120,
     "passMarkDisplay": "720 / 1000",
-    "scoringType": "Scaled (100\u20131000)",
+    "scoringType": "Scaled (100–1000)",
     "scoringNote": "60 scenario-based multiple-choice questions in 120 minutes. Scaled score from 100 to 1,000 with a passing mark of 720.",
-    "blueprintVersion": "v1.1 \u2022 Verified Current for Dec 7, 2026",
+    "blueprintVersion": "v1.1 • Verified Current for Dec 7, 2026",
     "lastVerifiedDate": "2026-11-29",
     "officialSourceUrl": "https://www.pearsonvue.com/us/en/anthropic.html",
     "domains": [
@@ -180,13 +180,13 @@
     "provider": "Anthropic",
     "code": "CCAR-P",
     "hashtag": "#ClaudeArchitectPro",
-    "title": "Claude Certified Architect \u2013 Professional",
+    "title": "Claude Certified Architect – Professional",
     "examQuestionCount": 70,
     "durationMinutes": 120,
     "passMarkDisplay": "720 / 1000",
-    "scoringType": "Scaled (100\u20131000)",
+    "scoringType": "Scaled (100–1000)",
     "scoringNote": "70 total questions (60 scored + 10 unscored pretest items) in 120 minutes. Scaled score from 100 to 1,000 with a passing mark of 720.",
-    "blueprintVersion": "v1.1 \u2022 Updated for Dec 7, 2026 Blueprint",
+    "blueprintVersion": "v1.1 • Updated for Dec 7, 2026 Blueprint",
     "lastVerifiedDate": "2026-11-29",
     "officialSourceUrl": "https://www.pearsonvue.com/us/en/anthropic.html",
     "domains": [
@@ -225,13 +225,13 @@
     "provider": "AWS",
     "code": "SAA-C03",
     "hashtag": "#AWSSolutionsArchitect",
-    "title": "AWS Certified Solutions Architect \u2013 Associate",
+    "title": "AWS Certified Solutions Architect – Associate",
     "examQuestionCount": 65,
     "durationMinutes": 130,
     "passMarkDisplay": "720 / 1000",
-    "scoringType": "Scaled (100\u20131000)",
+    "scoringType": "Scaled (100–1000)",
     "scoringNote": "65 questions (50 scored + 15 unscored) in 130 minutes. Compensatory scaled scoring from 100 to 1,000; 720 required to pass.",
-    "blueprintVersion": "Current Official Blueprint \u2022 Verified Dec 2026",
+    "blueprintVersion": "Current Official Blueprint • Verified Dec 2026",
     "lastVerifiedDate": "2026-11-29",
     "officialSourceUrl": "https://aws.amazon.com/certification/certified-solutions-architect-associate/",
     "domains": [
@@ -258,13 +258,13 @@
     "provider": "AWS",
     "code": "DVA-C03",
     "hashtag": "#AWSDeveloper",
-    "title": "AWS Certified Developer \u2013 Associate",
+    "title": "AWS Certified Developer – Associate",
     "examQuestionCount": 65,
     "durationMinutes": 130,
     "passMarkDisplay": "720 / 1000",
-    "scoringType": "Scaled (100\u20131000)",
+    "scoringType": "Scaled (100–1000)",
     "scoringNote": "65 questions (50 scored + 15 unscored) in 130 minutes. Compensatory scaled scoring from 100 to 1,000; 720 required to pass.",
-    "blueprintVersion": "Current Official Blueprint \u2022 Verified Dec 2026",
+    "blueprintVersion": "Current Official Blueprint • Verified Dec 2026",
     "lastVerifiedDate": "2026-11-29",
     "officialSourceUrl": "https://aws.amazon.com/certification/certified-developer-associate/",
     "domains": [
@@ -295,9 +295,9 @@
     "examQuestionCount": 65,
     "durationMinutes": 90,
     "passMarkDisplay": "700 / 1000",
-    "scoringType": "Scaled (100\u20131000)",
+    "scoringType": "Scaled (100–1000)",
     "scoringNote": "65 questions (50 scored + 15 unscored) in 90 minutes. Foundational scaled scoring from 100 to 1,000; 700 required to pass.",
-    "blueprintVersion": "Current Official Blueprint \u2022 Verified Dec 2026",
+    "blueprintVersion": "Current Official Blueprint • Verified Dec 2026",
     "lastVerifiedDate": "2026-11-29",
     "officialSourceUrl": "https://aws.amazon.com/certification/certified-ai-practitioner/",
     "domains": [
@@ -334,7 +334,7 @@
     "passMarkDisplay": "~70% (Pass/Fail)",
     "scoringType": "Pass / Fail",
     "scoringNote": "50 multiple-choice and multiple-select questions in 120 minutes. Google Cloud issues a Pass/Fail result without a numeric score.",
-    "blueprintVersion": "Current Official Blueprint \u2022 Verified Dec 2026",
+    "blueprintVersion": "Current Official Blueprint • Verified Dec 2026",
     "lastVerifiedDate": "2026-11-29",
     "officialSourceUrl": "https://cloud.google.com/learn/certification/cloud-engineer",
     "domains": [
@@ -369,9 +369,9 @@
     "examQuestionCount": 40,
     "durationMinutes": 45,
     "passMarkDisplay": "700 / 1000",
-    "scoringType": "Scaled (100\u20131000)",
-    "scoringNote": "40\u201360 questions in 45 minutes. Scaled score out of 1,000 with 700 required to pass.",
-    "blueprintVersion": "Current Official Blueprint \u2022 Verified Dec 2026",
+    "scoringType": "Scaled (100–1000)",
+    "scoringNote": "40–60 questions in 45 minutes. Scaled score out of 1,000 with 700 required to pass.",
+    "blueprintVersion": "Current Official Blueprint • Verified Dec 2026",
     "lastVerifiedDate": "2026-11-29",
     "officialSourceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/",
     "domains": [
@@ -398,9 +398,9 @@
     "examQuestionCount": 50,
     "durationMinutes": 100,
     "passMarkDisplay": "700 / 1000",
-    "scoringType": "Scaled (100\u20131000)",
+    "scoringType": "Scaled (100–1000)",
     "scoringNote": "50 multiple-choice and scenario questions in 100 minutes. Scaled score out of 1,000 with 700 required to pass.",
-    "blueprintVersion": "Current Official Blueprint \u2022 Verified Dec 2026",
+    "blueprintVersion": "Current Official Blueprint • Verified Dec 2026",
     "lastVerifiedDate": "2026-11-29",
     "officialSourceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/github-copilot/",
     "domains": [
@@ -443,9 +443,9 @@
     "examQuestionCount": 90,
     "durationMinutes": 90,
     "passMarkDisplay": "750 / 900",
-    "scoringType": "Scaled (100\u2013900)",
+    "scoringType": "Scaled (100–900)",
     "scoringNote": "Up to 90 multiple-choice and performance-based questions in 90 minutes. Scaled score from 100 to 900; 750 required to pass.",
-    "blueprintVersion": "Current Official Blueprint \u2022 Verified Dec 2026",
+    "blueprintVersion": "Current Official Blueprint • Verified Dec 2026",
     "lastVerifiedDate": "2026-11-29",
     "officialSourceUrl": "https://www.comptia.org/certifications/security",
     "domains": [
@@ -757,7 +757,7 @@
     "passMarkDisplay": "63%",
     "scoringType": "Percentage (Minimum 63%)",
     "scoringNote": "60 scored multiple-choice/multiple-select questions (+ up to 5 unscored pretest items) in 105 minutes. Passing score is 63%.",
-    "blueprintVersion": "v1.0 \u2022 2026 Exam Guide",
+    "blueprintVersion": "v1.0 • 2026 Exam Guide",
     "lastVerifiedDate": "2026-12-09",
     "officialSourceUrl": "https://trailhead.salesforce.com/en/credentials/platformappbuilder",
     "domains": [
@@ -794,7 +794,7 @@
     "passMarkDisplay": "68%",
     "scoringType": "Percentage (Minimum 68%)",
     "scoringNote": "60 scored multiple-choice/multiple-select questions (+ up to 5 unscored pretest items) in 105 minutes. Passing score is 68%.",
-    "blueprintVersion": "v1.0 \u2022 2026 Exam Guide",
+    "blueprintVersion": "v1.0 • 2026 Exam Guide",
     "lastVerifiedDate": "2026-12-09",
     "officialSourceUrl": "https://trailhead.salesforce.com/en/credentials/platformdeveloperi",
     "domains": [
@@ -827,7 +827,7 @@
     "passMarkDisplay": "68%",
     "scoringType": "Percentage (Minimum 68%)",
     "scoringNote": "60 scored multiple-choice/multiple-select questions (+ up to 5 unscored pretest items) in 105 minutes. Passing score is 68%.",
-    "blueprintVersion": "v1.0 \u2022 2026 Exam Guide",
+    "blueprintVersion": "v1.0 • 2026 Exam Guide",
     "lastVerifiedDate": "2026-12-09",
     "officialSourceUrl": "https://trailhead.salesforce.com/en/credentials/salescloudconsultant",
     "domains": [
@@ -884,7 +884,7 @@
     "passMarkDisplay": "67%",
     "scoringType": "Percentage (Minimum 67%)",
     "scoringNote": "60 scored multiple-choice/multiple-select questions (+ up to 5 unscored pretest items) in 105 minutes. Passing score is 67%.",
-    "blueprintVersion": "v1.0 \u2022 2026 Exam Guide",
+    "blueprintVersion": "v1.0 • 2026 Exam Guide",
     "lastVerifiedDate": "2026-12-09",
     "officialSourceUrl": "https://trailhead.salesforce.com/en/credentials/servicecloudconsultant",
     "domains": [
@@ -937,7 +937,7 @@
     "passMarkDisplay": "62%",
     "scoringType": "Percentage (Minimum 62%)",
     "scoringNote": "60 scored multiple-choice/multiple-select questions (+ up to 5 unscored pretest items) in 105 minutes. Passing score is 62%.",
-    "blueprintVersion": "v1.0 \u2022 2026 Exam Guide",
+    "blueprintVersion": "v1.0 • 2026 Exam Guide",
     "lastVerifiedDate": "2026-12-09",
     "officialSourceUrl": "https://trailhead.salesforce.com/en/credentials/datacloudconsultant",
     "domains": [
@@ -982,10 +982,22 @@
     "lastVerifiedDate": "2026-12-09",
     "officialSourceUrl": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
     "domains": [
-      { "name": "Cloud Concepts", "weight": 24 },
-      { "name": "Security and Compliance", "weight": 30 },
-      { "name": "Cloud Technology and Services", "weight": 34 },
-      { "name": "Billing, Pricing, and Support", "weight": 12 }
+      {
+        "name": "Cloud Concepts",
+        "weight": 24
+      },
+      {
+        "name": "Security and Compliance",
+        "weight": 30
+      },
+      {
+        "name": "Cloud Technology and Services",
+        "weight": 34
+      },
+      {
+        "name": "Billing, Pricing, and Support",
+        "weight": 12
+      }
     ]
   },
   {
@@ -1003,12 +1015,30 @@
     "lastVerifiedDate": "2026-12-09",
     "officialSourceUrl": "https://aws.amazon.com/certification/certified-devops-engineer-professional/",
     "domains": [
-      { "name": "SDLC Automation", "weight": 22 },
-      { "name": "Configuration Management and IaC", "weight": 17 },
-      { "name": "Resilient Cloud Solutions", "weight": 15 },
-      { "name": "Monitoring and Logging", "weight": 15 },
-      { "name": "Incident and Event Response", "weight": 14 },
-      { "name": "Security and Compliance", "weight": 17 }
+      {
+        "name": "SDLC Automation",
+        "weight": 22
+      },
+      {
+        "name": "Configuration Management and IaC",
+        "weight": 17
+      },
+      {
+        "name": "Resilient Cloud Solutions",
+        "weight": 15
+      },
+      {
+        "name": "Monitoring and Logging",
+        "weight": 15
+      },
+      {
+        "name": "Incident and Event Response",
+        "weight": 14
+      },
+      {
+        "name": "Security and Compliance",
+        "weight": 17
+      }
     ]
   },
   {
@@ -1026,11 +1056,26 @@
     "lastVerifiedDate": "2026-12-09",
     "officialSourceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/devops-engineer/",
     "domains": [
-      { "name": "Design and Implement Processes and Communications", "weight": 15 },
-      { "name": "Design and Implement a Source Control Strategy", "weight": 15 },
-      { "name": "Design and Implement Build and Release Pipelines", "weight": 45 },
-      { "name": "Develop a Security and Compliance Plan", "weight": 15 },
-      { "name": "Implement an Instrumentation Strategy", "weight": 10 }
+      {
+        "name": "Design and Implement Processes and Communications",
+        "weight": 15
+      },
+      {
+        "name": "Design and Implement a Source Control Strategy",
+        "weight": 15
+      },
+      {
+        "name": "Design and Implement Build and Release Pipelines",
+        "weight": 45
+      },
+      {
+        "name": "Develop a Security and Compliance Plan",
+        "weight": 15
+      },
+      {
+        "name": "Implement an Instrumentation Strategy",
+        "weight": 10
+      }
     ]
   },
   {
@@ -1048,11 +1093,26 @@
     "lastVerifiedDate": "2026-12-09",
     "officialSourceUrl": "https://cloud.google.com/learn/certification/cloud-devops-engineer",
     "domains": [
-      { "name": "Bootstrapping a Google Cloud Organization for DevOps", "weight": 17 },
-      { "name": "Building and Implementing CI/CD Pipelines", "weight": 23 },
-      { "name": "Applying Site Reliability Engineering Practices", "weight": 23 },
-      { "name": "Implementing Service Monitoring Strategies", "weight": 19 },
-      { "name": "Optimizing Service Performance", "weight": 18 }
+      {
+        "name": "Bootstrapping a Google Cloud Organization for DevOps",
+        "weight": 17
+      },
+      {
+        "name": "Building and Implementing CI/CD Pipelines",
+        "weight": 23
+      },
+      {
+        "name": "Applying Site Reliability Engineering Practices",
+        "weight": 23
+      },
+      {
+        "name": "Implementing Service Monitoring Strategies",
+        "weight": 19
+      },
+      {
+        "name": "Optimizing Service Performance",
+        "weight": 18
+      }
     ]
   },
   {
@@ -1070,11 +1130,26 @@
     "lastVerifiedDate": "2026-12-09",
     "officialSourceUrl": "https://education.oracle.com/oracle-cloud-infrastructure-2025-foundations-associate/pexam_1Z0-1085-25",
     "domains": [
-      { "name": "Cloud Concepts", "weight": 10 },
-      { "name": "Getting Started with OCI", "weight": 15 },
-      { "name": "Core OCI Services (Compute, Storage, Networking)", "weight": 35 },
-      { "name": "Security and Identity", "weight": 20 },
-      { "name": "Governance, Pricing, and Billing", "weight": 20 }
+      {
+        "name": "Cloud Concepts",
+        "weight": 10
+      },
+      {
+        "name": "Getting Started with OCI",
+        "weight": 15
+      },
+      {
+        "name": "Core OCI Services (Compute, Storage, Networking)",
+        "weight": 35
+      },
+      {
+        "name": "Security and Identity",
+        "weight": 20
+      },
+      {
+        "name": "Governance, Pricing, and Billing",
+        "weight": 20
+      }
     ]
   },
   {
@@ -1092,11 +1167,26 @@
     "lastVerifiedDate": "2026-12-09",
     "officialSourceUrl": "https://www.pmi.org/certifications/ai-project-management-cpmai",
     "domains": [
-      { "name": "AI & ML Fundamentals and Business Understanding", "weight": 20 },
-      { "name": "Data Understanding, Preparation, and Governance", "weight": 25 },
-      { "name": "AI Model Development, Evaluation, and Operationalization", "weight": 25 },
-      { "name": "Trustworthy AI, Ethics, Risk, and Compliance", "weight": 15 },
-      { "name": "CPMAI Iterative AI Project Management", "weight": 15 }
+      {
+        "name": "AI & ML Fundamentals and Business Understanding",
+        "weight": 20
+      },
+      {
+        "name": "Data Understanding, Preparation, and Governance",
+        "weight": 25
+      },
+      {
+        "name": "AI Model Development, Evaluation, and Operationalization",
+        "weight": 25
+      },
+      {
+        "name": "Trustworthy AI, Ethics, Risk, and Compliance",
+        "weight": 15
+      },
+      {
+        "name": "CPMAI Iterative AI Project Management",
+        "weight": 15
+      }
     ]
   },
   {
@@ -1114,10 +1204,22 @@
     "lastVerifiedDate": "2026-12-09",
     "officialSourceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/azure-solutions-architect/",
     "domains": [
-      { "name": "Design Identity, Governance, and Monitoring Solutions", "weight": 27 },
-      { "name": "Design Data Storage Solutions", "weight": 22 },
-      { "name": "Design Business Continuity Solutions", "weight": 18 },
-      { "name": "Design Infrastructure Solutions", "weight": 33 }
+      {
+        "name": "Design Identity, Governance, and Monitoring Solutions",
+        "weight": 27
+      },
+      {
+        "name": "Design Data Storage Solutions",
+        "weight": 22
+      },
+      {
+        "name": "Design Business Continuity Solutions",
+        "weight": 18
+      },
+      {
+        "name": "Design Infrastructure Solutions",
+        "weight": 33
+      }
     ]
   },
   {
@@ -1135,10 +1237,22 @@
     "lastVerifiedDate": "2026-12-09",
     "officialSourceUrl": "https://aws.amazon.com/certification/certified-solutions-architect-professional/",
     "domains": [
-      { "name": "Design Solutions for Organizational Complexity", "weight": 26 },
-      { "name": "Design for New Solutions", "weight": 29 },
-      { "name": "Continuous Improvement for Existing Solutions", "weight": 25 },
-      { "name": "Accelerate Workload Migration and Modernization", "weight": 20 }
+      {
+        "name": "Design Solutions for Organizational Complexity",
+        "weight": 26
+      },
+      {
+        "name": "Design for New Solutions",
+        "weight": 29
+      },
+      {
+        "name": "Continuous Improvement for Existing Solutions",
+        "weight": 25
+      },
+      {
+        "name": "Accelerate Workload Migration and Modernization",
+        "weight": 20
+      }
     ]
   },
   {
@@ -1156,12 +1270,30 @@
     "lastVerifiedDate": "2026-12-09",
     "officialSourceUrl": "https://cloud.google.com/learn/certification/cloud-architect",
     "domains": [
-      { "name": "Designing and Planning a Cloud Solution Architecture", "weight": 24 },
-      { "name": "Managing and Provisioning a Solution Infrastructure", "weight": 15 },
-      { "name": "Designing for Security and Compliance", "weight": 18 },
-      { "name": "Analyzing and Optimizing Technical and Business Processes", "weight": 18 },
-      { "name": "Managing Implementation", "weight": 12 },
-      { "name": "Ensuring Solution and Operations Reliability", "weight": 13 }
+      {
+        "name": "Designing and Planning a Cloud Solution Architecture",
+        "weight": 24
+      },
+      {
+        "name": "Managing and Provisioning a Solution Infrastructure",
+        "weight": 15
+      },
+      {
+        "name": "Designing for Security and Compliance",
+        "weight": 18
+      },
+      {
+        "name": "Analyzing and Optimizing Technical and Business Processes",
+        "weight": 18
+      },
+      {
+        "name": "Managing Implementation",
+        "weight": 12
+      },
+      {
+        "name": "Ensuring Solution and Operations Reliability",
+        "weight": 13
+      }
     ]
   },
   {
@@ -1179,10 +1311,22 @@
     "lastVerifiedDate": "2026-12-09",
     "officialSourceUrl": "https://education.oracle.com/oracle-cloud-infrastructure-2025-generative-ai-professional/pexam_1Z0-1127-25",
     "domains": [
-      { "name": "Large Language Models (LLM) Fundamentals", "weight": 20 },
-      { "name": "OCI Generative AI Service", "weight": 30 },
-      { "name": "Building RAG & LangChain Applications on OCI", "weight": 35 },
-      { "name": "Security, Governance, and Evaluation", "weight": 15 }
+      {
+        "name": "Large Language Models (LLM) Fundamentals",
+        "weight": 20
+      },
+      {
+        "name": "OCI Generative AI Service",
+        "weight": 30
+      },
+      {
+        "name": "Building RAG & LangChain Applications on OCI",
+        "weight": 35
+      },
+      {
+        "name": "Security, Governance, and Evaluation",
+        "weight": 15
+      }
     ]
   },
   {
@@ -1200,9 +1344,18 @@
     "lastVerifiedDate": "2026-12-09",
     "officialSourceUrl": "https://www.pmi.org/certifications/project-management-pmp",
     "domains": [
-      { "name": "People", "weight": 42 },
-      { "name": "Process", "weight": 50 },
-      { "name": "Business Environment", "weight": 8 }
+      {
+        "name": "People",
+        "weight": 42
+      },
+      {
+        "name": "Process",
+        "weight": 50
+      },
+      {
+        "name": "Business Environment",
+        "weight": 8
+      }
     ]
   },
   {
@@ -1220,10 +1373,22 @@
     "lastVerifiedDate": "2026-12-09",
     "officialSourceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/azure-security-engineer/",
     "domains": [
-      { "name": "Manage Identity and Access", "weight": 27 },
-      { "name": "Secure Networking", "weight": 22 },
-      { "name": "Secure Compute, Storage, and Databases", "weight": 22 },
-      { "name": "Manage Security Operations", "weight": 29 }
+      {
+        "name": "Manage Identity and Access",
+        "weight": 27
+      },
+      {
+        "name": "Secure Networking",
+        "weight": 22
+      },
+      {
+        "name": "Secure Compute, Storage, and Databases",
+        "weight": 22
+      },
+      {
+        "name": "Manage Security Operations",
+        "weight": 29
+      }
     ]
   },
   {
@@ -1241,12 +1406,170 @@
     "lastVerifiedDate": "2026-12-09",
     "officialSourceUrl": "https://aws.amazon.com/certification/certified-security-specialty/",
     "domains": [
-      { "name": "Threat Detection and Incident Response", "weight": 14 },
-      { "name": "Security Logging and Monitoring", "weight": 18 },
-      { "name": "Infrastructure Security", "weight": 20 },
-      { "name": "Identity and Access Management", "weight": 16 },
-      { "name": "Data Protection", "weight": 18 },
-      { "name": "Management and Security Governance", "weight": 14 }
+      {
+        "name": "Threat Detection and Incident Response",
+        "weight": 14
+      },
+      {
+        "name": "Security Logging and Monitoring",
+        "weight": 18
+      },
+      {
+        "name": "Infrastructure Security",
+        "weight": 20
+      },
+      {
+        "name": "Identity and Access Management",
+        "weight": 16
+      },
+      {
+        "name": "Data Protection",
+        "weight": 18
+      },
+      {
+        "name": "Management and Security Governance",
+        "weight": 14
+      }
+    ]
+  },
+  {
+    "id": "az-204",
+    "code": "AZ-204",
+    "title": "Microsoft Certified: Azure Developer Associate",
+    "provider": "Microsoft Azure",
+    "level": "ASSOCIATE",
+    "hashtag": "#AzureDeveloperAZ204",
+    "badgeText": "v1.0 • 2026 Exam Guide",
+    "examQuestionCount": 55,
+    "durationMinutes": 100,
+    "passScore": "700 / 1000",
+    "lastVerifiedDate": "2026-12-18",
+    "domains": [
+      {
+        "name": "Develop Azure compute solutions",
+        "weight": 25
+      },
+      {
+        "name": "Develop for Azure storage",
+        "weight": 15
+      },
+      {
+        "name": "Implement Azure security",
+        "weight": 20
+      },
+      {
+        "name": "Monitor, troubleshoot, and optimize Azure solutions",
+        "weight": 15
+      },
+      {
+        "name": "Connect to and consume Azure services and third-party services",
+        "weight": 25
+      }
+    ]
+  },
+  {
+    "id": "ai-900",
+    "code": "AI-900",
+    "title": "Microsoft Certified: Azure AI Fundamentals",
+    "provider": "Microsoft Azure",
+    "level": "FOUNDATIONS",
+    "hashtag": "#AzureAI900",
+    "badgeText": "v1.0 • 2026 Exam Guide",
+    "examQuestionCount": 45,
+    "durationMinutes": 45,
+    "passScore": "700 / 1000",
+    "lastVerifiedDate": "2026-12-18",
+    "domains": [
+      {
+        "name": "Describe Artificial Intelligence workloads and considerations",
+        "weight": 20
+      },
+      {
+        "name": "Describe fundamental principles of machine learning on Azure",
+        "weight": 20
+      },
+      {
+        "name": "Describe features of computer vision workloads on Azure",
+        "weight": 15
+      },
+      {
+        "name": "Describe features of Natural Language Processing (NLP) workloads on Azure",
+        "weight": 15
+      },
+      {
+        "name": "Describe features of generative AI workloads on Azure",
+        "weight": 30
+      }
+    ]
+  },
+  {
+    "id": "dp-900",
+    "code": "DP-900",
+    "title": "Microsoft Certified: Azure Data Fundamentals",
+    "provider": "Microsoft Azure",
+    "level": "FOUNDATIONS",
+    "hashtag": "#AzureDataDP900",
+    "badgeText": "v1.0 • 2026 Exam Guide",
+    "examQuestionCount": 45,
+    "durationMinutes": 45,
+    "passScore": "700 / 1000",
+    "lastVerifiedDate": "2026-12-18",
+    "domains": [
+      {
+        "name": "Describe core data concepts",
+        "weight": 25
+      },
+      {
+        "name": "Identify considerations for relational data on Azure",
+        "weight": 20
+      },
+      {
+        "name": "Describe considerations for working with non-relational data on Azure",
+        "weight": 15
+      },
+      {
+        "name": "Describe an analytics workload on Azure",
+        "weight": 40
+      }
+    ]
+  },
+  {
+    "id": "ai-102",
+    "code": "AI-102",
+    "title": "Microsoft Certified: Azure AI Engineer Associate",
+    "provider": "Microsoft Azure",
+    "level": "ASSOCIATE",
+    "hashtag": "#AzureAIEngineerAI102",
+    "badgeText": "v1.0 • 2026 Exam Guide",
+    "examQuestionCount": 55,
+    "durationMinutes": 100,
+    "passScore": "700 / 1000",
+    "lastVerifiedDate": "2026-12-18",
+    "domains": [
+      {
+        "name": "Plan and manage an Azure AI solution",
+        "weight": 20
+      },
+      {
+        "name": "Implement content moderation solutions",
+        "weight": 10
+      },
+      {
+        "name": "Implement computer vision solutions",
+        "weight": 15
+      },
+      {
+        "name": "Implement natural language processing solutions",
+        "weight": 25
+      },
+      {
+        "name": "Implement knowledge mining and document intelligence solutions",
+        "weight": 15
+      },
+      {
+        "name": "Implement generative AI solutions",
+        "weight": 15
+      }
     ]
   }
 ]

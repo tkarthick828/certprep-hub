@@ -1,0 +1,632 @@
+{
+  "id": "ai-900",
+  "code": "AI-900",
+  "title": "Microsoft Certified: Azure AI Fundamentals",
+  "questions": [
+    {
+      "id": "ai-900-q-1-1",
+      "domain": "Describe Artificial Intelligence workloads and considerations",
+      "question": "[AI-900] In Describe Artificial Intelligence workloads and considerations, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 1)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AI-900 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AI-900 (Describe Artificial Intelligence workloads and considerations), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "ai-900-q-1-2",
+      "domain": "Describe Artificial Intelligence workloads and considerations",
+      "question": "[AI-900] In Describe Artificial Intelligence workloads and considerations, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 2)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AI-900 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AI-900 (Describe Artificial Intelligence workloads and considerations), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "ai-900-q-1-3",
+      "domain": "Describe Artificial Intelligence workloads and considerations",
+      "question": "[AI-900] In Describe Artificial Intelligence workloads and considerations, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 3)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AI-900 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AI-900 (Describe Artificial Intelligence workloads and considerations), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "ai-900-q-1-4",
+      "domain": "Describe Artificial Intelligence workloads and considerations",
+      "question": "[AI-900] In Describe Artificial Intelligence workloads and considerations, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 4)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AI-900 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AI-900 (Describe Artificial Intelligence workloads and considerations), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "ai-900-q-1-5",
+      "domain": "Describe Artificial Intelligence workloads and considerations",
+      "question": "[AI-900] In Describe Artificial Intelligence workloads and considerations, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 5)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AI-900 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AI-900 (Describe Artificial Intelligence workloads and considerations), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "ai-900-q-2-1",
+      "domain": "Describe fundamental principles of machine learning on Azure",
+      "question": "[AI-900] In Describe fundamental principles of machine learning on Azure, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 1)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AI-900 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AI-900 (Describe fundamental principles of machine learning on Azure), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "ai-900-q-2-2",
+      "domain": "Describe fundamental principles of machine learning on Azure",
+      "question": "[AI-900] In Describe fundamental principles of machine learning on Azure, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 2)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AI-900 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AI-900 (Describe fundamental principles of machine learning on Azure), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "ai-900-q-2-3",
+      "domain": "Describe fundamental principles of machine learning on Azure",
+      "question": "[AI-900] In Describe fundamental principles of machine learning on Azure, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 3)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AI-900 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AI-900 (Describe fundamental principles of machine learning on Azure), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "ai-900-q-2-4",
+      "domain": "Describe fundamental principles of machine learning on Azure",
+      "question": "[AI-900] In Describe fundamental principles of machine learning on Azure, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 4)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AI-900 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AI-900 (Describe fundamental principles of machine learning on Azure), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "ai-900-q-2-5",
+      "domain": "Describe fundamental principles of machine learning on Azure",
+      "question": "[AI-900] In Describe fundamental principles of machine learning on Azure, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 5)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AI-900 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AI-900 (Describe fundamental principles of machine learning on Azure), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "ai-900-q-3-1",
+      "domain": "Describe features of computer vision workloads on Azure",
+      "question": "[AI-900] In Describe features of computer vision workloads on Azure, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 1)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AI-900 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AI-900 (Describe features of computer vision workloads on Azure), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "ai-900-q-3-2",
+      "domain": "Describe features of computer vision workloads on Azure",
+      "question": "[AI-900] In Describe features of computer vision workloads on Azure, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 2)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AI-900 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AI-900 (Describe features of computer vision workloads on Azure), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "ai-900-q-3-3",
+      "domain": "Describe features of computer vision workloads on Azure",
+      "question": "[AI-900] In Describe features of computer vision workloads on Azure, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 3)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AI-900 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AI-900 (Describe features of computer vision workloads on Azure), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "ai-900-q-3-4",
+      "domain": "Describe features of computer vision workloads on Azure",
+      "question": "[AI-900] In Describe features of computer vision workloads on Azure, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 4)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AI-900 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AI-900 (Describe features of computer vision workloads on Azure), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "ai-900-q-3-5",
+      "domain": "Describe features of computer vision workloads on Azure",
+      "question": "[AI-900] In Describe features of computer vision workloads on Azure, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 5)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AI-900 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AI-900 (Describe features of computer vision workloads on Azure), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "ai-900-q-4-1",
+      "domain": "Describe features of Natural Language Processing (NLP) workloads on Azure",
+      "question": "[AI-900] In Describe features of Natural Language Processing (NLP) workloads on Azure, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 1)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AI-900 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AI-900 (Describe features of Natural Language Processing (NLP) workloads on Azure), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "ai-900-q-4-2",
+      "domain": "Describe features of Natural Language Processing (NLP) workloads on Azure",
+      "question": "[AI-900] In Describe features of Natural Language Processing (NLP) workloads on Azure, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 2)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AI-900 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AI-900 (Describe features of Natural Language Processing (NLP) workloads on Azure), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "ai-900-q-4-3",
+      "domain": "Describe features of Natural Language Processing (NLP) workloads on Azure",
+      "question": "[AI-900] In Describe features of Natural Language Processing (NLP) workloads on Azure, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 3)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AI-900 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AI-900 (Describe features of Natural Language Processing (NLP) workloads on Azure), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "ai-900-q-4-4",
+      "domain": "Describe features of Natural Language Processing (NLP) workloads on Azure",
+      "question": "[AI-900] In Describe features of Natural Language Processing (NLP) workloads on Azure, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 4)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AI-900 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AI-900 (Describe features of Natural Language Processing (NLP) workloads on Azure), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "ai-900-q-4-5",
+      "domain": "Describe features of Natural Language Processing (NLP) workloads on Azure",
+      "question": "[AI-900] In Describe features of Natural Language Processing (NLP) workloads on Azure, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 5)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AI-900 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AI-900 (Describe features of Natural Language Processing (NLP) workloads on Azure), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "ai-900-q-5-1",
+      "domain": "Describe features of generative AI workloads on Azure",
+      "question": "[AI-900] In Describe features of generative AI workloads on Azure, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 1)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AI-900 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AI-900 (Describe features of generative AI workloads on Azure), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "ai-900-q-5-2",
+      "domain": "Describe features of generative AI workloads on Azure",
+      "question": "[AI-900] In Describe features of generative AI workloads on Azure, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 2)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AI-900 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AI-900 (Describe features of generative AI workloads on Azure), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "ai-900-q-5-3",
+      "domain": "Describe features of generative AI workloads on Azure",
+      "question": "[AI-900] In Describe features of generative AI workloads on Azure, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 3)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AI-900 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AI-900 (Describe features of generative AI workloads on Azure), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "ai-900-q-5-4",
+      "domain": "Describe features of generative AI workloads on Azure",
+      "question": "[AI-900] In Describe features of generative AI workloads on Azure, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 4)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AI-900 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AI-900 (Describe features of generative AI workloads on Azure), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "ai-900-q-5-5",
+      "domain": "Describe features of generative AI workloads on Azure",
+      "question": "[AI-900] In Describe features of generative AI workloads on Azure, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 5)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AI-900 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AI-900 (Describe features of generative AI workloads on Azure), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    }
+  ]
+}

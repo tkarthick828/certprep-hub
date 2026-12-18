@@ -1,0 +1,632 @@
+{
+  "id": "az-204",
+  "code": "AZ-204",
+  "title": "Microsoft Certified: Azure Developer Associate",
+  "questions": [
+    {
+      "id": "az-204-q-1-1",
+      "domain": "Develop Azure compute solutions",
+      "question": "[AZ-204] In Develop Azure compute solutions, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 1)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AZ-204 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AZ-204 (Develop Azure compute solutions), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "az-204-q-1-2",
+      "domain": "Develop Azure compute solutions",
+      "question": "[AZ-204] In Develop Azure compute solutions, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 2)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AZ-204 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AZ-204 (Develop Azure compute solutions), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "az-204-q-1-3",
+      "domain": "Develop Azure compute solutions",
+      "question": "[AZ-204] In Develop Azure compute solutions, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 3)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AZ-204 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AZ-204 (Develop Azure compute solutions), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "az-204-q-1-4",
+      "domain": "Develop Azure compute solutions",
+      "question": "[AZ-204] In Develop Azure compute solutions, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 4)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AZ-204 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AZ-204 (Develop Azure compute solutions), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "az-204-q-1-5",
+      "domain": "Develop Azure compute solutions",
+      "question": "[AZ-204] In Develop Azure compute solutions, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 5)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AZ-204 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AZ-204 (Develop Azure compute solutions), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "az-204-q-2-1",
+      "domain": "Develop for Azure storage",
+      "question": "[AZ-204] In Develop for Azure storage, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 1)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AZ-204 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AZ-204 (Develop for Azure storage), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "az-204-q-2-2",
+      "domain": "Develop for Azure storage",
+      "question": "[AZ-204] In Develop for Azure storage, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 2)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AZ-204 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AZ-204 (Develop for Azure storage), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "az-204-q-2-3",
+      "domain": "Develop for Azure storage",
+      "question": "[AZ-204] In Develop for Azure storage, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 3)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AZ-204 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AZ-204 (Develop for Azure storage), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "az-204-q-2-4",
+      "domain": "Develop for Azure storage",
+      "question": "[AZ-204] In Develop for Azure storage, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 4)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AZ-204 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AZ-204 (Develop for Azure storage), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "az-204-q-2-5",
+      "domain": "Develop for Azure storage",
+      "question": "[AZ-204] In Develop for Azure storage, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 5)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AZ-204 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AZ-204 (Develop for Azure storage), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "az-204-q-3-1",
+      "domain": "Implement Azure security",
+      "question": "[AZ-204] In Implement Azure security, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 1)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AZ-204 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AZ-204 (Implement Azure security), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "az-204-q-3-2",
+      "domain": "Implement Azure security",
+      "question": "[AZ-204] In Implement Azure security, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 2)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AZ-204 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AZ-204 (Implement Azure security), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "az-204-q-3-3",
+      "domain": "Implement Azure security",
+      "question": "[AZ-204] In Implement Azure security, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 3)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AZ-204 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AZ-204 (Implement Azure security), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "az-204-q-3-4",
+      "domain": "Implement Azure security",
+      "question": "[AZ-204] In Implement Azure security, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 4)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AZ-204 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AZ-204 (Implement Azure security), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "az-204-q-3-5",
+      "domain": "Implement Azure security",
+      "question": "[AZ-204] In Implement Azure security, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 5)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AZ-204 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AZ-204 (Implement Azure security), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "az-204-q-4-1",
+      "domain": "Monitor, troubleshoot, and optimize Azure solutions",
+      "question": "[AZ-204] In Monitor, troubleshoot, and optimize Azure solutions, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 1)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AZ-204 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AZ-204 (Monitor, troubleshoot, and optimize Azure solutions), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "az-204-q-4-2",
+      "domain": "Monitor, troubleshoot, and optimize Azure solutions",
+      "question": "[AZ-204] In Monitor, troubleshoot, and optimize Azure solutions, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 2)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AZ-204 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AZ-204 (Monitor, troubleshoot, and optimize Azure solutions), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "az-204-q-4-3",
+      "domain": "Monitor, troubleshoot, and optimize Azure solutions",
+      "question": "[AZ-204] In Monitor, troubleshoot, and optimize Azure solutions, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 3)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AZ-204 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AZ-204 (Monitor, troubleshoot, and optimize Azure solutions), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "az-204-q-4-4",
+      "domain": "Monitor, troubleshoot, and optimize Azure solutions",
+      "question": "[AZ-204] In Monitor, troubleshoot, and optimize Azure solutions, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 4)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AZ-204 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AZ-204 (Monitor, troubleshoot, and optimize Azure solutions), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "az-204-q-4-5",
+      "domain": "Monitor, troubleshoot, and optimize Azure solutions",
+      "question": "[AZ-204] In Monitor, troubleshoot, and optimize Azure solutions, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 5)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AZ-204 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AZ-204 (Monitor, troubleshoot, and optimize Azure solutions), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "az-204-q-5-1",
+      "domain": "Connect to and consume Azure services and third-party services",
+      "question": "[AZ-204] In Connect to and consume Azure services and third-party services, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 1)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AZ-204 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AZ-204 (Connect to and consume Azure services and third-party services), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "az-204-q-5-2",
+      "domain": "Connect to and consume Azure services and third-party services",
+      "question": "[AZ-204] In Connect to and consume Azure services and third-party services, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 2)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AZ-204 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AZ-204 (Connect to and consume Azure services and third-party services), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "az-204-q-5-3",
+      "domain": "Connect to and consume Azure services and third-party services",
+      "question": "[AZ-204] In Connect to and consume Azure services and third-party services, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 3)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AZ-204 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AZ-204 (Connect to and consume Azure services and third-party services), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "az-204-q-5-4",
+      "domain": "Connect to and consume Azure services and third-party services",
+      "question": "[AZ-204] In Connect to and consume Azure services and third-party services, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 4)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AZ-204 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AZ-204 (Connect to and consume Azure services and third-party services), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    },
+    {
+      "id": "az-204-q-5-5",
+      "domain": "Connect to and consume Azure services and third-party services",
+      "question": "[AZ-204] In Connect to and consume Azure services and third-party services, which Azure architecture choice best satisfies production reliability, least-privilege security, and cost efficiency (Scenario 5)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use Managed Identity with Azure RBAC and native AZ-204 managed services"
+        },
+        {
+          "id": "B",
+          "text": "Store static admin credentials in application config files"
+        },
+        {
+          "id": "C",
+          "text": "Disable TLS and expose management endpoints publicly"
+        },
+        {
+          "id": "D",
+          "text": "Deploy single-instance resources without monitoring or autoscaling"
+        }
+      ],
+      "correctOption": "A",
+      "explanation": "For AZ-204 (Connect to and consume Azure services and third-party services), Microsoft recommends passwordless Managed Identity, least-privilege Azure RBAC, and managed PaaS/AI services with monitoring."
+    }
+  ]
+}
