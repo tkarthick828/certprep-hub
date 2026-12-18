@@ -2522,7 +2522,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                       <button type="button" onClick={() => startSession('practice')} className="rounded-full bg-emerald-700 px-3 py-1.5 text-white hover:bg-emerald-800">Start Mock Exam</button>
                       <button type="button" onClick={() => { setActiveTab('cheatsheets'); window.history.pushState({}, '', `/cheatsheets/${selectedCert.id}/`); }} className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-slate-700 hover:bg-slate-50">Interactive Cheat Sheet</button>
                       <button type="button" onClick={() => { setActiveTab('cheatsheets'); window.history.pushState({}, '', `/cheatsheets/${selectedCert.id}/#interview-scenarios`); }} className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-slate-700 hover:bg-slate-50">Interview Scenarios</button>
-                      <button type="button" onClick={() => openStudyGuideForCert(selectedCert.id)} className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-slate-700 hover:bg-slate-50">Study Guide</button>
+                      <button type="button" onMouseEnter={() => import('./data/guides/index.js').then((m) => m.loadGuideBySlug(selectedCert.id))} onClick={() => openStudyGuideForCert(selectedCert.id)} className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-slate-700 hover:bg-slate-50">Study Guide</button>
                     </div>
 
                     <ExamNotesBox certId={selectedCert.id} certCode={selectedCert.code} />
