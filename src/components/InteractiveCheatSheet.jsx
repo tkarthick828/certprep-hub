@@ -61,23 +61,23 @@ export default function InteractiveCheatSheet({ examSlug, onQuizMe }) {
   return (
     <section id="interactive-cheatsheet" className="space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
+        <div className="min-w-0">
           <h2 className="flex items-center gap-2 text-xl font-bold text-slate-900">
-            <Terminal className="h-5 w-5 text-emerald-700" />
+            <Terminal className="h-5 w-5 shrink-0 text-emerald-700" />
             Interactive CLI, Config &amp; Exam Traps Cheat Sheet
           </h2>
           <p className="text-sm text-slate-600">
             Click any highlighted flag or parameter to inspect what it does and how the exam tests it.
           </p>
         </div>
-        <div className="relative w-full sm:w-64">
+        <div className="relative w-full shrink-0 sm:w-64 sm:mr-1">
           <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Filter commands or flags..."
-            className="w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm text-slate-800 focus:border-emerald-600 focus:outline-none"
+            className="box-border w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-4 text-sm text-slate-800 focus:border-emerald-600 focus:outline-none"
           />
         </div>
       </div>
@@ -138,14 +138,16 @@ export default function InteractiveCheatSheet({ examSlug, onQuizMe }) {
                   </button>
                 </div>
 
-                <pre className="overflow-x-auto rounded-xl bg-slate-950 p-3.5 font-mono text-xs leading-relaxed text-emerald-300">
+                <pre className="whitespace-pre-wrap break-words rounded-xl bg-slate-950 p-3.5 font-mono text-xs leading-relaxed text-emerald-300">
                   <code>{item.codeSnippet}</code>
                 </pre>
 
                 {item.tokens?.length > 0 && (
                   <div className="mt-3">
                     <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                      Inspect Parameters &amp; Flags
+                      {item.category === 'Architecture Rule'
+                        ? 'Key Domain / Takeaway'
+                        : 'Inspect Parameters & Flags'}
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {item.tokens.map((tok) => {
