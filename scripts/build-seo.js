@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { STUDY_DECKS } from '../src/studyDecksData.js';
+import { RICH_COMPARISONS } from './compare-data.mjs';
 
 const SITE_URL = 'https://aimockcerts.com';
 const BRAND_NAME = 'AI Mock Certs';
@@ -388,6 +389,12 @@ for (const cert of catalog) {
                 `<a class="related-link" href="${SITE_URL}/exams/${encodeURIComponent(rel.id)}/">${escapeHtml(rel.code)} · ${escapeHtml(rel.title)}</a>`
             )
             .join('\n          ')}
+          ${RICH_COMPARISONS.filter((rc) => rc.idA === cert.id || rc.idB === cert.id)
+            .map(
+              (rc) =>
+                `<a class="related-link" href="${SITE_URL}/compare/${rc.slug}/">Compare: ${escapeHtml(rc.heading.replace(/ \(2026\).*/, ''))}</a>`
+            )
+            .join('\n          ')}
         </div>
         <p style="margin-top: 14px; font-size: 13px; color: #475569;">Last verified: ${escapeHtml(lastmod)} · Spot an objective change? Email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
       </section>
@@ -664,8 +671,8 @@ const guideFaqSchema = {
 };
 
 const guideHtml = renderStaticShell({
-  title: `AI & Cloud Certification Mock Exams Guide (${catalog.length} Free Tracks) | ${BRAND_NAME}`,
-  description: `Compare free AI, Cloud & Security certification mock exam tracks on ${BRAND_NAME} (aimockcerts.com): blueprint domain weightings, Practice Mode wrong-option rationales, ${totalStudyCards} flashcards & 1-min cheat sheets.`,
+  title: `Best Free AI Certification Mock Exams (2026) — 100% Free Practice | AI Mock Certs`,
+  description: `Compare and practice top AI certification mock exams for 2026 (Anthropic Claude, AWS AIF-C01, Azure AI-103, GCP GenAI & Databricks). 100% free, no signup required.`,
   canonicalUrl: guideUrl,
   extraHead: `    <script type="application/ld+json">${JSON.stringify(guideArticleSchema)}</script>\n    <script type="application/ld+json">${JSON.stringify(guideFaqSchema)}</script>\n`,
   mainHtml: `
@@ -751,15 +758,25 @@ const adsTxtContent = ADSENSE_CLIENT_ID
 fs.writeFileSync(path.join(publicDir, 'ads.txt'), adsTxtContent, 'utf-8');
 
 // 3b. Generate /puzzles/ and /compare/ + 16 /compare/<slugA>-vs-<slugB>/ pages
-const wrapPage = ({ title, description, canonical, mainHtml }) => `<!doctype html>
+const wrapPage = ({ title, description, canonical, extraHead = '', mainHtml }) => `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${title}</title>
-  <meta name="description" content="${description}" />
+  <title>${escapeHtml(title)}</title>
+  <meta name="description" content="${escapeHtml(description)}" />
   <link rel="canonical" href="${canonical}" />
-  <style>body{font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;color:#0f172a;margin:0;padding:24px;line-height:1.6}.card{max-width:860px;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px}table{width:100%;border-collapse:collapse;margin:16px 0}th,td{border:1px solid #e2e8f0;padding:10px;text-align:left}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.btn-primary{background:#064e3b;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700}.btn-secondary{border:1px solid #064e3b;color:#064e3b;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700}</style>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="${BRAND_NAME}" />
+  <meta property="og:title" content="${escapeHtml(title)}" />
+  <meta property="og:description" content="${escapeHtml(description)}" />
+  <meta property="og:url" content="${canonical}" />
+  <meta property="og:image" content="${SITE_URL}/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${escapeHtml(title)}" />
+  <meta name="twitter:description" content="${escapeHtml(description)}" />
+  <meta name="twitter:image" content="${SITE_URL}/og-image.png" />
+${extraHead}  <style>body{font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;color:#0f172a;margin:0;padding:24px;line-height:1.6}.card{max-width:860px;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px}table{width:100%;border-collapse:collapse;margin:16px 0}th,td{border:1px solid #e2e8f0;padding:10px;text-align:left}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.btn-primary{background:#064e3b;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700}.btn-secondary{border:1px solid #064e3b;color:#064e3b;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700}</style>
 </head>
 <body>${mainHtml}</body>
 </html>`;
@@ -805,26 +822,99 @@ const COMPARE_PAIRS = [
 ];
 
 const certById = new Map(catalog.map((c) => [c.id, c]));
+const richBySlug = new Map(RICH_COMPARISONS.map((r) => [r.slug, r]));
 const compareUrls = [];
 const compareIndexDir = path.join(publicDir, 'compare');
 fs.mkdirSync(compareIndexDir, { recursive: true });
 
-const compareCardsHtml = [];
+const compareCardsByEco = new Map();
+function addCompareCard(eco, html) {
+  const key = eco || 'Multi-Cloud & Other';
+  if (!compareCardsByEco.has(key)) compareCardsByEco.set(key, []);
+  compareCardsByEco.get(key).push(html);
+}
+
+// 1. Render all RICH_COMPARISONS pages (tables, decision rules, FAQs + FAQPage JSON-LD, exam & cheatsheet CTAs)
+for (const rc of RICH_COMPARISONS) {
+  const dir = path.join(compareIndexDir, rc.slug);
+  fs.mkdirSync(dir, { recursive: true });
+  const loc = `${SITE_URL}/compare/${rc.slug}/`;
+  compareUrls.push(loc);
+  addCompareCard(rc.ecosystem, `<li><a href="/compare/${rc.slug}/">${escapeHtml(rc.heading)}</a></li>`);
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: rc.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  };
+
+  const rowsHtml = rc.rows
+    .map(([k, vA, vB]) => `<tr><th>${escapeHtml(k)}</th><td>${escapeHtml(vA)}</td><td>${escapeHtml(vB)}</td></tr>`)
+    .join('\n          ');
+  const rulesHtml = rc.rules.map((r) => `<li>${escapeHtml(r)}</li>`).join('\n          ');
+  const faqsHtml = rc.faqs
+    .map((f) => `<details open><summary>${escapeHtml(f.q)}</summary><p>${escapeHtml(f.a)}</p></details>`)
+    .join('\n        ');
+
+  const compHtml = renderStaticShell({
+    title: rc.title,
+    description: rc.description,
+    canonicalUrl: loc,
+    extraHead: `    <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>\n`,
+    mainHtml: `
+      <article class="card">
+        <span class="meta-badge">2026 Certification Comparison · ${escapeHtml(rc.ecosystem)}</span>
+        <h1>${escapeHtml(rc.heading)}</h1>
+        <p>${escapeHtml(rc.intro)}</p>
+
+        <h2>Side-by-Side Comparison</h2>
+        <table>
+          <thead><tr><th>Metric</th><th>${escapeHtml(rc.rows[0][1])}</th><th>${escapeHtml(rc.rows[0][2])}</th></tr></thead>
+          <tbody>
+            ${rowsHtml}
+          </tbody>
+        </table>
+
+        <h2>Key Decision Rules</h2>
+        <ul>
+          ${rulesHtml}
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        ${faqsHtml}
+
+        <div class="actions">
+          <a class="btn-primary" href="${SITE_URL}/exams/${rc.idA}/">Practice ${escapeHtml(rc.idA.toUpperCase())} Mock Exam →</a>
+          <a class="btn-secondary" href="${SITE_URL}/cheatsheets/${rc.idA}/">${escapeHtml(rc.idA.toUpperCase())} Cheat Sheet</a>
+          ${rc.idB !== rc.idA ? `<a class="btn-primary" href="${SITE_URL}/exams/${rc.idB}/">Practice ${escapeHtml(rc.idB.toUpperCase())} Mock Exam →</a>\n          <a class="btn-secondary" href="${SITE_URL}/cheatsheets/${rc.idB}/">${escapeHtml(rc.idB.toUpperCase())} Cheat Sheet</a>` : ''}
+        </div>
+      </article>
+    `,
+  });
+  fs.writeFileSync(path.join(dir, 'index.html'), compHtml, 'utf-8');
+}
+
+// 2. Render remaining standard COMPARE_PAIRS pages
 for (const [idA, idB] of COMPARE_PAIRS) {
+  const slug = `${idA}-vs-${idB}`;
+  if (richBySlug.has(slug)) continue;
   const a = certById.get(idA);
   const b = certById.get(idB);
   if (!a || !b) continue;
-  const slug = `${idA}-vs-${idB}`;
   const dir = path.join(compareIndexDir, slug);
   fs.mkdirSync(dir, { recursive: true });
   const loc = `${SITE_URL}/compare/${slug}/`;
   compareUrls.push(loc);
-  compareCardsHtml.push(`<li><a href="/compare/${slug}/">${a.code} vs ${b.code}: ${a.title} vs ${b.title}</a></li>`);
+  addCompareCard(a.provider, `<li><a href="/compare/${slug}/">${a.code} vs ${b.code}: ${a.title} vs ${b.title}</a></li>`);
 
-  const compHtml = wrapPage({
-    title: `${a.code} vs ${b.code} (2026 Comparison) — ${a.title} vs ${b.title} | ${BRAND_NAME}`,
-    description: `Side-by-side comparison of ${a.code} vs ${b.code}: exam questions, duration, pass mark, domain weights, and free 500-question mock exams.`,
-    canonical: loc,
+  const compHtml = renderStaticShell({
+    title: `${a.code} vs ${b.code} (2026) — ${a.title} vs ${b.title} + Free Practice | ${BRAND_NAME}`,
+    description: `Side-by-side comparison of ${a.code} vs ${b.code}: exam questions, duration, pass mark, domain weights, and 100% free 500-question mock exams.`,
+    canonicalUrl: loc,
     mainHtml: `
       <article class="card">
         <h1>${a.code} vs ${b.code}: Which Certification Should You Take?</h1>
@@ -841,7 +931,9 @@ for (const [idA, idB] of COMPARE_PAIRS) {
         </table>
         <div class="actions">
           <a class="btn-primary" href="${SITE_URL}/exams/${a.id}/">Practice ${a.code} Mock Exam →</a>
-          <a class="btn-secondary" href="${SITE_URL}/exams/${b.id}/">Practice ${b.code} Mock Exam →</a>
+          <a class="btn-secondary" href="${SITE_URL}/cheatsheets/${a.id}/">${a.code} Cheat Sheet</a>
+          <a class="btn-primary" href="${SITE_URL}/exams/${b.id}/">Practice ${b.code} Mock Exam →</a>
+          <a class="btn-secondary" href="${SITE_URL}/cheatsheets/${b.id}/">${b.code} Cheat Sheet</a>
         </div>
       </article>
     `,
@@ -849,16 +941,22 @@ for (const [idA, idB] of COMPARE_PAIRS) {
   fs.writeFileSync(path.join(dir, 'index.html'), compHtml, 'utf-8');
 }
 
+const groupedCompareHtml = [...compareCardsByEco.entries()]
+  .map(([eco, items]) => `<h2>${escapeHtml(eco)}</h2><ul>${items.join('\n')}</ul>`)
+  .join('\n');
+
 fs.writeFileSync(
   path.join(compareIndexDir, 'index.html'),
-  wrapPage({
-    title: `Compare Cloud, AI & Security Certifications (2026) | ${BRAND_NAME}`,
-    description: `Side-by-side certification comparisons across AWS, Azure, GCP, Claude AI, Salesforce, Oracle, and PMI.`,
-    canonical: `${SITE_URL}/compare/`,
+  renderStaticShell({
+    title: `Compare 37 Cloud & AI Certifications (2026) — 100% Free Guides | AI Mock Certs`,
+    description: `Not sure which certification to take next? Compare AWS, Azure, GCP, Claude, Salesforce & PMI tracks side-by-side with exam costs, difficulty & free 2026 mock tests.`,
+    canonicalUrl: `${SITE_URL}/compare/`,
     mainHtml: `
       <article class="card">
-        <h1>Side-by-Side Certification Comparisons</h1>
-        <ul>${compareCardsHtml.join('\n')}</ul>
+        <span class="meta-badge">2026 Certification Comparisons</span>
+        <h1>Compare Cloud, AI &amp; Security Certifications (2026)</h1>
+        <p>Side-by-side comparisons grouped by ecosystem—covering exam format, costs, key domains, decision rules, and direct links to 100% free mock exams and interactive cheat sheets.</p>
+        ${groupedCompareHtml}
       </article>
     `,
   }),
