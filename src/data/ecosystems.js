@@ -79,4 +79,20 @@ export const ECOSYSTEMS = [
     tagline: 'GitHub Copilot GH-300, Actions & OIDC Security',
     accent: 'from-slate-700 to-slate-900',
   },
+  {
+    slug: 'cncf',
+    name: 'Kubernetes / CNCF',
+    shortName: 'CNCF',
+    providerMatch: 'CNCF',
+    tagline: 'Certified Kubernetes Administrator (CKA), Networking & Troubleshooting',
+    accent: 'from-blue-600 to-cyan-700',
+  },
+  {
+    slug: 'isc2',
+    name: 'ISC2',
+    shortName: 'ISC2',
+    providerMatch: 'ISC2',
+    tagline: 'CISSP Enterprise Security, Risk Management & Governance',
+    accent: 'from-emerald-700 to-teal-800',
+  },
 ];

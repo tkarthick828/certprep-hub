@@ -1761,5 +1761,121 @@
         "weight": 20
       }
     ]
+  },
+  {
+    "id": "cka",
+    "code": "CKA",
+    "title": "Certified Kubernetes Administrator (CKA)",
+    "provider": "CNCF",
+    "level": "ASSOCIATE",
+    "hashtag": "#KubernetesCKA",
+    "badgeText": "v1.0 • 2026 Exam Guide",
+    "examQuestionCount": 20,
+    "durationMinutes": 120,
+    "passScore": "66%",
+    "passMarkDisplay": "66%",
+    "lastVerifiedDate": "2026-12-20",
+    "domains": [
+      {
+        "name": "Troubleshooting",
+        "weight": 30
+      },
+      {
+        "name": "Cluster Architecture, Installation & Configuration",
+        "weight": 25
+      },
+      {
+        "name": "Services & Networking",
+        "weight": 20
+      },
+      {
+        "name": "Workloads & Scheduling",
+        "weight": 15
+      },
+      {
+        "name": "Storage",
+        "weight": 10
+      }
+    ]
+  },
+  {
+    "id": "cissp",
+    "code": "CISSP",
+    "title": "Certified Information Systems Security Professional (CISSP)",
+    "provider": "ISC2",
+    "level": "PROFESSIONAL",
+    "hashtag": "#ISC2CISSP",
+    "badgeText": "v1.0 • 2026 Exam Guide",
+    "examQuestionCount": 125,
+    "durationMinutes": 180,
+    "passScore": "700 / 1000",
+    "passMarkDisplay": "700 / 1000",
+    "lastVerifiedDate": "2026-12-20",
+    "domains": [
+      {
+        "name": "Security and Risk Management",
+        "weight": 16
+      },
+      {
+        "name": "Security Operations",
+        "weight": 13
+      },
+      {
+        "name": "Communication and Network Security",
+        "weight": 13
+      },
+      {
+        "name": "Identity and Access Management (IAM)",
+        "weight": 13
+      },
+      {
+        "name": "Security Architecture and Engineering",
+        "weight": 13
+      },
+      {
+        "name": "Security Assessment and Testing",
+        "weight": 12
+      },
+      {
+        "name": "Software Development Security",
+        "weight": 10
+      },
+      {
+        "name": "Asset Security",
+        "weight": 10
+      }
+    ]
+  },
+  {
+    "id": "mls-c01",
+    "code": "MLS-C01",
+    "title": "AWS Certified Machine Learning – Specialty",
+    "provider": "AWS",
+    "level": "PROFESSIONAL",
+    "hashtag": "#AWSMLSpecialty",
+    "badgeText": "v1.0 • 2026 Exam Guide",
+    "examQuestionCount": 65,
+    "durationMinutes": 180,
+    "passScore": "750 / 1000",
+    "passMarkDisplay": "750 / 1000",
+    "lastVerifiedDate": "2026-12-20",
+    "domains": [
+      {
+        "name": "Modeling",
+        "weight": 36
+      },
+      {
+        "name": "Exploratory Data Analysis",
+        "weight": 24
+      },
+      {
+        "name": "Data Engineering",
+        "weight": 20
+      },
+      {
+        "name": "Machine Learning Implementation and Operations",
+        "weight": 20
+      }
+    ]
   }
 ]
