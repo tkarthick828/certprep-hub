@@ -233,7 +233,7 @@ async function callGeminiWithRetry(prompt, schema) {
         dailyExhaustedModels.add(model);
         continue;
       }
-      if (msg.includes('400') || msg.includes('401') || msg.includes('403') || msg.includes('API key')) {
+      if (!msg.includes('429') && !msg.includes('RESOURCE_EXHAUSTED') && (/"code":\s*(400|401|403)\b/.test(msg) || msg.includes('API_KEY_INVALID') || msg.includes('API key not valid'))) {
         throw new Error(`Fatal Gemini API error on ${model}: ${msg.slice(0, 200)}`);
       }
       // Fast backoff on transient 503 spikes (5s) vs RPM/timeout (15s)
