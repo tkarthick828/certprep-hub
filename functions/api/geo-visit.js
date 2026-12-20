@@ -3,9 +3,18 @@ export async function onRequest(context) {
   const corsHeaders = {
     'Content-Type': 'application/json',
     'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Methods': 'GET, POST, HEAD, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    'Cache-Control': 'no-store',
   };
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsHeaders });
+  if (request.method === 'HEAD') return new Response(null, { status: 200, headers: corsHeaders });
+  if (request.method !== 'GET' && request.method !== 'POST') {
+    return new Response(JSON.stringify({ error: 'Method Not Allowed' }), {
+      status: 405,
+      headers: { ...corsHeaders, Allow: 'GET, POST, HEAD, OPTIONS' },
+    });
+  }
 
   const rawCountry = request.cf?.country || request.headers.get('CF-IPCountry') || 'IN';
   const countryCode = String(rawCountry).toUpperCase().slice(0, 2);
