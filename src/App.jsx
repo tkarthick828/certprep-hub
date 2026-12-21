@@ -18,6 +18,7 @@ import CertFinderModal from './CertFinderModal';
 import ReadinessCardActions from './ReadinessCardCanvas';
 import BookmarkPrompt from './BookmarkPrompt';
 import ExamNotesBox from './ExamNotesBox';
+import { recordMistake, recordVaultCorrect } from './utils/mistakeVault.js';
 import { getDailyPuzzleNumber } from './data/dailyPuzzles';
 import { Capacitor } from '@capacitor/core';
 import { App as CapApp } from '@capacitor/app';
@@ -366,6 +367,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
   const [answers, setAnswers] = useState({});
   const [revealed, setRevealed] = useState({});
   const [flagged, setFlagged] = useState({});
+  const [eliminatedOpts, setEliminatedOpts] = useState({});
   const [secondsLeft, setSecondsLeft] = useState(0);
   const [showGrid, setShowGrid] = useState(false);
   const [confirmFinish, setConfirmFinish] = useState(false);
@@ -661,6 +663,8 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
       setRevealed((prev) => ({ ...prev, [q.id]: true }));
       const isRight = (q?.correctAnswers || []).includes(optId);
       recordAnswer(selectedCert.id, q, isRight, currentIndex);
+      if (isRight) recordVaultCorrect(selectedCert.id, q.id);
+      else recordMistake(selectedCert.id, q);
     }
   };
 
@@ -807,6 +811,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
     setAnswers({});
     setRevealed({});
     setFlagged({});
+    setEliminatedOpts({});
     setCurrentIndex(0);
     setShowGrid(false);
     setConfirmFinish(false);
@@ -2826,15 +2831,35 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
 
                         <div className="flex items-center gap-2">
                           {mode === 'exam' && (
-                            <span
-                              className={`font-mono font-bold px-2.5 py-1 rounded-md border flex items-center gap-1 ${
-                                secondsLeft <= 300
-                                  ? 'bg-rose-600 text-white border-rose-700 animate-pulse'
-                                  : 'text-rose-700 dark:text-rose-200 bg-rose-50 dark:bg-rose-950/60 border-rose-200 dark:border-rose-800'
-                              }`}
-                            >
-                              <Clock className="w-3.5 h-3.5" /> {formatTime(secondsLeft)}
-                            </span>
+                            <>
+                              <span
+                                className={`font-mono font-bold px-2.5 py-1 rounded-md border flex items-center gap-1 ${
+                                  secondsLeft <= 300
+                                    ? 'bg-rose-600 text-white border-rose-700 animate-pulse'
+                                    : 'text-rose-700 dark:text-rose-200 bg-rose-50 dark:bg-rose-950/60 border-rose-200 dark:border-rose-800'
+                                }`}
+                              >
+                                <Clock className="w-3.5 h-3.5" /> {formatTime(secondsLeft)}
+                              </span>
+                              {(() => {
+                                const totalSecs = Math.max(60, (selectedCert?.durationMinutes || 120) * 60);
+                                const targetPerQ = totalSecs / Math.max(1, sessionQuestions.length);
+                                const idealLeft = Math.round(totalSecs - currentIndex * targetPerQ);
+                                const delta = secondsLeft - idealLeft;
+                                return (
+                                  <span
+                                    className={`hidden sm:inline-flex items-center px-2 py-1 rounded-md border text-[10px] font-mono font-semibold ${
+                                      delta >= 0
+                                        ? 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-800'
+                                        : 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-800'
+                                    }`}
+                                    title={`Target pace: ${Math.round(targetPerQ)}s per question`}
+                                  >
+                                    {delta >= 0 ? `${delta}s ahead` : `${Math.abs(delta)}s behind`}
+                                  </span>
+                                );
+                              })()}
+                            </>
                           )}
 
                           {/* Quiz Font Size Toggle (A- / A / A+) */}
@@ -3063,11 +3088,18 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                             cardStyle = 'border-emerald-700 bg-emerald-50/70 dark:bg-emerald-950/80 dark:border-emerald-400 dark:text-white';
                           }
 
+                          const elimKey = `${q.id}-${optId}`;
+                          const isEliminated = Boolean(eliminatedOpts[elimKey]);
                           return (
                             <button
                               key={`${optId}-${optIdx}`}
                               onClick={() => handleSelectOption(q, optId)}
-                              className={`w-full min-w-0 text-left p-3.5 rounded-xl border ${quizFontSize === 'lg' ? 'text-sm sm:text-base' : quizFontSize === 'sm' ? 'text-xs' : 'text-xs sm:text-sm'} leading-relaxed transition flex items-start gap-3 ${cardStyle}`}
+                              onContextMenu={(e) => {
+                                e.preventDefault();
+                                setEliminatedOpts((prev) => ({ ...prev, [elimKey]: !prev[elimKey] }));
+                              }}
+                              title="Click to select • Right-click to strike out distractor"
+                              className={`w-full min-w-0 text-left p-3.5 rounded-xl border ${quizFontSize === 'lg' ? 'text-sm sm:text-base' : quizFontSize === 'sm' ? 'text-xs' : 'text-xs sm:text-sm'} leading-relaxed transition flex items-start gap-3 ${cardStyle} ${!isRevealed && isEliminated ? 'line-through opacity-50' : ''}`}
                             >
                               <span className="font-bold shrink-0 mt-0.5">{optId}.</span>
                               <span className="flex-1 min-w-0 break-words">{optText}</span>
