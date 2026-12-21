@@ -4,6 +4,7 @@ import {
   CheckCircle2, AlertCircle, ShieldCheck, Link as LinkIcon, Calendar
 } from 'lucide-react';
 import { supabase } from './supabaseClient';
+import BadgeGenerator from './components/BadgeGenerator.jsx';
 
 export default function ProfileTab({ user, catalog = [], onRequireAuth }) {
   const meta = user?.user_metadata || {};
@@ -536,6 +537,9 @@ export default function ProfileTab({ user, catalog = [], onRequireAuth }) {
           {savingPwd ? 'Updating...' : 'Update Password'}
         </button>
       </form>
+
+      {/* Section 4: Embeddable GitHub README Readiness Badge */}
+      <BadgeGenerator certCode={catalog?.[0]?.code || 'AZ-104'} label="Exam Ready" score={85} />
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
-import { Terminal, Copy, Check, Search, Sparkles, AlertTriangle, HelpCircle } from 'lucide-react';
+import { Terminal, Copy, Check, Search, AlertTriangle, HelpCircle, Printer } from 'lucide-react';
 import { loadTrackBySlug } from '../data/tracks/index.js';
 
 const CATEGORIES = ['All', 'CLI', 'Prompt / Config', 'Architecture Rule'];
@@ -70,15 +70,26 @@ export default function InteractiveCheatSheet({ examSlug, onQuizMe }) {
             Click any highlighted flag or parameter to inspect what it does and how the exam tests it.
           </p>
         </div>
-        <div className="relative w-full shrink-0 sm:w-64 sm:mr-1">
-          <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Filter commands or flags..."
-            className="box-border w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-4 text-sm text-slate-800 focus:border-emerald-600 focus:outline-none"
-          />
+        <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center print:hidden">
+          <div className="relative w-full shrink-0 sm:w-64">
+            <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Filter commands or flags..."
+              className="box-border w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-4 text-sm text-slate-800 focus:border-emerald-600 focus:outline-none"
+            />
+          </div>
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            title="Print or Save 1-Page PDF Cram Sheet"
+          >
+            <Printer className="h-3.5 w-3.5 text-emerald-700" />
+            Print / PDF
+          </button>
         </div>
       </div>
 

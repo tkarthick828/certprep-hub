@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   Scale, Compass, ArrowRight, CheckCircle2, Sparkles
 } from 'lucide-react';
+import ExamRoiCalculator from './components/ExamRoiCalculator.jsx';
 
 const CAREER_PATHS = [
   {
@@ -672,6 +673,9 @@ export default function CompareTab({ catalog, onSelectCert }) {
           </table>
         </div>
       </section>
+
+      {/* Section 3: Interactive Exam Cost, Retake Policy & ROI Calculator */}
+      <ExamRoiCalculator catalog={catalog} onSelectCert={onSelectCert} />
     </div>
   );
 }
