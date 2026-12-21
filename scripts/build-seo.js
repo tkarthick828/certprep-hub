@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { STUDY_DECKS } from '../src/studyDecksData.js';
 import { RICH_COMPARISONS } from './compare-data.mjs';
+import { ECOSYSTEMS } from '../src/data/ecosystems.js';
 
 const SITE_URL = 'https://aimockcerts.com';
 const BRAND_NAME = 'AI Mock Certs';
@@ -948,13 +949,13 @@ const groupedCompareHtml = [...compareCardsByEco.entries()]
 fs.writeFileSync(
   path.join(compareIndexDir, 'index.html'),
   renderStaticShell({
-    title: `Compare 37 Cloud & AI Certifications (2026) — 100% Free Guides | AI Mock Certs`,
-    description: `Not sure which certification to take next? Compare AWS, Azure, GCP, Claude, Salesforce & PMI tracks side-by-side with exam costs, difficulty & free 2026 mock tests.`,
+    title: `Compare ${catalog.length} Cloud & AI Certifications (2026) — 100% Free Guides | AI Mock Certs`,
+    description: `Not sure which certification to take next? Compare AWS, Azure, GCP, Claude, Salesforce, Oracle, PMI, CKA & CISSP tracks side-by-side with exam costs, difficulty & free 2026 mock tests.`,
     canonicalUrl: `${SITE_URL}/compare/`,
     mainHtml: `
       <article class="card">
         <span class="meta-badge">2026 Certification Comparisons</span>
-        <h1>Compare Cloud, AI &amp; Security Certifications (2026)</h1>
+        <h1>Compare ${catalog.length} Cloud, AI &amp; Security Certifications (2026)</h1>
         <p>Side-by-side comparisons grouped by ecosystem—covering exam format, costs, key domains, decision rules, and direct links to 100% free mock exams and interactive cheat sheets.</p>
         ${groupedCompareHtml}
       </article>
@@ -963,7 +964,143 @@ fs.writeFileSync(
   'utf-8'
 );
 
-// 4. Generate public/sitemap.xml (Home + Policy pages + Puzzles + Compare + All Exam landing pages)
+// 3c. Generate static HTML for /guides/, /ecosystems/:slug/, /cheatsheets/, and /cheatsheets/:slug/
+const guidesIndexDir = path.join(publicDir, 'guides');
+fs.mkdirSync(guidesIndexDir, { recursive: true });
+fs.writeFileSync(
+  path.join(guidesIndexDir, 'index.html'),
+  renderStaticShell({
+    title: `Free Certification Study Guides (${catalog.length} Tracks, 2026) | ${BRAND_NAME}`,
+    description: `Browse ${catalog.length} fast, blueprint-weighted study guides with flashcards, exam tips & 7-day study plans across Claude, AWS, Azure, GCP, Salesforce, Oracle, PMI, CompTIA, Databricks, GitHub, CKA & CISSP.`,
+    canonicalUrl: `${SITE_URL}/guides/`,
+    mainHtml: `
+      <article class="card">
+        <span class="meta-badge">2026 Study Guides</span>
+        <h1>Free Certification Study Guides (${catalog.length} Tracks)</h1>
+        <p>Pick any certification track for lazy-loaded concept flashcards, active-recall checks, exam traps, and printable study plans—100% free.</p>
+        <ul>
+          ${catalog.map((c) => `<li><a href="${SITE_URL}/exams/${encodeURIComponent(c.id)}/"><strong>${escapeHtml(c.code)}</strong> — ${escapeHtml(c.title)} (${escapeHtml(c.provider)})</a></li>`).join('\n          ')}
+        </ul>
+      </article>
+    `,
+  }),
+  'utf-8'
+);
+
+for (const eco of ECOSYSTEMS) {
+  const ecoDir = path.join(publicDir, 'ecosystems', eco.slug);
+  fs.mkdirSync(ecoDir, { recursive: true });
+  const ecoCerts = catalog.filter((c) =>
+    c.provider.toLowerCase().includes(eco.providerMatch.toLowerCase())
+  );
+  fs.writeFileSync(
+    path.join(ecoDir, 'index.html'),
+    renderStaticShell({
+      title: `${eco.name} Certification Mock Exams (2026) — ${ecoCerts.length} Free Tracks | ${BRAND_NAME}`,
+      description: `Practice ${ecoCerts.length} free ${eco.name} certification mock exams with blueprint-weighted scenarios, interactive CLI cheat sheets & interview prep. ${eco.tagline}.`,
+      canonicalUrl: `${SITE_URL}/ecosystems/${eco.slug}/`,
+      mainHtml: `
+        <article class="card">
+          <span class="meta-badge">${escapeHtml(eco.shortName)} Ecosystem · ${ecoCerts.length} Certifications</span>
+          <h1>${escapeHtml(eco.name)} Certifications (2026)</h1>
+          <p>${escapeHtml(eco.tagline)}. Launch free 500-question mock exams, interactive cheat sheets, and real-world interview prep.</p>
+          <ul>
+            ${ecoCerts.map((c) => `<li><a href="${SITE_URL}/exams/${encodeURIComponent(c.id)}/"><strong>${escapeHtml(c.code)}</strong> — ${escapeHtml(c.title)}</a> · <a href="${SITE_URL}/cheatsheets/${encodeURIComponent(c.id)}/">Cheat Sheet</a></li>`).join('\n            ')}
+          </ul>
+        </article>
+      `,
+    }),
+    'utf-8'
+  );
+}
+
+const cheatsheetsIndexDir = path.join(publicDir, 'cheatsheets');
+fs.mkdirSync(cheatsheetsIndexDir, { recursive: true });
+fs.writeFileSync(
+  path.join(cheatsheetsIndexDir, 'index.html'),
+  renderStaticShell({
+    title: `Interactive CLI, Config & Interview Cheat Sheets (${catalog.length} Exams, 2026) | ${BRAND_NAME}`,
+    description: `Free interactive CLI command references, IAM/config snippets, exam traps, and real-world interview scenarios across ${catalog.length} AI, Cloud, Kubernetes & Security certifications.`,
+    canonicalUrl: `${SITE_URL}/cheatsheets/`,
+    mainHtml: `
+      <article class="card">
+        <span class="meta-badge">2026 Interactive Cheat Sheets &amp; Interview Prep</span>
+        <h1>Interactive CLI, Config &amp; Interview Cheat Sheets (${catalog.length} Tracks)</h1>
+        <p>Inspect CLI flags, IAM/RBAC configs, prompt-caching templates, exam traps, and senior production interview scenarios—100% free.</p>
+        <ul>
+          ${catalog.map((c) => `<li><a href="${SITE_URL}/cheatsheets/${encodeURIComponent(c.id)}/"><strong>${escapeHtml(c.code)}</strong> — ${escapeHtml(c.title)} Cheat Sheet &amp; Scenarios</a></li>`).join('\n          ')}
+        </ul>
+      </article>
+    `,
+  }),
+  'utf-8'
+);
+
+for (const cert of catalog) {
+  const csDir = path.join(cheatsheetsIndexDir, cert.id);
+  fs.mkdirSync(csDir, { recursive: true });
+  let track = null;
+  const trackFile = path.join(rootDir, 'src', 'data', 'tracks', `${cert.id}.js`);
+  if (fs.existsSync(trackFile)) {
+    const raw = fs.readFileSync(trackFile, 'utf-8');
+    const m = raw.match(/export const track = (\{[\s\S]*\});/);
+    if (m) {
+      try {
+        track = JSON.parse(m[1]);
+      } catch {
+        track = null;
+      }
+    }
+  }
+  const csUrl = `${SITE_URL}/cheatsheets/${encodeURIComponent(cert.id)}/`;
+  const techSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: `${cert.code} Interactive CLI Cheat Sheet & Interview Prep (2026)`,
+    description: `CLI commands, config snippets, exam traps, and real-world production interview scenarios for ${cert.title} (${cert.code}).`,
+    dateModified: latestSiteDate,
+    author: { '@type': 'Organization', name: BRAND_NAME, url: SITE_URL },
+    mainEntityOfPage: csUrl,
+  };
+  const itemsHtml = (track?.interactiveItems || [])
+    .map(
+      (it) => `<div class="sample-q"><h3>${escapeHtml(it.title)} <span class="meta-badge">${escapeHtml(it.category)}</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>${escapeHtml(it.codeSnippet)}</code></pre></div>`
+    )
+    .join('\n');
+  const scenHtml = (track?.interviewScenarios || [])
+    .map(
+      (sc, i) => `<details open><summary>${i + 1}. ${escapeHtml(sc.question)}</summary><p>${escapeHtml(sc.detailedAnswer)}</p>${sc.commonMistake ? `<p><strong>Common Mistake:</strong> ${escapeHtml(sc.commonMistake)}</p>` : ''}</details>`
+    )
+    .join('\n');
+
+  fs.writeFileSync(
+    path.join(csDir, 'index.html'),
+    renderStaticShell({
+      title: `${cert.code} Cheat Sheet & Interview Questions (2026) — Free | ${BRAND_NAME}`,
+      description: `Free ${cert.code} (${cert.title}) CLI & config cheat sheet, exam traps, and real-world production interview scenarios with detailed answers. No signup.`,
+      canonicalUrl: csUrl,
+      extraHead: `    <script type="application/ld+json">${JSON.stringify(techSchema)}</script>\n`,
+      mainHtml: `
+        <article class="card">
+          <span class="meta-badge">${escapeHtml(cert.provider)} · ${escapeHtml(cert.code)}</span>
+          <h1>${escapeHtml(cert.code)} Interactive Cheat Sheet &amp; Interview Prep (2026)</h1>
+          <p>Practical commands, config patterns, exam traps, and real-world troubleshooting scenarios for <strong>${escapeHtml(cert.title)}</strong>.</p>
+          <h2>CLI, Configs &amp; Architecture Rules</h2>
+          ${itemsHtml}
+          <h2>Real-World Scenario Interview Prep</h2>
+          ${scenHtml}
+          <div class="actions">
+            <a class="btn-primary" href="${SITE_URL}/exams/${encodeURIComponent(cert.id)}/">Launch ${escapeHtml(cert.code)} Mock Exam →</a>
+            <a class="btn-secondary" href="${SITE_URL}/cheatsheets/">All Cheat Sheets</a>
+          </div>
+        </article>
+      `,
+    }),
+    'utf-8'
+  );
+}
+
+// 4. Generate public/sitemap.xml (Home + Policy pages + Puzzles + Compare + Guides + Ecosystems + CheatSheets + All Exam pages)
 const urlEntries = [
   `  <url>\n    <loc>${SITE_URL}/</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>`,
   `  <url>\n    <loc>${SITE_URL}/puzzles/</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.9</priority>\n  </url>`,
@@ -972,20 +1109,23 @@ const urlEntries = [
     (loc) =>
       `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`
   ),
+  `  <url>\n    <loc>${SITE_URL}/guides/</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>`,
   `  <url>\n    <loc>${guideUrl}</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>`,
   `  <url>\n    <loc>${SITE_URL}/cheatsheets/</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>`,
-  ...['anthropic', 'aws', 'azure', 'gcp', 'salesforce', 'oracle', 'pmi', 'comptia', 'databricks', 'github'].map(
+  ...ECOSYSTEMS.map(
     (eco) =>
-      `  <url>\n    <loc>${SITE_URL}/ecosystems/${eco}/</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>`
+      `  <url>\n    <loc>${SITE_URL}/ecosystems/${eco.slug}/</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>`
   ),
   ...catalog.map(
     (cert) =>
       `  <url>\n    <loc>${SITE_URL}/cheatsheets/${encodeURIComponent(cert.id)}/</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`
   ),
-  ...policyPages.map(
-    (p) =>
-      `  <url>\n    <loc>${SITE_URL}/${p.slug}/</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>`
-  ),
+  ...policyPages
+    .filter((p) => p.slug !== 'privacy')
+    .map(
+      (p) =>
+        `  <url>\n    <loc>${SITE_URL}/${p.slug}/</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>`
+    ),
   ...catalog.map((cert) => {
     const loc = `${SITE_URL}/exams/${encodeURIComponent(cert.id)}/`;
     const lastmod = /^\d{4}-\d{2}-\d{2}$/.test(String(cert.lastVerifiedDate || ''))

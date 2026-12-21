@@ -26,8 +26,6 @@ import FeedbackWidget from './FeedbackWidget';
 import AuthGate from './AuthGate';
 const ForumTab = lazy(() => import('./ForumTab'));
 const StudyGuidesTab = lazy(() => import('./StudyGuidesTab'));
-const InteractiveCheatSheet = lazy(() => import('./components/InteractiveCheatSheet'));
-const InterviewPrepBlock = lazy(() => import('./components/InterviewPrepBlock'));
 const CheatSheetsHub = lazy(() => import('./components/CheatSheetsHub'));
 const EcosystemHome = lazy(() => import('./components/EcosystemHome'));
 const CompareTab = lazy(() => import('./CompareTab'));
