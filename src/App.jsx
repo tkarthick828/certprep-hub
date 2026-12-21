@@ -3065,6 +3065,9 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                         {q.question}
                       </p>
 
+                      <p className="mb-2 text-[11px] text-slate-500 dark:text-emerald-200/70">
+                        Tip: Right-click an option (or tap <span className="font-mono font-bold">×</span> on mobile) to cross it out.
+                      </p>
                       <div className="space-y-2.5 mb-5">
                         {(Array.isArray(q.options) ? q.options : []).map((rawOpt, optIdx) => {
                           const isObj = rawOpt && typeof rawOpt === 'object';
@@ -3103,6 +3106,28 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                             >
                               <span className="font-bold shrink-0 mt-0.5">{optId}.</span>
                               <span className="flex-1 min-w-0 break-words">{optText}</span>
+                              {!isRevealed && (
+                                <span
+                                  role="button"
+                                  tabIndex={0}
+                                  aria-label={isEliminated ? `Restore option ${optId}` : `Cross out option ${optId}`}
+                                  title={isEliminated ? 'Restore option' : 'Cross out option'}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setEliminatedOpts((prev) => ({ ...prev, [elimKey]: !prev[elimKey] }));
+                                  }}
+                                  onKeyDown={(e) => {
+                                    if (e.key === 'Enter' || e.key === ' ') {
+                                      e.preventDefault();
+                                      e.stopPropagation();
+                                      setEliminatedOpts((prev) => ({ ...prev, [elimKey]: !prev[elimKey] }));
+                                    }
+                                  }}
+                                  className="shrink-0 ml-1 inline-flex h-5 w-5 items-center justify-center rounded-md border border-slate-200 dark:border-emerald-800 text-[11px] font-bold text-slate-400 hover:text-rose-600 hover:border-rose-300 dark:hover:text-rose-300"
+                                >
+                                  ×
+                                </span>
+                              )}
                               {isRevealed && isCorrect && (
                                 <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
                               )}
