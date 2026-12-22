@@ -2625,5 +2625,928 @@
       "Score 80%+ on a full 65-question Timed Mock Exam (170 mins).",
       "Pace yourself at ~156 seconds per question and flag long stems for review."
     ]
+  },
+  "az-204": {
+    "code": "AZ-204",
+    "title": "Microsoft Certified: Azure Developer Associate",
+    "examSnapshot": {
+      "questions": 55,
+      "durationMinutes": 100,
+      "passMark": "700 / 1000",
+      "pacingTip": "~109s / question"
+    },
+    "seconds0to20": [
+      "**Exam Format:** 55 questions in **100 minutes** • Pass Mark: **700 / 1000**.",
+      "**Highest-Weight Domains:** **Develop Azure compute solutions** (25%) • **Connect to and consume Azure services and third-party services** (25%).",
+      "Expect scenario questions testing trade-offs in Develop Azure compute solutions (25% weight)."
+    ],
+    "seconds20to40": [
+      "**Trap:** Hardcoding secrets or over-provisioning permissions at the subscription level.",
+      "**Trap:** Hardcoding secrets or over-provisioning permissions at the subscription level.",
+      "**Trap:** Hardcoding secrets or over-provisioning permissions at the subscription level."
+    ],
+    "seconds40to60": [
+      "**Remaining Domains:** Implement Azure security (20%) • Develop for Azure storage (15%) • Monitor, troubleshoot, and optimize Azure solutions (15%).",
+      "Expect scenario questions testing trade-offs in Monitor, troubleshoot, and optimize Azure solutions (15% weight).",
+      "Expect scenario questions testing trade-offs in Connect to and consume Azure services and third-party services (25% weight)."
+    ],
+    "numbersToMemorize": [
+      {
+        "label": "Questions",
+        "value": "55 Qs"
+      },
+      {
+        "label": "Duration",
+        "value": "100 mins"
+      },
+      {
+        "label": "Pass Mark",
+        "value": "700 / 1000"
+      },
+      {
+        "label": "Top Domain (25%)",
+        "value": "Develop Azure compute solutions"
+      }
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "Develop Azure compute solutions: Develop Azure compute solutions Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Develop Azure compute solutions (25% weight)."
+      },
+      {
+        "scenario": "Develop for Azure storage: Develop for Azure storage Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Develop for Azure storage (15% weight)."
+      },
+      {
+        "scenario": "Implement Azure security: Implement Azure security Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Implement Azure security (20% weight)."
+      },
+      {
+        "scenario": "Monitor, troubleshoot, and optimize Azure solutions: Monitor, troubleshoot, and optimize Azure solutions Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Monitor, troubleshoot, and optimize Azure solutions (15% weight)."
+      },
+      {
+        "scenario": "Connect to and consume Azure services and third-party services: Connect to and consume Azure services and third-party services Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Connect to and consume Azure services and third-party services (25% weight)."
+      }
+    ],
+    "preExamChecklist": [
+      "Complete all 10 study postcards and quick-checks for AZ-204.",
+      "Review every Traps & Tricks card so you don't fall for plausible distractors.",
+      "Score 80%+ on a full 55-question Timed Mock Exam (100 mins).",
+      "Pace yourself at ~109 seconds per question and flag long stems for review."
+    ]
+  },
+  "ai-900": {
+    "code": "AI-900",
+    "title": "Microsoft Certified: Azure AI Fundamentals",
+    "examSnapshot": {
+      "questions": 45,
+      "durationMinutes": 45,
+      "passMark": "700 / 1000",
+      "pacingTip": "~60s / question"
+    },
+    "seconds0to20": [
+      "**Exam Format:** 45 questions in **45 minutes** • Pass Mark: **700 / 1000**.",
+      "**Highest-Weight Domains:** **Describe features of generative AI workloads on Azure** (30%) • **Describe Artificial Intelligence workloads and considerations** (20%).",
+      "Expect scenario questions testing trade-offs in Describe Artificial Intelligence workloads and considerations (20% weight)."
+    ],
+    "seconds20to40": [
+      "**Trap:** Hardcoding secrets or over-provisioning permissions at the subscription level.",
+      "**Trap:** Hardcoding secrets or over-provisioning permissions at the subscription level.",
+      "**Trap:** Hardcoding secrets or over-provisioning permissions at the subscription level."
+    ],
+    "seconds40to60": [
+      "**Remaining Domains:** Describe fundamental principles of machine learning on Azure (20%) • Describe features of computer vision workloads on Azure (15%) • Describe features of Natural Language Processing (NLP) workloads on Azure (15%).",
+      "Expect scenario questions testing trade-offs in Describe features of Natural Language Processing (NLP) workloads on Azure (15% weight).",
+      "Expect scenario questions testing trade-offs in Describe features of generative AI workloads on Azure (30% weight)."
+    ],
+    "numbersToMemorize": [
+      {
+        "label": "Questions",
+        "value": "45 Qs"
+      },
+      {
+        "label": "Duration",
+        "value": "45 mins"
+      },
+      {
+        "label": "Pass Mark",
+        "value": "700 / 1000"
+      },
+      {
+        "label": "Top Domain (30%)",
+        "value": "Describe features of generative AI workloads on Azure"
+      }
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "Describe Artificial Intelligence workloads and considerations: Describe Artificial Intelligence workloads and considerations Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Describe Artificial Intelligence workloads and considerations (20% weight)."
+      },
+      {
+        "scenario": "Describe fundamental principles of machine learning on Azure: Describe fundamental principles of machine learning on Azure Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Describe fundamental principles of machine learning on Azure (20% weight)."
+      },
+      {
+        "scenario": "Describe features of computer vision workloads on Azure: Describe features of computer vision workloads on Azure Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Describe features of computer vision workloads on Azure (15% weight)."
+      },
+      {
+        "scenario": "Describe features of Natural Language Processing (NLP) workloads on Azure: Describe features of Natural Language Processing (NLP) workloads on Azure Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Describe features of Natural Language Processing (NLP) workloads on Azure (15% weight)."
+      },
+      {
+        "scenario": "Describe features of generative AI workloads on Azure: Describe features of generative AI workloads on Azure Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Describe features of generative AI workloads on Azure (30% weight)."
+      }
+    ],
+    "preExamChecklist": [
+      "Complete all 10 study postcards and quick-checks for AI-900.",
+      "Review every Traps & Tricks card so you don't fall for plausible distractors.",
+      "Score 80%+ on a full 45-question Timed Mock Exam (45 mins).",
+      "Pace yourself at ~60 seconds per question and flag long stems for review."
+    ]
+  },
+  "dp-900": {
+    "code": "DP-900",
+    "title": "Microsoft Certified: Azure Data Fundamentals",
+    "examSnapshot": {
+      "questions": 45,
+      "durationMinutes": 45,
+      "passMark": "700 / 1000",
+      "pacingTip": "~60s / question"
+    },
+    "seconds0to20": [
+      "**Exam Format:** 45 questions in **45 minutes** • Pass Mark: **700 / 1000**.",
+      "**Highest-Weight Domains:** **Describe an analytics workload on Azure** (40%) • **Describe core data concepts** (25%).",
+      "Expect scenario questions testing trade-offs in Describe core data concepts (25% weight)."
+    ],
+    "seconds20to40": [
+      "**Trap:** Hardcoding secrets or over-provisioning permissions at the subscription level.",
+      "**Trap:** Hardcoding secrets or over-provisioning permissions at the subscription level.",
+      "**Trap:** Hardcoding secrets or over-provisioning permissions at the subscription level."
+    ],
+    "seconds40to60": [
+      "**Remaining Domains:** Identify considerations for relational data on Azure (20%) • Describe considerations for working with non-relational data on Azure (15%).",
+      "Expect scenario questions testing trade-offs in Describe an analytics workload on Azure (40% weight).",
+      "Atomicity ensures that a transaction is treated as a single unit, which either succeeds completely or fails completely."
+    ],
+    "numbersToMemorize": [
+      {
+        "label": "Questions",
+        "value": "45 Qs"
+      },
+      {
+        "label": "Duration",
+        "value": "45 mins"
+      },
+      {
+        "label": "Pass Mark",
+        "value": "700 / 1000"
+      },
+      {
+        "label": "Top Domain (40%)",
+        "value": "Describe an analytics workload on Azure"
+      }
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "Describe core data concepts: Describe core data concepts Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Describe core data concepts (25% weight)."
+      },
+      {
+        "scenario": "Identify considerations for relational data on Azure: Identify considerations for relational data on Azure Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Identify considerations for relational data on Azure (20% weight)."
+      },
+      {
+        "scenario": "Describe considerations for working with non-relational data on Azure: Describe considerations for working with non-relational data on Azure Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Describe considerations for working with non-relational data on Azure (15% weight)."
+      },
+      {
+        "scenario": "Describe an analytics workload on Azure: Describe an analytics workload on Azure Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Describe an analytics workload on Azure (40% weight)."
+      },
+      {
+        "scenario": "Describe core data concepts: A financial application must guarantee that when a customer…",
+        "choice": "Atomicity ensures that a transaction is treated as a single unit, which either succeeds completely or fails completely."
+      }
+    ],
+    "preExamChecklist": [
+      "Complete all 10 study postcards and quick-checks for DP-900.",
+      "Review every Traps & Tricks card so you don't fall for plausible distractors.",
+      "Score 80%+ on a full 45-question Timed Mock Exam (45 mins).",
+      "Pace yourself at ~60 seconds per question and flag long stems for review."
+    ]
+  },
+  "ai-102": {
+    "code": "AI-102",
+    "title": "Microsoft Certified: Azure AI Engineer Associate",
+    "examSnapshot": {
+      "questions": 55,
+      "durationMinutes": 100,
+      "passMark": "700 / 1000",
+      "pacingTip": "~109s / question"
+    },
+    "seconds0to20": [
+      "**Exam Format:** 55 questions in **100 minutes** • Pass Mark: **700 / 1000**.",
+      "**Highest-Weight Domains:** **Implement natural language processing solutions** (25%) • **Plan and manage an Azure AI solution** (20%).",
+      "Expect scenario questions testing trade-offs in Plan and manage an Azure AI solution (20% weight)."
+    ],
+    "seconds20to40": [
+      "**Trap:** Hardcoding secrets or over-provisioning permissions at the subscription level.",
+      "**Trap:** Hardcoding secrets or over-provisioning permissions at the subscription level.",
+      "**Trap:** Hardcoding secrets or over-provisioning permissions at the subscription level."
+    ],
+    "seconds40to60": [
+      "**Remaining Domains:** Implement computer vision solutions (15%) • Implement knowledge mining and document intelligence solutions (15%) • Implement generative AI solutions (15%) • Implement content moderation solutions (10%).",
+      "Expect scenario questions testing trade-offs in Implement natural language processing solutions (25% weight).",
+      "Expect scenario questions testing trade-offs in Implement knowledge mining and document intelligence solutions (15% weight)."
+    ],
+    "numbersToMemorize": [
+      {
+        "label": "Questions",
+        "value": "55 Qs"
+      },
+      {
+        "label": "Duration",
+        "value": "100 mins"
+      },
+      {
+        "label": "Pass Mark",
+        "value": "700 / 1000"
+      },
+      {
+        "label": "Top Domain (25%)",
+        "value": "Implement natural language processing solutions"
+      }
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "Plan and manage an Azure AI solution: Plan and manage an Azure AI solution Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Plan and manage an Azure AI solution (20% weight)."
+      },
+      {
+        "scenario": "Implement content moderation solutions: Implement content moderation solutions Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Implement content moderation solutions (10% weight)."
+      },
+      {
+        "scenario": "Implement computer vision solutions: Implement computer vision solutions Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Implement computer vision solutions (15% weight)."
+      },
+      {
+        "scenario": "Implement natural language processing solutions: Implement natural language processing solutions Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Implement natural language processing solutions (25% weight)."
+      },
+      {
+        "scenario": "Implement knowledge mining and document intelligence solutions: Implement knowledge mining and document intelligence solutions Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Implement knowledge mining and document intelligence solutions (15% weight)."
+      }
+    ],
+    "preExamChecklist": [
+      "Complete all 10 study postcards and quick-checks for AI-102.",
+      "Review every Traps & Tricks card so you don't fall for plausible distractors.",
+      "Score 80%+ on a full 55-question Timed Mock Exam (100 mins).",
+      "Pace yourself at ~109 seconds per question and flag long stems for review."
+    ]
+  },
+  "dp-203": {
+    "code": "DP-203",
+    "title": "Microsoft Certified: Azure Data Engineer Associate",
+    "examSnapshot": {
+      "questions": 55,
+      "durationMinutes": 100,
+      "passMark": "700 / 1000",
+      "pacingTip": "~109s / question"
+    },
+    "seconds0to20": [
+      "**Exam Format:** 55 questions in **100 minutes** • Pass Mark: **700 / 1000**.",
+      "**Highest-Weight Domains:** **Develop data processing** (40%) • **Secure, monitor, and optimize data storage and data processing** (40%).",
+      "Expect scenario questions testing trade-offs in Design and implement data storage (20% weight)."
+    ],
+    "seconds20to40": [
+      "**Trap:** Over-provisioning subscription-level Owner/Contributor roles.",
+      "**Trap:** Over-provisioning subscription-level Owner/Contributor roles.",
+      "**Trap:** Over-provisioning subscription-level Owner/Contributor roles."
+    ],
+    "seconds40to60": [
+      "**Remaining Domains:** Design and implement data storage (20%).",
+      "Configure time-to-live settings on the integration runtime to keep the Spark cluster warm and reduce startup latency.",
+      "Implement Change Data Capture (CDC) on the source database and use Data Factory mapping data flows with CDC support."
+    ],
+    "numbersToMemorize": [
+      {
+        "label": "Questions",
+        "value": "55 Qs"
+      },
+      {
+        "label": "Duration",
+        "value": "100 mins"
+      },
+      {
+        "label": "Pass Mark",
+        "value": "700 / 1000"
+      },
+      {
+        "label": "Top Domain (40%)",
+        "value": "Develop data processing"
+      }
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "Design and implement data storage: Design and implement data storage Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Design and implement data storage (20% weight)."
+      },
+      {
+        "scenario": "Develop data processing: Develop data processing Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Develop data processing (40% weight)."
+      },
+      {
+        "scenario": "Secure, monitor, and optimize data storage and data processing: Secure, monitor, and optimize data storage and data processing Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Secure, monitor, and optimize data storage and data processing (40% weight)."
+      },
+      {
+        "scenario": "Design and implement data storage: Your team manages an Azure Data Factory pipeline that…",
+        "choice": "Configure time-to-live settings on the integration runtime to keep the Spark cluster warm and reduce startup latency."
+      },
+      {
+        "scenario": "Develop data processing: You are designing an incremental data pipeline in Azure…",
+        "choice": "Implement Change Data Capture (CDC) on the source database and use Data Factory mapping data flows with CDC support."
+      }
+    ],
+    "preExamChecklist": [
+      "Complete all 10 study postcards and quick-checks for DP-203.",
+      "Review every Traps & Tricks card so you don't fall for plausible distractors.",
+      "Score 80%+ on a full 55-question Timed Mock Exam (100 mins).",
+      "Pace yourself at ~109 seconds per question and flag long stems for review."
+    ]
+  },
+  "sc-900": {
+    "code": "SC-900",
+    "title": "Microsoft Certified: Security, Compliance, and Identity Fundamentals",
+    "examSnapshot": {
+      "questions": 45,
+      "durationMinutes": 45,
+      "passMark": "700 / 1000",
+      "pacingTip": "~60s / question"
+    },
+    "seconds0to20": [
+      "**Exam Format:** 45 questions in **45 minutes** • Pass Mark: **700 / 1000**.",
+      "**Highest-Weight Domains:** **Describe the capabilities of Microsoft security solutions** (35%) • **Describe the capabilities of Microsoft Entra** (25%).",
+      "Expect scenario questions testing trade-offs in Describe the concepts of security, compliance, and identity (15% weight)."
+    ],
+    "seconds20to40": [
+      "**Trap:** Over-provisioning subscription-level Owner/Contributor roles.",
+      "**Trap:** Over-provisioning subscription-level Owner/Contributor roles.",
+      "**Trap:** Over-provisioning subscription-level Owner/Contributor roles."
+    ],
+    "seconds40to60": [
+      "**Remaining Domains:** Describe the capabilities of Microsoft compliance solutions (25%) • Describe the concepts of security, compliance, and identity (15%).",
+      "Expect scenario questions testing trade-offs in Describe the capabilities of Microsoft compliance solutions (25% weight).",
+      "Privileged identity management enables time-bound activation of administrative roles with approval."
+    ],
+    "numbersToMemorize": [
+      {
+        "label": "Questions",
+        "value": "45 Qs"
+      },
+      {
+        "label": "Duration",
+        "value": "45 mins"
+      },
+      {
+        "label": "Pass Mark",
+        "value": "700 / 1000"
+      },
+      {
+        "label": "Top Domain (35%)",
+        "value": "Describe the capabilities of Microsoft security solutions"
+      }
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "Describe the concepts of security, compliance, and identity: Describe the concepts of security, compliance, and identity Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Describe the concepts of security, compliance, and identity (15% weight)."
+      },
+      {
+        "scenario": "Describe the capabilities of Microsoft Entra: Describe the capabilities of Microsoft Entra Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Describe the capabilities of Microsoft Entra (25% weight)."
+      },
+      {
+        "scenario": "Describe the capabilities of Microsoft security solutions: Describe the capabilities of Microsoft security solutions Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Describe the capabilities of Microsoft security solutions (35% weight)."
+      },
+      {
+        "scenario": "Describe the capabilities of Microsoft compliance solutions: Describe the capabilities of Microsoft compliance solutions Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Describe the capabilities of Microsoft compliance solutions (25% weight)."
+      },
+      {
+        "scenario": "Describe the concepts of security, compliance, and identity: During a routine security audit, investigators discover that an…",
+        "choice": "Privileged identity management enables time-bound activation of administrative roles with approval."
+      }
+    ],
+    "preExamChecklist": [
+      "Complete all 10 study postcards and quick-checks for SC-900.",
+      "Review every Traps & Tricks card so you don't fall for plausible distractors.",
+      "Score 80%+ on a full 45-question Timed Mock Exam (45 mins).",
+      "Pace yourself at ~60 seconds per question and flag long stems for review."
+    ]
+  },
+  "az-700": {
+    "code": "AZ-700",
+    "title": "Microsoft Certified: Azure Network Engineer Associate",
+    "examSnapshot": {
+      "questions": 55,
+      "durationMinutes": 100,
+      "passMark": "700 / 1000",
+      "pacingTip": "~109s / question"
+    },
+    "seconds0to20": [
+      "**Exam Format:** 55 questions in **100 minutes** • Pass Mark: **700 / 1000**.",
+      "**Highest-Weight Domains:** **Design and implement core networking infrastructure** (25%) • **Design, implement, and manage connectivity services** (25%).",
+      "Expect scenario questions testing trade-offs in Design and implement core networking infrastructure (25% weight)."
+    ],
+    "seconds20to40": [
+      "**Trap:** Over-provisioning subscription-level Owner/Contributor roles.",
+      "**Trap:** Over-provisioning subscription-level Owner/Contributor roles.",
+      "**Trap:** Over-provisioning subscription-level Owner/Contributor roles."
+    ],
+    "seconds40to60": [
+      "**Remaining Domains:** Design and implement application delivery services (20%) • Design and implement private access to Azure services (15%) • Secure network connectivity to Azure resources (15%).",
+      "Expect scenario questions testing trade-offs in Design and implement private access to Azure services (15% weight).",
+      "Expect scenario questions testing trade-offs in Secure network connectivity to Azure resources (15% weight)."
+    ],
+    "numbersToMemorize": [
+      {
+        "label": "Questions",
+        "value": "55 Qs"
+      },
+      {
+        "label": "Duration",
+        "value": "100 mins"
+      },
+      {
+        "label": "Pass Mark",
+        "value": "700 / 1000"
+      },
+      {
+        "label": "Top Domain (25%)",
+        "value": "Design and implement core networking infrastructure"
+      }
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "Design and implement core networking infrastructure: Design and implement core networking infrastructure Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Design and implement core networking infrastructure (25% weight)."
+      },
+      {
+        "scenario": "Design, implement, and manage connectivity services: Design, implement, and manage connectivity services Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Design, implement, and manage connectivity services (25% weight)."
+      },
+      {
+        "scenario": "Design and implement application delivery services: Design and implement application delivery services Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Design and implement application delivery services (20% weight)."
+      },
+      {
+        "scenario": "Design and implement private access to Azure services: Design and implement private access to Azure services Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Design and implement private access to Azure services (15% weight)."
+      },
+      {
+        "scenario": "Secure network connectivity to Azure resources: Secure network connectivity to Azure resources Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Secure network connectivity to Azure resources (15% weight)."
+      }
+    ],
+    "preExamChecklist": [
+      "Complete all 10 study postcards and quick-checks for AZ-700.",
+      "Review every Traps & Tricks card so you don't fall for plausible distractors.",
+      "Score 80%+ on a full 55-question Timed Mock Exam (100 mins).",
+      "Pace yourself at ~109 seconds per question and flag long stems for review."
+    ]
+  },
+  "dp-300": {
+    "code": "DP-300",
+    "title": "Microsoft Certified: Azure Database Administrator Associate",
+    "examSnapshot": {
+      "questions": 55,
+      "durationMinutes": 100,
+      "passMark": "700 / 1000",
+      "pacingTip": "~109s / question"
+    },
+    "seconds0to20": [
+      "**Exam Format:** 55 questions in **100 minutes** • Pass Mark: **700 / 1000**.",
+      "**Highest-Weight Domains:** **Plan and configure a high availability and disaster recovery (HA/DR) environment** (25%) • **Plan and implement data platform resources** (20%).",
+      "Expect scenario questions testing trade-offs in Plan and implement data platform resources (20% weight)."
+    ],
+    "seconds20to40": [
+      "**Trap:** Over-provisioning subscription-level Owner/Contributor roles.",
+      "**Trap:** Over-provisioning subscription-level Owner/Contributor roles.",
+      "**Trap:** Over-provisioning subscription-level Owner/Contributor roles."
+    ],
+    "seconds40to60": [
+      "**Remaining Domains:** Implement a secure environment (20%) • Monitor, configure, and optimize database resources (20%) • Configure and manage automation of tasks (15%).",
+      "Expect scenario questions testing trade-offs in Configure and manage automation of tasks (15% weight).",
+      "Expect scenario questions testing trade-offs in Plan and configure a high availability and disaster recovery (HA/DR) environment (25% weight)."
+    ],
+    "numbersToMemorize": [
+      {
+        "label": "Questions",
+        "value": "55 Qs"
+      },
+      {
+        "label": "Duration",
+        "value": "100 mins"
+      },
+      {
+        "label": "Pass Mark",
+        "value": "700 / 1000"
+      },
+      {
+        "label": "Top Domain (25%)",
+        "value": "Plan and configure a high availability and disaster recovery (HA/DR) environment"
+      }
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "Plan and implement data platform resources: Plan and implement data platform resources Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Plan and implement data platform resources (20% weight)."
+      },
+      {
+        "scenario": "Implement a secure environment: Implement a secure environment Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Implement a secure environment (20% weight)."
+      },
+      {
+        "scenario": "Monitor, configure, and optimize database resources: Monitor, configure, and optimize database resources Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Monitor, configure, and optimize database resources (20% weight)."
+      },
+      {
+        "scenario": "Configure and manage automation of tasks: Configure and manage automation of tasks Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Configure and manage automation of tasks (15% weight)."
+      },
+      {
+        "scenario": "Plan and configure a high availability and disaster recovery (HA/DR) environment: Plan and configure a high availability and disaster recovery (HA/DR) environment Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Plan and configure a high availability and disaster recovery (HA/DR) environment (25% weight)."
+      }
+    ],
+    "preExamChecklist": [
+      "Complete all 10 study postcards and quick-checks for DP-300.",
+      "Review every Traps & Tricks card so you don't fall for plausible distractors.",
+      "Score 80%+ on a full 55-question Timed Mock Exam (100 mins).",
+      "Pace yourself at ~109 seconds per question and flag long stems for review."
+    ]
+  },
+  "sc-300": {
+    "code": "SC-300",
+    "title": "Microsoft Certified: Identity and Access Administrator Associate",
+    "examSnapshot": {
+      "questions": 55,
+      "durationMinutes": 100,
+      "passMark": "700 / 1000",
+      "pacingTip": "~109s / question"
+    },
+    "seconds0to20": [
+      "**Exam Format:** 55 questions in **100 minutes** • Pass Mark: **700 / 1000**.",
+      "**Highest-Weight Domains:** **Implement authentication and access management** (30%) • **Implement identities in Microsoft Entra ID** (25%).",
+      "Expect scenario questions testing trade-offs in Implement identities in Microsoft Entra ID (25% weight)."
+    ],
+    "seconds20to40": [
+      "**Trap:** Over-provisioning subscription-level Owner/Contributor roles.",
+      "**Trap:** Over-provisioning subscription-level Owner/Contributor roles.",
+      "**Trap:** Over-provisioning subscription-level Owner/Contributor roles."
+    ],
+    "seconds40to60": [
+      "**Remaining Domains:** Plan and implement identity governance in Microsoft Entra (25%) • Implement access management for applications (20%).",
+      "Expect scenario questions testing trade-offs in Plan and implement identity governance in Microsoft Entra (25% weight).",
+      "Implement exponential backoff logic within your automation scripts to handle 429 status codes and retry requests at appropriate intervals."
+    ],
+    "numbersToMemorize": [
+      {
+        "label": "Questions",
+        "value": "55 Qs"
+      },
+      {
+        "label": "Duration",
+        "value": "100 mins"
+      },
+      {
+        "label": "Pass Mark",
+        "value": "700 / 1000"
+      },
+      {
+        "label": "Top Domain (30%)",
+        "value": "Implement authentication and access management"
+      }
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "Implement identities in Microsoft Entra ID: Implement identities in Microsoft Entra ID Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Implement identities in Microsoft Entra ID (25% weight)."
+      },
+      {
+        "scenario": "Implement authentication and access management: Implement authentication and access management Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Implement authentication and access management (30% weight)."
+      },
+      {
+        "scenario": "Implement access management for applications: Implement access management for applications Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Implement access management for applications (20% weight)."
+      },
+      {
+        "scenario": "Plan and implement identity governance in Microsoft Entra: Plan and implement identity governance in Microsoft Entra Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Plan and implement identity governance in Microsoft Entra (25% weight)."
+      },
+      {
+        "scenario": "Implement identities in Microsoft Entra ID: You manage a large-scale Microsoft Entra ID environment with…",
+        "choice": "Implement exponential backoff logic within your automation scripts to handle 429 status codes and retry requests at appropriate intervals."
+      }
+    ],
+    "preExamChecklist": [
+      "Complete all 10 study postcards and quick-checks for SC-300.",
+      "Review every Traps & Tricks card so you don't fall for plausible distractors.",
+      "Score 80%+ on a full 55-question Timed Mock Exam (100 mins).",
+      "Pace yourself at ~109 seconds per question and flag long stems for review."
+    ]
+  },
+  "sc-200": {
+    "code": "SC-200",
+    "title": "Microsoft Certified: Security Operations Analyst Associate",
+    "examSnapshot": {
+      "questions": 55,
+      "durationMinutes": 100,
+      "passMark": "700 / 1000",
+      "pacingTip": "~109s / question"
+    },
+    "seconds0to20": [
+      "**Exam Format:** 55 questions in **100 minutes** • Pass Mark: **700 / 1000**.",
+      "**Highest-Weight Domains:** **Manage incident response** (35%) • **Manage a security operations environment** (25%).",
+      "Expect scenario questions testing trade-offs in Manage a security operations environment (25% weight)."
+    ],
+    "seconds20to40": [
+      "**Trap:** Over-provisioning subscription-level Owner/Contributor roles.",
+      "**Trap:** Over-provisioning subscription-level Owner/Contributor roles.",
+      "**Trap:** Over-provisioning subscription-level Owner/Contributor roles."
+    ],
+    "seconds40to60": [
+      "**Remaining Domains:** Configure protections and detections (20%) • Perform threat hunting (20%).",
+      "Expect scenario questions testing trade-offs in Perform threat hunting (20% weight).",
+      "Assign the Microsoft Sentinel Responder role to the Logic App managed identity within the specific Resource Group or workspace scope."
+    ],
+    "numbersToMemorize": [
+      {
+        "label": "Questions",
+        "value": "55 Qs"
+      },
+      {
+        "label": "Duration",
+        "value": "100 mins"
+      },
+      {
+        "label": "Pass Mark",
+        "value": "700 / 1000"
+      },
+      {
+        "label": "Top Domain (35%)",
+        "value": "Manage incident response"
+      }
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "Manage a security operations environment: Manage a security operations environment Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Manage a security operations environment (25% weight)."
+      },
+      {
+        "scenario": "Configure protections and detections: Configure protections and detections Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Configure protections and detections (20% weight)."
+      },
+      {
+        "scenario": "Manage incident response: Manage incident response Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Manage incident response (35% weight)."
+      },
+      {
+        "scenario": "Perform threat hunting: Perform threat hunting Core Patterns",
+        "choice": "Expect scenario questions testing trade-offs in Perform threat hunting (20% weight)."
+      },
+      {
+        "scenario": "Manage a security operations environment: A security engineer notices that Microsoft Sentinel incidents are…",
+        "choice": "Assign the Microsoft Sentinel Responder role to the Logic App managed identity within the specific Resource Group or workspace scope."
+      }
+    ],
+    "preExamChecklist": [
+      "Complete all 10 study postcards and quick-checks for SC-200.",
+      "Review every Traps & Tricks card so you don't fall for plausible distractors.",
+      "Score 80%+ on a full 55-question Timed Mock Exam (100 mins).",
+      "Pace yourself at ~109 seconds per question and flag long stems for review."
+    ]
+  },
+  "cka": {
+    "code": "CKA",
+    "title": "Certified Kubernetes Administrator (CKA)",
+    "examSnapshot": {
+      "questions": 20,
+      "durationMinutes": 120,
+      "passMark": "66%",
+      "pacingTip": "~360s / question"
+    },
+    "seconds0to20": [
+      "**Exam Format:** 20 questions in **120 minutes** • Pass Mark: **66%**.",
+      "**Highest-Weight Domains:** **Troubleshooting** (30%) • **Cluster Architecture, Installation & Configuration** (25%).",
+      "Allocate study time proportionally: Troubleshooting represents 30% of CKA."
+    ],
+    "seconds20to40": [
+      "**Trap:** Choosing a quick manual workaround instead of the resilient, least-privilege CNCF standard.",
+      "**Trap:** Choosing a quick manual workaround instead of the resilient, least-privilege CNCF standard.",
+      "**Trap:** Choosing a quick manual workaround instead of the resilient, least-privilege CNCF standard."
+    ],
+    "seconds40to60": [
+      "**Remaining Domains:** Services & Networking (20%) • Workloads & Scheduling (15%) • Storage (10%).",
+      "Allocate study time proportionally: Workloads & Scheduling represents 15% of CKA.",
+      "Allocate study time proportionally: Storage represents 10% of CKA."
+    ],
+    "numbersToMemorize": [
+      {
+        "label": "Questions",
+        "value": "20 Qs"
+      },
+      {
+        "label": "Duration",
+        "value": "120 mins"
+      },
+      {
+        "label": "Pass Mark",
+        "value": "66%"
+      },
+      {
+        "label": "Top Domain (30%)",
+        "value": "Troubleshooting"
+      }
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "Troubleshooting: Troubleshooting Core Patterns",
+        "choice": "Allocate study time proportionally: Troubleshooting represents 30% of CKA."
+      },
+      {
+        "scenario": "Cluster Architecture, Installation & Configuration: Cluster Architecture, Installation & Configuration Core Patterns",
+        "choice": "Allocate study time proportionally: Cluster Architecture, Installation & Configuration represents 25% of CKA."
+      },
+      {
+        "scenario": "Services & Networking: Services & Networking Core Patterns",
+        "choice": "Allocate study time proportionally: Services & Networking represents 20% of CKA."
+      },
+      {
+        "scenario": "Workloads & Scheduling: Workloads & Scheduling Core Patterns",
+        "choice": "Allocate study time proportionally: Workloads & Scheduling represents 15% of CKA."
+      },
+      {
+        "scenario": "Storage: Storage Core Patterns",
+        "choice": "Allocate study time proportionally: Storage represents 10% of CKA."
+      }
+    ],
+    "preExamChecklist": [
+      "Complete all 10 study postcards and quick-checks for CKA.",
+      "Review every Traps & Tricks card so you don't fall for plausible distractors.",
+      "Score 80%+ on a full 20-question Timed Mock Exam (120 mins).",
+      "Pace yourself at ~360 seconds per question and flag long stems for review."
+    ]
+  },
+  "cissp": {
+    "code": "CISSP",
+    "title": "Certified Information Systems Security Professional (CISSP)",
+    "examSnapshot": {
+      "questions": 125,
+      "durationMinutes": 180,
+      "passMark": "700 / 1000",
+      "pacingTip": "~86s / question"
+    },
+    "seconds0to20": [
+      "**Exam Format:** 125 questions in **180 minutes** • Pass Mark: **700 / 1000**.",
+      "**Highest-Weight Domains:** **Security and Risk Management** (16%) • **Security Operations** (13%).",
+      "Allocate study time proportionally: Security and Risk Management represents 16% of CISSP."
+    ],
+    "seconds20to40": [
+      "**Trap:** Choosing a quick manual workaround instead of the resilient, least-privilege ISC2 standard.",
+      "**Trap:** Choosing a quick manual workaround instead of the resilient, least-privilege ISC2 standard.",
+      "**Trap:** Choosing a quick manual workaround instead of the resilient, least-privilege ISC2 standard."
+    ],
+    "seconds40to60": [
+      "**Remaining Domains:** Communication and Network Security (13%) • Identity and Access Management (IAM) (13%) • Security Architecture and Engineering (13%) • Security Assessment and Testing (12%) • Software Development Security (10%) • Asset Security (10%).",
+      "Allocate study time proportionally: Identity and Access Management (IAM) represents 13% of CISSP.",
+      "Allocate study time proportionally: Security Architecture and Engineering represents 13% of CISSP."
+    ],
+    "numbersToMemorize": [
+      {
+        "label": "Questions",
+        "value": "125 Qs"
+      },
+      {
+        "label": "Duration",
+        "value": "180 mins"
+      },
+      {
+        "label": "Pass Mark",
+        "value": "700 / 1000"
+      },
+      {
+        "label": "Top Domain (16%)",
+        "value": "Security and Risk Management"
+      }
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "Security and Risk Management: Security and Risk Management Core Patterns",
+        "choice": "Allocate study time proportionally: Security and Risk Management represents 16% of CISSP."
+      },
+      {
+        "scenario": "Security Operations: Security Operations Core Patterns",
+        "choice": "Allocate study time proportionally: Security Operations represents 13% of CISSP."
+      },
+      {
+        "scenario": "Communication and Network Security: Communication and Network Security Core Patterns",
+        "choice": "Allocate study time proportionally: Communication and Network Security represents 13% of CISSP."
+      },
+      {
+        "scenario": "Identity and Access Management (IAM): Identity and Access Management (IAM) Core Patterns",
+        "choice": "Allocate study time proportionally: Identity and Access Management (IAM) represents 13% of CISSP."
+      },
+      {
+        "scenario": "Security Architecture and Engineering: Security Architecture and Engineering Core Patterns",
+        "choice": "Allocate study time proportionally: Security Architecture and Engineering represents 13% of CISSP."
+      }
+    ],
+    "preExamChecklist": [
+      "Complete all 10 study postcards and quick-checks for CISSP.",
+      "Review every Traps & Tricks card so you don't fall for plausible distractors.",
+      "Score 80%+ on a full 125-question Timed Mock Exam (180 mins).",
+      "Pace yourself at ~86 seconds per question and flag long stems for review."
+    ]
+  },
+  "mls-c01": {
+    "code": "MLS-C01",
+    "title": "AWS Certified Machine Learning – Specialty",
+    "examSnapshot": {
+      "questions": 65,
+      "durationMinutes": 180,
+      "passMark": "750 / 1000",
+      "pacingTip": "~166s / question"
+    },
+    "seconds0to20": [
+      "**Exam Format:** 65 questions in **180 minutes** • Pass Mark: **750 / 1000**.",
+      "**Highest-Weight Domains:** **Modeling** (36%) • **Exploratory Data Analysis** (24%).",
+      "Allocate study time proportionally: Modeling represents 36% of MLS-C01."
+    ],
+    "seconds20to40": [
+      "**Trap:** Choosing a quick manual workaround instead of the resilient, least-privilege AWS standard.",
+      "**Trap:** Choosing a quick manual workaround instead of the resilient, least-privilege AWS standard.",
+      "**Trap:** Choosing a quick manual workaround instead of the resilient, least-privilege AWS standard."
+    ],
+    "seconds40to60": [
+      "**Remaining Domains:** Data Engineering (20%) • Machine Learning Implementation and Operations (20%).",
+      "Allocate study time proportionally: Machine Learning Implementation and Operations represents 20% of MLS-C01.",
+      "Use Amazon SageMaker Processing jobs to convert the CSV files into the Apache Parquet format before starting the model training job."
+    ],
+    "numbersToMemorize": [
+      {
+        "label": "Questions",
+        "value": "65 Qs"
+      },
+      {
+        "label": "Duration",
+        "value": "180 mins"
+      },
+      {
+        "label": "Pass Mark",
+        "value": "750 / 1000"
+      },
+      {
+        "label": "Top Domain (36%)",
+        "value": "Modeling"
+      }
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "Modeling: Modeling Core Patterns",
+        "choice": "Allocate study time proportionally: Modeling represents 36% of MLS-C01."
+      },
+      {
+        "scenario": "Exploratory Data Analysis: Exploratory Data Analysis Core Patterns",
+        "choice": "Allocate study time proportionally: Exploratory Data Analysis represents 24% of MLS-C01."
+      },
+      {
+        "scenario": "Data Engineering: Data Engineering Core Patterns",
+        "choice": "Allocate study time proportionally: Data Engineering represents 20% of MLS-C01."
+      },
+      {
+        "scenario": "Machine Learning Implementation and Operations: Machine Learning Implementation and Operations Core Patterns",
+        "choice": "Allocate study time proportionally: Machine Learning Implementation and Operations represents 20% of MLS-C01."
+      },
+      {
+        "scenario": "Modeling: A healthcare provider is training a patient readmission risk…",
+        "choice": "Use Amazon SageMaker Processing jobs to convert the CSV files into the Apache Parquet format before starting the model training job."
+      }
+    ],
+    "preExamChecklist": [
+      "Complete all 10 study postcards and quick-checks for MLS-C01.",
+      "Review every Traps & Tricks card so you don't fall for plausible distractors.",
+      "Score 80%+ on a full 65-question Timed Mock Exam (180 mins).",
+      "Pace yourself at ~166 seconds per question and flag long stems for review."
+    ]
   }
 }

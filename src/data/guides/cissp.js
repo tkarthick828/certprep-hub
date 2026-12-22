@@ -131,6 +131,40 @@ export const guide = {
         "answer": "Applying best-practice architecture, security, and operational troubleshooting in Asset Security."
       },
       "commonTrap": "Choosing a quick manual workaround instead of the resilient, least-privilege ISC2 standard."
+    },
+    {
+      "id": "cissp-t-9",
+      "domain": "Communication and Network Security",
+      "title": "A global cloud-hosted media service suffers from unexpected financial…",
+      "definition": "Edge worker functions inspect requests, enforce rate quotas, and challenge scrapers close to the user cost-effectively. This stops unauthorized scraping and protects cloud budgets while maintaining fast asset delivery for subscribers.",
+      "characteristics": [
+        "Best Practice: Deploy edge worker functions to inspect request signatures, enforce rate quotas, and challenge suspicious scrapers.",
+        "Why distractors fail: Disabling image caching increases origin server load, driving up cloud bandwidth costs rather than reducing them.",
+        "Why distractors fail: Moving storage to tape backup drives destroys web asset availability and breaks application functionality entirely."
+      ],
+      "examTip": "Deploy edge worker functions to inspect request signatures, enforce rate quotas, and challenge suspicious scrapers.",
+      "quickCheck": {
+        "question": "A global cloud-hosted media service suffers from unexpected financial overages due to unauthorized automated tools scraping high-resolution image assets. The engineering lead must implement an edge computing solution that throttles abusive scrapers, enforces strict cost quotas, and preserves fast asset delivery for paying subscribers.",
+        "answer": "Deploy edge worker functions to inspect request signatures, enforce rate quotas, and challenge suspicious scrapers."
+      },
+      "commonTrap": "Disabling image caching increases origin server load, driving up cloud bandwidth costs rather than reducing them."
+    },
+    {
+      "id": "cissp-t-10",
+      "domain": "Security Architecture and Engineering",
+      "title": "A global telecommunications enterprise is implementing a secure continuous…",
+      "definition": "Integrating automated static analysis and cryptographic code signing during the initial build phase ensures that templates meet security baselines and remain tamper-evident before provisioning. This proactive control stops unauthorized modifications early in the development lifecycle.",
+      "characteristics": [
+        "Best Practice: Implement automated static analysis checks and cryptographic code signing during the initial build verification phase to enforce immutability.",
+        "Why distractors fail: Centralized log collection only detects changes after deployment, failing to prevent unauthorized modifications proactively.",
+        "Why distractors fail: Dynamic testing targets running applications rather than static infrastructure templates during early pipeline stages."
+      ],
+      "examTip": "Implement automated static analysis checks and cryptographic code signing during the initial build verification phase to enforce immutability.",
+      "quickCheck": {
+        "question": "A global telecommunications enterprise is implementing a secure continuous integration and continuous deployment pipeline to manage infrastructure-as-code templates. The security architect needs to ensure that unauthorized code modifications are prevented before staging environments are provisioned. Which security control mechanism should be integrated directly into the pipeline stage to effectively validate template integrity and compliance?",
+        "answer": "Implement automated static analysis checks and cryptographic code signing during the initial build verification phase to enforce immutability."
+      },
+      "commonTrap": "Centralized log collection only detects changes after deployment, failing to prevent unauthorized modifications proactively."
     }
   ]
 };
