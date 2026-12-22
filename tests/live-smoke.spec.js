@@ -18,11 +18,11 @@ test.describe('AI Mock Certs Live Verification', () => {
     expect(pageErrors).toEqual([]);
   });
 
-  test('2. All 50 certification JSON banks return HTTP 200 with valid questions', async ({ request }) => {
+  test('2. All 53 certification JSON banks return HTTP 200 with valid questions', async ({ request }) => {
     const catalogRes = await request.get(`${LIVE_URL}/data/catalog.json`);
     expect(catalogRes.ok()).toBeTruthy();
     const catalog = await catalogRes.json();
-    expect(catalog.length).toBe(50);
+    expect(catalog.length).toBe(53);
 
     for (const cert of catalog) {
       const bankRes = await request.get(`${LIVE_URL}/data/${cert.id}.json`);
@@ -343,7 +343,7 @@ test.describe('AI Mock Certs Live Verification', () => {
     await expect(page.locator('#catalog-section').getByText(/Mastery:/i)).toHaveCount(0);
   });
 
-  test('17. Global Candidate Tracks card displays all vendors summing to 50 and filters catalog', async ({ page }) => {
+  test('17. Global Candidate Tracks card displays all vendors summing to 53 and filters catalog', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 720 });
     await page.goto(LIVE_URL, { waitUntil: 'domcontentloaded' });
 
@@ -360,7 +360,7 @@ test.describe('AI Mock Certs Live Verification', () => {
       const m = txt.match(/(\d+)\s+Cert/i);
       return sum + (m ? Number(m[1]) : 0);
     }, 0);
-    expect(totalCount).toBe(50);
+    expect(totalCount).toBe(53);
 
     await page.locator('#catalog-section').getByRole('button', { name: /Salesforce/i }).click();
     await expect(page.getByText(/Salesforce Certifications/i)).toBeVisible();

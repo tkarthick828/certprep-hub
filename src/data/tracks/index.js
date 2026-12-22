@@ -331,6 +331,150 @@ export const TRACKS_INDEX = [
     "provider": "AWS",
     "cheatSheetCount": 8,
     "scenarioCount": 6
+  },
+  {
+    "id": "az-204",
+    "slug": "az-204",
+    "code": "AZ-204",
+    "title": "Microsoft Certified: Azure Developer Associate",
+    "provider": "Microsoft Azure",
+    "cheatSheetCount": 3,
+    "scenarioCount": 5
+  },
+  {
+    "id": "ai-900",
+    "slug": "ai-900",
+    "code": "AI-900",
+    "title": "Microsoft Certified: Azure AI Fundamentals",
+    "provider": "Microsoft Azure",
+    "cheatSheetCount": 3,
+    "scenarioCount": 5
+  },
+  {
+    "id": "dp-900",
+    "slug": "dp-900",
+    "code": "DP-900",
+    "title": "Microsoft Certified: Azure Data Fundamentals",
+    "provider": "Microsoft Azure",
+    "cheatSheetCount": 3,
+    "scenarioCount": 4
+  },
+  {
+    "id": "ai-102",
+    "slug": "ai-102",
+    "code": "AI-102",
+    "title": "Microsoft Certified: Azure AI Engineer Associate",
+    "provider": "Microsoft Azure",
+    "cheatSheetCount": 3,
+    "scenarioCount": 6
+  },
+  {
+    "id": "dp-203",
+    "slug": "dp-203",
+    "code": "DP-203",
+    "title": "Microsoft Certified: Azure Data Engineer Associate",
+    "provider": "Microsoft Azure",
+    "cheatSheetCount": 3,
+    "scenarioCount": 3
+  },
+  {
+    "id": "sc-900",
+    "slug": "sc-900",
+    "code": "SC-900",
+    "title": "Microsoft Certified: Security, Compliance, and Identity Fundamentals",
+    "provider": "Microsoft Azure",
+    "cheatSheetCount": 4,
+    "scenarioCount": 4
+  },
+  {
+    "id": "az-700",
+    "slug": "az-700",
+    "code": "AZ-700",
+    "title": "Microsoft Certified: Azure Network Engineer Associate",
+    "provider": "Microsoft Azure",
+    "cheatSheetCount": 5,
+    "scenarioCount": 5
+  },
+  {
+    "id": "dp-300",
+    "slug": "dp-300",
+    "code": "DP-300",
+    "title": "Microsoft Certified: Azure Database Administrator Associate",
+    "provider": "Microsoft Azure",
+    "cheatSheetCount": 5,
+    "scenarioCount": 5
+  },
+  {
+    "id": "sc-300",
+    "slug": "sc-300",
+    "code": "SC-300",
+    "title": "Microsoft Certified: Identity and Access Administrator Associate",
+    "provider": "Microsoft Azure",
+    "cheatSheetCount": 4,
+    "scenarioCount": 4
+  },
+  {
+    "id": "sc-200",
+    "slug": "sc-200",
+    "code": "SC-200",
+    "title": "Microsoft Certified: Security Operations Analyst Associate",
+    "provider": "Microsoft Azure",
+    "cheatSheetCount": 4,
+    "scenarioCount": 4
+  },
+  {
+    "id": "cka",
+    "slug": "cka",
+    "code": "CKA",
+    "title": "Certified Kubernetes Administrator (CKA)",
+    "provider": "CNCF",
+    "cheatSheetCount": 3,
+    "scenarioCount": 5
+  },
+  {
+    "id": "cissp",
+    "slug": "cissp",
+    "code": "CISSP",
+    "title": "Certified Information Systems Security Professional (CISSP)",
+    "provider": "ISC2",
+    "cheatSheetCount": 3,
+    "scenarioCount": 8
+  },
+  {
+    "id": "mls-c01",
+    "slug": "mls-c01",
+    "code": "MLS-C01",
+    "title": "AWS Certified Machine Learning – Specialty",
+    "provider": "AWS",
+    "cheatSheetCount": 3,
+    "scenarioCount": 4
+  },
+  {
+    "id": "ccna",
+    "slug": "ccna",
+    "code": "CCNA",
+    "title": "Cisco Certified Network Associate (200-301)",
+    "provider": "Cisco",
+    "cheatSheetCount": 3,
+    "scenarioCount": 6
+  },
+  {
+    "id": "cisa",
+    "slug": "cisa",
+    "code": "CISA",
+    "title": "Certified Information Systems Auditor (CISA)",
+    "provider": "ISACA",
+    "cheatSheetCount": 3,
+    "scenarioCount": 5
+  },
+  {
+    "id": "cism",
+    "slug": "cism",
+    "code": "CISM",
+    "title": "Certified Information Security Manager (CISM)",
+    "provider": "ISACA",
+    "cheatSheetCount": 3,
+    "scenarioCount": 4
   }
 ];
 

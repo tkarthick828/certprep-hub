@@ -7,14 +7,14 @@ export const GUIDES_INDEX = [
     "provider": "Anthropic",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "Anthropic enforces separate Requests Per Minute (RPM), Input Tokens Per Minute (ITPM), and Output Tokens Per Minute (OTPM) limits that requi...",
+    "summary": "",
     "tags": [
-      "Workflow Design and Integration",
-      "Capability, Model, and Context Selection",
       "Output Evaluation and Quality Control",
-      "Responsible Use, Data Protection, and Governance"
+      "Workflow Design and Integration",
+      "Responsible Use, Data Protection, and Governance",
+      "Task Definition and Prompting"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "ccdv-f",
@@ -24,14 +24,14 @@ export const GUIDES_INDEX = [
     "provider": "Anthropic",
     "topicCount": 12,
     "readingTime": "18 min",
-    "summary": "The top-level system parameter defines persistent role, behavioral guardrails, and output schemas across the entire session, whereas user me...",
+    "summary": "",
     "tags": [
+      "Applications and Integration",
+      "Agents and Workflows",
       "Prompt and Context Engineering",
-      "Model Selection and Optimization",
-      "Tools and MCP",
-      "Applications and Integration"
+      "Model Selection and Optimization"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "ccdv-p",
@@ -41,14 +41,14 @@ export const GUIDES_INDEX = [
     "provider": "Anthropic",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "When Claude emits multiple tool_use blocks in a single assistant turn, the client must execute them concurrently and return all correspondin...",
+    "summary": "",
     "tags": [
       "Production Integration, Reliability, and Knowledge Grounding",
       "Advanced Agent Architecture and Orchestration",
       "Observability and Production Monitoring",
-      "Runtime Guardrails and Production Security"
+      "Evaluation Engineering and Quality Assurance"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "cca-f",
@@ -58,14 +58,14 @@ export const GUIDES_INDEX = [
     "provider": "Anthropic",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "A multi-agent architecture where a lead orchestrator delegates verbose subtasks to isolated subagents that return concise structured summari...",
+    "summary": "",
     "tags": [
       "Agentic Architecture & Orchestration",
-      "Claude Code Configuration & Workflows",
       "Tool Design & MCP Integration",
-      "Context Management & Reliability"
+      "Claude Code Configuration & Workflows",
+      "Prompt Engineering & Structured Output"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "ccar-p",
@@ -75,14 +75,14 @@ export const GUIDES_INDEX = [
     "provider": "Anthropic",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "Enterprise multi-agent systems isolate high-privilege or noisy tool execution inside ephemeral subagents so the coordinator context stays co...",
+    "summary": "",
     "tags": [
+      "Integration",
       "Solution Design and Architecture",
-      "Governance, Safety, and Risk Management",
       "Evaluation, Testing, and Optimization",
-      "Developer Productivity and Operational Enablement"
+      "Governance, Safety, and Risk Management"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "saa-c03",
@@ -92,14 +92,14 @@ export const GUIDES_INDEX = [
     "provider": "AWS",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "VPC Endpoints route private-subnet traffic to AWS services privately over the AWS backbone without Internet or NAT Gateways....",
+    "summary": "",
     "tags": [
       "Design Secure Architectures",
       "Design Resilient Architectures",
-      "Design Cost-Optimized Architectures",
-      "Design High-Performing Architectures"
+      "Design High-Performing Architectures",
+      "Design Cost-Optimized Architectures"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "dva-c03",
@@ -109,14 +109,14 @@ export const GUIDES_INDEX = [
     "provider": "AWS",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "DynamoDB scales horizontally by hashing the Partition Key and supports secondary indexes for alternate query access patterns....",
+    "summary": "",
     "tags": [
       "Development with AWS Services",
       "Security",
       "Deployment",
       "Troubleshooting and Optimization"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "aif-c01",
@@ -126,14 +126,14 @@ export const GUIDES_INDEX = [
     "provider": "AWS",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "Customizing foundation models depends on whether the gap is fresh factual knowledge, task behavior, or domain vocabulary....",
+    "summary": "",
     "tags": [
-      "Applications of Foundation Models",
-      "Security, Compliance, and Governance for AI Solutions",
+      "Fundamentals of AI and ML",
       "Fundamentals of Generative AI",
+      "Applications of Foundation Models",
       "Guidelines for Responsible AI"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "gcp-ace",
@@ -143,14 +143,14 @@ export const GUIDES_INDEX = [
     "provider": "Google Cloud",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "Google Cloud IAM binds principals to roles at Organization, Folder, Project, or Resource levels, inheriting allow permissions downward....",
+    "summary": "",
     "tags": [
-      "Configuring access and security",
+      "Setting up a cloud solution environment",
       "Planning and configuring a cloud solution",
       "Deploying and implementing a cloud solution",
       "Ensuring successful operation of a cloud solution"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "az-900",
@@ -160,13 +160,13 @@ export const GUIDES_INDEX = [
     "provider": "Microsoft Azure",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "Azure organizes cloud resources in a four-level hierarchy where RBAC roles and Azure Policies inherit downward....",
+    "summary": "",
     "tags": [
-      "Describe Azure architecture and services",
       "Describe cloud concepts",
+      "Describe Azure architecture and services",
       "Describe Azure management and governance"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "gh-300",
@@ -176,14 +176,14 @@ export const GUIDES_INDEX = [
     "provider": "GitHub",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "GitHub Copilot constructs prompts dynamically from the cursor location, open editor tabs, neighboring files, and chat context....",
+    "summary": "",
     "tags": [
+      "Responsible AI",
+      "GitHub Copilot plans and features",
       "How GitHub Copilot works and handles data",
-      "Prompt crafting and prompt engineering",
-      "Developer use cases for AI",
-      "Privacy fundamentals and context exclusions"
+      "Prompt crafting and prompt engineering"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "sy0-701",
@@ -193,14 +193,14 @@ export const GUIDES_INDEX = [
     "provider": "CompTIA",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "A structured four-phase incident response framework ensures breaches are contained, eradicated, and documented while preserving forensic int...",
+    "summary": "",
     "tags": [
-      "Security Operations",
       "General Security Concepts",
+      "Threats, Vulnerabilities, and Mitigations",
       "Security Architecture",
-      "Threats, Vulnerabilities, and Mitigations"
+      "Security Operations"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "sf-agentforce",
@@ -210,14 +210,14 @@ export const GUIDES_INDEX = [
     "provider": "Salesforce",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "The Atlas Reasoning Engine powers Agentforce by matching user utterances to a single active Topic and dynamically planning and executing lin...",
+    "summary": "",
     "tags": [
       "AI Agents",
       "Prompt Engineering",
       "Data 360 Fundamentals",
       "Testing, Deployment, and Maintenance"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "az-104",
@@ -227,14 +227,14 @@ export const GUIDES_INDEX = [
     "provider": "Microsoft Azure",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "Microsoft Entra ID roles govern directory identities (users, groups, MFA, SSPR, app registrations), while Azure RBAC custom/built-in roles g...",
+    "summary": "",
     "tags": [
       "Manage Azure identities and governance",
       "Implement and manage storage",
       "Deploy and manage Azure compute resources",
       "Implement and manage virtual networking"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "sf-admin",
@@ -244,14 +244,14 @@ export const GUIDES_INDEX = [
     "provider": "Salesforce",
     "topicCount": 11,
     "readingTime": "17 min",
-    "summary": "Record visibility in Salesforce always starts restrictive via Org-Wide Defaults (OWD) and opens upward via Role Hierarchy, Sharing Rules, Te...",
+    "summary": "",
     "tags": [
+      "Data and Analytics Management",
       "Configuration and Setup",
       "Object Manager and Lightning App Builder",
-      "Automation",
-      "Data and Analytics Management"
+      "Automation"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "db-genai",
@@ -261,14 +261,14 @@ export const GUIDES_INDEX = [
     "provider": "Databricks",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "Designing Databricks GenAI systems translates business constraints into clean multi-stage architectures deciding between prompt engineering,...",
+    "summary": "",
     "tags": [
-      "Design Applications",
-      "Data Preparation",
       "Application Development",
-      "Assembling and Deploying Applications"
+      "Assembling and Deploying Applications",
+      "Design Applications",
+      "Data Preparation"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "ai-103",
@@ -278,14 +278,14 @@ export const GUIDES_INDEX = [
     "provider": "Microsoft Azure",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "Microsoft Foundry organizes AI governance into Hubs (shared networking, Key Vault, storage, Managed Identity) and isolated developer Project...",
+    "summary": "",
     "tags": [
-      "Plan and manage an Azure AI solution",
       "Implement generative AI and agentic solutions",
+      "Plan and manage an Azure AI solution",
       "Implement computer vision solutions",
       "Implement text analysis solutions"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "aip-c01",
@@ -295,14 +295,14 @@ export const GUIDES_INDEX = [
     "provider": "AWS",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "Amazon Bedrock Cross-Region Inference automatically routes inference requests across approved AWS regions to absorb traffic bursts and preve...",
+    "summary": "",
     "tags": [
       "Foundation Model Integration, Data Management, and Compliance",
       "Implementation and Integration",
       "AI Safety, Security, and Governance",
       "Operational Efficiency and Optimization for GenAI Applications"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "gcp-gal",
@@ -312,14 +312,14 @@ export const GUIDES_INDEX = [
     "provider": "Google Cloud",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "Google Cloud structures AI into Infrastructure (Cloud TPUs/GPUs), Platform (Vertex AI + Model Garden), Agentic Builders (Vertex AI Agent Bui...",
+    "summary": "",
     "tags": [
       "Google Cloud's Generative AI Offerings",
       "Fundamentals of Generative AI",
       "Techniques to Improve Generative AI Model Output",
       "Business Strategies for a Successful Generative AI Solution"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "sf-app-builder",
@@ -329,14 +329,14 @@ export const GUIDES_INDEX = [
     "provider": "Salesforce",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "Master-Detail tightly couples child records to a parent (cascade delete, inherited sharing, required parent, Roll-Up Summary support), where...",
+    "summary": "",
     "tags": [
+      "Salesforce Fundamentals",
       "Data Modeling and Management",
       "Business Logic and Process Automation",
-      "User Interface",
-      "Salesforce Fundamentals"
+      "User Interface"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "sf-pd1",
@@ -346,14 +346,14 @@ export const GUIDES_INDEX = [
     "provider": "Salesforce",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "Salesforce enforces strict multi-tenant Governor Limits per transaction (100 SOQL queries, 150 DML statements, 10s CPU time), requiring trig...",
+    "summary": "",
     "tags": [
+      "Developer Fundamentals",
       "Process Automation and Logic",
       "User Interface",
-      "Testing, Debugging, and Deployment",
-      "Developer Fundamentals"
+      "Testing, Debugging, and Deployment"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "sf-sales-cloud",
@@ -363,14 +363,14 @@ export const GUIDES_INDEX = [
     "provider": "Salesforce",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "Sales Cloud manages top-of-funnel prospects as Leads, converting qualified Leads into Account, Contact, and optionally Opportunity records w...",
+    "summary": "",
     "tags": [
-      "Lead Management",
-      "Opportunity Management",
+      "Sales Practices",
+      "Implementation Strategies",
       "Application of Product Knowledge",
-      "Sales Practices"
+      "Lead Management"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "sf-service-cloud",
@@ -380,14 +380,14 @@ export const GUIDES_INDEX = [
     "provider": "Salesforce",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "Service Cloud automates support intake via Email-to-Case/Web-to-Case, routes work to available agents with Omni-Channel, and enforces SLAs u...",
+    "summary": "",
     "tags": [
-      "Case Management",
-      "Knowledge Management",
-      "Interaction Channels",
-      "Industry Knowledge"
+      "Industry Knowledge",
+      "Implementation Strategies",
+      "Service Cloud Solution Design",
+      "Knowledge Management"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "sf-data-cloud",
@@ -397,14 +397,14 @@ export const GUIDES_INDEX = [
     "provider": "Salesforce",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "Data Cloud ingests raw data via Data Streams into Data Lake Objects (DLOs) and maps them to standardized Data Model Objects (DMOs) in the Cu...",
+    "summary": "",
     "tags": [
+      "Data Cloud Overview and Setup",
       "Data Ingestion and Modeling",
       "Identity Resolution",
-      "Segmentation and Insights",
-      "Data Cloud Overview and Setup"
+      "Segmentation and Insights"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "clf-c02",
@@ -414,14 +414,14 @@ export const GUIDES_INDEX = [
     "provider": "AWS",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "AWS secures the cloud (physical hardware, hypervisor, global infrastructure), while the customer secures what is IN the cloud (IAM, OS patch...",
+    "summary": "",
     "tags": [
-      "Security and Compliance",
-      "Billing, Pricing, and Support",
       "Cloud Concepts",
-      "Cloud Technology and Services"
+      "Security and Compliance",
+      "Cloud Technology and Services",
+      "Billing, Pricing, and Support"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "dop-c02",
@@ -431,14 +431,14 @@ export const GUIDES_INDEX = [
     "provider": "AWS",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "AWS CodePipeline orchestrates source, build (CodeBuild), and deployment (CodeDeploy / CloudFormation) stages using Blue/Green, Canary, or Ro...",
+    "summary": "",
     "tags": [
       "SDLC Automation",
       "Configuration Management and IaC",
       "Resilient Cloud Solutions",
       "Monitoring and Logging"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "az-400",
@@ -448,14 +448,14 @@ export const GUIDES_INDEX = [
     "provider": "Microsoft Azure",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "Azure Pipelines uses multi-stage YAML pipelines with Environments, Approvals, and automated Gates (Azure Monitor alerts, REST APIs, Security...",
+    "summary": "",
     "tags": [
-      "Design and Implement Build and Release Pipelines",
-      "Design and Implement a Source Control Strategy",
       "Design and Implement Processes and Communications",
+      "Design and Implement a Source Control Strategy",
+      "Design and Implement Build and Release Pipelines",
       "Develop a Security and Compliance Plan"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "gcp-devops",
@@ -465,14 +465,14 @@ export const GUIDES_INDEX = [
     "provider": "Google Cloud",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "Google SRE quantifies reliability using Service Level Indicators (SLIs), Service Level Objectives (SLOs), and Error Budgets (100% − SLO) to ...",
+    "summary": "",
     "tags": [
-      "Applying Site Reliability Engineering Practices",
-      "Building and Implementing CI/CD Pipelines",
       "Bootstrapping a Google Cloud Organization for DevOps",
+      "Building and Implementing CI/CD Pipelines",
+      "Applying Site Reliability Engineering Practices",
       "Implementing Service Monitoring Strategies"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "oci-foundations",
@@ -482,14 +482,14 @@ export const GUIDES_INDEX = [
     "provider": "Oracle",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "OCI organizes physical infrastructure into Regions, Availability Domains (ADs — isolated data centers), and Fault Domains (FDs — anti-affini...",
+    "summary": "",
     "tags": [
-      "Core OCI Services (Compute, Storage, Networking)",
-      "Security and Identity",
       "Cloud Concepts",
-      "Getting Started with OCI"
+      "Getting Started with OCI",
+      "Core OCI Services (Compute, Storage, Networking)",
+      "Security and Identity"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "pmi-cpmai",
@@ -499,14 +499,14 @@ export const GUIDES_INDEX = [
     "provider": "PMI",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "CPMAI (Cognitive Project Management for AI) adapts CRISP-DM into an iterative, data-centric 6-phase lifecycle: Business Understanding, Data ...",
+    "summary": "",
     "tags": [
-      "CPMAI Iterative AI Project Management",
-      "Trustworthy AI, Ethics, Risk, and Compliance",
       "AI & ML Fundamentals and Business Understanding",
-      "Data Understanding, Preparation, and Governance"
+      "Data Understanding, Preparation, and Governance",
+      "AI Model Development, Evaluation, and Operationalization",
+      "Trustworthy AI, Ethics, Risk, and Compliance"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "az-305",
@@ -516,14 +516,14 @@ export const GUIDES_INDEX = [
     "provider": "Microsoft Azure",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "Enterprise Azure governance organizes subscriptions under hierarchical Management Groups, enforcing compliance guardrails with Azure Policy ...",
+    "summary": "",
     "tags": [
       "Design Identity, Governance, and Monitoring Solutions",
       "Design Data Storage Solutions",
       "Design Business Continuity Solutions",
       "Design Infrastructure Solutions"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "sap-c02",
@@ -533,14 +533,14 @@ export const GUIDES_INDEX = [
     "provider": "AWS",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "Multi-account AWS architectures use AWS Organizations with Service Control Policies (SCPs) for guardrails, Transit Gateway for hub-and-spoke...",
+    "summary": "",
     "tags": [
       "Design Solutions for Organizational Complexity",
       "Design for New Solutions",
       "Continuous Improvement for Existing Solutions",
       "Accelerate Workload Migration and Modernization"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "gcp-pca",
@@ -550,14 +550,14 @@ export const GUIDES_INDEX = [
     "provider": "Google Cloud",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "GCP enterprise architectures centralize networking with Shared VPC, prevent data exfiltration with VPC Service Controls, and match compute t...",
+    "summary": "",
     "tags": [
       "Designing and Planning a Cloud Solution Architecture",
       "Managing and Provisioning a Solution Infrastructure",
       "Designing for Security and Compliance",
       "Analyzing and Optimizing Technical and Business Processes"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "oci-genai",
@@ -567,14 +567,14 @@ export const GUIDES_INDEX = [
     "provider": "Oracle",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "OCI Generative AI provides on-demand and Dedicated AI Clusters for Cohere/Llama models, paired with OCI Generative AI Agents (managed RAG) a...",
+    "summary": "",
     "tags": [
-      "Building RAG & LangChain Applications on OCI",
       "Large Language Models (LLM) Fundamentals",
       "OCI Generative AI Service",
+      "Building RAG & LangChain Applications on OCI",
       "Security, Governance, and Evaluation"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "pmp",
@@ -584,13 +584,13 @@ export const GUIDES_INDEX = [
     "provider": "PMI",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "Modern PMP emphasizes servant leadership—removing impediments, coaching self-organizing teams, and resolving conflict collaboratively (Colla...",
+    "summary": "",
     "tags": [
       "People",
       "Process",
       "Business Environment"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "az-500",
@@ -600,14 +600,14 @@ export const GUIDES_INDEX = [
     "provider": "Microsoft Azure",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "Azure security centers on Zero Trust: Entra ID Conditional Access evaluates user/device/location signals, PIM enforces just-in-time admin ro...",
+    "summary": "",
     "tags": [
       "Manage Identity and Access",
       "Secure Networking",
       "Secure Compute, Storage, and Databases",
       "Manage Security Operations"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
   },
   {
     "id": "scs-c02",
@@ -617,14 +617,285 @@ export const GUIDES_INDEX = [
     "provider": "AWS",
     "topicCount": 10,
     "readingTime": "15 min",
-    "summary": "AWS KMS controls cryptographic key access via Key Policies (resource-based), IAM Policies, and Grants, requiring explicit Key Policy permiss...",
+    "summary": "",
     "tags": [
-      "Data Protection",
       "Threat Detection and Incident Response",
       "Security Logging and Monitoring",
-      "Infrastructure Security"
+      "Infrastructure Security",
+      "Identity and Access Management"
     ],
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-22"
+  },
+  {
+    "id": "az-204",
+    "slug": "az-204",
+    "code": "AZ-204",
+    "title": "Microsoft Certified: Azure Developer Associate",
+    "provider": "Microsoft Azure",
+    "topicCount": 10,
+    "readingTime": "15 min",
+    "summary": "",
+    "tags": [
+      "Develop Azure compute solutions",
+      "Develop for Azure storage",
+      "Implement Azure security",
+      "Monitor, troubleshoot, and optimize Azure solutions"
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  {
+    "id": "ai-900",
+    "slug": "ai-900",
+    "code": "AI-900",
+    "title": "Microsoft Certified: Azure AI Fundamentals",
+    "provider": "Microsoft Azure",
+    "topicCount": 10,
+    "readingTime": "15 min",
+    "summary": "",
+    "tags": [
+      "Describe Artificial Intelligence workloads and considerations",
+      "Describe fundamental principles of machine learning on Azure",
+      "Describe features of computer vision workloads on Azure",
+      "Describe features of Natural Language Processing (NLP) workloads on Azure"
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  {
+    "id": "dp-900",
+    "slug": "dp-900",
+    "code": "DP-900",
+    "title": "Microsoft Certified: Azure Data Fundamentals",
+    "provider": "Microsoft Azure",
+    "topicCount": 10,
+    "readingTime": "15 min",
+    "summary": "",
+    "tags": [
+      "Describe core data concepts",
+      "Identify considerations for relational data on Azure",
+      "Describe considerations for working with non-relational data on Azure",
+      "Describe an analytics workload on Azure"
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  {
+    "id": "ai-102",
+    "slug": "ai-102",
+    "code": "AI-102",
+    "title": "Microsoft Certified: Azure AI Engineer Associate",
+    "provider": "Microsoft Azure",
+    "topicCount": 10,
+    "readingTime": "15 min",
+    "summary": "",
+    "tags": [
+      "Plan and manage an Azure AI solution",
+      "Implement content moderation solutions",
+      "Implement computer vision solutions",
+      "Implement natural language processing solutions"
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  {
+    "id": "dp-203",
+    "slug": "dp-203",
+    "code": "DP-203",
+    "title": "Microsoft Certified: Azure Data Engineer Associate",
+    "provider": "Microsoft Azure",
+    "topicCount": 10,
+    "readingTime": "15 min",
+    "summary": "",
+    "tags": [
+      "Design and implement data storage",
+      "Develop data processing",
+      "Secure, monitor, and optimize data storage and data processing"
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  {
+    "id": "sc-900",
+    "slug": "sc-900",
+    "code": "SC-900",
+    "title": "Microsoft Certified: Security, Compliance, and Identity Fundamentals",
+    "provider": "Microsoft Azure",
+    "topicCount": 10,
+    "readingTime": "15 min",
+    "summary": "",
+    "tags": [
+      "Describe the concepts of security, compliance, and identity",
+      "Describe the capabilities of Microsoft Entra",
+      "Describe the capabilities of Microsoft security solutions",
+      "Describe the capabilities of Microsoft compliance solutions"
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  {
+    "id": "az-700",
+    "slug": "az-700",
+    "code": "AZ-700",
+    "title": "Microsoft Certified: Azure Network Engineer Associate",
+    "provider": "Microsoft Azure",
+    "topicCount": 10,
+    "readingTime": "15 min",
+    "summary": "",
+    "tags": [
+      "Design and implement core networking infrastructure",
+      "Design, implement, and manage connectivity services",
+      "Design and implement application delivery services",
+      "Design and implement private access to Azure services"
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  {
+    "id": "dp-300",
+    "slug": "dp-300",
+    "code": "DP-300",
+    "title": "Microsoft Certified: Azure Database Administrator Associate",
+    "provider": "Microsoft Azure",
+    "topicCount": 10,
+    "readingTime": "15 min",
+    "summary": "",
+    "tags": [
+      "Plan and implement data platform resources",
+      "Implement a secure environment",
+      "Monitor, configure, and optimize database resources",
+      "Configure and manage automation of tasks"
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  {
+    "id": "sc-300",
+    "slug": "sc-300",
+    "code": "SC-300",
+    "title": "Microsoft Certified: Identity and Access Administrator Associate",
+    "provider": "Microsoft Azure",
+    "topicCount": 10,
+    "readingTime": "15 min",
+    "summary": "",
+    "tags": [
+      "Implement identities in Microsoft Entra ID",
+      "Implement authentication and access management",
+      "Implement access management for applications",
+      "Plan and implement identity governance in Microsoft Entra"
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  {
+    "id": "sc-200",
+    "slug": "sc-200",
+    "code": "SC-200",
+    "title": "Microsoft Certified: Security Operations Analyst Associate",
+    "provider": "Microsoft Azure",
+    "topicCount": 10,
+    "readingTime": "15 min",
+    "summary": "",
+    "tags": [
+      "Manage a security operations environment",
+      "Configure protections and detections",
+      "Manage incident response",
+      "Perform threat hunting"
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  {
+    "id": "cka",
+    "slug": "cka",
+    "code": "CKA",
+    "title": "Certified Kubernetes Administrator (CKA)",
+    "provider": "CNCF",
+    "topicCount": 10,
+    "readingTime": "15 min",
+    "summary": "",
+    "tags": [
+      "Troubleshooting",
+      "Cluster Architecture, Installation & Configuration",
+      "Services & Networking",
+      "Workloads & Scheduling"
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  {
+    "id": "cissp",
+    "slug": "cissp",
+    "code": "CISSP",
+    "title": "Certified Information Systems Security Professional (CISSP)",
+    "provider": "ISC2",
+    "topicCount": 10,
+    "readingTime": "15 min",
+    "summary": "",
+    "tags": [
+      "Security and Risk Management",
+      "Security Operations",
+      "Communication and Network Security",
+      "Identity and Access Management (IAM)"
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  {
+    "id": "mls-c01",
+    "slug": "mls-c01",
+    "code": "MLS-C01",
+    "title": "AWS Certified Machine Learning – Specialty",
+    "provider": "AWS",
+    "topicCount": 10,
+    "readingTime": "15 min",
+    "summary": "",
+    "tags": [
+      "Modeling",
+      "Exploratory Data Analysis",
+      "Data Engineering",
+      "Machine Learning Implementation and Operations"
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  {
+    "id": "ccna",
+    "slug": "ccna",
+    "code": "CCNA",
+    "title": "Cisco Certified Network Associate (200-301)",
+    "provider": "Cisco",
+    "topicCount": 10,
+    "readingTime": "15 min",
+    "summary": "",
+    "tags": [
+      "Network Fundamentals",
+      "Network Access",
+      "IP Connectivity",
+      "IP Services"
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  {
+    "id": "cisa",
+    "slug": "cisa",
+    "code": "CISA",
+    "title": "Certified Information Systems Auditor (CISA)",
+    "provider": "ISACA",
+    "topicCount": 10,
+    "readingTime": "15 min",
+    "summary": "",
+    "tags": [
+      "Information Systems Auditing Process",
+      "Governance and Management of IT",
+      "Information Systems Acquisition, Development, and Implementation",
+      "Information Systems Operations and Business Resilience"
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  {
+    "id": "cism",
+    "slug": "cism",
+    "code": "CISM",
+    "title": "Certified Information Security Manager (CISM)",
+    "provider": "ISACA",
+    "topicCount": 10,
+    "readingTime": "15 min",
+    "summary": "",
+    "tags": [
+      "Information Security Governance",
+      "Information Security Risk Management",
+      "Information Security Program",
+      "Incident Management"
+    ],
+    "updatedAt": "2026-12-22"
   }
 ];
 
