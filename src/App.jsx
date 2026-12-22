@@ -19,6 +19,7 @@ import ReadinessCardActions from './ReadinessCardCanvas';
 import BookmarkPrompt from './BookmarkPrompt';
 import ExamNotesBox from './ExamNotesBox';
 import { recordMistake, recordVaultCorrect } from './utils/mistakeVault.js';
+import { getOfficialDocLink } from './utils/vendorDocs.js';
 import { getDailyPuzzleNumber } from './data/dailyPuzzles';
 import { Capacitor } from '@capacitor/core';
 import { App as CapApp } from '@capacitor/app';
@@ -2526,6 +2527,8 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                       <button type="button" onClick={() => { setActiveTab('cheatsheets'); window.history.pushState({}, '', `/cheatsheets/${selectedCert.id}/`); }} className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-slate-700 hover:bg-slate-50">Interactive Cheat Sheet</button>
                       <button type="button" onClick={() => { setActiveTab('cheatsheets'); window.history.pushState({}, '', `/cheatsheets/${selectedCert.id}/#interview-scenarios`); }} className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-slate-700 hover:bg-slate-50">Interview Scenarios</button>
                       <button type="button" onMouseEnter={() => import('./data/guides/index.js').then((m) => m.loadGuideBySlug(selectedCert.id))} onClick={() => openStudyGuideForCert(selectedCert.id)} className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-slate-700 hover:bg-slate-50">Study Guide</button>
+                      <button type="button" onClick={() => openStudyGuideForCert(selectedCert.id, 'plan')} className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-slate-700 hover:bg-slate-50">7-Day Plan (.ics)</button>
+                      <button type="button" onClick={() => { setActiveTab('cheatsheets'); window.history.pushState({}, '', `/cheatsheets/${selectedCert.id}/`); }} className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-emerald-800 hover:bg-emerald-100">Printable Cram Sheet</button>
                     </div>
 
                     <ExamNotesBox certId={selectedCert.id} certCode={selectedCert.code} />
@@ -3145,6 +3148,19 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                             Why {(Array.isArray(q.correctAnswers) ? q.correctAnswers : []).join(', ')} is correct:
                           </p>
                           <p className="text-slate-700 dark:text-emerald-100/90 leading-relaxed break-words">{q.explanation || ''}</p>
+                          {(() => {
+                            const doc = getOfficialDocLink(selectedCert);
+                            return (
+                              <a
+                                href={doc.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 pt-1 text-[11px] font-semibold text-emerald-700 hover:text-emerald-900 dark:text-emerald-300 underline underline-offset-2"
+                              >
+                                {doc.label} Reference →
+                              </a>
+                            );
+                          })()}
                           {q.wrongOptionNotes && (
                             <div className="pt-2 border-t border-slate-200/80 dark:border-emerald-900 space-y-1 text-slate-600 dark:text-emerald-200/80">
                               <p className="font-semibold text-slate-700 dark:text-emerald-100">Why other options fail:</p>
