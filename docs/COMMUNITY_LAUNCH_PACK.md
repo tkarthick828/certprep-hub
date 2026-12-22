@@ -28,7 +28,7 @@ Ready-to-paste, helpful, zero-paywall post templates to build authentic communit
 
 > Prepping for AWS, Azure, GCP, Anthropic Claude, Salesforce, CKA, or CISSP in 2026?
 >
-> I just expanded **AI Mock Certs** to **50 completely free certification tracks (25,000+ scenarios)** — zero paywalls, zero mandatory signup:
+> I just expanded **AI Mock Certs** to **53 completely free certification tracks (26,500+ scenarios)** — zero paywalls, zero mandatory signup:
 >
 > ✅ Blueprint-weighted Timed Exams with Live Pacing Coach & Strike-Out elimination  
 > ✅ Interactive CLI / Config Cheat Sheets (clickable flags + exam traps)  

@@ -1877,5 +1877,113 @@
         "weight": 20
       }
     ]
+  },
+  {
+    "id": "ccna",
+    "code": "CCNA",
+    "title": "Cisco Certified Network Associate (200-301)",
+    "provider": "Cisco",
+    "level": "ASSOCIATE",
+    "hashtag": "#CiscoCCNA",
+    "badgeText": "v1.1 • 2026 Exam Guide",
+    "examQuestionCount": 100,
+    "durationMinutes": 120,
+    "passScore": "825 / 1000",
+    "passMarkDisplay": "825 / 1000",
+    "lastVerifiedDate": "2026-12-22",
+    "domains": [
+      {
+        "name": "Network Fundamentals",
+        "weight": 20
+      },
+      {
+        "name": "Network Access",
+        "weight": 20
+      },
+      {
+        "name": "IP Connectivity",
+        "weight": 25
+      },
+      {
+        "name": "IP Services",
+        "weight": 10
+      },
+      {
+        "name": "Security Fundamentals",
+        "weight": 15
+      },
+      {
+        "name": "Automation and Programmability",
+        "weight": 10
+      }
+    ]
+  },
+  {
+    "id": "cisa",
+    "code": "CISA",
+    "title": "Certified Information Systems Auditor (CISA)",
+    "provider": "ISACA",
+    "level": "PROFESSIONAL",
+    "hashtag": "#ISACACISA",
+    "badgeText": "2026 Exam Outline",
+    "examQuestionCount": 150,
+    "durationMinutes": 240,
+    "passScore": "450 / 800",
+    "passMarkDisplay": "450 / 800",
+    "lastVerifiedDate": "2026-12-22",
+    "domains": [
+      {
+        "name": "Information Systems Auditing Process",
+        "weight": 18
+      },
+      {
+        "name": "Governance and Management of IT",
+        "weight": 18
+      },
+      {
+        "name": "Information Systems Acquisition, Development, and Implementation",
+        "weight": 12
+      },
+      {
+        "name": "Information Systems Operations and Business Resilience",
+        "weight": 26
+      },
+      {
+        "name": "Protection of Information Assets",
+        "weight": 26
+      }
+    ]
+  },
+  {
+    "id": "cism",
+    "code": "CISM",
+    "title": "Certified Information Security Manager (CISM)",
+    "provider": "ISACA",
+    "level": "PROFESSIONAL",
+    "hashtag": "#ISACACISM",
+    "badgeText": "2026 Exam Outline",
+    "examQuestionCount": 150,
+    "durationMinutes": 240,
+    "passScore": "450 / 800",
+    "passMarkDisplay": "450 / 800",
+    "lastVerifiedDate": "2026-12-22",
+    "domains": [
+      {
+        "name": "Information Security Governance",
+        "weight": 17
+      },
+      {
+        "name": "Information Security Risk Management",
+        "weight": 20
+      },
+      {
+        "name": "Information Security Program",
+        "weight": 33
+      },
+      {
+        "name": "Incident Management",
+        "weight": 30
+      }
+    ]
   }
 ]

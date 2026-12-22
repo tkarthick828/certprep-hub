@@ -62,6 +62,20 @@ function getTermComparisons(certId = '', provider = '') {
       { pair: 'ClusterIP vs. NodePort vs. LoadBalancer', left: 'ClusterIP = internal-only VIP; NodePort = static port on nodes', right: 'LoadBalancer = provisions external cloud LB targeting NodePorts' },
     ];
   }
+  if (prov.includes('cisco') || id === 'ccna') {
+    return [
+      { pair: 'Longest Prefix Match vs. AD vs. Metric', left: '/26 always beats /24 regardless of routing protocol AD', right: 'AD breaks ties only when prefix lengths match (Static 1 < OSPF 110)' },
+      { pair: 'Access Port vs. Trunk Port', left: 'Access carries 1 untagged VLAN for endpoints', right: 'Trunk carries multiple 802.1Q tagged VLANs between switches' },
+      { pair: 'TCP vs. UDP', left: 'Connection-oriented, 3-way handshake, reliable retransmission', right: 'Connectionless, low overhead (DNS, DHCP, voice/video)' },
+    ];
+  }
+  if (prov.includes('isaca') || id === 'cisa' || id === 'cism') {
+    return [
+      { pair: 'Compliance vs. Substantive Testing', left: 'Checks whether controls operate consistently as designed', right: 'Tests actual transaction data & balances for accuracy' },
+      { pair: 'KRI vs. KPI vs. KGI', left: 'KRI = leading risk trend; KPI = process execution metric', right: 'KGI = lagging indicator confirming goal achievement' },
+      { pair: 'Preventive vs. Detective vs. Corrective', left: 'Preventive blocks; Detective identifies after/during event', right: 'Corrective restores systems & prevents recurrence' },
+    ];
+  }
   if (prov.includes('isc2') || id === 'cissp') {
     return [
       { pair: 'Bell-LaPadula vs. Biba', left: 'Confidentiality: No Read Up, No Write Down', right: 'Integrity: No Read Down, No Write Up' },

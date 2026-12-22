@@ -3548,5 +3548,218 @@
       "Score 80%+ on a full 65-question Timed Mock Exam (180 mins).",
       "Pace yourself at ~166 seconds per question and flag long stems for review."
     ]
+  },
+  "ccna": {
+    "code": "CCNA",
+    "title": "Cisco Certified Network Associate (200-301)",
+    "examSnapshot": {
+      "questions": 100,
+      "durationMinutes": 120,
+      "passMark": "825 / 1000",
+      "pacingTip": "~72s / question"
+    },
+    "seconds0to20": [
+      "**Exam Format:** 100 questions in **120 minutes** • Pass Mark: **825 / 1000**.",
+      "**Highest-Weight Domains:** **IP Connectivity** (25%) • **Network Fundamentals** (20%).",
+      "Allocate study time proportionally: Network Fundamentals is 20% of CCNA."
+    ],
+    "seconds20to40": [
+      "**Trap:** Choosing an ad-hoc technical fix instead of the formal, policy-aligned Cisco answer.",
+      "**Trap:** Choosing an ad-hoc technical fix instead of the formal, policy-aligned Cisco answer.",
+      "**Trap:** Choosing an ad-hoc technical fix instead of the formal, policy-aligned Cisco answer."
+    ],
+    "seconds40to60": [
+      "**Remaining Domains:** Network Access (20%) • Security Fundamentals (15%) • IP Services (10%) • Automation and Programmability (10%).",
+      "Allocate study time proportionally: IP Services is 10% of CCNA.",
+      "Allocate study time proportionally: Security Fundamentals is 15% of CCNA."
+    ],
+    "numbersToMemorize": [
+      {
+        "label": "Questions",
+        "value": "100 Qs"
+      },
+      {
+        "label": "Duration",
+        "value": "120 mins"
+      },
+      {
+        "label": "Pass Mark",
+        "value": "825 / 1000"
+      },
+      {
+        "label": "Top Domain (25%)",
+        "value": "IP Connectivity"
+      }
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "Network Fundamentals: Network Fundamentals Core Patterns",
+        "choice": "Allocate study time proportionally: Network Fundamentals is 20% of CCNA."
+      },
+      {
+        "scenario": "Network Access: Network Access Core Patterns",
+        "choice": "Allocate study time proportionally: Network Access is 20% of CCNA."
+      },
+      {
+        "scenario": "IP Connectivity: IP Connectivity Core Patterns",
+        "choice": "Allocate study time proportionally: IP Connectivity is 25% of CCNA."
+      },
+      {
+        "scenario": "IP Services: IP Services Core Patterns",
+        "choice": "Allocate study time proportionally: IP Services is 10% of CCNA."
+      },
+      {
+        "scenario": "Security Fundamentals: Security Fundamentals Core Patterns",
+        "choice": "Allocate study time proportionally: Security Fundamentals is 15% of CCNA."
+      }
+    ],
+    "preExamChecklist": [
+      "Complete all 10 study postcards for CCNA.",
+      "Review every Traps & Tricks card.",
+      "Score 80%+ on a full Timed Mock Exam.",
+      "Pace at ~72 seconds per question."
+    ]
+  },
+  "cisa": {
+    "code": "CISA",
+    "title": "Certified Information Systems Auditor (CISA)",
+    "examSnapshot": {
+      "questions": 150,
+      "durationMinutes": 240,
+      "passMark": "450 / 800",
+      "pacingTip": "~96s / question"
+    },
+    "seconds0to20": [
+      "**Exam Format:** 150 questions in **240 minutes** • Pass Mark: **450 / 800**.",
+      "**Highest-Weight Domains:** **Information Systems Operations and Business Resilience** (26%) • **Protection of Information Assets** (26%).",
+      "Allocate study time proportionally: Information Systems Auditing Process is 18% of CISA."
+    ],
+    "seconds20to40": [
+      "**Trap:** Choosing an ad-hoc technical fix instead of the formal, policy-aligned ISACA answer.",
+      "**Trap:** Choosing an ad-hoc technical fix instead of the formal, policy-aligned ISACA answer.",
+      "**Trap:** Choosing an ad-hoc technical fix instead of the formal, policy-aligned ISACA answer."
+    ],
+    "seconds40to60": [
+      "**Remaining Domains:** Information Systems Auditing Process (18%) • Governance and Management of IT (18%) • Information Systems Acquisition, Development, and Implementation (12%).",
+      "Allocate study time proportionally: Information Systems Operations and Business Resilience is 26% of CISA.",
+      "Allocate study time proportionally: Protection of Information Assets is 26% of CISA."
+    ],
+    "numbersToMemorize": [
+      {
+        "label": "Questions",
+        "value": "150 Qs"
+      },
+      {
+        "label": "Duration",
+        "value": "240 mins"
+      },
+      {
+        "label": "Pass Mark",
+        "value": "450 / 800"
+      },
+      {
+        "label": "Top Domain (26%)",
+        "value": "Information Systems Operations and Business Resilience"
+      }
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "Information Systems Auditing Process: Information Systems Auditing Process Core Patterns",
+        "choice": "Allocate study time proportionally: Information Systems Auditing Process is 18% of CISA."
+      },
+      {
+        "scenario": "Governance and Management of IT: Governance and Management of IT Core Patterns",
+        "choice": "Allocate study time proportionally: Governance and Management of IT is 18% of CISA."
+      },
+      {
+        "scenario": "Information Systems Acquisition, Development, and Implementation: Information Systems Acquisition, Development, and Implementation Core Patterns",
+        "choice": "Allocate study time proportionally: Information Systems Acquisition, Development, and Implementation is 12% of CISA."
+      },
+      {
+        "scenario": "Information Systems Operations and Business Resilience: Information Systems Operations and Business Resilience Core Patterns",
+        "choice": "Allocate study time proportionally: Information Systems Operations and Business Resilience is 26% of CISA."
+      },
+      {
+        "scenario": "Protection of Information Assets: Protection of Information Assets Core Patterns",
+        "choice": "Allocate study time proportionally: Protection of Information Assets is 26% of CISA."
+      }
+    ],
+    "preExamChecklist": [
+      "Complete all 10 study postcards for CISA.",
+      "Review every Traps & Tricks card.",
+      "Score 80%+ on a full Timed Mock Exam.",
+      "Pace at ~96 seconds per question."
+    ]
+  },
+  "cism": {
+    "code": "CISM",
+    "title": "Certified Information Security Manager (CISM)",
+    "examSnapshot": {
+      "questions": 150,
+      "durationMinutes": 240,
+      "passMark": "450 / 800",
+      "pacingTip": "~96s / question"
+    },
+    "seconds0to20": [
+      "**Exam Format:** 150 questions in **240 minutes** • Pass Mark: **450 / 800**.",
+      "**Highest-Weight Domains:** **Information Security Program** (33%) • **Incident Management** (30%).",
+      "Allocate study time proportionally: Information Security Governance is 17% of CISM."
+    ],
+    "seconds20to40": [
+      "**Trap:** Choosing an ad-hoc technical fix instead of the formal, policy-aligned ISACA answer.",
+      "**Trap:** Choosing an ad-hoc technical fix instead of the formal, policy-aligned ISACA answer.",
+      "**Trap:** Choosing an ad-hoc technical fix instead of the formal, policy-aligned ISACA answer."
+    ],
+    "seconds40to60": [
+      "**Remaining Domains:** Information Security Risk Management (20%) • Information Security Governance (17%).",
+      "Allocate study time proportionally: Incident Management is 30% of CISM.",
+      "Implement infrastructure-level request throttling and prioritize mission-critical workloads using granular quality of service policies."
+    ],
+    "numbersToMemorize": [
+      {
+        "label": "Questions",
+        "value": "150 Qs"
+      },
+      {
+        "label": "Duration",
+        "value": "240 mins"
+      },
+      {
+        "label": "Pass Mark",
+        "value": "450 / 800"
+      },
+      {
+        "label": "Top Domain (33%)",
+        "value": "Information Security Program"
+      }
+    ],
+    "decisionMatrix": [
+      {
+        "scenario": "Information Security Governance: Information Security Governance Core Patterns",
+        "choice": "Allocate study time proportionally: Information Security Governance is 17% of CISM."
+      },
+      {
+        "scenario": "Information Security Risk Management: Information Security Risk Management Core Patterns",
+        "choice": "Allocate study time proportionally: Information Security Risk Management is 20% of CISM."
+      },
+      {
+        "scenario": "Information Security Program: Information Security Program Core Patterns",
+        "choice": "Allocate study time proportionally: Information Security Program is 33% of CISM."
+      },
+      {
+        "scenario": "Incident Management: Incident Management Core Patterns",
+        "choice": "Allocate study time proportionally: Incident Management is 30% of CISM."
+      },
+      {
+        "scenario": "Information Security Risk Management: Your enterprise cloud environment is experiencing significant latency spikes...",
+        "choice": "Implement infrastructure-level request throttling and prioritize mission-critical workloads using granular quality of service policies."
+      }
+    ],
+    "preExamChecklist": [
+      "Complete all 10 study postcards for CISM.",
+      "Review every Traps & Tricks card.",
+      "Score 80%+ on a full Timed Mock Exam.",
+      "Pace at ~96 seconds per question."
+    ]
   }
 }

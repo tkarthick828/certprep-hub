@@ -95,4 +95,20 @@ export const ECOSYSTEMS = [
     tagline: 'CISSP Enterprise Security, Risk Management & Governance',
     accent: 'from-emerald-700 to-teal-800',
   },
+  {
+    slug: 'cisco',
+    name: 'Cisco',
+    shortName: 'Cisco',
+    providerMatch: 'Cisco',
+    tagline: 'CCNA 200-301 Routing, Switching, Security & Automation',
+    accent: 'from-sky-700 to-cyan-800',
+  },
+  {
+    slug: 'isaca',
+    name: 'ISACA',
+    shortName: 'ISACA',
+    providerMatch: 'ISACA',
+    tagline: 'CISA IT Auditing & CISM Information Security Management',
+    accent: 'from-teal-700 to-emerald-800',
+  },
 ];

@@ -38,5 +38,11 @@ export function getOfficialDocLink(cert) {
   if (prov.includes('isc2') || id === 'cissp') {
     return { label: 'ISC2 CISSP Exam Outline', url: 'https://www.isc2.org/certifications/cissp' };
   }
+  if (prov.includes('cisco') || id === 'ccna') {
+    return { label: 'Cisco CCNA Exam Topics', url: 'https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccna.html' };
+  }
+  if (prov.includes('isaca') || id === 'cisa' || id === 'cism') {
+    return { label: 'ISACA Certification Resources', url: 'https://www.isaca.org/credentialing' };
+  }
   return { label: 'Official Vendor Docs', url: 'https://aimockcerts.com/guides/' };
 }
