@@ -7004,21 +7004,21 @@
     {
       "id": "ai-103-0351",
       "domain": "Implement computer vision solutions",
-      "question": "You are developing a sensitive document processing system that utilizes the Azure AI Vision Read API to extract text from scanned legal contracts. The security team requires that all data remains encrypted at rest and in transit, and that no images are stored by Microsoft after processing. Which specific configuration parameter must you include in your API request header to ensure compliance with these strict data privacy mandates while maintaining document extraction performance?",
+      "question": "You are developing a sensitive document processing system that uses the Azure AI Vision Read API to extract text from scanned legal contracts. The security team mandates that submitted images are never retained in Microsoft cloud storage and asks how to guarantee zero data retention with maximum architectural control. Which approach satisfies this requirement?",
       "options": [
-        "Set the 'Ocp-Apim-Subscription-Key' alongside a custom 'X-Content-Encryption-Policy' header to enforce ephemeral data processing modes.",
-        "Include the 'ms-azure-ai-vision-disable-storage' header set to 'true' to ensure the service does not log or persist submitted images.",
-        "Utilize the 'X-Microsoft-Data-Privacy-Level' header set to 'Strict-No-Log' to disable Microsoft's ability to store images for training.",
-        "Configure the request payload with the 'Privacy-Mode' flag set to 'Ephemeral' within the JSON body to strictly avoid data persistence."
+        "Add a custom X-Content-Encryption-Policy HTTP header to the cloud Read API request to enable ephemeral processing.",
+        "Deploy the Azure AI Vision Read Docker container inside your private environment so images never leave your network boundary.",
+        "Set a Privacy-Mode flag to Ephemeral inside the JSON request body for every standard cloud Read API call.",
+        "Pass an X-Microsoft-Data-Privacy-Level header set to Strict-No-Log on the public regional endpoint."
       ],
       "correctAnswers": [
         "B"
       ],
-      "explanation": "The 'ms-azure-ai-vision-disable-storage' header is the correct mechanism to ensure that images sent to the Read API are not stored by Microsoft for service improvement. This satisfies the security team's requirement for non-persistence of sensitive legal documentation.",
+      "explanation": "Azure AI Vision does not expose a custom HTTP header to toggle storage retention. Running the Azure AI Vision Read API in a disconnected/private Docker container keeps all sensitive legal images inside your own network boundary, guaranteeing zero cloud data persistence (with Microsoft cloud endpoints, data handling is governed by Microsoft privacy controls and modified abuse-monitoring approval).",
       "wrongOptionNotes": {
-        "A": "This header is not a valid parameter for the Azure AI Vision API and will result in an unhandled request error.",
-        "C": "This is a fictional header name that is not supported by the Azure AI Vision REST API for data privacy management.",
-        "D": "Privacy settings are managed via API headers or specific service configurations, not through arbitrary JSON body flags."
+        "A": "X-Content-Encryption-Policy is not a valid Azure AI Vision HTTP header.",
+        "C": "Privacy-Mode is not a supported JSON request field for the Azure AI Vision Read API.",
+        "D": "X-Microsoft-Data-Privacy-Level is a fictional header that is not supported by Azure AI Vision."
       }
     },
     {
