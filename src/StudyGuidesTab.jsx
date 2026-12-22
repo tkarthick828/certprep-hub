@@ -55,7 +55,49 @@ function getTermComparisons(certId = '', provider = '') {
       { pair: 'SOQL vs. SOSL', left: 'Structured query on a single object + related parents/children', right: 'Full-text search across multiple objects at once' },
     ];
   }
-  if (prov.includes('azure') || id.startsWith('az-') || id === 'ai-103') {
+  if (prov.includes('cncf') || id === 'cka') {
+    return [
+      { pair: 'Deployment vs. StatefulSet vs. DaemonSet', left: 'Deployment = stateless replicas; StatefulSet = stable DNS/PVCs', right: 'DaemonSet = runs one pod copy on every (or matching) node' },
+      { pair: 'Liveness vs. Readiness Probe', left: 'Liveness restarts unhealthy containers automatically', right: 'Readiness removes unready pods from Service endpoints' },
+      { pair: 'ClusterIP vs. NodePort vs. LoadBalancer', left: 'ClusterIP = internal-only VIP; NodePort = static port on nodes', right: 'LoadBalancer = provisions external cloud LB targeting NodePorts' },
+    ];
+  }
+  if (prov.includes('isc2') || id === 'cissp') {
+    return [
+      { pair: 'Bell-LaPadula vs. Biba', left: 'Confidentiality: No Read Up, No Write Down', right: 'Integrity: No Read Down, No Write Up' },
+      { pair: 'RTO vs. RPO vs. MTD', left: 'RTO = max downtime; RPO = max acceptable data loss age', right: 'MTD = max tolerable downtime (must exceed RTO + WRT)' },
+      { pair: 'Qualitative vs. Quantitative Risk', left: 'Scenario scoring (High/Medium/Low) based on expert judgment', right: 'Monetary formulas: SLE = AV × EF, ALE = SLE × ARO' },
+    ];
+  }
+  if (prov.includes('databricks') || id === 'db-genai') {
+    return [
+      { pair: 'Unity Catalog vs. Hive Metastore', left: 'Centralized RBAC, lineage & masking across workspaces', right: 'Legacy workspace-scoped metadata lacking unified governance' },
+      { pair: 'Job Compute vs. All-Purpose Compute', left: 'Ephemeral automated ETL compute (~50% lower DBU cost)', right: 'Interactive notebooks & ad-hoc exploration (higher DBU cost)' },
+      { pair: 'RAG vs. Fine-Tuning', left: 'Grounds answers in fresh, auditable external documents', right: 'Teaches style, format, or domain behavior into model weights' },
+    ];
+  }
+  if (prov.includes('github') || id === 'gh-300') {
+    return [
+      { pair: 'OIDC Auth vs. Static Cloud Secrets', left: 'Short-lived federated JWT via id-token: write', right: 'Long-lived keys stored in repo secrets (rotation risk)' },
+      { pair: 'pull_request vs. pull_request_target', left: 'Runs untrusted fork code safely without repo secrets', right: 'Runs in base repo context with secret access (high risk)' },
+      { pair: 'Custom Instructions vs. Prompt Files', left: 'Repo-wide coding conventions applied automatically', right: 'Reusable task-specific prompt templates invoked on demand' },
+    ];
+  }
+  if (id === 'mls-c01') {
+    return [
+      { pair: 'Overfitting vs. Underfitting', left: 'High train / low val accuracy → add regularization or dropout', right: 'Low train & val accuracy → add features or model complexity' },
+      { pair: 'F1 / PR-AUC vs. Accuracy', left: 'Reliable on imbalanced datasets (fraud, rare defects)', right: 'Misleading when 95%+ of rows belong to one majority class' },
+      { pair: 'Pipe Mode vs. File Mode', left: 'Streams S3 data directly (faster start, less EBS)', right: 'Downloads entire training dataset to EBS before training' },
+    ];
+  }
+  if (id.startsWith('dp-') || id === 'ai-900' || id === 'ai-102') {
+    return [
+      { pair: 'OLTP vs. OLAP', left: 'Normalized transactional writes with low-latency queries', right: 'Star-schema historical aggregations in Synapse / Fabric' },
+      { pair: 'ETL vs. ELT', left: 'Transforms data on staging servers before loading', right: 'Loads raw data to ADLS Gen2 first, transforms at scale' },
+      { pair: 'Hybrid Search vs. Vector-Only Search', left: 'BM25 keyword + vector similarity + Semantic Ranker', right: 'Misses exact SKUs, product codes, and rare identifiers' },
+    ];
+  }
+  if (prov.includes('azure') || id.startsWith('az-') || id === 'ai-103' || id.startsWith('sc-')) {
     return [
       { pair: 'Azure RBAC vs. Azure Policy', left: 'Controls WHO can perform actions on resources', right: 'Controls WHAT configurations/SKUs/regions are allowed' },
       { pair: 'NSG vs. Azure Firewall', left: 'L3/L4 stateful packet filtering on subnets/NICs', right: 'Managed L3–L7 threat-intel firewall with FQDN filtering' },
