@@ -29,7 +29,7 @@ export default function CheatSheetsHub({ initialSlug = null, initialSection = 'c
 
   if (activeTrack) {
     return (
-      <div className="mx-auto max-w-5xl space-y-6 px-4 py-6">
+      <div className="mx-auto w-full max-w-5xl min-w-0 space-y-6 px-4 py-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
@@ -97,7 +97,7 @@ export default function CheatSheetsHub({ initialSlug = null, initialSection = 'c
             Interactive CLI, Config &amp; Interview Cheat Sheets
           </h1>
           <p className="text-sm text-slate-600">
-            37 certification tracks with clickable flag inspectors, exam traps, and production interview scenarios.
+            {TRACKS_INDEX.length} certification tracks with clickable flag inspectors, exam traps, and production interview scenarios.
           </p>
         </div>
         {onBackHome && (

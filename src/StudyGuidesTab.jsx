@@ -360,15 +360,15 @@ export default function StudyGuidesTab({
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 w-full max-w-full min-w-0">
       {/* Top Studio Header Bar */}
-      <div className="bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 text-white rounded-2xl p-5 sm:p-6 shadow-sm border border-emerald-800 flex flex-wrap items-center justify-between gap-4">
-        <div className="space-y-1">
+      <div className="bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 text-white rounded-2xl p-5 sm:p-6 shadow-sm border border-emerald-800 flex flex-wrap items-center justify-between gap-4 w-full max-w-full min-w-0">
+        <div className="space-y-1 min-w-0 max-w-full">
           <div className="flex items-center gap-2 text-amber-300 text-xs font-bold uppercase tracking-wider">
-            <BookOpenCheck className="w-4 h-4" />
+            <BookOpenCheck className="w-4 h-4 shrink-0" />
             <span>Interactive Study Postcards & Slide Decks</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-extrabold text-white">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-white break-words whitespace-normal">
             {activeDeck.title} ({activeDeck.code})
           </h2>
           <p className="text-xs text-emerald-100/90">
@@ -486,10 +486,10 @@ export default function StudyGuidesTab({
       </div>
 
       {/* Full-Width 12-Column Interactive Studio */}
-      <div className="grid lg:grid-cols-12 gap-6 items-start">
+      <div className="grid lg:grid-cols-12 gap-6 items-start w-full max-w-full min-w-0">
         {/* Left Sidebar: Slide Navigator & Progress (3 cols) */}
-        <aside className="lg:col-span-3 bg-white dark:bg-[#0B1F17] border border-stone-300/80 dark:border-emerald-800/80 rounded-2xl overflow-hidden shadow-xs">
-          <div className="bg-emerald-900 text-white px-4 py-3 flex items-center justify-between">
+        <aside className="lg:col-span-3 min-w-0 w-full max-w-full bg-white dark:bg-[#0B1F17] border border-stone-300/80 dark:border-emerald-800/80 rounded-2xl shadow-xs">
+          <div className="bg-emerald-900 text-white px-4 py-3 flex items-center justify-between rounded-t-2xl">
             <span className="text-xs font-bold uppercase tracking-wider">
               Deck Topics ({activeDeck.topics.length})
             </span>
@@ -629,7 +629,7 @@ export default function StudyGuidesTab({
         </aside>
 
         {/* Right Main Stage: Interactive Postcard / Slide Stage or Full Grid or 1-Min Cheat Sheet (9 cols) */}
-        <div className="lg:col-span-9">
+        <div className="lg:col-span-9 min-w-0 w-full max-w-full">
           {viewMode === 'recap' ? (
             (() => {
               const recap = recapsMap[activeDeck.id];
@@ -641,8 +641,8 @@ export default function StudyGuidesTab({
                 );
               }
               return (
-                <div className="bg-white dark:bg-[#0B1F17] border-2 border-stone-300/90 dark:border-emerald-800 rounded-2xl overflow-hidden shadow-md">
-                  <div className="bg-emerald-950 text-white px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+                <div className="bg-white dark:bg-[#0B1F17] border-2 border-stone-300/90 dark:border-emerald-800 rounded-2xl shadow-md w-full max-w-full min-w-0">
+                  <div className="bg-emerald-950 text-white px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 rounded-t-2xl">
                     <div className="flex items-center gap-2">
                       <Clock className="w-4 h-4 text-amber-300 shrink-0" />
                       <h3 className="text-sm sm:text-base font-extrabold">
@@ -663,10 +663,10 @@ export default function StudyGuidesTab({
                     </div>
                   </div>
 
-                  <div className="p-5 sm:p-6 space-y-6">
+                  <div className="p-4 sm:p-6 space-y-6 w-full max-w-full min-w-0">
                     {/* Exam Snapshot & Pacing Strip */}
                     {recap.examSnapshot && (
-                      <div className="grid sm:grid-cols-4 gap-3 bg-stone-50 dark:bg-[#081711] border border-stone-200/90 dark:border-emerald-800/80 rounded-xl p-3.5 text-xs">
+                      <div className="grid sm:grid-cols-4 gap-3 bg-stone-50 dark:bg-[#081711] border border-stone-200/90 dark:border-emerald-800/80 rounded-xl p-3.5 text-xs min-w-0 w-full max-w-full break-words whitespace-normal">
                         <div>
                           <span className="text-[10px] font-mono uppercase tracking-wider text-stone-500 dark:text-emerald-300/75 block">
                             Format
@@ -695,44 +695,44 @@ export default function StudyGuidesTab({
                     )}
 
                     {/* 3-Column 60-Second Sprint */}
-                    <div className="grid md:grid-cols-3 gap-4">
-                      <div className="bg-emerald-50/80 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 rounded-xl p-4 space-y-2.5">
+                    <div className="grid md:grid-cols-3 gap-4 min-w-0 w-full max-w-full">
+                      <div className="bg-emerald-50/80 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 rounded-xl p-4 space-y-2.5 min-w-0 w-full max-w-full break-words whitespace-normal">
                         <span className="inline-block text-[11px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-emerald-800 text-white">
                           0–20 Sec • Core Mechanics
                         </span>
                         <ul className="space-y-2 text-xs text-stone-800 dark:text-emerald-100 leading-relaxed">
                           {(recap.seconds0to20 || []).map((item, i) => (
-                            <li key={i} className="flex items-start gap-2">
+                            <li key={i} className="flex items-start gap-2 min-w-0">
                               <span className="w-1.5 h-1.5 rounded-full bg-emerald-700 dark:bg-emerald-400 shrink-0 mt-1.5" />
-                              <span>{renderBoldText(item)}</span>
+                              <span className="min-w-0 break-words whitespace-normal">{renderBoldText(item)}</span>
                             </li>
                           ))}
                         </ul>
                       </div>
 
-                      <div className="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/70 rounded-xl p-4 space-y-2.5">
+                      <div className="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/70 rounded-xl p-4 space-y-2.5 min-w-0 w-full max-w-full break-words whitespace-normal">
                         <span className="inline-block text-[11px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-rose-700 text-white">
                           20–40 Sec • Exam Traps
                         </span>
                         <ul className="space-y-2 text-xs text-stone-800 dark:text-rose-100 leading-relaxed">
                           {(recap.seconds20to40 || []).map((item, i) => (
-                            <li key={i} className="flex items-start gap-2">
+                            <li key={i} className="flex items-start gap-2 min-w-0">
                               <span className="w-1.5 h-1.5 rounded-full bg-rose-600 dark:bg-rose-400 shrink-0 mt-1.5" />
-                              <span>{renderBoldText(item)}</span>
+                              <span className="min-w-0 break-words whitespace-normal">{renderBoldText(item)}</span>
                             </li>
                           ))}
                         </ul>
                       </div>
 
-                      <div className="bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70 rounded-xl p-4 space-y-2.5">
+                      <div className="bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70 rounded-xl p-4 space-y-2.5 min-w-0 w-full max-w-full break-words whitespace-normal">
                         <span className="inline-block text-[11px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-600 text-white">
                           40–60 Sec • Rapid Rules
                         </span>
                         <ul className="space-y-2 text-xs text-stone-800 dark:text-amber-100 leading-relaxed">
                           {(recap.seconds40to60 || []).map((item, i) => (
-                            <li key={i} className="flex items-start gap-2">
+                            <li key={i} className="flex items-start gap-2 min-w-0">
                               <span className="w-1.5 h-1.5 rounded-full bg-amber-600 dark:bg-amber-400 shrink-0 mt-1.5" />
-                              <span>{renderBoldText(item)}</span>
+                              <span className="min-w-0 break-words whitespace-normal">{renderBoldText(item)}</span>
                             </li>
                           ))}
                         </ul>
@@ -766,19 +766,19 @@ export default function StudyGuidesTab({
 
                     {/* Exam Decision Matrix */}
                     {Array.isArray(recap.decisionMatrix) && recap.decisionMatrix.length > 0 && (
-                      <div className="border border-stone-200 dark:border-emerald-800 rounded-xl overflow-hidden">
-                        <div className="bg-stone-100 dark:bg-emerald-950 px-4 py-2.5 border-b border-stone-200 dark:border-emerald-800 text-xs font-extrabold uppercase tracking-wider text-stone-700 dark:text-emerald-200">
+                      <div className="border border-stone-200 dark:border-emerald-800 rounded-xl min-w-0 w-full max-w-full">
+                        <div className="bg-stone-100 dark:bg-emerald-950 px-4 py-2.5 border-b border-stone-200 dark:border-emerald-800 text-xs font-extrabold uppercase tracking-wider text-stone-700 dark:text-emerald-200 rounded-t-xl break-words whitespace-normal">
                           Exam Decision Matrix (If You See X → Pick Y)
                         </div>
                         <div className="divide-y divide-stone-200 dark:divide-emerald-900">
                           {recap.decisionMatrix.map((row, idx) => (
-                            <div key={idx} className="grid sm:grid-cols-12 gap-2 px-4 py-3 text-xs">
-                              <div className="sm:col-span-6 font-medium text-stone-700 dark:text-emerald-100/90">
+                            <div key={idx} className="grid sm:grid-cols-12 gap-2 px-4 py-3 text-xs min-w-0">
+                              <div className="sm:col-span-6 font-medium text-stone-700 dark:text-emerald-100/90 min-w-0 break-words whitespace-normal">
                                 {row.scenario}
                               </div>
-                              <div className="sm:col-span-6 font-bold text-emerald-900 dark:text-emerald-300 flex items-start gap-1.5">
-                                <span className="text-emerald-600 dark:text-emerald-400">→</span>
-                                <span>{row.choice}</span>
+                              <div className="sm:col-span-6 font-bold text-emerald-900 dark:text-emerald-300 flex items-start gap-1.5 min-w-0 break-words whitespace-normal">
+                                <span className="text-emerald-600 dark:text-emerald-400 shrink-0">→</span>
+                                <span className="min-w-0 break-words whitespace-normal">{row.choice}</span>
                               </div>
                             </div>
                           ))}
@@ -791,25 +791,25 @@ export default function StudyGuidesTab({
                     {(() => {
                       const pairs = getTermComparisons(activeDeck.id, activeDeck.provider);
                       return (
-                        <div className="rounded-xl border border-stone-200 dark:border-emerald-800 overflow-hidden">
-                          <div className="bg-emerald-950 text-amber-300 px-4 py-2 text-[11px] font-mono font-bold uppercase tracking-wider">
+                        <div className="rounded-xl border border-stone-200 dark:border-emerald-800 min-w-0 w-full max-w-full">
+                          <div className="bg-emerald-950 text-amber-300 px-4 py-2 text-[11px] font-mono font-bold uppercase tracking-wider rounded-t-xl break-words whitespace-normal">
                             X vs Y • Quick Term Comparisons
                           </div>
-                          <div className="overflow-x-auto">
-                            <table className="w-full text-left text-xs">
+                          <div className="w-full max-w-full overflow-x-auto -mx-1 px-1 overscroll-x-contain">
+                            <table className="min-w-[560px] w-full text-left text-xs">
                               <thead className="bg-stone-50 dark:bg-emerald-900/50 text-stone-700 dark:text-emerald-200 border-b border-stone-200 dark:border-emerald-800">
                                 <tr>
-                                  <th className="px-3 py-2 font-bold">Comparison</th>
-                                  <th className="px-3 py-2 font-bold">First Term</th>
-                                  <th className="px-3 py-2 font-bold">Second Term</th>
+                                  <th className="break-words whitespace-normal px-3 py-2.5 align-top font-bold">Comparison</th>
+                                  <th className="break-words whitespace-normal px-3 py-2.5 align-top font-bold">First Term</th>
+                                  <th className="break-words whitespace-normal px-3 py-2.5 align-top font-bold">Second Term</th>
                                 </tr>
                               </thead>
                               <tbody className="divide-y divide-stone-200 dark:divide-emerald-800/60">
                                 {pairs.map((row, idx) => (
                                   <tr key={idx} className="bg-white dark:bg-[#0B1F17]">
-                                    <td className="px-3 py-2 font-bold text-emerald-900 dark:text-amber-300 whitespace-nowrap">{row.pair}</td>
-                                    <td className="px-3 py-2 text-stone-700 dark:text-emerald-100">{row.left}</td>
-                                    <td className="px-3 py-2 text-stone-700 dark:text-emerald-100">{row.right}</td>
+                                    <td className="break-words whitespace-normal px-3 py-2.5 align-top font-bold text-emerald-900 dark:text-amber-300">{row.pair}</td>
+                                    <td className="break-words whitespace-normal px-3 py-2.5 align-top text-stone-700 dark:text-emerald-100">{row.left}</td>
+                                    <td className="break-words whitespace-normal px-3 py-2.5 align-top text-stone-700 dark:text-emerald-100">{row.right}</td>
                                   </tr>
                                 ))}
                               </tbody>
@@ -892,11 +892,11 @@ export default function StudyGuidesTab({
               </div>
             </div>
           ) : viewMode === 'traps' ? (
-            <div className="bg-white dark:bg-[#0B1F17] border-2 border-stone-300/90 dark:border-emerald-800 rounded-2xl overflow-hidden shadow-md">
-              <div className="bg-emerald-950 text-white px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2">
+            <div className="bg-white dark:bg-[#0B1F17] border-2 border-stone-300/90 dark:border-emerald-800 rounded-2xl shadow-md min-w-0 w-full max-w-full">
+              <div className="bg-emerald-950 text-white px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 rounded-t-2xl">
+                <div className="flex items-center gap-2 min-w-0">
                   <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
-                  <h3 className="text-sm sm:text-base font-extrabold">
+                  <h3 className="text-sm sm:text-base font-extrabold break-words whitespace-normal">
                     Exam Traps &amp; Decision Tricks — {activeDeck.code}
                   </h3>
                 </div>
@@ -905,19 +905,19 @@ export default function StudyGuidesTab({
                 </span>
               </div>
 
-              <div className="p-5 sm:p-6 space-y-4">
+              <div className="p-4 sm:p-6 space-y-4 min-w-0 w-full max-w-full">
                 {visibleTopics.map((topic) => {
                   const isRevealed = revealedTrapIds.has(topic.id);
                   return (
                     <div
                       key={topic.id}
-                      className="rounded-xl border border-stone-200 dark:border-emerald-800/80 bg-stone-50/70 dark:bg-[#081711] p-4 space-y-3"
+                      className="rounded-xl border border-stone-200 dark:border-emerald-800/80 bg-stone-50/70 dark:bg-[#081711] p-4 space-y-3 min-w-0 w-full max-w-full break-words whitespace-normal"
                     >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/70 text-emerald-900 dark:text-emerald-200">
+                      <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
+                        <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/70 text-emerald-900 dark:text-emerald-200 break-words whitespace-normal max-w-full">
                           {topic.domain}
                         </span>
-                        <h4 className="text-sm font-bold text-stone-900 dark:text-white flex-1">
+                        <h4 className="text-sm font-bold text-stone-900 dark:text-white flex-1 min-w-0 break-words whitespace-normal">
                           {topic.title}
                         </h4>
                       </div>
@@ -1043,11 +1043,11 @@ export default function StudyGuidesTab({
                   : 'Building Foundation';
 
               return (
-                <div className="bg-white dark:bg-[#0B1F17] border-2 border-stone-300/90 dark:border-emerald-800 rounded-2xl overflow-hidden shadow-md">
-                  <div className="bg-emerald-950 text-white px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-center gap-2">
+                <div className="bg-white dark:bg-[#0B1F17] border-2 border-stone-300/90 dark:border-emerald-800 rounded-2xl shadow-md min-w-0 w-full max-w-full">
+                  <div className="bg-emerald-950 text-white px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 rounded-t-2xl">
+                    <div className="flex items-center gap-2 min-w-0">
                       <ListChecks className="w-4 h-4 text-sky-300 shrink-0" />
-                      <h3 className="text-sm sm:text-base font-extrabold">
+                      <h3 className="text-sm sm:text-base font-extrabold break-words whitespace-normal">
                         {planDays}-Day Study Plan — {activeDeck.code}
                       </h3>
                     </div>
@@ -1214,15 +1214,15 @@ export default function StudyGuidesTab({
           ) : viewMode === 'deck' && currentTopic ? (
             <div className="space-y-4">
               {/* Interactive Postcard / Slide Canvas */}
-              <article className="bg-white dark:bg-[#0B1F17] border-2 border-stone-300/90 dark:border-emerald-800 rounded-2xl overflow-hidden shadow-md">
+              <article className="bg-white dark:bg-[#0B1F17] border-2 border-stone-300/90 dark:border-emerald-800 rounded-2xl shadow-md min-w-0 w-full max-w-full">
                 {/* Postcard Top Header Band */}
-                <div className="bg-emerald-950 text-white px-5 sm:px-7 py-3.5 flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5">
-                    <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded bg-emerald-800 text-amber-300 border border-emerald-700">
+                <div className="bg-emerald-950 text-white px-5 sm:px-7 py-3.5 flex flex-wrap items-center justify-between gap-2 rounded-t-2xl">
+                  <div className="flex flex-wrap items-center gap-2.5 min-w-0">
+                    <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded bg-emerald-800 text-amber-300 border border-emerald-700 shrink-0">
                       SLIDE {String(safeIndex + 1).padStart(2, '0')} /{' '}
                       {String(visibleTopics.length).padStart(2, '0')}
                     </span>
-                    <span className="text-xs font-semibold text-emerald-200">
+                    <span className="text-xs font-semibold text-emerald-200 min-w-0 break-words whitespace-normal">
                       {currentTopic.domain}
                     </span>
                   </div>
@@ -1418,16 +1418,16 @@ export default function StudyGuidesTab({
                 return (
                   <div
                     key={topic.id}
-                    className="bg-white dark:bg-[#0B1F17] border border-stone-300/80 dark:border-emerald-800/80 rounded-2xl overflow-hidden shadow-xs flex flex-col justify-between"
+                    className="bg-white dark:bg-[#0B1F17] border border-stone-300/80 dark:border-emerald-800/80 rounded-2xl shadow-xs flex flex-col justify-between min-w-0 w-full max-w-full"
                   >
-                    <div>
-                      <div className="bg-emerald-900 text-white px-4 py-2.5 flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-mono font-bold text-amber-300">
+                    <div className="min-w-0 w-full max-w-full">
+                      <div className="bg-emerald-900 text-white px-4 py-2.5 flex items-start justify-between gap-2 rounded-t-2xl min-w-0">
+                        <span className="text-[11px] font-mono font-bold text-amber-300 min-w-0 break-words whitespace-normal">
                           #{idx + 1} • {topic.domain}
                         </span>
                         <button
                           onClick={() => toggleReviewed(topic.id)}
-                          className={`px-2 py-0.5 rounded text-[11px] font-bold cursor-pointer ${
+                          className={`px-2 py-0.5 rounded text-[11px] font-bold cursor-pointer shrink-0 ${
                             isDone
                               ? 'bg-emerald-500 text-emerald-950'
                               : 'bg-emerald-800 text-emerald-100 hover:bg-emerald-700'
@@ -1437,9 +1437,9 @@ export default function StudyGuidesTab({
                         </button>
                       </div>
 
-                      <div className="p-4 space-y-3">
-                        <h3 className="font-bold text-sm text-stone-900 dark:text-white">{topic.title}</h3>
-                        <p className="text-xs text-stone-700 dark:text-emerald-100 bg-emerald-50/70 dark:bg-emerald-950/60 border-l-2 border-emerald-700 dark:border-emerald-400 pl-3 py-1.5 rounded-r leading-relaxed">
+                      <div className="p-4 space-y-3 min-w-0 w-full max-w-full break-words whitespace-normal">
+                        <h3 className="font-bold text-sm text-stone-900 dark:text-white break-words whitespace-normal">{topic.title}</h3>
+                        <p className="text-xs text-stone-700 dark:text-emerald-100 bg-emerald-50/70 dark:bg-emerald-950/60 border-l-2 border-emerald-700 dark:border-emerald-400 pl-3 py-1.5 rounded-r leading-relaxed break-words whitespace-normal">
                           {topic.definition}
                         </p>
                         <ul className="space-y-1.5 text-xs text-stone-700 dark:text-emerald-100/90">

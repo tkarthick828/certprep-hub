@@ -619,47 +619,47 @@ export default function CompareTab({ catalog, onSelectCert }) {
           </div>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-xs">
+        <div className="w-full max-w-full overflow-x-auto -mx-1 px-1 overscroll-x-contain">
+          <table className="min-w-[560px] w-full text-left border-collapse text-xs">
             <thead>
               <tr className="border-b border-stone-200 dark:border-emerald-800 bg-stone-50 dark:bg-[#081711] text-[11px] uppercase tracking-wider text-stone-500 dark:text-emerald-300">
-                <th className="py-2.5 px-3 font-bold">Exam</th>
-                <th className="py-2.5 px-3 font-bold">Level</th>
-                <th className="py-2.5 px-3 font-bold">Core Technical Focus</th>
-                <th className="py-2.5 px-3 font-bold">Format & Pass</th>
-                <th className="py-2.5 px-3 font-bold">Est. Fee</th>
-                <th className="py-2.5 px-3 font-bold">Best For</th>
-                <th className="py-2.5 px-3 font-bold text-right">Action</th>
+                <th className="break-words whitespace-normal px-3 py-2.5 align-top font-bold">Exam</th>
+                <th className="break-words whitespace-normal px-3 py-2.5 align-top font-bold">Level</th>
+                <th className="break-words whitespace-normal px-3 py-2.5 align-top font-bold">Core Technical Focus</th>
+                <th className="break-words whitespace-normal px-3 py-2.5 align-top font-bold">Format & Pass</th>
+                <th className="break-words whitespace-normal px-3 py-2.5 align-top font-bold">Est. Fee</th>
+                <th className="break-words whitespace-normal px-3 py-2.5 align-top font-bold">Best For</th>
+                <th className="break-words whitespace-normal px-3 py-2.5 align-top font-bold text-right">Action</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-stone-100 dark:divide-emerald-900">
               {rows.map((row) => (
                 <tr key={row.id} className="hover:bg-stone-50/70 dark:hover:bg-emerald-950/50 transition align-top">
-                  <td className="py-3 px-3 whitespace-nowrap">
+                  <td className="break-words whitespace-normal px-3 py-2.5 align-top">
                     <span className="font-mono font-bold text-emerald-800 dark:text-emerald-300 block">
                       {row.code}
                     </span>
                     <span className="text-[11px] text-stone-500 dark:text-emerald-200/70">{row.provider}</span>
                   </td>
-                  <td className="py-3 px-3 whitespace-nowrap text-stone-700 dark:text-emerald-100 font-medium">
+                  <td className="break-words whitespace-normal px-3 py-2.5 align-top text-stone-700 dark:text-emerald-100 font-medium">
                     {row.level}
                   </td>
-                  <td className="py-3 px-3 text-stone-700 dark:text-emerald-100/90 leading-relaxed min-w-[200px]">
+                  <td className="break-words whitespace-normal px-3 py-2.5 align-top text-stone-700 dark:text-emerald-100/90 leading-relaxed min-w-[200px]">
                     {row.focus}
                   </td>
-                  <td className="py-3 px-3 whitespace-nowrap text-stone-700 dark:text-emerald-100">
+                  <td className="break-words whitespace-normal px-3 py-2.5 align-top text-stone-700 dark:text-emerald-100">
                     <span className="block font-medium">{row.format}</span>
                     <span className="text-[11px] text-emerald-700 dark:text-emerald-400 flex items-center gap-1 mt-0.5">
-                      <CheckCircle2 className="w-3 h-3" /> {row.passMark}
+                      <CheckCircle2 className="w-3 h-3 shrink-0" /> {row.passMark}
                     </span>
                   </td>
-                  <td className="py-3 px-3 whitespace-nowrap font-semibold text-stone-800 dark:text-amber-300">
+                  <td className="break-words whitespace-normal px-3 py-2.5 align-top font-semibold text-stone-800 dark:text-amber-300">
                     {row.estFee}
                   </td>
-                  <td className="py-3 px-3 text-stone-600 dark:text-emerald-200/80 leading-relaxed min-w-[180px]">
+                  <td className="break-words whitespace-normal px-3 py-2.5 align-top text-stone-600 dark:text-emerald-200/80 leading-relaxed min-w-[180px]">
                     {row.bestFor}
                   </td>
-                  <td className="py-3 px-3 whitespace-nowrap text-right">
+                  <td className="break-words whitespace-normal px-3 py-2.5 align-top text-right">
                     <button
                       onClick={() => openExamById(row.id)}
                       className="px-2.5 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950 hover:bg-emerald-700 text-emerald-800 dark:text-emerald-200 hover:text-white border border-emerald-200 dark:border-emerald-800 font-semibold transition"
