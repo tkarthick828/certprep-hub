@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AZ-400 Cheat Sheet &amp; Interview Questions (2026) — Free | AI Mock Certs</title>
+    <meta name="description" content="Free AZ-400 (Microsoft Certified: DevOps Engineer Expert) CLI &amp; config cheat sheet, exam traps, and real-world production interview scenarios with detailed answers. No signup." />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="AI Mock Certs" />
+    <meta name="theme-color" content="#05140E" />
+    <link rel="canonical" href="https://aimockcerts.com/cheatsheets/az-400/" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/favicon-48x48.png" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/logo-192.png" sizes="192x192" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Mock Certs" />
+    <meta property="og:title" content="AZ-400 Cheat Sheet &amp; Interview Questions (2026) — Free | AI Mock Certs" />
+    <meta property="og:description" content="Free AZ-400 (Microsoft Certified: DevOps Engineer Expert) CLI &amp; config cheat sheet, exam traps, and real-world production interview scenarios with detailed answers. No signup." />
+    <meta property="og:url" content="https://aimockcerts.com/cheatsheets/az-400/" />
+    <meta property="og:image" content="https://aimockcerts.com/og-image.png" />
+    <meta property="og:image:secure_url" content="https://aimockcerts.com/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AZ-400 Cheat Sheet &amp; Interview Questions (2026) — Free | AI Mock Certs" />
+    <meta name="twitter:description" content="Free AZ-400 (Microsoft Certified: DevOps Engineer Expert) CLI &amp; config cheat sheet, exam traps, and real-world production interview scenarios with detailed answers. No signup." />
+    <meta name="twitter:image" content="https://aimockcerts.com/og-image.png" />
+    <meta name="google-adsense-account" content="ca-pub-6257167506307460" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257167506307460" crossorigin="anonymous"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"AZ-400 Interactive CLI Cheat Sheet & Interview Prep (2026)","description":"CLI commands, config snippets, exam traps, and real-world production interview scenarios for Microsoft Certified: DevOps Engineer Expert (AZ-400).","dateModified":"2026-12-22","author":{"@type":"Organization","name":"AI Mock Certs","url":"https://aimockcerts.com"},"mainEntityOfPage":"https://aimockcerts.com/cheatsheets/az-400/"}</script>
+
+    <style>
+  body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f4f7f5; color: #0f172a; line-height: 1.65; }
+  header { background: #05120d; color: #fff; padding: 16px 24px; border-bottom: 1px solid #064e3b; }
+  .nav-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .nav-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+  .brand { font-weight: 800; font-size: 18px; color: #fff; text-decoration: none; }
+  .container { max-width: 960px; margin: 28px auto; padding: 0 20px 48px; }
+  .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 24px; margin-bottom: 20px; }
+  .meta-badge { display: inline-block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; margin: 0 8px 6px 0; }
+  h1 { margin: 12px 0 8px; font-size: 28px; line-height: 1.2; color: #052e16; }
+  h2 { margin: 22px 0 10px; font-size: 19px; color: #064e3b; }
+  h3 { margin: 16px 0 8px; font-size: 16px; color: #0f172a; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; margin: 18px 0; text-align: center; }
+  .stats strong { display: block; font-size: 16px; color: #0f172a; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 14px; }
+  th, td { border: 1px solid #e2e8f0; padding: 9px 12px; text-align: left; }
+  th { background: #f1f5f9; color: #0f172a; font-weight: 700; }
+  .sample-q { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin: 14px 0; }
+  .sample-q ol { margin: 10px 0; padding-left: 20px; }
+  .sample-q li { margin-bottom: 6px; font-size: 14px; }
+  details { margin-top: 10px; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; padding: 10px 12px; font-size: 14px; }
+  summary { cursor: pointer; font-weight: 700; color: #065f46; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+  .btn-primary { background: #047857; color: #fff; text-decoration: none; padding: 11px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; }
+  .btn-secondary { background: #fef3c7; color: #451a03; border: 1px solid #fcd34d; text-decoration: none; padding: 11px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; }
+  .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+  .related-link { display: block; padding: 12px 14px; border: 1px solid #e2e8f0; border-radius: 12px; text-decoration: none; background: #f8fafc; color: #0f172a; font-size: 14px; font-weight: 600; }
+  .related-link:hover { border-color: #059669; }
+  footer { max-width: 960px; margin: 0 auto; padding: 0 20px 36px; font-size: 13px; color: #475569; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid #e2e8f0; padding-top: 18px; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+  a { color: #047857; }
+</style>
+  </head>
+  <body>
+    <header>
+      <div class="nav-inner">
+        <a class="brand" href="https://aimockcerts.com/">AI Mock Certs</a>
+        <div class="nav-links">
+          <a href="https://aimockcerts.com/" style="color: #a7f3d0; text-decoration: none;">All Certifications</a>
+          <a href="https://aimockcerts.com/about/" style="color: #d1fae5; text-decoration: none;">About</a>
+          <a href="https://aimockcerts.com/privacy/" style="color: #d1fae5; text-decoration: none;">Privacy</a>
+          <a href="https://aimockcerts.com/contact/" style="color: #d1fae5; text-decoration: none;">Contact</a>
+          <a href="https://aimockcerts.com/?premock=1" style="color: #fcd34d; text-decoration: none; font-weight: 700;">10-Q Pre-Mock</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      
+        <article class="card">
+          <span class="meta-badge">Microsoft Azure · AZ-400</span>
+          <h1>AZ-400 Interactive Cheat Sheet &amp; Interview Prep (2026)</h1>
+          <p>Practical commands, config patterns, exam traps, and real-world troubleshooting scenarios for <strong>Microsoft Certified: DevOps Engineer Expert</strong>.</p>
+          <h2>CLI, Configs &amp; Architecture Rules</h2>
+          <div class="sample-q"><h3>RBAC Assignment Scope <span class="meta-badge">CLI</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>az role assignment create --assignee &lt;principal-id&gt; --role &quot;Reader&quot; --scope /subscriptions/&lt;sub-id&gt;</code></pre></div>
+<div class="sample-q"><h3>NSG Rule Priority <span class="meta-badge">CLI</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>az network nsg rule create -g ProdRG --nsg-name WebNSG -n AllowHTTPS --priority 100 --access Allow</code></pre></div>
+<div class="sample-q"><h3>Managed Identity Secret Access <span class="meta-badge">Prompt / Config</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>az keyvault secret set --vault-name prod-kv --name db-conn --value &quot;@Microsoft.KeyVault(...)&quot;</code></pre></div>
+<div class="sample-q"><h3>Azure Pipelines YAML, Environments &amp; Deployment Gates <span class="meta-badge">Architecture Rule</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>Azure Pipelines uses multi-stage YAML pipelines with Environments, Approvals, and automated Gates (Azure Monitor alerts, REST APIs, Security Scans) to govern production releases.</code></pre></div>
+<div class="sample-q"><h3>Git Branching, Branch Policies &amp; GitHub Advanced Security <span class="meta-badge">Architecture Rule</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>Enterprise source control enforces code quality via Branch Policies (minimum reviewers, build validation, linked work items) and secret/dependency scanning.</code></pre></div>
+<div class="sample-q"><h3>Work Item Integration and GitHub Pull Request Linking <span class="meta-badge">Architecture Rule</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>The mechanism of connecting Azure Boards work items directly to Git commits and pull requests to ensure automated traceability and status updates across the development lifecycle.</code></pre></div>
+<div class="sample-q"><h3>Service Hooks and Webhook Integration <span class="meta-badge">Architecture Rule</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>Event-driven integration features that allow Azure DevOps to notify external systems like Slack, Microsoft Teams, or Jira when specific project events occur.</code></pre></div>
+<div class="sample-q"><h3>Azure DevOps Dashboard and Widget Customization <span class="meta-badge">Architecture Rule</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>Configurable visual workspace panes providing team members real-time visibility into project health, build status, velocity, and code quality metrics.</code></pre></div>
+          <h2>Real-World Scenario Interview Prep</h2>
+          <details open><summary>1. A YAML pipeline must pause before deploying to Production until an Azure Monitor alert query returns zero active Sev-1 incidents. What should you configure?</summary><p>An Environment Check / Gate (Query Azure Monitor alerts) on the Production environment. Azure Pipelines uses multi-stage YAML pipelines with Environments, Approvals, and automated Gates (Azure Monitor alerts, REST APIs, Security Scans) to govern production releases.</p><p><strong>Common Mistake:</strong> Using Microsoft-hosted agents to deploy directly to a private AKS cluster with no public endpoint.</p></details>
+<details open><summary>2. A team wants every Pull Request into `main` to automatically run unit tests and block merging if tests fail. What should be enabled?</summary><p>A Build Validation policy on the `main` branch. Enterprise source control enforces code quality via Branch Policies (minimum reviewers, build validation, linked work items) and secret/dependency scanning.</p><p><strong>Common Mistake:</strong> Relying on manual code reviews alone without automated Build Validation and Secret Scanning.</p></details>
+<details open><summary>3. What syntax is used in a commit message to link an Azure Boards work item ID 42?</summary><p>AB#42 The mechanism of connecting Azure Boards work items directly to Git commits and pull requests to ensure automated traceability and status updates across the development lifecycle.</p><p><strong>Common Mistake:</strong> Assuming work items update automatically without configuring the specific trigger or pipeline integration rules.</p></details>
+<details open><summary>4. Which Azure DevOps feature sends real-time HTTP payloads to external tools when an event occurs?</summary><p>Service Hooks Event-driven integration features that allow Azure DevOps to notify external systems like Slack, Microsoft Teams, or Jira when specific project events occur.</p><p><strong>Common Mistake:</strong> Confusing Service Hooks with Service Connections, which are used to securely connect Azure DevOps to external cloud subscriptions.</p></details>
+<details open><summary>5. Which widget allows you to display custom text and instructions on an Azure DevOps dashboard?</summary><p>Markdown widget Configurable visual workspace panes providing team members real-time visibility into project health, build status, velocity, and code quality metrics.</p><p><strong>Common Mistake:</strong> Thinking dashboards update instantly without acknowledging query caching or refresh intervals.</p></details>
+<details open><summary>6. What is the most secure way to authenticate a pipeline to Azure Key Vault without storing credentials?</summary><p>Managed Identity A centralized cloud service for securely storing secrets, certificates, and encryption keys, injected into pipelines without exposing plain-text values.</p><p><strong>Common Mistake:</strong> Storing secrets in Azure DevOps library variable groups without marking them as secret, which logs them in plaintext.</p></details>
+          <div class="actions">
+            <a class="btn-primary" href="https://aimockcerts.com/exams/az-400/">Launch AZ-400 Mock Exam →</a>
+            <a class="btn-secondary" href="https://aimockcerts.com/cheatsheets/">All Cheat Sheets</a>
+          </div>
+        </article>
+      
+    </main>
+
+    <footer>
+      <div>
+        <strong>AI Mock Certs</strong> (https://aimockcerts.com) · Contact: <a href="mailto:admin@aimockcerts.com">admin@aimockcerts.com</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://aimockcerts.com/">Home</a>
+        <a href="https://aimockcerts.com/guides/ai-certification-mock-exams/">AI Mock Exams Guide</a>
+        <a href="https://aimockcerts.com/about/">About</a>
+        <a href="https://aimockcerts.com/privacy/">Privacy Policy</a>
+        <a href="https://aimockcerts.com/terms/">Terms of Use</a>
+        <a href="https://aimockcerts.com/contact/">Contact</a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CCDV-P Cheat Sheet &amp; Interview Questions (2026) — Free | AI Mock Certs</title>
+    <meta name="description" content="Free CCDV-P (Claude Certified Developer – Professional) CLI &amp; config cheat sheet, exam traps, and real-world production interview scenarios with detailed answers. No signup." />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="AI Mock Certs" />
+    <meta name="theme-color" content="#05140E" />
+    <link rel="canonical" href="https://aimockcerts.com/cheatsheets/ccdv-p/" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/favicon-48x48.png" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/logo-192.png" sizes="192x192" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Mock Certs" />
+    <meta property="og:title" content="CCDV-P Cheat Sheet &amp; Interview Questions (2026) — Free | AI Mock Certs" />
+    <meta property="og:description" content="Free CCDV-P (Claude Certified Developer – Professional) CLI &amp; config cheat sheet, exam traps, and real-world production interview scenarios with detailed answers. No signup." />
+    <meta property="og:url" content="https://aimockcerts.com/cheatsheets/ccdv-p/" />
+    <meta property="og:image" content="https://aimockcerts.com/og-image.png" />
+    <meta property="og:image:secure_url" content="https://aimockcerts.com/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CCDV-P Cheat Sheet &amp; Interview Questions (2026) — Free | AI Mock Certs" />
+    <meta name="twitter:description" content="Free CCDV-P (Claude Certified Developer – Professional) CLI &amp; config cheat sheet, exam traps, and real-world production interview scenarios with detailed answers. No signup." />
+    <meta name="twitter:image" content="https://aimockcerts.com/og-image.png" />
+    <meta name="google-adsense-account" content="ca-pub-6257167506307460" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257167506307460" crossorigin="anonymous"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"CCDV-P Interactive CLI Cheat Sheet & Interview Prep (2026)","description":"CLI commands, config snippets, exam traps, and real-world production interview scenarios for Claude Certified Developer – Professional (CCDV-P).","dateModified":"2026-12-22","author":{"@type":"Organization","name":"AI Mock Certs","url":"https://aimockcerts.com"},"mainEntityOfPage":"https://aimockcerts.com/cheatsheets/ccdv-p/"}</script>
+
+    <style>
+  body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f4f7f5; color: #0f172a; line-height: 1.65; }
+  header { background: #05120d; color: #fff; padding: 16px 24px; border-bottom: 1px solid #064e3b; }
+  .nav-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .nav-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+  .brand { font-weight: 800; font-size: 18px; color: #fff; text-decoration: none; }
+  .container { max-width: 960px; margin: 28px auto; padding: 0 20px 48px; }
+  .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 24px; margin-bottom: 20px; }
+  .meta-badge { display: inline-block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; margin: 0 8px 6px 0; }
+  h1 { margin: 12px 0 8px; font-size: 28px; line-height: 1.2; color: #052e16; }
+  h2 { margin: 22px 0 10px; font-size: 19px; color: #064e3b; }
+  h3 { margin: 16px 0 8px; font-size: 16px; color: #0f172a; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; margin: 18px 0; text-align: center; }
+  .stats strong { display: block; font-size: 16px; color: #0f172a; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 14px; }
+  th, td { border: 1px solid #e2e8f0; padding: 9px 12px; text-align: left; }
+  th { background: #f1f5f9; color: #0f172a; font-weight: 700; }
+  .sample-q { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin: 14px 0; }
+  .sample-q ol { margin: 10px 0; padding-left: 20px; }
+  .sample-q li { margin-bottom: 6px; font-size: 14px; }
+  details { margin-top: 10px; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; padding: 10px 12px; font-size: 14px; }
+  summary { cursor: pointer; font-weight: 700; color: #065f46; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+  .btn-primary { background: #047857; color: #fff; text-decoration: none; padding: 11px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; }
+  .btn-secondary { background: #fef3c7; color: #451a03; border: 1px solid #fcd34d; text-decoration: none; padding: 11px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; }
+  .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+  .related-link { display: block; padding: 12px 14px; border: 1px solid #e2e8f0; border-radius: 12px; text-decoration: none; background: #f8fafc; color: #0f172a; font-size: 14px; font-weight: 600; }
+  .related-link:hover { border-color: #059669; }
+  footer { max-width: 960px; margin: 0 auto; padding: 0 20px 36px; font-size: 13px; color: #475569; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid #e2e8f0; padding-top: 18px; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+  a { color: #047857; }
+</style>
+  </head>
+  <body>
+    <header>
+      <div class="nav-inner">
+        <a class="brand" href="https://aimockcerts.com/">AI Mock Certs</a>
+        <div class="nav-links">
+          <a href="https://aimockcerts.com/" style="color: #a7f3d0; text-decoration: none;">All Certifications</a>
+          <a href="https://aimockcerts.com/about/" style="color: #d1fae5; text-decoration: none;">About</a>
+          <a href="https://aimockcerts.com/privacy/" style="color: #d1fae5; text-decoration: none;">Privacy</a>
+          <a href="https://aimockcerts.com/contact/" style="color: #d1fae5; text-decoration: none;">Contact</a>
+          <a href="https://aimockcerts.com/?premock=1" style="color: #fcd34d; text-decoration: none; font-weight: 700;">10-Q Pre-Mock</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      
+        <article class="card">
+          <span class="meta-badge">Anthropic · CCDV-P</span>
+          <h1>CCDV-P Interactive Cheat Sheet &amp; Interview Prep (2026)</h1>
+          <p>Practical commands, config patterns, exam traps, and real-world troubleshooting scenarios for <strong>Claude Certified Developer – Professional</strong>.</p>
+          <h2>CLI, Configs &amp; Architecture Rules</h2>
+          <div class="sample-q"><h3>Tool Allowlist Flag <span class="meta-badge">Prompt / Config</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>claude --model claude-sonnet-4-20250514 -p &quot;Analyze src/&quot; --allowedTools &quot;Read,Grep&quot;</code></pre></div>
+<div class="sample-q"><h3>Prompt Cache Breakpoint <span class="meta-badge">Prompt / Config</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>{&quot;type&quot;: &quot;ephemeral&quot;, &quot;ttl&quot;: &quot;5m&quot;}</code></pre></div>
+<div class="sample-q"><h3>Message Batches Endpoint <span class="meta-badge">CLI</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>curl https://api.anthropic.com/v1/messages/batches -H &quot;x-api-key: $ANTHROPIC_API_KEY&quot;</code></pre></div>
+<div class="sample-q"><h3>Parallel Tool Calling &amp; Deterministic Schema Enforcement <span class="meta-badge">Architecture Rule</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>When Claude emits multiple tool_use blocks in a single assistant turn, the client must execute them concurrently and return all corresponding tool_result blocks in a single subsequent user message.</code></pre></div>
+<div class="sample-q"><h3>Extended Thinking Budgets &amp; Multi-Turn Signature Preservation <span class="meta-badge">Architecture Rule</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>Extended thinking allocates a dedicated thinking token budget before final answer generation, requiring opaque thinking blocks to be preserved unmodified across tool-use turns.</code></pre></div>
+<div class="sample-q"><h3>Idempotent Tool Execution, Jittered Retries &amp; Citation Grounding <span class="meta-badge">Architecture Rule</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>Production Claude integrations attach idempotency keys to side-effecting tools, recover gracefully from HTTP 529 overloaded_error responses, and require verbatim chunk citations for RAG answers.</code></pre></div>
+<div class="sample-q"><h3>OpenTelemetry Trace Correlation Across Agent Loops <span class="meta-badge">Architecture Rule</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>End-to-end OpenTelemetry instrumentation links parent HTTP requests, individual Messages API turns, tool spans, and token/cache metrics under a single trace_id.</code></pre></div>
+<div class="sample-q"><h3>Indirect Prompt Injection Defense &amp; Least-Privilege Tools <span class="meta-badge">Architecture Rule</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>Untrusted external documents, web pages, and emails fetched by tools must be treated as untrusted data, isolated from instructions, and constrained by deterministic authorization.</code></pre></div>
+          <h2>Real-World Scenario Interview Prep</h2>
+          <details open><summary>1. How must you return results when Claude invokes three tools in a single assistant turn?</summary><p>In a single user message containing three tool_result blocks matching each tool_use_id. When Claude emits multiple tool_use blocks in a single assistant turn, the client must execute them concurrently and return all corresponding tool_result blocks in a single subsequent user message.</p><p><strong>Common Mistake:</strong> Executing parallel write tools without idempotency keys, causing duplicate database rows on retry.</p></details>
+<details open><summary>2. What happens if you strip thinking blocks from assistant history mid-way through a tool-use loop?</summary><p>The API rejects or degrades multi-step reasoning because signed thinking blocks must remain intact until the turn completes. Extended thinking allocates a dedicated thinking token budget before final answer generation, requiring opaque thinking blocks to be preserved unmodified across tool-use turns.</p><p><strong>Common Mistake:</strong> Dropping or altering signed Extended Thinking blocks across turns, triggering HTTP 400 errors.</p></details>
+<details open><summary>3. Which pattern prevents duplicate database writes when a tool call times out after succeeding upstream?</summary><p>Passing deterministic idempotency keys checked by the downstream service before committing mutations. Production Claude integrations attach idempotency keys to side-effecting tools, recover gracefully from HTTP 529 overloaded_error responses, and require verbatim chunk citations for RAG answers.</p><p><strong>Common Mistake:</strong> Retrying non-idempotent side-effect calls blindly without saga compensation or backoff jitter.</p></details>
+<details open><summary>4. Which Messages API response field alerts you that output JSON was cut off mid-generation?</summary><p>stop_reason: &quot;max_tokens&quot; (instead of &quot;end_turn&quot; or &quot;tool_use&quot;). End-to-end OpenTelemetry instrumentation links parent HTTP requests, individual Messages API turns, tool spans, and token/cache metrics under a single trace_id.</p><p><strong>Common Mistake:</strong> Tracking only total daily token spend instead of per-step OTel traces, tool latencies, and cache hit ratios.</p></details>
+<details open><summary>5. How do you prevent a malicious webpage fetched by a research agent from triggering an unauthorized wire transfer tool?</summary><p>Enforce deterministic server-side authorization/allowlists and human approval gates outside the LLM prompt. Untrusted external documents, web pages, and emails fetched by tools must be treated as untrusted data, isolated from instructions, and constrained by deterministic authorization.</p><p><strong>Common Mistake:</strong> Trusting system-prompt instructions to stop indirect prompt injections hidden in fetched web/email text.</p></details>
+<details open><summary>6. Why do agent benchmarks evaluate tool-call trajectories in addition to final answers?</summary><p>To catch redundant tool invocations, wrong parameter retries, and latency/cost regressions that still happen to reach a right answer. Evaluating multi-step developer agents requires checking both the final artifact and the tool-call trajectory (tool choice, argument validity, and step efficiency) in CI.</p><p><strong>Common Mistake:</strong> Evaluating only final output similarity while missing multi-step loops and redundant tool call regressions.</p></details>
+          <div class="actions">
+            <a class="btn-primary" href="https://aimockcerts.com/exams/ccdv-p/">Launch CCDV-P Mock Exam →</a>
+            <a class="btn-secondary" href="https://aimockcerts.com/cheatsheets/">All Cheat Sheets</a>
+          </div>
+        </article>
+      
+    </main>
+
+    <footer>
+      <div>
+        <strong>AI Mock Certs</strong> (https://aimockcerts.com) · Contact: <a href="mailto:admin@aimockcerts.com">admin@aimockcerts.com</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://aimockcerts.com/">Home</a>
+        <a href="https://aimockcerts.com/guides/ai-certification-mock-exams/">AI Mock Exams Guide</a>
+        <a href="https://aimockcerts.com/about/">About</a>
+        <a href="https://aimockcerts.com/privacy/">Privacy Policy</a>
+        <a href="https://aimockcerts.com/terms/">Terms of Use</a>
+        <a href="https://aimockcerts.com/contact/">Contact</a>
+      </div>
+    </footer>
+  </body>
+</html>

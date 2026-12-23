@@ -1,31 +1,143 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AZ-104 vs AZ-305 (2026 Comparison) — Microsoft Certified: Azure Administrator Associate vs Microsoft Certified: Azure Solutions Architect Expert | AI Mock Certs</title>
-  <meta name="description" content="Side-by-side comparison of AZ-104 vs AZ-305: exam questions, duration, pass mark, domain weights, and free 500-question mock exams." />
-  <link rel="canonical" href="https://aimockcerts.com/compare/az-104-vs-az-305/" />
-  <style>body{font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;color:#0f172a;margin:0;padding:24px;line-height:1.6}.card{max-width:860px;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px}table{width:100%;border-collapse:collapse;margin:16px 0}th,td{border:1px solid #e2e8f0;padding:10px;text-align:left}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.btn-primary{background:#064e3b;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700}.btn-secondary{border:1px solid #064e3b;color:#064e3b;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700}</style>
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AZ-104 vs AZ-305 (2026): Admin vs Architect + Free Practice | AI Mock Certs</title>
+    <meta name="description" content="Compare Microsoft Azure AZ-104 vs AZ-305 (2026): prerequisites, exam format, cost, domains, and which to take first. Includes 100% free mock exams &amp; cheat sheets." />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="AI Mock Certs" />
+    <meta name="theme-color" content="#05140E" />
+    <link rel="canonical" href="https://aimockcerts.com/compare/az-104-vs-az-305/" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/favicon-48x48.png" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/logo-192.png" sizes="192x192" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Mock Certs" />
+    <meta property="og:title" content="AZ-104 vs AZ-305 (2026): Admin vs Architect + Free Practice | AI Mock Certs" />
+    <meta property="og:description" content="Compare Microsoft Azure AZ-104 vs AZ-305 (2026): prerequisites, exam format, cost, domains, and which to take first. Includes 100% free mock exams &amp; cheat sheets." />
+    <meta property="og:url" content="https://aimockcerts.com/compare/az-104-vs-az-305/" />
+    <meta property="og:image" content="https://aimockcerts.com/og-image.png" />
+    <meta property="og:image:secure_url" content="https://aimockcerts.com/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AZ-104 vs AZ-305 (2026): Admin vs Architect + Free Practice | AI Mock Certs" />
+    <meta name="twitter:description" content="Compare Microsoft Azure AZ-104 vs AZ-305 (2026): prerequisites, exam format, cost, domains, and which to take first. Includes 100% free mock exams &amp; cheat sheets." />
+    <meta name="twitter:image" content="https://aimockcerts.com/og-image.png" />
+    <meta name="google-adsense-account" content="ca-pub-6257167506307460" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257167506307460" crossorigin="anonymous"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I take AZ-305 before AZ-104?","acceptedAnswer":{"@type":"Answer","text":"You can sit AZ-305 first, but Microsoft will not award the Azure Solutions Architect Expert badge until you also hold an active AZ-104 certification."}},{"@type":"Question","name":"How much overlap is there between AZ-104 and AZ-305?","acceptedAnswer":{"@type":"Answer","text":"Roughly 30–40% overlaps in identity (Entra ID), networking, and storage redundancy, with AZ-305 shifting from \"how to configure\" to \"which service meets the SLA and cost requirement.\""}},{"@type":"Question","name":"Do AZ-104 and AZ-305 have the same exam cost?","acceptedAnswer":{"@type":"Answer","text":"Yes, both exams are $165 USD in the United States (adjusted by region)."}}]}</script>
+
+    <style>
+  body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f4f7f5; color: #0f172a; line-height: 1.65; }
+  header { background: #05120d; color: #fff; padding: 16px 24px; border-bottom: 1px solid #064e3b; }
+  .nav-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .nav-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+  .brand { font-weight: 800; font-size: 18px; color: #fff; text-decoration: none; }
+  .container { max-width: 960px; margin: 28px auto; padding: 0 20px 48px; }
+  .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 24px; margin-bottom: 20px; }
+  .meta-badge { display: inline-block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; margin: 0 8px 6px 0; }
+  h1 { margin: 12px 0 8px; font-size: 28px; line-height: 1.2; color: #052e16; }
+  h2 { margin: 22px 0 10px; font-size: 19px; color: #064e3b; }
+  h3 { margin: 16px 0 8px; font-size: 16px; color: #0f172a; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; margin: 18px 0; text-align: center; }
+  .stats strong { display: block; font-size: 16px; color: #0f172a; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 14px; }
+  th, td { border: 1px solid #e2e8f0; padding: 9px 12px; text-align: left; }
+  th { background: #f1f5f9; color: #0f172a; font-weight: 700; }
+  .sample-q { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin: 14px 0; }
+  .sample-q ol { margin: 10px 0; padding-left: 20px; }
+  .sample-q li { margin-bottom: 6px; font-size: 14px; }
+  details { margin-top: 10px; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; padding: 10px 12px; font-size: 14px; }
+  summary { cursor: pointer; font-weight: 700; color: #065f46; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+  .btn-primary { background: #047857; color: #fff; text-decoration: none; padding: 11px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; }
+  .btn-secondary { background: #fef3c7; color: #451a03; border: 1px solid #fcd34d; text-decoration: none; padding: 11px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; }
+  .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+  .related-link { display: block; padding: 12px 14px; border: 1px solid #e2e8f0; border-radius: 12px; text-decoration: none; background: #f8fafc; color: #0f172a; font-size: 14px; font-weight: 600; }
+  .related-link:hover { border-color: #059669; }
+  footer { max-width: 960px; margin: 0 auto; padding: 0 20px 36px; font-size: 13px; color: #475569; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid #e2e8f0; padding-top: 18px; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+  a { color: #047857; }
+</style>
+  </head>
+  <body>
+    <header>
+      <div class="nav-inner">
+        <a class="brand" href="https://aimockcerts.com/">AI Mock Certs</a>
+        <div class="nav-links">
+          <a href="https://aimockcerts.com/" style="color: #a7f3d0; text-decoration: none;">All Certifications</a>
+          <a href="https://aimockcerts.com/about/" style="color: #d1fae5; text-decoration: none;">About</a>
+          <a href="https://aimockcerts.com/privacy/" style="color: #d1fae5; text-decoration: none;">Privacy</a>
+          <a href="https://aimockcerts.com/contact/" style="color: #d1fae5; text-decoration: none;">Contact</a>
+          <a href="https://aimockcerts.com/?premock=1" style="color: #fcd34d; text-decoration: none; font-weight: 700;">10-Q Pre-Mock</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      
       <article class="card">
-        <h1>AZ-104 vs AZ-305: Which Certification Should You Take?</h1>
-        <p>Compare <strong>Microsoft Certified: Azure Administrator Associate (AZ-104)</strong> and <strong>Microsoft Certified: Azure Solutions Architect Expert (AZ-305)</strong> side by side.</p>
+        <span class="meta-badge">2026 Certification Comparison · Microsoft Azure</span>
+        <h1>AZ-104 vs AZ-305 (2026): Administrator vs Solutions Architect Expert</h1>
+        <p>AZ-104 tests hands-on Azure operations (IAM, VNet, VMs, storage, monitoring). AZ-305 is the Expert design exam required alongside AZ-104 to earn Azure Solutions Architect Expert.</p>
+
+        <h2>Side-by-Side Comparison</h2>
         <table>
           <thead><tr><th>Metric</th><th>AZ-104</th><th>AZ-305</th></tr></thead>
           <tbody>
-            <tr><td>Provider</td><td>Microsoft Azure</td><td>Microsoft Azure</td></tr>
-            <tr><td>Exam Questions</td><td>55</td><td>60</td></tr>
-            <tr><td>Duration</td><td>100 mins</td><td>120 mins</td></tr>
-            <tr><td>Pass Mark</td><td>700 / 1000</td><td>700 / 1000</td></tr>
-            <tr><td>Top Domain</td><td>Manage Azure identities and governance (25%)</td><td>Design Identity, Governance, and Monitoring Solutions (27%)</td></tr>
+            <tr><th>Exam Code</th><td>AZ-104</td><td>AZ-305</td></tr>
+          <tr><th>Level</th><td>Associate</td><td>Expert</td></tr>
+          <tr><th>Question Count &amp; Duration</th><td>55 Qs · 100 mins</td><td>60 Qs · 120 mins</td></tr>
+          <tr><th>Passing Score</th><td>700 / 1000</td><td>700 / 1000</td></tr>
+          <tr><th>Typical Cost (USD)</th><td>$165</td><td>$165</td></tr>
+          <tr><th>Key Domains</th><td>Identities, Storage, Compute, Networking, Monitor</td><td>Governance, Data Storage, BC/DR, Infrastructure</td></tr>
+          <tr><th>Who Should Take It</th><td>Cloud Administrators &amp; DevOps engineers</td><td>Senior Architects designing enterprise Azure platforms</td></tr>
+          <tr><th>Recommended Order</th><td>Step 1 (Mandatory prerequisite for Expert badge)</td><td>Step 2 (Immediately after passing AZ-104)</td></tr>
           </tbody>
         </table>
+
+        <h2>Key Decision Rules</h2>
+        <ul>
+          <li>Choose AZ-104 first—Microsoft requires AZ-104 to earn the Azure Solutions Architect Expert certification even if you pass AZ-305.</li>
+          <li>Choose AZ-305 after AZ-104 when you are ready to focus on architectural trade-offs, HA/DR, and cost governance rather than CLI steps.</li>
+          <li>Use our free AZ-104 CLI cheat sheets to lock down RBAC, NSGs, and storage commands before moving to AZ-305 case studies.</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <details open><summary>Can I take AZ-305 before AZ-104?</summary><p>You can sit AZ-305 first, but Microsoft will not award the Azure Solutions Architect Expert badge until you also hold an active AZ-104 certification.</p></details>
+        <details open><summary>How much overlap is there between AZ-104 and AZ-305?</summary><p>Roughly 30–40% overlaps in identity (Entra ID), networking, and storage redundancy, with AZ-305 shifting from &quot;how to configure&quot; to &quot;which service meets the SLA and cost requirement.&quot;</p></details>
+        <details open><summary>Do AZ-104 and AZ-305 have the same exam cost?</summary><p>Yes, both exams are $165 USD in the United States (adjusted by region).</p></details>
+
         <div class="actions">
           <a class="btn-primary" href="https://aimockcerts.com/exams/az-104/">Practice AZ-104 Mock Exam →</a>
-          <a class="btn-secondary" href="https://aimockcerts.com/exams/az-305/">Practice AZ-305 Mock Exam →</a>
+          <a class="btn-secondary" href="https://aimockcerts.com/cheatsheets/az-104/">AZ-104 Cheat Sheet</a>
+          <a class="btn-primary" href="https://aimockcerts.com/exams/az-305/">Practice AZ-305 Mock Exam →</a>
+          <a class="btn-secondary" href="https://aimockcerts.com/cheatsheets/az-305/">AZ-305 Cheat Sheet</a>
         </div>
       </article>
-    </body>
+    
+    </main>
+
+    <footer>
+      <div>
+        <strong>AI Mock Certs</strong> (https://aimockcerts.com) · Contact: <a href="mailto:admin@aimockcerts.com">admin@aimockcerts.com</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://aimockcerts.com/">Home</a>
+        <a href="https://aimockcerts.com/guides/ai-certification-mock-exams/">AI Mock Exams Guide</a>
+        <a href="https://aimockcerts.com/about/">About</a>
+        <a href="https://aimockcerts.com/privacy/">Privacy Policy</a>
+        <a href="https://aimockcerts.com/terms/">Terms of Use</a>
+        <a href="https://aimockcerts.com/contact/">Contact</a>
+      </div>
+    </footer>
+  </body>
 </html>

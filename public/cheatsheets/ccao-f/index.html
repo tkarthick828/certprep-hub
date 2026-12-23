@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CCAO-F Cheat Sheet &amp; Interview Questions (2026) — Free | AI Mock Certs</title>
+    <meta name="description" content="Free CCAO-F (Claude Certified Associate – Foundations) CLI &amp; config cheat sheet, exam traps, and real-world production interview scenarios with detailed answers. No signup." />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="AI Mock Certs" />
+    <meta name="theme-color" content="#05140E" />
+    <link rel="canonical" href="https://aimockcerts.com/cheatsheets/ccao-f/" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/favicon-48x48.png" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/logo-192.png" sizes="192x192" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Mock Certs" />
+    <meta property="og:title" content="CCAO-F Cheat Sheet &amp; Interview Questions (2026) — Free | AI Mock Certs" />
+    <meta property="og:description" content="Free CCAO-F (Claude Certified Associate – Foundations) CLI &amp; config cheat sheet, exam traps, and real-world production interview scenarios with detailed answers. No signup." />
+    <meta property="og:url" content="https://aimockcerts.com/cheatsheets/ccao-f/" />
+    <meta property="og:image" content="https://aimockcerts.com/og-image.png" />
+    <meta property="og:image:secure_url" content="https://aimockcerts.com/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CCAO-F Cheat Sheet &amp; Interview Questions (2026) — Free | AI Mock Certs" />
+    <meta name="twitter:description" content="Free CCAO-F (Claude Certified Associate – Foundations) CLI &amp; config cheat sheet, exam traps, and real-world production interview scenarios with detailed answers. No signup." />
+    <meta name="twitter:image" content="https://aimockcerts.com/og-image.png" />
+    <meta name="google-adsense-account" content="ca-pub-6257167506307460" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257167506307460" crossorigin="anonymous"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"CCAO-F Interactive CLI Cheat Sheet & Interview Prep (2026)","description":"CLI commands, config snippets, exam traps, and real-world production interview scenarios for Claude Certified Associate – Foundations (CCAO-F).","dateModified":"2026-12-22","author":{"@type":"Organization","name":"AI Mock Certs","url":"https://aimockcerts.com"},"mainEntityOfPage":"https://aimockcerts.com/cheatsheets/ccao-f/"}</script>
+
+    <style>
+  body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f4f7f5; color: #0f172a; line-height: 1.65; }
+  header { background: #05120d; color: #fff; padding: 16px 24px; border-bottom: 1px solid #064e3b; }
+  .nav-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .nav-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+  .brand { font-weight: 800; font-size: 18px; color: #fff; text-decoration: none; }
+  .container { max-width: 960px; margin: 28px auto; padding: 0 20px 48px; }
+  .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 24px; margin-bottom: 20px; }
+  .meta-badge { display: inline-block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; margin: 0 8px 6px 0; }
+  h1 { margin: 12px 0 8px; font-size: 28px; line-height: 1.2; color: #052e16; }
+  h2 { margin: 22px 0 10px; font-size: 19px; color: #064e3b; }
+  h3 { margin: 16px 0 8px; font-size: 16px; color: #0f172a; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; margin: 18px 0; text-align: center; }
+  .stats strong { display: block; font-size: 16px; color: #0f172a; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 14px; }
+  th, td { border: 1px solid #e2e8f0; padding: 9px 12px; text-align: left; }
+  th { background: #f1f5f9; color: #0f172a; font-weight: 700; }
+  .sample-q { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin: 14px 0; }
+  .sample-q ol { margin: 10px 0; padding-left: 20px; }
+  .sample-q li { margin-bottom: 6px; font-size: 14px; }
+  details { margin-top: 10px; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; padding: 10px 12px; font-size: 14px; }
+  summary { cursor: pointer; font-weight: 700; color: #065f46; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+  .btn-primary { background: #047857; color: #fff; text-decoration: none; padding: 11px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; }
+  .btn-secondary { background: #fef3c7; color: #451a03; border: 1px solid #fcd34d; text-decoration: none; padding: 11px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; }
+  .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+  .related-link { display: block; padding: 12px 14px; border: 1px solid #e2e8f0; border-radius: 12px; text-decoration: none; background: #f8fafc; color: #0f172a; font-size: 14px; font-weight: 600; }
+  .related-link:hover { border-color: #059669; }
+  footer { max-width: 960px; margin: 0 auto; padding: 0 20px 36px; font-size: 13px; color: #475569; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid #e2e8f0; padding-top: 18px; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+  a { color: #047857; }
+</style>
+  </head>
+  <body>
+    <header>
+      <div class="nav-inner">
+        <a class="brand" href="https://aimockcerts.com/">AI Mock Certs</a>
+        <div class="nav-links">
+          <a href="https://aimockcerts.com/" style="color: #a7f3d0; text-decoration: none;">All Certifications</a>
+          <a href="https://aimockcerts.com/about/" style="color: #d1fae5; text-decoration: none;">About</a>
+          <a href="https://aimockcerts.com/privacy/" style="color: #d1fae5; text-decoration: none;">Privacy</a>
+          <a href="https://aimockcerts.com/contact/" style="color: #d1fae5; text-decoration: none;">Contact</a>
+          <a href="https://aimockcerts.com/?premock=1" style="color: #fcd34d; text-decoration: none; font-weight: 700;">10-Q Pre-Mock</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      
+        <article class="card">
+          <span class="meta-badge">Anthropic · CCAO-F</span>
+          <h1>CCAO-F Interactive Cheat Sheet &amp; Interview Prep (2026)</h1>
+          <p>Practical commands, config patterns, exam traps, and real-world troubleshooting scenarios for <strong>Claude Certified Associate – Foundations</strong>.</p>
+          <h2>CLI, Configs &amp; Architecture Rules</h2>
+          <div class="sample-q"><h3>Tool Allowlist Flag <span class="meta-badge">Prompt / Config</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>claude --model claude-sonnet-4-20250514 -p &quot;Analyze src/&quot; --allowedTools &quot;Read,Grep&quot;</code></pre></div>
+<div class="sample-q"><h3>Prompt Cache Breakpoint <span class="meta-badge">Prompt / Config</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>{&quot;type&quot;: &quot;ephemeral&quot;, &quot;ttl&quot;: &quot;5m&quot;}</code></pre></div>
+<div class="sample-q"><h3>Message Batches Endpoint <span class="meta-badge">CLI</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>curl https://api.anthropic.com/v1/messages/batches -H &quot;x-api-key: $ANTHROPIC_API_KEY&quot;</code></pre></div>
+<div class="sample-q"><h3>Rate-Limit Tiers, Token Buckets &amp; Exponential Backoff <span class="meta-badge">Architecture Rule</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>Anthropic enforces separate Requests Per Minute (RPM), Input Tokens Per Minute (ITPM), and Output Tokens Per Minute (OTPM) limits that require jittered exponential backoff and Retry-After handling.</code></pre></div>
+<div class="sample-q"><h3>Prompt Cache Hit Ratios &amp; Token Cost Attribution <span class="meta-badge">Architecture Rule</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>Production FinOps pipelines track cache_creation_input_tokens vs. cache_read_input_tokens per tenant and workload to keep unit inference costs predictable.</code></pre></div>
+<div class="sample-q"><h3>LLM-as-a-Judge Calibration &amp; Deterministic Assertions <span class="meta-badge">Architecture Rule</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>Automated output quality gates combine fast deterministic validators (JSON schema, regex, field bounds) with calibrated rubric-based LLM judges to prevent silent regressions.</code></pre></div>
+<div class="sample-q"><h3>Zero Data Retention (ZDR), PII Redaction &amp; Audit Trails <span class="meta-badge">Architecture Rule</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>Enterprise AI governance enforces pre-flight PII scrubbing, Zero Data Retention agreements, and immutable audit logs separating prompt metadata from sensitive payloads.</code></pre></div>
+<div class="sample-q"><h3>Model Tier Routing &amp; Context Window Economics <span class="meta-badge">Architecture Rule</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>AI operations teams route requests across Haiku, Sonnet, and Opus based on latency SLAs and reasoning depth while keeping retrieved context compact and high-signal.</code></pre></div>
+          <h2>Real-World Scenario Interview Prep</h2>
+          <details open><summary>1. Which header tells your client exactly how long to wait after an HTTP 429 rate-limit response?</summary><p>The retry-after HTTP response header. Anthropic enforces separate Requests Per Minute (RPM), Input Tokens Per Minute (ITPM), and Output Tokens Per Minute (OTPM) limits that require jittered exponential backoff and Retry-After handling.</p><p><strong>Common Mistake:</strong> Sending bursty bulk classification traffic through synchronous chat endpoints without queueing or jittered backoff.</p></details>
+<details open><summary>2. What is the most common cause of sudden cache_read_input_tokens dropping to zero?</summary><p>Injecting a dynamic variable (such as current timestamp or request ID) before the cache_control breakpoint. Production FinOps pipelines track cache_creation_input_tokens vs. cache_read_input_tokens per tenant and workload to keep unit inference costs predictable.</p><p><strong>Common Mistake:</strong> Putting mutable user metadata before cache breakpoints, dropping cache hit rates near 0%.</p></details>
+<details open><summary>3. Why must deterministic JSON/regex checks run before invoking an LLM-as-a-Judge evaluator?</summary><p>Deterministic checks catch structural and policy violations instantaneously at zero token cost before semantic grading. Automated output quality gates combine fast deterministic validators (JSON schema, regex, field bounds) with calibrated rubric-based LLM judges to prevent silent regressions.</p><p><strong>Common Mistake:</strong> Using an LLM-as-a-Judge to verify deterministic regex formats or JSON numeric arithmetic.</p></details>
+<details open><summary>4. Where must PII masking occur when regulated customer records cannot be transmitted to an external LLM API?</summary><p>Pre-flight at the internal gateway/proxy before the prompt is sent to the model provider. Enterprise AI governance enforces pre-flight PII scrubbing, Zero Data Retention agreements, and immutable audit logs separating prompt metadata from sensitive payloads.</p><p><strong>Common Mistake:</strong> Logging raw unmasked customer chat transcripts containing SSNs/emails in debug observability platforms.</p></details>
+<details open><summary>5. How do you cut p95 latency and input cost on a RAG pipeline stuffing 60k tokens per query?</summary><p>Introduce top-k reranking and concise chunking so only high-relevance context enters the prompt. AI operations teams route requests across Haiku, Sonnet, and Opus based on latency SLAs and reasoning depth while keeping retrieved context compact and high-signal.</p><p><strong>Common Mistake:</strong> Defaulting every internal triage and classification step to Opus instead of Haiku/Sonnet cascades.</p></details>
+<details open><summary>6. What is the safest way to validate a major system prompt rewrite against live production inputs?</summary><p>Run it in shadow mode (or a 5% canary) against golden regression metrics before full cutover. Treating system prompts, tool schemas, and RAG indexes as versioned artifacts enables shadow evaluation, canary traffic splitting, and instant rollback on regression.</p><p><strong>Common Mistake:</strong> Editing production system prompts live in UI dashboards without version tags or regression checks.</p></details>
+          <div class="actions">
+            <a class="btn-primary" href="https://aimockcerts.com/exams/ccao-f/">Launch CCAO-F Mock Exam →</a>
+            <a class="btn-secondary" href="https://aimockcerts.com/cheatsheets/">All Cheat Sheets</a>
+          </div>
+        </article>
+      
+    </main>
+
+    <footer>
+      <div>
+        <strong>AI Mock Certs</strong> (https://aimockcerts.com) · Contact: <a href="mailto:admin@aimockcerts.com">admin@aimockcerts.com</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://aimockcerts.com/">Home</a>
+        <a href="https://aimockcerts.com/guides/ai-certification-mock-exams/">AI Mock Exams Guide</a>
+        <a href="https://aimockcerts.com/about/">About</a>
+        <a href="https://aimockcerts.com/privacy/">Privacy Policy</a>
+        <a href="https://aimockcerts.com/terms/">Terms of Use</a>
+        <a href="https://aimockcerts.com/contact/">Contact</a>
+      </div>
+    </footer>
+  </body>
+</html>

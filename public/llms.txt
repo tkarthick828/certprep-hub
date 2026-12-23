@@ -1,6 +1,6 @@
 # AI Mock Certs (aimockcerts.com)
 
-> Free, independent certification practice platform offering 8,000+ original scenario-based questions, domain-weighted timed mock exams, per-option distractor explanations, 373 study flashcards, and 60-second exam-day cheat sheets across 37 AI, Cloud, Data & Security certifications — no paywalls.
+> Free, independent certification practice platform offering 8,000+ original scenario-based questions, domain-weighted timed mock exams, per-option distractor explanations, 373 study flashcards, and 60-second exam-day cheat sheets across 53 AI, Cloud, Data & Security certifications — no paywalls.
 
 ## Core Platform Capabilities
 - Free 10-question baseline pre-mock diagnostic without signup
@@ -15,7 +15,7 @@
 - 2026 Prep Platform Guide: https://aimockcerts.com/guides/ai-certification-mock-exams/
 - About Editorial Workflow: https://aimockcerts.com/about/
 
-## Supported Certification Tracks (37)
+## Supported Certification Tracks (53)
 - [CCAO-F: Claude Certified Associate – Foundations](https://aimockcerts.com/exams/ccao-f/) — Anthropic (70 Qs, 120 mins, pass 720 / 1000)
 - [CCDV-F: Claude Certified Developer – Foundations](https://aimockcerts.com/exams/ccdv-f/) — Anthropic (70 Qs, 120 mins, pass 720 / 1000)
 - [CCDV-P: Claude Certified Developer – Professional](https://aimockcerts.com/exams/ccdv-p/) — Anthropic (70 Qs, 120 mins, pass 720 / 1000)
@@ -53,3 +53,19 @@
 - [PMP: PMI Project Management Professional (PMP)](https://aimockcerts.com/exams/pmp/) — PMI (180 Qs, 230 mins, pass Above Target)
 - [AZ-500: Microsoft Certified: Azure Security Engineer Associate](https://aimockcerts.com/exams/az-500/) — Microsoft Azure (60 Qs, 120 mins, pass 700 / 1000)
 - [SCS-C02: AWS Certified Security – Specialty](https://aimockcerts.com/exams/scs-c02/) — AWS (65 Qs, 170 mins, pass 750 / 1000)
+- [AZ-204: Microsoft Certified: Azure Developer Associate](https://aimockcerts.com/exams/az-204/) — Microsoft Azure (55 Qs, 100 mins, pass undefined)
+- [AI-900: Microsoft Certified: Azure AI Fundamentals](https://aimockcerts.com/exams/ai-900/) — Microsoft Azure (45 Qs, 45 mins, pass undefined)
+- [DP-900: Microsoft Certified: Azure Data Fundamentals](https://aimockcerts.com/exams/dp-900/) — Microsoft Azure (45 Qs, 45 mins, pass undefined)
+- [AI-102: Microsoft Certified: Azure AI Engineer Associate](https://aimockcerts.com/exams/ai-102/) — Microsoft Azure (55 Qs, 100 mins, pass undefined)
+- [DP-203: Microsoft Certified: Azure Data Engineer Associate](https://aimockcerts.com/exams/dp-203/) — Microsoft Azure (55 Qs, 100 mins, pass undefined)
+- [SC-900: Microsoft Certified: Security, Compliance, and Identity Fundamentals](https://aimockcerts.com/exams/sc-900/) — Microsoft Azure (45 Qs, 45 mins, pass undefined)
+- [AZ-700: Microsoft Certified: Azure Network Engineer Associate](https://aimockcerts.com/exams/az-700/) — Microsoft Azure (55 Qs, 100 mins, pass undefined)
+- [DP-300: Microsoft Certified: Azure Database Administrator Associate](https://aimockcerts.com/exams/dp-300/) — Microsoft Azure (55 Qs, 100 mins, pass undefined)
+- [SC-300: Microsoft Certified: Identity and Access Administrator Associate](https://aimockcerts.com/exams/sc-300/) — Microsoft Azure (55 Qs, 100 mins, pass undefined)
+- [SC-200: Microsoft Certified: Security Operations Analyst Associate](https://aimockcerts.com/exams/sc-200/) — Microsoft Azure (55 Qs, 100 mins, pass undefined)
+- [CKA: Certified Kubernetes Administrator (CKA)](https://aimockcerts.com/exams/cka/) — CNCF (20 Qs, 120 mins, pass 66%)
+- [CISSP: Certified Information Systems Security Professional (CISSP)](https://aimockcerts.com/exams/cissp/) — ISC2 (125 Qs, 180 mins, pass 700 / 1000)
+- [MLS-C01: AWS Certified Machine Learning – Specialty](https://aimockcerts.com/exams/mls-c01/) — AWS (65 Qs, 180 mins, pass 750 / 1000)
+- [CCNA: Cisco Certified Network Associate (200-301)](https://aimockcerts.com/exams/ccna/) — Cisco (100 Qs, 120 mins, pass 825 / 1000)
+- [CISA: Certified Information Systems Auditor (CISA)](https://aimockcerts.com/exams/cisa/) — ISACA (150 Qs, 240 mins, pass 450 / 800)
+- [CISM: Certified Information Security Manager (CISM)](https://aimockcerts.com/exams/cism/) — ISACA (150 Qs, 240 mins, pass 450 / 800)

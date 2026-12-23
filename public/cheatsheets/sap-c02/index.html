@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SAP-C02 Cheat Sheet &amp; Interview Questions (2026) — Free | AI Mock Certs</title>
+    <meta name="description" content="Free SAP-C02 (AWS Certified Solutions Architect – Professional) CLI &amp; config cheat sheet, exam traps, and real-world production interview scenarios with detailed answers. No signup." />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="AI Mock Certs" />
+    <meta name="theme-color" content="#05140E" />
+    <link rel="canonical" href="https://aimockcerts.com/cheatsheets/sap-c02/" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/favicon-48x48.png" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/logo-192.png" sizes="192x192" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Mock Certs" />
+    <meta property="og:title" content="SAP-C02 Cheat Sheet &amp; Interview Questions (2026) — Free | AI Mock Certs" />
+    <meta property="og:description" content="Free SAP-C02 (AWS Certified Solutions Architect – Professional) CLI &amp; config cheat sheet, exam traps, and real-world production interview scenarios with detailed answers. No signup." />
+    <meta property="og:url" content="https://aimockcerts.com/cheatsheets/sap-c02/" />
+    <meta property="og:image" content="https://aimockcerts.com/og-image.png" />
+    <meta property="og:image:secure_url" content="https://aimockcerts.com/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SAP-C02 Cheat Sheet &amp; Interview Questions (2026) — Free | AI Mock Certs" />
+    <meta name="twitter:description" content="Free SAP-C02 (AWS Certified Solutions Architect – Professional) CLI &amp; config cheat sheet, exam traps, and real-world production interview scenarios with detailed answers. No signup." />
+    <meta name="twitter:image" content="https://aimockcerts.com/og-image.png" />
+    <meta name="google-adsense-account" content="ca-pub-6257167506307460" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257167506307460" crossorigin="anonymous"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"SAP-C02 Interactive CLI Cheat Sheet & Interview Prep (2026)","description":"CLI commands, config snippets, exam traps, and real-world production interview scenarios for AWS Certified Solutions Architect – Professional (SAP-C02).","dateModified":"2026-12-22","author":{"@type":"Organization","name":"AI Mock Certs","url":"https://aimockcerts.com"},"mainEntityOfPage":"https://aimockcerts.com/cheatsheets/sap-c02/"}</script>
+
+    <style>
+  body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f4f7f5; color: #0f172a; line-height: 1.65; }
+  header { background: #05120d; color: #fff; padding: 16px 24px; border-bottom: 1px solid #064e3b; }
+  .nav-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .nav-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+  .brand { font-weight: 800; font-size: 18px; color: #fff; text-decoration: none; }
+  .container { max-width: 960px; margin: 28px auto; padding: 0 20px 48px; }
+  .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 24px; margin-bottom: 20px; }
+  .meta-badge { display: inline-block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; margin: 0 8px 6px 0; }
+  h1 { margin: 12px 0 8px; font-size: 28px; line-height: 1.2; color: #052e16; }
+  h2 { margin: 22px 0 10px; font-size: 19px; color: #064e3b; }
+  h3 { margin: 16px 0 8px; font-size: 16px; color: #0f172a; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; margin: 18px 0; text-align: center; }
+  .stats strong { display: block; font-size: 16px; color: #0f172a; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 14px; }
+  th, td { border: 1px solid #e2e8f0; padding: 9px 12px; text-align: left; }
+  th { background: #f1f5f9; color: #0f172a; font-weight: 700; }
+  .sample-q { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin: 14px 0; }
+  .sample-q ol { margin: 10px 0; padding-left: 20px; }
+  .sample-q li { margin-bottom: 6px; font-size: 14px; }
+  details { margin-top: 10px; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; padding: 10px 12px; font-size: 14px; }
+  summary { cursor: pointer; font-weight: 700; color: #065f46; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+  .btn-primary { background: #047857; color: #fff; text-decoration: none; padding: 11px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; }
+  .btn-secondary { background: #fef3c7; color: #451a03; border: 1px solid #fcd34d; text-decoration: none; padding: 11px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; }
+  .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+  .related-link { display: block; padding: 12px 14px; border: 1px solid #e2e8f0; border-radius: 12px; text-decoration: none; background: #f8fafc; color: #0f172a; font-size: 14px; font-weight: 600; }
+  .related-link:hover { border-color: #059669; }
+  footer { max-width: 960px; margin: 0 auto; padding: 0 20px 36px; font-size: 13px; color: #475569; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid #e2e8f0; padding-top: 18px; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+  a { color: #047857; }
+</style>
+  </head>
+  <body>
+    <header>
+      <div class="nav-inner">
+        <a class="brand" href="https://aimockcerts.com/">AI Mock Certs</a>
+        <div class="nav-links">
+          <a href="https://aimockcerts.com/" style="color: #a7f3d0; text-decoration: none;">All Certifications</a>
+          <a href="https://aimockcerts.com/about/" style="color: #d1fae5; text-decoration: none;">About</a>
+          <a href="https://aimockcerts.com/privacy/" style="color: #d1fae5; text-decoration: none;">Privacy</a>
+          <a href="https://aimockcerts.com/contact/" style="color: #d1fae5; text-decoration: none;">Contact</a>
+          <a href="https://aimockcerts.com/?premock=1" style="color: #fcd34d; text-decoration: none; font-weight: 700;">10-Q Pre-Mock</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      
+        <article class="card">
+          <span class="meta-badge">AWS · SAP-C02</span>
+          <h1>SAP-C02 Interactive Cheat Sheet &amp; Interview Prep (2026)</h1>
+          <p>Practical commands, config patterns, exam traps, and real-world troubleshooting scenarios for <strong>AWS Certified Solutions Architect – Professional</strong>.</p>
+          <h2>CLI, Configs &amp; Architecture Rules</h2>
+          <div class="sample-q"><h3>STS Temporary Credentials <span class="meta-badge">CLI</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>aws sts assume-role --role-arn arn:aws:iam::123456789012:role/AppRole --role-session-name prod-session</code></pre></div>
+<div class="sample-q"><h3>TLS Enforcement Condition <span class="meta-badge">Prompt / Config</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>{&quot;Effect&quot;: &quot;Deny&quot;, &quot;Action&quot;: &quot;s3:*&quot;, &quot;Condition&quot;: {&quot;Bool&quot;: {&quot;aws:SecureTransport&quot;: &quot;false&quot;}}}</code></pre></div>
+<div class="sample-q"><h3>Alarm Evaluation Window <span class="meta-badge">CLI</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>aws cloudwatch put-metric-alarm --alarm-name High5XX --evaluation-periods 2 --threshold 5</code></pre></div>
+<div class="sample-q"><h3>AWS Organizations, SCPs, Transit Gateway &amp; RAM <span class="meta-badge">Architecture Rule</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>Multi-account AWS architectures use AWS Organizations with Service Control Policies (SCPs) for guardrails, Transit Gateway for hub-and-spoke networking, and AWS RAM to share subnets and Gateways.</code></pre></div>
+<div class="sample-q"><h3>Multi-Region Active-Active with DynamoDB Global Tables <span class="meta-badge">Architecture Rule</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>A high-availability architecture utilizing globally distributed databases and latency-based routing to serve users from the nearest region with multi-master replication.</code></pre></div>
+<div class="sample-q"><h3>Serverless Event-Driven Architecture with EventBridge <span class="meta-badge">Architecture Rule</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>A decoupled integration pattern using Amazon EventBridge to route events from various sources to targets based on declarative routing rules.</code></pre></div>
+<div class="sample-q"><h3>Secure Microservices with Amazon ECS and Service Connect <span class="meta-badge">Architecture Rule</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>A networking feature for Amazon ECS that simplifies service-to-service communication, service discovery, and traffic telemetry without sidecar proxies.</code></pre></div>
+<div class="sample-q"><h3>Cost Optimization with Compute Savings Plans and Spot <span class="meta-badge">Architecture Rule</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>A flexible pricing model offering lower rates on compute usage in exchange for a commitment to a consistent amount of usage over a 1 or 3-year term.</code></pre></div>
+          <h2>Real-World Scenario Interview Prep</h2>
+          <details open><summary>1. A company wants to share a centralized inspection VPC's Transit Gateway across all accounts in AWS Organizations. Which service shares the TGW?</summary><p>AWS Resource Access Manager (RAM). Multi-account AWS architectures use AWS Organizations with Service Control Policies (SCPs) for guardrails, Transit Gateway for hub-and-spoke networking, and AWS RAM to share subnets and Gateways.</p><p><strong>Common Mistake:</strong> Assuming an SCP grants IAM permissions without an explicit Allow in the member account's IAM policy.</p></details>
+<details open><summary>2. What is the primary replication mechanism used by DynamoDB Global Tables?</summary><p>DynamoDB Streams A high-availability architecture utilizing globally distributed databases and latency-based routing to serve users from the nearest region with multi-master replication.</p><p><strong>Common Mistake:</strong> Assuming Global Tables provide strong consistency globally; they offer eventual consistency across regions within one second.</p></details>
+<details open><summary>3. Which service should you use for content-based event routing between decoupled SaaS applications?</summary><p>Amazon EventBridge A decoupled integration pattern using Amazon EventBridge to route events from various sources to targets based on declarative routing rules.</p><p><strong>Common Mistake:</strong> Confusing SNS/SQS point-to-point messaging with EventBridge content-based filtering and multi-destination fan-out buses.</p></details>
+<details open><summary>4. What proxy technology powers ECS Service Connect under the hood?</summary><p>Envoy A networking feature for Amazon ECS that simplifies service-to-service communication, service discovery, and traffic telemetry without sidecar proxies.</p><p><strong>Common Mistake:</strong> Assuming AWS App Mesh is still the recommended default for simple ECS-only multi-service traffic management over newer native options like Service Connect.</p></details>
+<details open><summary>5. Which Savings Plan offers the highest degree of flexibility across instance families and regions?</summary><p>Compute Savings Plans A flexible pricing model offering lower rates on compute usage in exchange for a commitment to a consistent amount of usage over a 1 or 3-year term.</p><p><strong>Common Mistake:</strong> Confusing Instance Savings Plans with Compute Savings Plans; Instance Savings Plans lock you into a specific instance family within a region.</p></details>
+<details open><summary>6. Which AWS service executes the remediation actions triggered by AWS Config?</summary><p>AWS Systems Manager Automation A continuous compliance framework that assesses resource configurations against desired policies using automated Systems Manager Automation documents.</p><p><strong>Common Mistake:</strong> Relying solely on AWS Trusted Advisor for real-time automated resource remediation instead of AWS Config rules and SSM.</p></details>
+          <div class="actions">
+            <a class="btn-primary" href="https://aimockcerts.com/exams/sap-c02/">Launch SAP-C02 Mock Exam →</a>
+            <a class="btn-secondary" href="https://aimockcerts.com/cheatsheets/">All Cheat Sheets</a>
+          </div>
+        </article>
+      
+    </main>
+
+    <footer>
+      <div>
+        <strong>AI Mock Certs</strong> (https://aimockcerts.com) · Contact: <a href="mailto:admin@aimockcerts.com">admin@aimockcerts.com</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://aimockcerts.com/">Home</a>
+        <a href="https://aimockcerts.com/guides/ai-certification-mock-exams/">AI Mock Exams Guide</a>
+        <a href="https://aimockcerts.com/about/">About</a>
+        <a href="https://aimockcerts.com/privacy/">Privacy Policy</a>
+        <a href="https://aimockcerts.com/terms/">Terms of Use</a>
+        <a href="https://aimockcerts.com/contact/">Contact</a>
+      </div>
+    </footer>
+  </body>
+</html>

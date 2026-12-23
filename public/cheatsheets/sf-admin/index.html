@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SF-ADMIN Cheat Sheet &amp; Interview Questions (2026) — Free | AI Mock Certs</title>
+    <meta name="description" content="Free SF-ADMIN (Salesforce Certified Platform Administrator) CLI &amp; config cheat sheet, exam traps, and real-world production interview scenarios with detailed answers. No signup." />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="AI Mock Certs" />
+    <meta name="theme-color" content="#05140E" />
+    <link rel="canonical" href="https://aimockcerts.com/cheatsheets/sf-admin/" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/favicon-48x48.png" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/logo-192.png" sizes="192x192" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Mock Certs" />
+    <meta property="og:title" content="SF-ADMIN Cheat Sheet &amp; Interview Questions (2026) — Free | AI Mock Certs" />
+    <meta property="og:description" content="Free SF-ADMIN (Salesforce Certified Platform Administrator) CLI &amp; config cheat sheet, exam traps, and real-world production interview scenarios with detailed answers. No signup." />
+    <meta property="og:url" content="https://aimockcerts.com/cheatsheets/sf-admin/" />
+    <meta property="og:image" content="https://aimockcerts.com/og-image.png" />
+    <meta property="og:image:secure_url" content="https://aimockcerts.com/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SF-ADMIN Cheat Sheet &amp; Interview Questions (2026) — Free | AI Mock Certs" />
+    <meta name="twitter:description" content="Free SF-ADMIN (Salesforce Certified Platform Administrator) CLI &amp; config cheat sheet, exam traps, and real-world production interview scenarios with detailed answers. No signup." />
+    <meta name="twitter:image" content="https://aimockcerts.com/og-image.png" />
+    <meta name="google-adsense-account" content="ca-pub-6257167506307460" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257167506307460" crossorigin="anonymous"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"SF-ADMIN Interactive CLI Cheat Sheet & Interview Prep (2026)","description":"CLI commands, config snippets, exam traps, and real-world production interview scenarios for Salesforce Certified Platform Administrator (SF-ADMIN).","dateModified":"2026-12-22","author":{"@type":"Organization","name":"AI Mock Certs","url":"https://aimockcerts.com"},"mainEntityOfPage":"https://aimockcerts.com/cheatsheets/sf-admin/"}</script>
+
+    <style>
+  body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f4f7f5; color: #0f172a; line-height: 1.65; }
+  header { background: #05120d; color: #fff; padding: 16px 24px; border-bottom: 1px solid #064e3b; }
+  .nav-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .nav-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+  .brand { font-weight: 800; font-size: 18px; color: #fff; text-decoration: none; }
+  .container { max-width: 960px; margin: 28px auto; padding: 0 20px 48px; }
+  .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 24px; margin-bottom: 20px; }
+  .meta-badge { display: inline-block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; margin: 0 8px 6px 0; }
+  h1 { margin: 12px 0 8px; font-size: 28px; line-height: 1.2; color: #052e16; }
+  h2 { margin: 22px 0 10px; font-size: 19px; color: #064e3b; }
+  h3 { margin: 16px 0 8px; font-size: 16px; color: #0f172a; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; margin: 18px 0; text-align: center; }
+  .stats strong { display: block; font-size: 16px; color: #0f172a; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 14px; }
+  th, td { border: 1px solid #e2e8f0; padding: 9px 12px; text-align: left; }
+  th { background: #f1f5f9; color: #0f172a; font-weight: 700; }
+  .sample-q { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin: 14px 0; }
+  .sample-q ol { margin: 10px 0; padding-left: 20px; }
+  .sample-q li { margin-bottom: 6px; font-size: 14px; }
+  details { margin-top: 10px; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; padding: 10px 12px; font-size: 14px; }
+  summary { cursor: pointer; font-weight: 700; color: #065f46; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+  .btn-primary { background: #047857; color: #fff; text-decoration: none; padding: 11px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; }
+  .btn-secondary { background: #fef3c7; color: #451a03; border: 1px solid #fcd34d; text-decoration: none; padding: 11px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; }
+  .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+  .related-link { display: block; padding: 12px 14px; border: 1px solid #e2e8f0; border-radius: 12px; text-decoration: none; background: #f8fafc; color: #0f172a; font-size: 14px; font-weight: 600; }
+  .related-link:hover { border-color: #059669; }
+  footer { max-width: 960px; margin: 0 auto; padding: 0 20px 36px; font-size: 13px; color: #475569; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid #e2e8f0; padding-top: 18px; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+  a { color: #047857; }
+</style>
+  </head>
+  <body>
+    <header>
+      <div class="nav-inner">
+        <a class="brand" href="https://aimockcerts.com/">AI Mock Certs</a>
+        <div class="nav-links">
+          <a href="https://aimockcerts.com/" style="color: #a7f3d0; text-decoration: none;">All Certifications</a>
+          <a href="https://aimockcerts.com/about/" style="color: #d1fae5; text-decoration: none;">About</a>
+          <a href="https://aimockcerts.com/privacy/" style="color: #d1fae5; text-decoration: none;">Privacy</a>
+          <a href="https://aimockcerts.com/contact/" style="color: #d1fae5; text-decoration: none;">Contact</a>
+          <a href="https://aimockcerts.com/?premock=1" style="color: #fcd34d; text-decoration: none; font-weight: 700;">10-Q Pre-Mock</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      
+        <article class="card">
+          <span class="meta-badge">Salesforce · SF-ADMIN</span>
+          <h1>SF-ADMIN Interactive Cheat Sheet &amp; Interview Prep (2026)</h1>
+          <p>Practical commands, config patterns, exam traps, and real-world troubleshooting scenarios for <strong>Salesforce Certified Platform Administrator</strong>.</p>
+          <h2>CLI, Configs &amp; Architecture Rules</h2>
+          <div class="sample-q"><h3>Production Test Enforcement <span class="meta-badge">CLI</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>sf project deploy start --source-dir force-app --test-level RunLocalTests --target-org prod</code></pre></div>
+<div class="sample-q"><h3>Selective SOQL Query <span class="meta-badge">CLI</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>sf data query --query &quot;SELECT Id, Name FROM Account WHERE CreatedDate = TODAY&quot; --target-org prod</code></pre></div>
+<div class="sample-q"><h3>Sharing Enforcement Keyword <span class="meta-badge">Prompt / Config</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>public with sharing class AccountService { /* respects org-wide defaults &amp; sharing rules */ }</code></pre></div>
+<div class="sample-q"><h3>Salesforce Security Layers: OWD, Role Hierarchy, Sharing &amp; Profiles <span class="meta-badge">Architecture Rule</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>Record visibility in Salesforce always starts restrictive via Org-Wide Defaults (OWD) and opens upward via Role Hierarchy, Sharing Rules, Teams, and Manual Sharing, while Profiles &amp; Permission Sets govern Object/Field/Feature access.</code></pre></div>
+<div class="sample-q"><h3>User Management, Login IP Ranges, Trusted IPs &amp; Audit Setup <span class="meta-badge">Architecture Rule</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>Configuring org access secures authentication via Organization Login IP Ranges, Profile Login IP Ranges / Hours, Session Settings, MFA enforcement, and Setup Audit Trail tracking.</code></pre></div>
+<div class="sample-q"><h3>Master-Detail vs. Lookup, Junction Objects &amp; Roll-Up Summaries <span class="meta-badge">Architecture Rule</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>Salesforce data modeling links Standard and Custom Objects using Master-Detail (tight ownership/cascade + Roll-Up Summary capability), Lookup (loose link), and Junction Objects (two Master-Detail fields for Many-to-Many).</code></pre></div>
+<div class="sample-q"><h3>Dynamic Forms, Record Types, Path &amp; Page Layouts <span class="meta-badge">Architecture Rule</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>Lightning App Builder tailors user interfaces cleanly using Dynamic Forms (conditional field/section visibility), Record Types (picklist/business process branching), and Sales/Case Paths.</code></pre></div>
+<div class="sample-q"><h3>Salesforce Flow Types: Before-Save vs. After-Save, Screen &amp; Scheduled <span class="meta-badge">Architecture Rule</span></h3><pre style="white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#6ee7b7;padding:12px;border-radius:10px;font-size:13px;"><code>Salesforce Flow is the unified declarative automation tool replacing Workflow Rules and Process Builder across record triggers, scheduled batches, and guided user wizards.</code></pre></div>
+          <h2>Real-World Scenario Interview Prep</h2>
+          <details open><summary>1. Sales reps must see only their own Opportunities, while their VP must see all reps’ Opportunities, and Compliance needs read-only access to Deals &gt; $500k. How do you configure this?</summary><p>Set Opportunity OWD to Private (Role Hierarchy auto-grants VP upward view) and add a Criteria-Based Sharing Rule sharing Deals &gt; $500k Read-Only with the Compliance public group. Record visibility in Salesforce always starts restrictive via Org-Wide Defaults (OWD) and opens upward via Role Hierarchy, Sharing Rules, Teams, and Manual Sharing, while Profiles &amp; Permission Sets govern Object/Field/Feature access.</p><p><strong>Common Mistake:</strong> Attempting to hide confidential Opportunities from specific users by setting OWD = Public Read Only and tweaking Page Layouts.</p></details>
+<details open><summary>2. A security mandate requires blocking Support users from logging in outside corporate office IPs altogether. Where must those IPs be set?</summary><p>On the Support User Profile’s Login IP Ranges (NOT Organization Trusted IP Ranges, which only exempt activation/verification prompts). Configuring org access secures authentication via Organization Login IP Ranges, Profile Login IP Ranges / Hours, Session Settings, MFA enforcement, and Setup Audit Trail tracking.</p><p><strong>Common Mistake:</strong> Putting corporate VPN CIDRs under Company Network Access expecting logins from home Wi-Fi to be blocked entirely.</p></details>
+<details open><summary>3. An admin needs to associate each Project with multiple Consultants and track each Consultant across multiple Projects. Which schema solves this declaratively?</summary><p>Create a Junction Custom Object (e.g., Project Assignment) with two Master-Detail relationship fields—one to Project and one to Consultant. Salesforce data modeling links Standard and Custom Objects using Master-Detail (tight ownership/cascade + Roll-Up Summary capability), Lookup (loose link), and Junction Objects (two Master-Detail fields for Many-to-Many).</p><p><strong>Common Mistake:</strong> Creating a Roll-Up Summary field on a Lookup relationship directly in Object Manager (only Master-Detail supports native Roll-Up Summaries).</p></details>
+<details open><summary>4. Admins want the &quot;Discount Justification&quot; field to appear on the Opportunity Lightning Page only when Discount % exceeds 15%. What avoids maintaining multiple Page Layouts?</summary><p>Enable Dynamic Forms on the Lightning Record Page and add a Component Visibility filter (`Discount &gt; 15%`). Lightning App Builder tailors user interfaces cleanly using Dynamic Forms (conditional field/section visibility), Record Types (picklist/business process branching), and Sales/Case Paths.</p><p><strong>Common Mistake:</strong> Creating 8 separate Page Layouts and Record Types just to hide 2 fields conditionally when Dynamic Forms handles it cleanly on one Lightning Page.</p></details>
+<details open><summary>5. Which Flow configuration automatically stamps `SLA_Tier__c = Platinum` onto a newly created Case before commit with maximum performance?</summary><p>Record-Triggered Flow configured for Fast Field Updates (Before-Save). Salesforce Flow is the unified declarative automation tool replacing Workflow Rules and Process Builder across record triggers, scheduled batches, and guided user wizards.</p><p><strong>Common Mistake:</strong> Using After-Save Record-Triggered Flows or Process Builder for simple same-record field calculations or auto-stamping.</p></details>
+<details open><summary>6. An admin needs to bulk-delete 80,000 obsolete CampaignMember/Opportunity records cleanly and import 120,000 new Leads. Which tool is required?</summary><p>Data Loader (Data Import Wizard caps at 50,000 rows, lacks Delete, and excludes Opportunities). Salesforce data hygiene combines bulk loading tools (`Data Import Wizard` vs `Data Loader`), formula Validation Rules, and Matching/Duplicate Rules to preserve clean CRM data.</p><p><strong>Common Mistake:</strong> Writing a Validation Rule formula expressing the VALID condition (when it returns TRUE, Salesforce BLOCKS the save!).</p></details>
+          <div class="actions">
+            <a class="btn-primary" href="https://aimockcerts.com/exams/sf-admin/">Launch SF-ADMIN Mock Exam →</a>
+            <a class="btn-secondary" href="https://aimockcerts.com/cheatsheets/">All Cheat Sheets</a>
+          </div>
+        </article>
+      
+    </main>
+
+    <footer>
+      <div>
+        <strong>AI Mock Certs</strong> (https://aimockcerts.com) · Contact: <a href="mailto:admin@aimockcerts.com">admin@aimockcerts.com</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://aimockcerts.com/">Home</a>
+        <a href="https://aimockcerts.com/guides/ai-certification-mock-exams/">AI Mock Exams Guide</a>
+        <a href="https://aimockcerts.com/about/">About</a>
+        <a href="https://aimockcerts.com/privacy/">Privacy Policy</a>
+        <a href="https://aimockcerts.com/terms/">Terms of Use</a>
+        <a href="https://aimockcerts.com/contact/">Contact</a>
+      </div>
+    </footer>
+  </body>
+</html>
