@@ -1,0 +1,38 @@
+[
+  {
+    "id": "cka-pod-debug",
+    "slug": "cka-pod-debug",
+    "title": "Debug a CrashLoopBackOff Pod",
+    "examCode": "CKA",
+    "vendor": "CNCF",
+    "difficulty": "Beginner",
+    "estimatedMinutes": 5,
+    "stepCount": 3,
+    "summary": "Identify a failing pod, inspect Kubernetes events, and read container logs to diagnose a missing environment variable.",
+    "commandsPreview": ["kubectl get pods", "kubectl describe pod", "kubectl logs"]
+  },
+  {
+    "id": "aws-s3-cli",
+    "slug": "aws-s3-cli",
+    "title": "Audit & Enable S3 Bucket Versioning",
+    "examCode": "SAA-C03",
+    "vendor": "AWS",
+    "difficulty": "Beginner",
+    "estimatedMinutes": 4,
+    "stepCount": 2,
+    "summary": "List existing S3 buckets and enable versioning via the AWS CLI to protect production logs from accidental overwrites.",
+    "commandsPreview": ["aws s3 ls", "aws s3api put-bucket-versioning"]
+  },
+  {
+    "id": "gcp-iam-cli",
+    "slug": "gcp-iam-cli",
+    "title": "Grant Least-Privilege Project IAM Role",
+    "examCode": "GCP-ACE",
+    "vendor": "Google Cloud",
+    "difficulty": "Beginner",
+    "estimatedMinutes": 4,
+    "stepCount": 2,
+    "summary": "Locate the target GCP project ID and bind the read-only roles/viewer IAM role to an analyst account.",
+    "commandsPreview": ["gcloud projects list", "gcloud projects add-iam-policy-binding"]
+  }
+]

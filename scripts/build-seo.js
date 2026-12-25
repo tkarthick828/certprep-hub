@@ -171,6 +171,7 @@ ${adsenseTags ? `${adsenseTags}\n` : ''}${extraHead}
       </div>
       <div class="footer-links">
         <a href="${SITE_URL}/">Home</a>
+        <a href="${SITE_URL}/labs/">CLI Labs</a>
         <a href="${SITE_URL}/guides/ai-certification-mock-exams/">AI Mock Exams Guide</a>
         <a href="${SITE_URL}/about/">About</a>
         <a href="${SITE_URL}/methodology/">Methodology</a>
@@ -909,6 +910,7 @@ const llmsTxt = [
   ``,
   `## Key Pages`,
   `- Home Simulator: ${SITE_URL}/`,
+  `- Interactive CLI Sandbox Labs: ${SITE_URL}/labs/`,
   `- 2026 Prep Platform Guide: ${guideUrl}`,
   `- About Editorial Workflow: ${SITE_URL}/about/`,
   `- Methodology, Quality Standards & Honest Scope: ${SITE_URL}/methodology/`,
@@ -1277,6 +1279,7 @@ for (const cert of catalog) {
 const urlEntries = [
   `  <url>\n    <loc>${SITE_URL}/</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>`,
   `  <url>\n    <loc>${SITE_URL}/puzzles/</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.9</priority>\n  </url>`,
+  `  <url>\n    <loc>${SITE_URL}/labs/</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>`,
   `  <url>\n    <loc>${SITE_URL}/compare/</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`,
   ...compareUrls.map(
     (loc) =>

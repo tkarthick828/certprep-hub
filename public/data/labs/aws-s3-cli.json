@@ -1,0 +1,62 @@
+{
+  "id": "aws-s3-cli",
+  "slug": "aws-s3-cli",
+  "title": "Audit & Enable S3 Bucket Versioning",
+  "examCode": "SAA-C03",
+  "vendor": "AWS",
+  "difficulty": "Beginner",
+  "estimatedMinutes": 4,
+  "summary": "List existing S3 buckets and enable versioning via the AWS CLI to protect production logs from accidental overwrites.",
+  "prompt": "learner@aws-cli:~$",
+  "welcomeBanner": [
+    "Simulated AWS CLI v2 session — region: us-east-1 (account: 123456789012)",
+    "Task: Audit your S3 buckets and enable Versioning on aimock-prod-logs.",
+    "Type \"help\" for built-in commands or \"hint\" anytime."
+  ],
+  "quickChips": [
+    "aws",
+    "s3 ls",
+    "s3api put-bucket-versioning",
+    "--bucket",
+    "aimock-prod-logs",
+    "--versioning-configuration",
+    "Status=Enabled"
+  ],
+  "initialState": {
+    "region": "us-east-1",
+    "versioningEnabled": false
+  },
+  "steps": [
+    {
+      "id": "list-buckets",
+      "title": "List all S3 buckets in the account",
+      "instruction": "Discover the exact bucket names available in this AWS account.",
+      "hint": "Use aws s3 ls with no extra arguments.",
+      "exampleCommand": "aws s3 ls",
+      "match": {
+        "binary": "aws",
+        "subcommands": ["s3", "ls"]
+      },
+      "stdout": "2026-08-14 09:12:04 aimock-dev-artifacts\n2026-09-21 15:40:19 aimock-prod-logs\n2026-11-03 11:28:55 aimock-static-assets"
+    },
+    {
+      "id": "enable-versioning",
+      "title": "Enable versioning on aimock-prod-logs",
+      "instruction": "Use s3api put-bucket-versioning to turn on Status=Enabled for aimock-prod-logs.",
+      "hint": "Pass --bucket aimock-prod-logs and --versioning-configuration Status=Enabled (flag order does not matter).",
+      "exampleCommand": "aws s3api put-bucket-versioning --bucket aimock-prod-logs --versioning-configuration Status=Enabled",
+      "match": {
+        "binary": "aws",
+        "subcommands": ["s3api", "put-bucket-versioning"],
+        "requiredFlags": {
+          "--bucket": "aimock-prod-logs",
+          "--versioning-configuration": "Status=Enabled"
+        }
+      },
+      "stdout": "{\n  \"Bucket\": \"aimock-prod-logs\",\n  \"Status\": \"Enabled\",\n  \"Message\": \"Versioning enabled. Previous object versions will be preserved on overwrite or delete.\"\n}",
+      "stateUpdate": {
+        "versioningEnabled": true
+      }
+    }
+  ]
+}

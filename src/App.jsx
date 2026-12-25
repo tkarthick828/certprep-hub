@@ -8,7 +8,7 @@ import {
   BookOpenCheck, CheckSquare, User, Search,
   ShieldCheck, ExternalLink, Flame, Calendar,
   Share2, Check, Keyboard, Scale, PlayCircle,
-  Compass, Sun, Moon, Globe2, MessageSquareQuote, FilePlus2, Menu, X
+  Compass, Sun, Moon, Globe2, MessageSquareQuote, FilePlus2, Menu, X, Terminal
 } from 'lucide-react';
 import { supabase } from './supabaseClient';
 import { useLivePresence } from './useLivePresence';
@@ -29,6 +29,7 @@ import AuthGate from './AuthGate';
 const ForumTab = lazy(() => import('./ForumTab'));
 const StudyGuidesTab = lazy(() => import('./StudyGuidesTab'));
 const CheatSheetsHub = lazy(() => import('./components/CheatSheetsHub'));
+const LabsHub = lazy(() => import('./components/LabsHub'));
 const EcosystemHome = lazy(() => import('./components/EcosystemHome'));
 const CompareTab = lazy(() => import('./CompareTab'));
 import ProfileTab from './ProfileTab';
@@ -204,10 +205,11 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
       const p = window.location.pathname;
       if (p.startsWith('/guides')) return 'guides';
       if (p.startsWith('/cheatsheets')) return 'cheatsheets';
+      if (p.startsWith('/labs')) return 'labs';
       if (p.startsWith('/compare')) return 'compare';
     }
     return 'certs';
-  }); // 'certs' | 'guides' | 'compare' | 'testimonials' | 'forum' | 'profile' | 'cheatsheets'
+  }); // 'certs' | 'guides' | 'compare' | 'testimonials' | 'forum' | 'profile' | 'cheatsheets' | 'labs'
   const [catalog, setCatalog] = useState([]);
   const [selectedVendor, setSelectedVendor] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -233,6 +235,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
       window.history.replaceState({}, '', cleanPath);
       if (cleanPath.startsWith('/guides')) setActiveTab('guides');
       else if (cleanPath.startsWith('/cheatsheets')) setActiveTab('cheatsheets');
+      else if (cleanPath.startsWith('/labs')) setActiveTab('labs');
       else if (cleanPath.startsWith('/compare')) setActiveTab('compare');
       else if (cleanPath.startsWith('/puzzles')) setShowPuzzlesPage(true);
     }
@@ -295,6 +298,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
         } else {
           setSelectedEcosystem(null);
           if (p.startsWith('/cheatsheets')) setActiveTab('cheatsheets');
+          else if (p.startsWith('/labs')) setActiveTab('labs');
           else if (p.startsWith('/guides')) setActiveTab('guides');
           else if (p.startsWith('/compare')) setActiveTab('compare');
           else setActiveTab('certs');
@@ -466,6 +470,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
       return;
     }
     if (showPuzzlesPage) return;
+    if (activeTab === 'labs' && window.location.pathname.startsWith('/labs/')) return;
     let nextPath = '/';
     if (activeTab === 'certs' && selectedCert) {
       nextPath = mode ? `/certs/${selectedCert.id}/${mode}` : `/certs/${selectedCert.id}`;
@@ -1165,6 +1170,20 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
               <button
                 onClick={() => {
                   if (!confirmLeaveActiveQuiz()) return;
+                  setActiveTab('labs');
+                  setSelectedCert(null);
+                  setMode(null);
+                  window.history.pushState({}, '', '/labs/');
+                }}
+                className={navTabClass('labs')}
+              >
+                <Terminal className="w-3.5 h-3.5" />
+                <span>CLI Labs</span>
+              </button>
+
+              <button
+                onClick={() => {
+                  if (!confirmLeaveActiveQuiz()) return;
                   setActiveTab('testimonials');
                   setSelectedCert(null);
                   setMode(null);
@@ -1321,6 +1340,21 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
               >
                 <Scale className="w-3.5 h-3.5 shrink-0" />
                 <span>Compare</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  if (!confirmLeaveActiveQuiz()) return;
+                  setActiveTab('labs');
+                  setSelectedCert(null);
+                  setMode(null);
+                  setMobileMenuOpen(false);
+                  window.history.pushState({}, '', '/labs/');
+                }}
+                className={navTabClass('labs')}
+              >
+                <Terminal className="w-3.5 h-3.5 shrink-0" />
+                <span>CLI Labs</span>
               </button>
               <button
                 type="button"
@@ -2364,6 +2398,23 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                   setActiveTab('exams');
                   openBlueprint(cert);
                 }
+              }}
+            />
+          </Suspense>
+        )}
+
+        {/* INTERACTIVE CLI SANDBOX LABS HUB */}
+        {!showPuzzlesPage && activeTab === 'labs' && (
+          <Suspense fallback={<div className="p-8 text-center text-sm text-slate-500">Loading CLI labs...</div>}>
+            <LabsHub
+              initialSlug={window.location.pathname.replace(/^\/labs\/?/, '').replace(/\/$/, '') || null}
+              onSelectSlug={(slug) => {
+                const next = slug ? `/labs/${slug}/` : '/labs/';
+                window.history.pushState({}, '', next);
+              }}
+              onBackHome={() => {
+                setActiveTab('certs');
+                window.history.pushState({}, '', '/');
               }}
             />
           </Suspense>

@@ -12,6 +12,7 @@
 
 ## Key Pages
 - Home Simulator: https://aimockcerts.com/
+- Interactive CLI Sandbox Labs: https://aimockcerts.com/labs/
 - 2026 Prep Platform Guide: https://aimockcerts.com/guides/ai-certification-mock-exams/
 - About Editorial Workflow: https://aimockcerts.com/about/
 - Methodology, Quality Standards & Honest Scope: https://aimockcerts.com/methodology/

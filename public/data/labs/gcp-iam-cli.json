@@ -1,0 +1,61 @@
+{
+  "id": "gcp-iam-cli",
+  "slug": "gcp-iam-cli",
+  "title": "Grant Least-Privilege Project IAM Role",
+  "examCode": "GCP-ACE",
+  "vendor": "Google Cloud",
+  "difficulty": "Beginner",
+  "estimatedMinutes": 4,
+  "summary": "Locate the target GCP project ID and bind the read-only roles/viewer IAM role to an analyst account.",
+  "prompt": "learner@cloudshell:~$",
+  "welcomeBanner": [
+    "Simulated Google Cloud SDK session (gcloud v502.0.0)",
+    "Task: Find the analytics project ID and grant roles/viewer to user:dev@example.com.",
+    "Type \"help\" for built-in commands or \"hint\" anytime."
+  ],
+  "quickChips": [
+    "gcloud",
+    "projects list",
+    "projects add-iam-policy-binding",
+    "prod-analytics-402",
+    "--member=user:dev@example.com",
+    "--role=roles/viewer"
+  ],
+  "initialState": {
+    "roleBound": false
+  },
+  "steps": [
+    {
+      "id": "list-projects",
+      "title": "List accessible GCP projects",
+      "instruction": "Find the PROJECT_ID for the production analytics project.",
+      "hint": "Run gcloud projects list.",
+      "exampleCommand": "gcloud projects list",
+      "match": {
+        "binary": "gcloud",
+        "subcommands": ["projects", "list"]
+      },
+      "stdout": "PROJECT_ID           NAME                  PROJECT_NUMBER\ndev-sandbox-118      Dev Sandbox           482910443120\nprod-analytics-402   Prod Analytics        901827364512\nshared-network-009   Shared VPC Host       771234908123"
+    },
+    {
+      "id": "bind-iam-role",
+      "title": "Bind roles/viewer on prod-analytics-402",
+      "instruction": "Grant user:dev@example.com the least-privilege roles/viewer role on prod-analytics-402.",
+      "hint": "Use gcloud projects add-iam-policy-binding prod-analytics-402 with --member=user:dev@example.com and --role=roles/viewer.",
+      "exampleCommand": "gcloud projects add-iam-policy-binding prod-analytics-402 --member=user:dev@example.com --role=roles/viewer",
+      "match": {
+        "binary": "gcloud",
+        "subcommands": ["projects", "add-iam-policy-binding"],
+        "requiredArgs": ["prod-analytics-402"],
+        "requiredFlags": {
+          "--member": "user:dev@example.com",
+          "--role": "roles/viewer"
+        }
+      },
+      "stdout": "Updated IAM policy for project [prod-analytics-402].\nbindings:\n- members:\n  - user:dev@example.com\n  role: roles/viewer\netag: BwYx9sR4vK8=\nversion: 1",
+      "stateUpdate": {
+        "roleBound": true
+      }
+    }
+  ]
+}

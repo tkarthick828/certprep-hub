@@ -1,0 +1,75 @@
+{
+  "id": "cka-pod-debug",
+  "slug": "cka-pod-debug",
+  "title": "Debug a CrashLoopBackOff Pod",
+  "examCode": "CKA",
+  "vendor": "CNCF",
+  "difficulty": "Beginner",
+  "estimatedMinutes": 5,
+  "summary": "Identify a failing pod, inspect Kubernetes events, and read container logs to diagnose a missing environment variable.",
+  "prompt": "learner@cka-node1:~$",
+  "welcomeBanner": [
+    "Connected to simulated Kubernetes cluster (v1.31) — context: prod-eu-west",
+    "Incident: checkout API is returning 502s. Inspect pods in namespace default.",
+    "Type \"help\" for built-in commands or \"hint\" anytime."
+  ],
+  "quickChips": [
+    "kubectl",
+    "get pods",
+    "describe pod",
+    "logs",
+    "web-api-7d9c",
+    "--previous"
+  ],
+  "initialState": {
+    "namespace": "default",
+    "inspectedPod": false,
+    "readLogs": false
+  },
+  "steps": [
+    {
+      "id": "list-pods",
+      "title": "List all pods in the default namespace",
+      "instruction": "Check pod statuses to identify which workload is failing.",
+      "hint": "Use kubectl with the get pods subcommand.",
+      "exampleCommand": "kubectl get pods",
+      "match": {
+        "binary": "kubectl",
+        "subcommands": ["get", "pods"]
+      },
+      "stdout": "NAME                     READY   STATUS             RESTARTS      AGE\nfrontend-6f8b4c9d-xk2m   1/1     Running            0             4h12m\nredis-cache-0            1/1     Running            0             4h12m\nweb-api-7d9c             0/1     CrashLoopBackOff   5 (42s ago)   6m18s"
+    },
+    {
+      "id": "describe-pod",
+      "title": "Describe the failing pod web-api-7d9c",
+      "instruction": "Inspect container status, exit code, and recent events on web-api-7d9c.",
+      "hint": "Run kubectl describe pod followed by the pod name web-api-7d9c.",
+      "exampleCommand": "kubectl describe pod web-api-7d9c",
+      "match": {
+        "binary": "kubectl",
+        "subcommands": ["describe", "pod"],
+        "requiredArgs": ["web-api-7d9c"]
+      },
+      "stdout": "Name:             web-api-7d9c\nNamespace:        default\nStatus:           Running\nContainers:\n  api:\n    Image:        registry.aimockcerts.internal/web-api:2.4.1\n    State:        Waiting\n      Reason:     CrashLoopBackOff\n    Last State:   Terminated\n      Reason:     Error\n      Exit Code:  1\nEvents:\n  Type     Reason     Age                From     Message\n  ----     ------     ----               ----     -------\n  Normal   Scheduled  6m18s              sched    Successfully assigned default/web-api-7d9c to worker-02\n  Normal   Pulled     6m16s              kubelet  Container image already present on machine\n  Warning  BackOff    42s (x5 over 5m)   kubelet  Back-off restarting failed container api",
+      "stateUpdate": {
+        "inspectedPod": true
+      }
+    },
+    {
+      "id": "check-logs",
+      "title": "Read container logs for web-api-7d9c",
+      "instruction": "Fetch the logs from web-api-7d9c to uncover the root cause of Exit Code 1.",
+      "hint": "Run kubectl logs web-api-7d9c (optionally add --previous for the crashed container).",
+      "exampleCommand": "kubectl logs web-api-7d9c",
+      "match": {
+        "binary": "kubectl",
+        "subcommands": ["logs"],
+        "requiredArgs": ["web-api-7d9c"]
+      },
+      "stdout": "2026-12-25T05:09:12Z INFO  Starting web-api v2.4.1 on :8080\n2026-12-25T05:09:12Z ERROR Missing required environment variable: DATABASE_URL\n2026-12-25T05:09:12Z FATAL Exiting with status 1\n\nRoot Cause Found: Attach the \"db-credentials\" Secret via envFrom or env[].valueFrom.secretKeyRef.",
+      "stateUpdate": {
+        "readLogs": true
+      }
+    }
+  ]
+}

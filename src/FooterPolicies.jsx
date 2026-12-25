@@ -50,6 +50,7 @@ const POLICY_CONTENT = {
 
 const POLICY_LINKS = [
   { key: 'about', label: 'About', href: '/about/' },
+  { key: 'labs', label: 'CLI Labs', href: '/labs/', external: true },
   { key: 'methodology', label: 'Methodology', href: '/methodology/', external: true },
   { key: 'changelog', label: 'Changelog', href: '/changelog/', external: true },
   { key: 'privacy', label: 'Privacy Policy', href: '/privacy/' },
