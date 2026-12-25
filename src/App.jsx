@@ -38,6 +38,7 @@ import AddTestimonialBox from './AddTestimonialBox';
 import PreMockModal from './PreMockModal';
 import RequestCertModal from './RequestCertModal';
 import FooterPolicies from './FooterPolicies';
+import HomeFaqStrip from './components/HomeFaqStrip';
 import GlobalLearnersGlobe from './GlobalLearnersGlobe';
 import { useStudyProgress, getQuestionKey } from './useStudyProgress';
 
@@ -3551,6 +3552,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
         }}
       />
 
+      {!isQuizActive && <HomeFaqStrip />}
       <FooterPolicies totalLive={totalLive} />
       <BookmarkPrompt />
       <FeedbackWidget

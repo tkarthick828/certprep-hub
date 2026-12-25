@@ -15,6 +15,7 @@
 - Interactive CLI Sandbox Labs: https://aimockcerts.com/labs/
 - 2026 Prep Platform Guide: https://aimockcerts.com/guides/ai-certification-mock-exams/
 - About Editorial Workflow: https://aimockcerts.com/about/
+- Frequently Asked Questions (FAQ): https://aimockcerts.com/faq/
 - Methodology, Quality Standards & Honest Scope: https://aimockcerts.com/methodology/
 - Public Syllabus & Audit Changelog: https://aimockcerts.com/changelog/
 

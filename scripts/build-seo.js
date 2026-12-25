@@ -174,6 +174,7 @@ ${adsenseTags ? `${adsenseTags}\n` : ''}${extraHead}
         <a href="${SITE_URL}/labs/">CLI Labs</a>
         <a href="${SITE_URL}/guides/ai-certification-mock-exams/">AI Mock Exams Guide</a>
         <a href="${SITE_URL}/about/">About</a>
+        <a href="${SITE_URL}/faq/">FAQ</a>
         <a href="${SITE_URL}/methodology/">Methodology</a>
         <a href="${SITE_URL}/changelog/">Changelog</a>
         <a href="${SITE_URL}/privacy/">Privacy Policy</a>
@@ -783,6 +784,108 @@ const policyPages = [
       </article>
     `,
   },
+  {
+    slug: 'faq',
+    title: `Frequently Asked Questions (FAQ) | ${BRAND_NAME}`,
+    description: `Answers to common questions about ${BRAND_NAME}—100% free ${catalog.length} certification mock exams, anti-guessing parity, Interactive CLI Labs, Dec 2026 updates, and study tools.`,
+    extraHead: `<script type="application/ld+json">${JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Is AI Mock Certs completely free?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: `Yes. Every certification track on ${BRAND_NAME} (aimockcerts.com) is 100% free with zero paywall—including Practice Mode, timed mock exams, diagnostic tests, flashcards, Interactive CLI Labs, cheat sheets, and interview scenarios.`,
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'How many questions are included in each certification exam track?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: `Each of our ${catalog.length} certification tracks across ${ECOSYSTEMS.length} ecosystems includes approximately 500 blueprint-weighted practice questions, paired with a 10-question baseline diagnostic, concept flashcards, and interactive CLI/config cheat sheets.`,
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'How are questions kept realistic and resistant to AI pattern-guessing?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Automated psychometric checks enforce equal option lengths across all four choices (A, B, C, D) and a balanced ~25% answer-key distribution so candidates cannot rely on LLM-style clues such as picking the longest option. Every question also includes explanations for why each of the three distractors fails.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Does AI Mock Certs include video courses or live cloud sandboxes?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'No paid video courses or hosted live cloud consoles. Instead, aimockcerts.com offers lightweight client-side simulated Interactive CLI Labs (/labs/) for kubectl, aws, and gcloud—designed to pair cleanly with free vendor hands-on tiers like AWS Free Tier, Azure Free Account, or local kind/minikube clusters.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'How often are exam syllabuses and questions updated?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'All tracks are synced with December 2026 updates and audited weekly for staleness—including rapid updates like the December 7, 2026 Anthropic Claude syllabus blueprint changes. Every update is logged on our public changelog.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Do I need to create an account to practice?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'No account is required to browse blueprints, take the 10-question baseline diagnostic, flip flashcards, use Interactive CLI Labs, or read cheat sheets. Optional sign-in syncs your quiz history and Mistake Vault progress across devices.',
+          },
+        },
+      ],
+    })}</script>`,
+    mainHtml: `
+      <article class="card">
+        <span class="badge">Last Updated: December 2026</span>
+        <h1>Frequently Asked Questions</h1>
+        <p>
+          Everything you need to know about practicing on <strong>${BRAND_NAME}</strong> (<a href="${SITE_URL}/">${SITE_URL}</a>).
+          For deeper details on our psychometric rules and audits, see our <a href="${SITE_URL}/methodology/">Methodology</a> and <a href="${SITE_URL}/changelog/">Changelog</a>.
+        </p>
+
+        <div style="display: grid; gap: 16px; margin-top: 16px;">
+          <div>
+            <h2>Is AI Mock Certs completely free?</h2>
+            <p>Yes. Every certification track on ${BRAND_NAME} (aimockcerts.com) is 100% free with zero paywall—including Practice Mode, timed mock exams, diagnostic tests, flashcards, Interactive CLI Labs, cheat sheets, and interview scenarios.</p>
+          </div>
+          <div>
+            <h2>How many questions are included in each certification exam track?</h2>
+            <p>Each of our ${catalog.length} certification tracks across ${ECOSYSTEMS.length} ecosystems includes approximately 500 blueprint-weighted practice questions, paired with a 10-question baseline diagnostic, concept flashcards, and interactive CLI/config cheat sheets.</p>
+          </div>
+          <div>
+            <h2>How are questions kept realistic and resistant to AI pattern-guessing?</h2>
+            <p>Automated psychometric checks enforce equal option lengths across all four choices (A, B, C, D) and a balanced ~25% answer-key distribution so candidates cannot rely on LLM-style clues such as picking the longest option. Every question also includes explanations for why each of the three distractors fails.</p>
+          </div>
+          <div>
+            <h2>Does AI Mock Certs include video courses or live cloud sandboxes?</h2>
+            <p>No paid video courses or hosted live cloud consoles. Instead, aimockcerts.com offers lightweight client-side simulated <a href="${SITE_URL}/labs/">Interactive CLI Labs</a> for <code>kubectl</code>, <code>aws</code>, and <code>gcloud</code>—designed to pair cleanly with free vendor hands-on tiers like AWS Free Tier, Azure Free Account, or local <code>kind</code>/<code>minikube</code> clusters.</p>
+          </div>
+          <div>
+            <h2>How often are exam syllabuses and questions updated?</h2>
+            <p>All tracks are synced with December 2026 updates and audited weekly for staleness—including rapid updates like the December 7, 2026 Anthropic Claude syllabus blueprint changes. Every update is logged on our <a href="${SITE_URL}/changelog/">public changelog</a>.</p>
+          </div>
+          <div>
+            <h2>Do I need to create an account to practice?</h2>
+            <p>No account is required to browse blueprints, take the 10-question baseline diagnostic, flip flashcards, use Interactive CLI Labs, or read cheat sheets. Optional sign-in syncs your quiz history and Mistake Vault progress across devices.</p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn-primary" href="${SITE_URL}/">Browse All ${catalog.length} Certifications</a>
+          <a class="btn-secondary" href="${SITE_URL}/labs/">Try CLI Labs</a>
+          <a class="btn-secondary" href="${SITE_URL}/methodology/">Read Methodology</a>
+        </div>
+      </article>
+    `,
+  },
 ];
 
 for (const page of policyPages) {
@@ -914,6 +1017,7 @@ const llmsTxt = [
   `- Interactive CLI Sandbox Labs: ${SITE_URL}/labs/`,
   `- 2026 Prep Platform Guide: ${guideUrl}`,
   `- About Editorial Workflow: ${SITE_URL}/about/`,
+  `- Frequently Asked Questions (FAQ): ${SITE_URL}/faq/`,
   `- Methodology, Quality Standards & Honest Scope: ${SITE_URL}/methodology/`,
   `- Public Syllabus & Audit Changelog: ${SITE_URL}/changelog/`,
   ``,
