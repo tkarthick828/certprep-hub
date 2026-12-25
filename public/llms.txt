@@ -14,6 +14,8 @@
 - Home Simulator: https://aimockcerts.com/
 - 2026 Prep Platform Guide: https://aimockcerts.com/guides/ai-certification-mock-exams/
 - About Editorial Workflow: https://aimockcerts.com/about/
+- Methodology, Quality Standards & Honest Scope: https://aimockcerts.com/methodology/
+- Public Syllabus & Audit Changelog: https://aimockcerts.com/changelog/
 
 ## Supported Certification Tracks (53)
 - [CCAO-F: Claude Certified Associate – Foundations](https://aimockcerts.com/exams/ccao-f/) — Anthropic (70 Qs, 120 mins, pass 720 / 1000)

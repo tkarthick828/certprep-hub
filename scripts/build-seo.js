@@ -173,6 +173,8 @@ ${adsenseTags ? `${adsenseTags}\n` : ''}${extraHead}
         <a href="${SITE_URL}/">Home</a>
         <a href="${SITE_URL}/guides/ai-certification-mock-exams/">AI Mock Exams Guide</a>
         <a href="${SITE_URL}/about/">About</a>
+        <a href="${SITE_URL}/methodology/">Methodology</a>
+        <a href="${SITE_URL}/changelog/">Changelog</a>
         <a href="${SITE_URL}/privacy/">Privacy Policy</a>
         <a href="${SITE_URL}/terms/">Terms of Use</a>
         <a href="${SITE_URL}/contact/">Contact</a>
@@ -453,6 +455,8 @@ const policyPages = [
         </p>
         <div class="actions">
           <a class="btn-primary" href="${SITE_URL}/">Browse All ${catalog.length} Certifications</a>
+          <a class="btn-secondary" href="${SITE_URL}/methodology/">Our Methodology</a>
+          <a class="btn-secondary" href="${SITE_URL}/changelog/">Syllabus Changelog</a>
           <a class="btn-secondary" href="${SITE_URL}/contact/">Contact Editorial Team</a>
         </div>
       </article>
@@ -611,6 +615,172 @@ const policyPages = [
       </article>
     `,
   },
+  {
+    slug: 'methodology',
+    title: `Methodology, Quality Standards & Honest Scope | ${BRAND_NAME}`,
+    description: `How ${BRAND_NAME} builds and audits ${catalog.length} free certification mock exams across ${ECOSYSTEMS.length} ecosystems—psychometric anti-guessing rules, distractor rationales, weekly syllabus audits, and honest scope.`,
+    extraHead: `<script type="application/ld+json">${JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Is AI Mock Certs completely free?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: `Yes. Every certification track on ${BRAND_NAME} (aimockcerts.com) is 100% free with zero paywall—including Practice Mode, timed mock exams, diagnostic tests, flashcards, interactive CLI cheat sheets, and interview scenarios.`,
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'How many questions are included in each certification exam track?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: `Each of our ${catalog.length} certification tracks across ${ECOSYSTEMS.length} ecosystems includes approximately 500 blueprint-weighted practice questions, paired with a 10-question baseline diagnostic, concept flashcards, and interactive CLI/config cheat sheets.`,
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'How are questions kept realistic and resistant to AI pattern-guessing?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Automated psychometric checks enforce equal option lengths across all four choices (A, B, C, D) and a balanced ~25% answer-key distribution so candidates cannot rely on LLM-style clues such as picking the longest option. Every question also includes step-by-step explanations for the correct answer and why each of the three distractors fails.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Does AI Mock Certs include video courses or live cloud sandboxes?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'No. To stay 100% free with zero paywall, aimockcerts.com does not sell full video courses or host live browser cloud sandboxes/labs. It focuses strictly on rapid scenario-based exam drills, psychometric anti-guessing checks, interactive CLI cheat sheets, and interview prep—designed to pair cleanly with free vendor hands-on tiers such as AWS Free Tier, Azure Free Account, or local kind/minikube clusters for CKA.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'How often are exam syllabuses and questions updated?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'We run automated weekly quality and syllabus staleness audits to prune outdated terminology and align blueprints rapidly—including same-month updates like the December 7, 2026 Anthropic Claude syllabus blueprint changes. Changes are documented on our public changelog.',
+          },
+        },
+      ],
+    })}</script>`,
+    mainHtml: `
+      <article class="card">
+        <span class="badge">Last Updated: December 2026</span>
+        <h1>Methodology, Quality Standards &amp; Honest Scope</h1>
+        <p>
+          <strong>${BRAND_NAME}</strong> (<a href="${SITE_URL}/">${SITE_URL}</a>) is built to be transparent about how our practice questions,
+          cheat sheets, and readiness benchmarks are engineered, audited, and scoped.
+        </p>
+
+        <h2>Question Bank Scale</h2>
+        <ul>
+          <li><strong>${catalog.length} certification tracks across ${ECOSYSTEMS.length} ecosystems</strong> (including Anthropic Claude, AWS, Microsoft Azure, Google Cloud, Salesforce, Oracle OCI, PMI, CompTIA, Databricks, GitHub, CNCF, ISC2, Cisco, and ISACA).</li>
+          <li><strong>~500 blueprint-weighted practice questions per track</strong>, plus 10-question baseline diagnostic tests, study postcards/flashcards, interactive CLI/config cheat sheets, and real-world interview prep scenarios.</li>
+        </ul>
+
+        <h2>Anti-Guessing Psychometric Rules</h2>
+        <ul>
+          <li><strong>Equal option lengths</strong> across all four choices (<code>A</code>, <code>B</code>, <code>C</code>, <code>D</code>) to prevent length-bias cues common in LLM-generated quizzes (such as the longest option always being correct).</li>
+          <li><strong>Balanced answer-key distribution</strong> (~25% per letter) checked programmatically on every bank to eliminate positional pattern guessing.</li>
+        </ul>
+
+        <h2>Full Distractor Rationales</h2>
+        <ul>
+          <li>Every question includes a step-by-step explanation for <strong>why the correct answer works</strong> under the official exam blueprint.</li>
+          <li>Each item also explains <strong>why each of the three incorrect options fails</strong>, turning wrong guesses into targeted architecture lessons.</li>
+        </ul>
+
+        <h2>Weekly Syllabus &amp; Staleness Audits</h2>
+        <ul>
+          <li>Automated weekly quality and syllabus audits check for outdated product names, deprecated flags, schema integrity, and answer-key balance.</li>
+          <li>Rapid vendor updates—such as the <strong>December 7, 2026 Anthropic Claude syllabus blueprint changes</strong>—are reflected directly in the affected banks, guides, and <a href="${SITE_URL}/changelog/">public changelog</a>.</li>
+        </ul>
+
+        <h2>What AI Mock Certs Is Not (Honest Scope)</h2>
+        <ul>
+          <li><code>aimockcerts.com</code> <strong>does not sell full video courses or host live browser cloud sandboxes/labs</strong>.</li>
+          <li>To stay 100% free with zero paywall, the platform focuses purely on rapid scenario-based exam drills, psychometric anti-guessing checks, interactive CLI cheat sheets, and interview prep.</li>
+          <li>It is designed to pair cleanly with free vendor hands-on tiers—such as <strong>AWS Free Tier</strong>, <strong>Azure Free Account</strong>, or local <strong><code>kind</code> / <code>minikube</code></strong> clusters for CKA.</li>
+        </ul>
+
+        <h2>Community Calibration (Growing Signal)</h2>
+        <ul>
+          <li>Because the platform is open-access and recently launched, score benchmarks are built organically through user readiness badges and optional pass/fail feedback rather than legacy paid-user pools.</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <div style="display: grid; gap: 14px; margin-top: 12px;">
+          <div>
+            <h3>Is AI Mock Certs completely free?</h3>
+            <p>Yes. Every certification track on ${BRAND_NAME} (aimockcerts.com) is 100% free with zero paywall—including Practice Mode, timed mock exams, diagnostic tests, flashcards, interactive CLI cheat sheets, and interview scenarios.</p>
+          </div>
+          <div>
+            <h3>How many questions are included in each certification exam track?</h3>
+            <p>Each of our ${catalog.length} certification tracks across ${ECOSYSTEMS.length} ecosystems includes approximately 500 blueprint-weighted practice questions, paired with a 10-question baseline diagnostic, concept flashcards, and interactive CLI/config cheat sheets.</p>
+          </div>
+          <div>
+            <h3>How are questions kept realistic and resistant to AI pattern-guessing?</h3>
+            <p>Automated psychometric checks enforce equal option lengths across all four choices (A, B, C, D) and a balanced ~25% answer-key distribution so candidates cannot rely on LLM-style clues such as picking the longest option. Every question also includes step-by-step explanations for the correct answer and why each of the three distractors fails.</p>
+          </div>
+          <div>
+            <h3>Does AI Mock Certs include video courses or live cloud sandboxes?</h3>
+            <p>No. To stay 100% free with zero paywall, aimockcerts.com does not sell full video courses or host live browser cloud sandboxes/labs. It focuses strictly on rapid scenario-based exam drills, psychometric anti-guessing checks, interactive CLI cheat sheets, and interview prep—designed to pair cleanly with free vendor hands-on tiers such as AWS Free Tier, Azure Free Account, or local kind/minikube clusters for CKA.</p>
+          </div>
+          <div>
+            <h3>How often are exam syllabuses and questions updated?</h3>
+            <p>We run automated weekly quality and syllabus staleness audits to prune outdated terminology and align blueprints rapidly—including same-month updates like the December 7, 2026 Anthropic Claude syllabus blueprint changes. Changes are documented on our public changelog.</p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn-primary" href="${SITE_URL}/">Browse All ${catalog.length} Certifications</a>
+          <a class="btn-secondary" href="${SITE_URL}/changelog/">View Syllabus Changelog</a>
+          <a class="btn-secondary" href="${SITE_URL}/about/">About ${BRAND_NAME}</a>
+        </div>
+      </article>
+    `,
+  },
+  {
+    slug: 'changelog',
+    title: `Public Syllabus & Audit Log (Changelog) | ${BRAND_NAME}`,
+    description: `Chronological syllabus updates, question bank audits, and new feature releases across all ${catalog.length} certification tracks on ${BRAND_NAME}.`,
+    mainHtml: `
+      <article class="card">
+        <span class="badge">Last Updated: December 2026</span>
+        <h1>Public Syllabus &amp; Audit Log</h1>
+        <p>
+          A chronological log of blueprint updates, psychometric audits, and feature releases on
+          <strong>${BRAND_NAME}</strong> (<a href="${SITE_URL}/">${SITE_URL}</a>). See our
+          <a href="${SITE_URL}/methodology/">Methodology &amp; Quality Standards</a> for how every bank is audited.
+        </p>
+
+        <h2>December 2026 — Catalog Expansion &amp; SEO Architecture</h2>
+        <ul>
+          <li>Expanded the catalog to <strong>${catalog.length} certification tracks across ${ECOSYSTEMS.length} ecosystems</strong> (including Tier 1 &amp; Tier 2 Azure tracks, CKA, CISSP, AWS MLS-C01, Cisco CCNA, ISACA CISA, and ISACA CISM), each with ~500 blueprint-weighted practice scenarios, 10-topic study guides, 1-minute cheat sheets, interactive CLI/config cards, and interview scenarios.</li>
+          <li>Published <strong>21 side-by-side comparison guides</strong> plus the <code>/compare/</code> index (22 compare pages total) with structured <code>FAQPage</code> schema and direct links to matching mock exams and cheat sheets.</li>
+          <li>Prerendered static SEO HTML pages across all routes (<code>/exams/*</code>, <code>/ecosystems/*</code>, <code>/cheatsheets/*</code>, <code>/guides/*</code>, <code>/compare/*</code>, <code>/methodology/</code>, and <code>/changelog/</code>) and updated <code>sitemap.xml</code> and <code>llms.txt</code>.</li>
+          <li>Fixed shared mobile horizontal clipping across Study Guides and Comparison tables (375px–390px viewports) with dedicated <code>overflow-x-auto</code> scroll wrappers and <code>min-w-0</code> flex/grid guards.</li>
+        </ul>
+
+        <h2>December 2026 — Claude Blueprint Sync &amp; Exam-Day Utilities</h2>
+        <ul>
+          <li>Updated <strong>Anthropic Claude</strong> certification tracks for the <strong>December 7, 2026 blueprint</strong> (including CCDV-F pacing and scenario alignment notes).</li>
+          <li>Launched <strong>Strike-Out Elimination</strong> (desktop right-click + mobile <code>×</code> toggle) to cross out eliminated distractors during timed exams.</li>
+          <li>Added the <strong>Live Pacing Coach</strong> showing per-question target pace during timed mock simulations.</li>
+          <li>Shipped the <strong>Spaced-Repetition Mistake Vault</strong> (1-day / 3-day / 7-day weak-spot resurfacing stored in <code>localStorage</code>).</li>
+          <li>Added the <strong>Exam ROI Calculator</strong>, <strong>Printable 1-Page Cram Sheets</strong> (<code>@media print</code>), and embeddable <strong>GitHub README Readiness Badges</strong> (<code>/api/badge.svg</code>).</li>
+        </ul>
+
+        <div class="actions">
+          <a class="btn-primary" href="${SITE_URL}/">Browse All ${catalog.length} Certifications</a>
+          <a class="btn-secondary" href="${SITE_URL}/methodology/">Read Our Methodology</a>
+          <a class="btn-secondary" href="${SITE_URL}/contact/">Report a Blueprint Update</a>
+        </div>
+      </article>
+    `,
+  },
 ];
 
 for (const page of policyPages) {
@@ -619,6 +789,7 @@ for (const page of policyPages) {
     title: page.title,
     description: page.description,
     canonicalUrl,
+    extraHead: page.extraHead || '',
     mainHtml: page.mainHtml,
   });
   const outDir = path.join(publicDir, page.slug);
@@ -740,6 +911,8 @@ const llmsTxt = [
   `- Home Simulator: ${SITE_URL}/`,
   `- 2026 Prep Platform Guide: ${guideUrl}`,
   `- About Editorial Workflow: ${SITE_URL}/about/`,
+  `- Methodology, Quality Standards & Honest Scope: ${SITE_URL}/methodology/`,
+  `- Public Syllabus & Audit Changelog: ${SITE_URL}/changelog/`,
   ``,
   `## Supported Certification Tracks (${catalog.length})`,
   ...catalog.map(

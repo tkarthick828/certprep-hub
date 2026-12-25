@@ -9,7 +9,7 @@ const POLICY_CONTENT = {
     icon: Info,
     body: [
       'AI Mock Certs (aimockcerts.com) is an independent certification preparation platform built for cloud engineers, AI developers, solution architects, and security practitioners.',
-      'Our question banks, blueprint weightages, and interactive study postcards cover 12 tracks across Anthropic Claude, Amazon Web Services (AWS), Google Cloud, Microsoft Azure, GitHub, and CompTIA—regularly synced against official exam guides.',
+      'Our question banks, blueprint weightages, and interactive study postcards cover 53 tracks across 14 ecosystems (Anthropic Claude, AWS, Azure, Google Cloud, Salesforce, Oracle OCI, PMI, CompTIA, Databricks, GitHub, CNCF, ISC2, Cisco, and ISACA)—regularly synced against official exam guides.',
       'Disclaimer: AI Mock Certs is an independent study resource and is not affiliated with, endorsed by, or sponsored by Anthropic, Amazon Web Services, Google, Microsoft, GitHub, or CompTIA. All certification names and trademarks belong to their respective owners.',
     ],
   },
@@ -50,6 +50,8 @@ const POLICY_CONTENT = {
 
 const POLICY_LINKS = [
   { key: 'about', label: 'About', href: '/about/' },
+  { key: 'methodology', label: 'Methodology', href: '/methodology/', external: true },
+  { key: 'changelog', label: 'Changelog', href: '/changelog/', external: true },
   { key: 'privacy', label: 'Privacy Policy', href: '/privacy/' },
   { key: 'terms', label: 'Terms of Use', href: '/terms/' },
   { key: 'contact', label: 'Contact', href: '/contact/' },
@@ -87,7 +89,7 @@ export default function FooterPolicies({ totalLive = 0 }) {
                 key={item.key}
                 href={item.href}
                 onClick={(e) => {
-                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                  if (!item.external && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                     e.preventDefault();
                     setActivePolicy(item.key);
                   }
