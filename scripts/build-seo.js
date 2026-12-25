@@ -51,6 +51,68 @@ const examsOutDir = path.join(publicDir, 'exams');
 
 const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf-8'));
 
+const EXAM_TO_LABS = {
+  cka: [{ slug: 'cka-pod-debug', label: 'CKA Pod Debug CLI Lab (kubectl)' }],
+  'saa-c03': [{ slug: 'aws-s3-cli', label: 'AWS S3 Versioning CLI Lab (aws)' }],
+  'dva-c03': [{ slug: 'aws-s3-cli', label: 'AWS S3 Versioning CLI Lab (aws)' }],
+  'gcp-ace': [{ slug: 'gcp-iam-cli', label: 'GCP IAM Binding CLI Lab (gcloud)' }],
+  'gcp-pca': [{ slug: 'gcp-iam-cli', label: 'GCP IAM Binding CLI Lab (gcloud)' }],
+};
+
+const COMPARE_PAIRS = [
+  ['ccdv-f', 'cca-f'],
+  ['cca-f', 'ccar-p'],
+  ['aif-c01', 'ai-103'],
+  ['saa-c03', 'sap-c02'],
+  ['saa-c03', 'az-104'],
+  ['az-104', 'az-305'],
+  ['gcp-ace', 'gcp-pca'],
+  ['pmp', 'pmi-cpmai'],
+  ['sf-admin', 'sf-app-builder'],
+  ['clf-c02', 'az-900'],
+  ['dva-c03', 'dop-c02'],
+  ['scs-c02', 'az-500'],
+  ['gh-300', 'ccdv-f'],
+  ['oci-foundations', 'oci-genai'],
+  ['sy0-701', 'scs-c02'],
+  ['sf-pd1', 'sf-agentforce'],
+];
+
+function getMatchingLabs(examIds) {
+  const seen = new Set();
+  const out = [];
+  for (const id of examIds) {
+    for (const lab of EXAM_TO_LABS[id] || []) {
+      if (!seen.has(lab.slug)) {
+        seen.add(lab.slug);
+        out.push(lab);
+      }
+    }
+  }
+  return out;
+}
+
+function getCompareLinksForCert(certId) {
+  const seen = new Set();
+  const out = [];
+  for (const rc of RICH_COMPARISONS) {
+    if (rc.idA === certId || rc.idB === certId) {
+      seen.add(rc.slug);
+      out.push({ slug: rc.slug, label: `Compare: ${rc.heading.replace(/ \(2026\).*/, '')}` });
+    }
+  }
+  for (const [idA, idB] of COMPARE_PAIRS) {
+    if (idA === certId || idB === certId) {
+      const slug = `${idA}-vs-${idB}`;
+      if (!seen.has(slug)) {
+        seen.add(slug);
+        out.push({ slug, label: `Compare: ${idA.toUpperCase()} vs ${idB.toUpperCase()}` });
+      }
+    }
+  }
+  return out;
+}
+
 fs.mkdirSync(examsOutDir, { recursive: true });
 
 function readEnvFile(filePath) {
@@ -418,11 +480,17 @@ for (const cert of catalog) {
         <div class="actions">
           <a class="btn-primary" href="${appDeepLink}">Launch ${escapeHtml(cert.code)} Practice &amp; Timed Exam</a>
           <a class="btn-secondary" href="${preMockLink}">Take 10-Question Pre-Mock</a>
+          ${getMatchingLabs([cert.id])
+            .map(
+              (lab) =>
+                `<a class="btn-secondary" href="${SITE_URL}/labs/${lab.slug}/">Try ${escapeHtml(lab.label)} →</a>`
+            )
+            .join('\n          ')}
         </div>
       </article>
       ${sampleHtml}
       <section class="card">
-        <h2>Explore Related Certification Tracks</h2>
+        <h2>Explore Related Certification Tracks &amp; Guides</h2>
         <div class="related-grid">
           ${relatedCerts
             .map(
@@ -430,14 +498,20 @@ for (const cert of catalog) {
                 `<a class="related-link" href="${SITE_URL}/exams/${encodeURIComponent(rel.id)}/">${escapeHtml(rel.code)} · ${escapeHtml(rel.title)}</a>`
             )
             .join('\n          ')}
-          ${RICH_COMPARISONS.filter((rc) => rc.idA === cert.id || rc.idB === cert.id)
+          ${getCompareLinksForCert(cert.id)
             .map(
-              (rc) =>
-                `<a class="related-link" href="${SITE_URL}/compare/${rc.slug}/">Compare: ${escapeHtml(rc.heading.replace(/ \(2026\).*/, ''))}</a>`
+              (cl) =>
+                `<a class="related-link" href="${SITE_URL}/compare/${cl.slug}/">${escapeHtml(cl.label)}</a>`
+            )
+            .join('\n          ')}
+          ${getMatchingLabs([cert.id])
+            .map(
+              (lab) =>
+                `<a class="related-link" href="${SITE_URL}/labs/${lab.slug}/">Interactive Lab: ${escapeHtml(lab.label)}</a>`
             )
             .join('\n          ')}
         </div>
-        <p style="margin-top: 14px; font-size: 13px; color: #475569;">Last verified: ${escapeHtml(lastmod)} · Spot an objective change? Email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
+        <p style="margin-top: 14px; font-size: 13px; color: #475569;">Last verified: ${escapeHtml(lastmod)} · <a href="${SITE_URL}/methodology/" style="color:#047857;font-weight:600;">How these questions are built &amp; audited</a> · Spot an objective change? Email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
       </section>
   `;
 
@@ -1163,25 +1237,6 @@ fs.writeFileSync(
   'utf-8'
 );
 
-const COMPARE_PAIRS = [
-  ['ccdv-f', 'cca-f'],
-  ['cca-f', 'ccar-p'],
-  ['aif-c01', 'ai-103'],
-  ['saa-c03', 'sap-c02'],
-  ['saa-c03', 'az-104'],
-  ['az-104', 'az-305'],
-  ['gcp-ace', 'gcp-pca'],
-  ['pmp', 'pmi-cpmai'],
-  ['sf-admin', 'sf-app-builder'],
-  ['clf-c02', 'az-900'],
-  ['dva-c03', 'dop-c02'],
-  ['scs-c02', 'az-500'],
-  ['gh-300', 'ccdv-f'],
-  ['oci-foundations', 'oci-genai'],
-  ['sy0-701', 'scs-c02'],
-  ['sf-pd1', 'sf-agentforce'],
-];
-
 const certById = new Map(catalog.map((c) => [c.id, c]));
 const richBySlug = new Map(RICH_COMPARISONS.map((r) => [r.slug, r]));
 const compareUrls = [];
@@ -1263,9 +1318,15 @@ for (const rc of RICH_COMPARISONS) {
         ${faqsHtml}
 
         <div class="actions">
-          <a class="btn-primary" href="${SITE_URL}/exams/${rc.idA}/">Practice ${escapeHtml(rc.idA.toUpperCase())} Mock Exam →</a>
+          <a class="btn-primary" href="${SITE_URL}/exams/${rc.idA}/">Practice ${escapeHtml(rc.idA.toUpperCase())} Free →</a>
           <a class="btn-secondary" href="${SITE_URL}/cheatsheets/${rc.idA}/">${escapeHtml(rc.idA.toUpperCase())} Cheat Sheet</a>
-          ${rc.idB !== rc.idA ? `<a class="btn-primary" href="${SITE_URL}/exams/${rc.idB}/">Practice ${escapeHtml(rc.idB.toUpperCase())} Mock Exam →</a>\n          <a class="btn-secondary" href="${SITE_URL}/cheatsheets/${rc.idB}/">${escapeHtml(rc.idB.toUpperCase())} Cheat Sheet</a>` : ''}
+          ${rc.idB !== rc.idA ? `<a class="btn-primary" href="${SITE_URL}/exams/${rc.idB}/">Practice ${escapeHtml(rc.idB.toUpperCase())} Free →</a>\n          <a class="btn-secondary" href="${SITE_URL}/cheatsheets/${rc.idB}/">${escapeHtml(rc.idB.toUpperCase())} Cheat Sheet</a>` : ''}
+          ${getMatchingLabs([rc.idA, rc.idB])
+            .map(
+              (lab) =>
+                `<a class="btn-secondary" href="${SITE_URL}/labs/${lab.slug}/">Try ${escapeHtml(lab.label)} →</a>`
+            )
+            .join('\n          ')}
         </div>
         ${renderMaintainerCard()}
       </article>
@@ -1321,10 +1382,16 @@ for (const [idA, idB] of COMPARE_PAIRS) {
         </table>
         </div>
         <div class="actions">
-          <a class="btn-primary" href="${SITE_URL}/exams/${a.id}/">Practice ${a.code} Mock Exam →</a>
+          <a class="btn-primary" href="${SITE_URL}/exams/${a.id}/">Practice ${a.code} Free →</a>
           <a class="btn-secondary" href="${SITE_URL}/cheatsheets/${a.id}/">${a.code} Cheat Sheet</a>
-          <a class="btn-primary" href="${SITE_URL}/exams/${b.id}/">Practice ${b.code} Mock Exam →</a>
+          <a class="btn-primary" href="${SITE_URL}/exams/${b.id}/">Practice ${b.code} Free →</a>
           <a class="btn-secondary" href="${SITE_URL}/cheatsheets/${b.id}/">${b.code} Cheat Sheet</a>
+          ${getMatchingLabs([a.id, b.id])
+            .map(
+              (lab) =>
+                `<a class="btn-secondary" href="${SITE_URL}/labs/${lab.slug}/">Try ${escapeHtml(lab.label)} →</a>`
+            )
+            .join('\n          ')}
         </div>
         ${renderMaintainerCard()}
       </article>
@@ -1355,6 +1422,63 @@ fs.writeFileSync(
   }),
   'utf-8'
 );
+
+// 3b-2. Generate static HTML for /labs/ and /labs/:slug/
+const labsIndexPath = path.join(publicDir, 'data', 'labs', 'index.json');
+if (fs.existsSync(labsIndexPath)) {
+  const labsList = JSON.parse(fs.readFileSync(labsIndexPath, 'utf-8'));
+  const labsOutDir = path.join(publicDir, 'labs');
+  fs.mkdirSync(labsOutDir, { recursive: true });
+  fs.writeFileSync(
+    path.join(labsOutDir, 'index.html'),
+    renderStaticShell({
+      title: `Interactive CLI Sandbox Labs (kubectl, aws, gcloud) | ${BRAND_NAME}`,
+      description: `Practice real kubectl, aws, and gcloud certification exam commands right in your browser—100% client-side, zero backend cost, free forever.`,
+      canonicalUrl: `${SITE_URL}/labs/`,
+      mainHtml: `
+        <article class="card">
+          <span class="meta-badge">100% Client-Side • Zero Backend</span>
+          <h1>Interactive CLI Sandbox Labs</h1>
+          <p>Run simulated <code>kubectl</code>, <code>aws</code>, and <code>gcloud</code> commands in your browser with live task checklists, flag-order-independent validation, and built-in hints.</p>
+          <ul>
+            ${labsList.map((l) => `<li><a href="${SITE_URL}/labs/${encodeURIComponent(l.slug)}/"><strong>${escapeHtml(l.examCode)}: ${escapeHtml(l.title)}</strong></a> — ${escapeHtml(l.summary)}</li>`).join('\n            ')}
+          </ul>
+          ${renderMaintainerCard()}
+        </article>
+      `,
+    }),
+    'utf-8'
+  );
+
+  for (const lab of labsList) {
+    const labDir = path.join(labsOutDir, lab.slug);
+    fs.mkdirSync(labDir, { recursive: true });
+    const matchCert = catalog.find((c) => c.code.toLowerCase() === lab.examCode.toLowerCase());
+    fs.writeFileSync(
+      path.join(labDir, 'index.html'),
+      renderStaticShell({
+        title: `${lab.examCode} CLI Lab: ${lab.title} | ${BRAND_NAME}`,
+        description: lab.summary,
+        canonicalUrl: `${SITE_URL}/labs/${lab.slug}/`,
+        mainHtml: `
+          <article class="card">
+            <span class="meta-badge">${escapeHtml(lab.vendor)} · ${escapeHtml(lab.examCode)}</span>
+            <h1>${escapeHtml(lab.title)}</h1>
+            <p>${escapeHtml(lab.summary)}</p>
+            <p><strong>Commands practiced:</strong> ${(lab.commandsPreview || []).map((c) => `<code>${escapeHtml(c)}</code>`).join(' · ')}</p>
+            <div class="actions">
+              <a class="btn-primary" href="${SITE_URL}/labs/${encodeURIComponent(lab.slug)}/">Open Interactive Terminal →</a>
+              ${matchCert ? `<a class="btn-secondary" href="${SITE_URL}/exams/${encodeURIComponent(matchCert.id)}/">Practice ${escapeHtml(matchCert.code)} Free →</a>` : ''}
+              <a class="btn-secondary" href="${SITE_URL}/labs/">All CLI Labs</a>
+            </div>
+            ${renderMaintainerCard()}
+          </article>
+        `,
+      }),
+      'utf-8'
+    );
+  }
+}
 
 // 3c. Generate static HTML for /guides/, /ecosystems/:slug/, /cheatsheets/, and /cheatsheets/:slug/
 const guidesIndexDir = path.join(publicDir, 'guides');
@@ -1498,6 +1622,10 @@ const urlEntries = [
   `  <url>\n    <loc>${SITE_URL}/</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>`,
   `  <url>\n    <loc>${SITE_URL}/puzzles/</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.9</priority>\n  </url>`,
   `  <url>\n    <loc>${SITE_URL}/labs/</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>`,
+  ...['cka-pod-debug', 'aws-s3-cli', 'gcp-iam-cli'].map(
+    (labSlug) =>
+      `  <url>\n    <loc>${SITE_URL}/labs/${labSlug}/</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>`
+  ),
   `  <url>\n    <loc>${SITE_URL}/compare/</loc>\n    <lastmod>${latestSiteDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`,
   ...compareUrls.map(
     (loc) =>

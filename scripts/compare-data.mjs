@@ -126,7 +126,7 @@ export const RICH_COMPARISONS = [
     slug: 'ccdv-f-vs-ccar-f',
     ecosystem: 'Anthropic Claude',
     idA: 'ccdv-f',
-    idB: 'ccar-f',
+    idB: 'cca-f',
     title: 'CCDV-F vs CCAR-F (2026): Developer vs Architect + Free Practice | AI Mock Certs',
     description:
       'Compare Anthropic Claude CCDV-F vs CCAR-F (2026) including the Dec 7 v1.1 CCDV-F pacing & scenario update notes. 100% free mock exams & prompt cheat sheets.',
