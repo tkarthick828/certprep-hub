@@ -1503,7 +1503,7 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                   </div>
 
                   <p className="text-xs sm:text-sm text-emerald-200/80 leading-relaxed max-w-xl">
-                    Sit blueprint-weighted timed exams, flip 140+ interactive concept postcards, and benchmark your baseline in 10 questions before booking your exam.
+                    Sit blueprint-weighted timed exams, flip 530+ interactive concept postcards, and benchmark your baseline in 10 questions before booking your exam.
                   </p>
 
                   {/* Search + 10-Question Pre-Mock + Request Certificate CTA Row */}
@@ -1654,12 +1654,12 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                   </div>
                 </div>
 
-                {/* Right Global Readiness & Track Radar Card (5 cols) */}
-                <div className="lg:col-span-5 min-w-0 bg-emerald-950/75 backdrop-blur-md border border-emerald-800/90 rounded-2xl p-5 space-y-4 shadow-inner">
-                  <div className="flex items-center justify-between gap-2">
+                {/* Right 2026 Feature & Trust Bento Card (5 cols) */}
+                <div className="lg:col-span-5 min-w-0 bg-emerald-950/75 backdrop-blur-md border border-emerald-800/90 rounded-2xl p-5 space-y-3.5 shadow-inner">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                      <Globe2 className="w-4 h-4 text-emerald-400" />
-                      {user ? `${displayName}'s Readiness Radar` : 'Global Candidate Tracks'}
+                      <Sparkles className="w-4 h-4 text-amber-300 shrink-0" />
+                      {user ? `${displayName}'s Readiness Radar` : '2026 Features & Trust'}
                     </span>
                     {user && dailyMetrics ? (
                       <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-950 bg-amber-300 px-2.5 py-0.5 rounded-full shrink-0">
@@ -1667,45 +1667,110 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                         {dailyMetrics.streak}d Streak
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 text-[10px] font-mono text-emerald-300">
-                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                        DEC 2026 SYNCED
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-900/90 border border-emerald-700 px-2.5 py-0.5 text-[10px] font-mono font-semibold text-emerald-200">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                        Synced Dec 2026 • All {catalog.length || 53} Exams
                       </span>
                     )}
                   </div>
 
-                  {/* Dynamic All-Vendor Track Radar Grid */}
+                  {/* 2x2 Feature & Trust Bento Grid */}
                   <div
-                    data-testid="global-tracks-card"
-                    className="relative rounded-xl bg-[#040E0A] border border-emerald-900/90 p-3.5 overflow-hidden"
+                    data-testid="hero-feature-bento"
+                    className="grid grid-cols-1 sm:grid-cols-2 gap-2.5"
                   >
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 opacity-25"
-                      style={{
-                        backgroundImage:
-                          'radial-gradient(#34d399 1px, transparent 1px)',
-                        backgroundSize: '12px 12px',
+                    <a
+                      href="/labs/"
+                      onClick={(e) => {
+                        if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                          e.preventDefault();
+                          if (!confirmLeaveActiveQuiz()) return;
+                          setActiveTab('labs');
+                          setSelectedCert(null);
+                          setMode(null);
+                          window.history.pushState({}, '', '/labs/');
+                        }
                       }}
-                    />
-                    <div className="relative grid grid-cols-2 gap-2 text-[11px] font-mono">
-                      {globalVendorStats.map((item) => (
-                        <button
-                          key={item.provider}
-                          type="button"
-                          onClick={() => {
-                            setSelectedVendor(item.provider);
-                            scrollToCatalog();
-                          }}
-                          className={`text-left px-2.5 py-1.5 rounded-lg bg-emerald-950/90 border border-emerald-800 ${item.hoverClass} flex items-center justify-between gap-1.5 transition cursor-pointer`}
-                        >
-                          <span className={`${item.colorClass} font-bold truncate`}>{item.label}</span>
-                          <span className="text-white font-extrabold shrink-0">
-                            {item.count} {item.count === 1 ? 'Cert' : 'Certs'}
-                          </span>
-                        </button>
-                      ))}
-                    </div>
+                      className="group rounded-xl bg-[#040E0A] border border-emerald-800/90 hover:border-emerald-400 p-3 transition flex flex-col gap-1 min-w-0"
+                    >
+                      <div className="flex items-center justify-between gap-1.5">
+                        <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-300 group-hover:text-white">
+                          <Terminal className="w-3.5 h-3.5 shrink-0" />
+                          Interactive CLI Labs
+                        </span>
+                        <span className="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded bg-emerald-900 text-amber-300 shrink-0">
+                          New
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-emerald-100/75 leading-snug">
+                        Run <code className="font-mono text-emerald-300">kubectl</code>, <code className="font-mono text-emerald-300">aws</code> &amp; <code className="font-mono text-emerald-300">gcloud</code> in-browser.
+                      </p>
+                    </a>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!confirmLeaveActiveQuiz()) return;
+                        setActiveTab('certs');
+                        setSelectedCert(null);
+                        setMode(null);
+                        scrollToCatalog();
+                      }}
+                      className="text-left group rounded-xl bg-[#040E0A] border border-emerald-800/90 hover:border-amber-400/70 p-3 transition flex flex-col gap-1 min-w-0 cursor-pointer"
+                    >
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-300 group-hover:text-white">
+                        <Target className="w-3.5 h-3.5 shrink-0" />
+                        Strike-Out &amp; Pacing
+                      </span>
+                      <p className="text-[11px] text-emerald-100/75 leading-snug">
+                        Eliminate distractors (right-click / ×) with a live per-Q pace coach.
+                      </p>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!confirmLeaveActiveQuiz()) return;
+                        setActiveTab('guides');
+                        setSelectedCert(null);
+                        setMode(null);
+                      }}
+                      className="text-left group rounded-xl bg-[#040E0A] border border-emerald-800/90 hover:border-sky-400/70 p-3 transition flex flex-col gap-1 min-w-0 cursor-pointer"
+                    >
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-sky-300 group-hover:text-white">
+                        <RotateCcw className="w-3.5 h-3.5 shrink-0" />
+                        Mistake Vault &amp; Cards
+                      </span>
+                      <p className="text-[11px] text-emerald-100/75 leading-snug">
+                        1d / 3d / 7d spaced repetition plus 530+ study flashcards.
+                      </p>
+                    </button>
+
+                    <a
+                      href="/methodology/"
+                      className="group rounded-xl bg-[#040E0A] border border-emerald-800/90 hover:border-emerald-400 p-3 transition flex flex-col gap-1 min-w-0"
+                    >
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-300 group-hover:text-white">
+                        <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+                        Methodology &amp; Audit
+                      </span>
+                      <p className="text-[11px] text-emerald-100/75 leading-snug">
+                        ~500 Qs/track, anti-guessing parity, synced with Dec 2026 blueprints.
+                      </p>
+                    </a>
+                  </div>
+
+                  {/* Subtle Sync Strip */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] pt-0.5">
+                    <span className="text-emerald-200/80 font-medium">
+                      Synced with Dec 2026 updates for all {catalog.length || 53} exams
+                    </span>
+                    <a
+                      href="/changelog/"
+                      className="text-amber-300 hover:text-amber-200 font-bold whitespace-nowrap"
+                    >
+                      View Changelog →
+                    </a>
                   </div>
 
                   {user ? (
