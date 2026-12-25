@@ -3,6 +3,42 @@ import path from 'node:path';
 import { STUDY_DECKS } from '../src/studyDecksData.js';
 import { RICH_COMPARISONS } from './compare-data.mjs';
 import { ECOSYSTEMS } from '../src/data/ecosystems.js';
+import { MAINTAINER } from '../src/data/maintainer.js';
+
+const AUTHOR_PERSON_SCHEMA = {
+  '@type': 'Person',
+  name: MAINTAINER.name,
+  jobTitle: MAINTAINER.role,
+  sameAs: [MAINTAINER.githubUrl, MAINTAINER.linkedinUrl],
+};
+
+function renderMaintainerCard() {
+  return `<aside aria-label="Site maintainer" style="margin-top:20px;padding:12px 14px;border:1px solid #d1fae5;border-radius:12px;background:#f0fdf4;color:#064e3b;font-size:13px;line-height:1.45;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;box-sizing:border-box;max-width:100%;">
+        <span style="min-width:0;overflow-wrap:anywhere;">Maintained by <strong>${escapeHtml(MAINTAINER.name)}</strong> — ${escapeHtml(MAINTAINER.role)} · ${escapeHtml(MAINTAINER.credential)}</span>
+        <span style="display:inline-flex;flex-wrap:wrap;gap:12px;font-weight:700;white-space:nowrap;">
+          <a href="${escapeHtml(MAINTAINER.githubUrl)}" target="_blank" rel="noopener noreferrer" style="color:#047857;text-decoration:none;">GitHub ↗</a>
+          <a href="${escapeHtml(MAINTAINER.linkedinUrl)}" target="_blank" rel="noopener noreferrer" style="color:#047857;text-decoration:none;">LinkedIn ↗</a>
+        </span>
+      </aside>`;
+}
+
+const QUICK_VERDICTS = {
+  'gh-300-vs-ccdv-f':
+    'Choose GitHub Copilot (GH-300) if your team already works inside GitHub and wants faster validation of IDE autocomplete, chat, and enterprise Copilot governance. Choose Claude Certified Developer – Foundations (CCDV-F) if you build production LLM applications directly on the Anthropic Messages API, prompt caching, tool use, and MCP. Developers building AI products often take GH-300 first, then CCDV-F.',
+  'pmp-vs-pmi-cpmai':
+    'Choose PMP for broad, industry-agnostic project and program leadership across Predictive, Agile, and Hybrid teams—it remains the strongest baseline credential for general PM hiring. Choose PMI-CPMAI if you specifically manage AI/ML delivery, data readiness, model drift, and trustworthy AI governance. If you are targeting senior AI Program Manager roles in 2026, earn PMP first and add PMI-CPMAI second.',
+  'gcp-ace-vs-gcp-pca':
+    'Choose Google Cloud Associate Cloud Engineer (GCP-ACE) if you are newer to GCP and want hands-on console and gcloud CLI fluency across Compute Engine, GKE, IAM, and VPCs. Choose Professional Cloud Architect (GCP-PCA) once you can design resilient, multi-region architectures with SLA, security, and cost trade-offs using case studies. Most candidates take GCP-ACE first, then step up to GCP-PCA.',
+};
+
+function renderQuickVerdict(slug) {
+  const verdict = QUICK_VERDICTS[slug];
+  if (!verdict) return '';
+  return `<div role="note" aria-label="Quick Verdict" style="margin:14px 0 18px;padding:14px 16px;border-left:4px solid #047857;border-radius:10px;background:#ecfdf5;color:#064e3b;font-size:14px;line-height:1.55;box-sizing:border-box;max-width:100%;overflow-wrap:anywhere;">
+        <strong style="display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:#065f46;margin-bottom:4px;">Quick Verdict</strong>
+        ${escapeHtml(verdict)}
+      </div>`;
+}
 
 const SITE_URL = 'https://aimockcerts.com';
 const BRAND_NAME = 'AI Mock Certs';
@@ -463,6 +499,7 @@ const policyPages = [
           <a class="btn-secondary" href="${SITE_URL}/changelog/">Syllabus Changelog</a>
           <a class="btn-secondary" href="${SITE_URL}/contact/">Contact Editorial Team</a>
         </div>
+        ${renderMaintainerCard()}
       </article>
     `,
   },
@@ -750,6 +787,7 @@ const policyPages = [
           <a class="btn-secondary" href="${SITE_URL}/changelog/">View Syllabus Changelog</a>
           <a class="btn-secondary" href="${SITE_URL}/about/">About ${BRAND_NAME}</a>
         </div>
+        ${renderMaintainerCard()}
       </article>
     `,
   },
@@ -940,7 +978,7 @@ const guideArticleSchema = {
   headline: 'AI & Cloud Certification Mock Exams Platform Guide (2026)',
   description: `How AI Mock Certs provides free blueprint-weighted mock exams, distractor rationales, ${totalStudyCards} study flashcards, and 60-second cheat sheets across ${catalog.length} AI, Cloud, Data & Security tracks.`,
   dateModified: latestSiteDate,
-  author: { '@type': 'Organization', name: BRAND_NAME, url: SITE_URL },
+  author: AUTHOR_PERSON_SCHEMA,
   publisher: { '@type': 'Organization', name: BRAND_NAME, url: SITE_URL },
   mainEntityOfPage: guideUrl,
 };
@@ -1168,24 +1206,38 @@ for (const rc of RICH_COMPARISONS) {
     .map((f) => `<details open><summary>${escapeHtml(f.q)}</summary><p>${escapeHtml(f.a)}</p></details>`)
     .join('\n        ');
 
+  const compArticleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: rc.heading,
+    description: rc.description,
+    dateModified: latestSiteDate,
+    author: AUTHOR_PERSON_SCHEMA,
+    publisher: { '@type': 'Organization', name: BRAND_NAME, url: SITE_URL },
+    mainEntityOfPage: loc,
+  };
+
   const compHtml = renderStaticShell({
     title: rc.title,
     description: rc.description,
     canonicalUrl: loc,
-    extraHead: `    <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>\n`,
+    extraHead: `    <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>\n    <script type="application/ld+json">${JSON.stringify(compArticleSchema)}</script>\n`,
     mainHtml: `
       <article class="card">
         <span class="meta-badge">2026 Certification Comparison · ${escapeHtml(rc.ecosystem)}</span>
         <h1>${escapeHtml(rc.heading)}</h1>
+        ${renderQuickVerdict(rc.slug)}
         <p>${escapeHtml(rc.intro)}</p>
 
         <h2>Side-by-Side Comparison</h2>
+        <div style="width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;">
         <table>
           <thead><tr><th>Metric</th><th>${escapeHtml(rc.rows[0][1])}</th><th>${escapeHtml(rc.rows[0][2])}</th></tr></thead>
           <tbody>
             ${rowsHtml}
           </tbody>
         </table>
+        </div>
 
         <h2>Key Decision Rules</h2>
         <ul>
@@ -1200,6 +1252,7 @@ for (const rc of RICH_COMPARISONS) {
           <a class="btn-secondary" href="${SITE_URL}/cheatsheets/${rc.idA}/">${escapeHtml(rc.idA.toUpperCase())} Cheat Sheet</a>
           ${rc.idB !== rc.idA ? `<a class="btn-primary" href="${SITE_URL}/exams/${rc.idB}/">Practice ${escapeHtml(rc.idB.toUpperCase())} Mock Exam →</a>\n          <a class="btn-secondary" href="${SITE_URL}/cheatsheets/${rc.idB}/">${escapeHtml(rc.idB.toUpperCase())} Cheat Sheet</a>` : ''}
         </div>
+        ${renderMaintainerCard()}
       </article>
     `,
   });
@@ -1219,14 +1272,28 @@ for (const [idA, idB] of COMPARE_PAIRS) {
   compareUrls.push(loc);
   addCompareCard(a.provider, `<li><a href="/compare/${slug}/">${a.code} vs ${b.code}: ${a.title} vs ${b.title}</a></li>`);
 
+  const stdCompArticleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: `${a.code} vs ${b.code}: Which Certification Should You Take?`,
+    description: `Side-by-side comparison of ${a.code} vs ${b.code}: exam questions, duration, pass mark, domain weights, and 100% free 500-question mock exams.`,
+    dateModified: latestSiteDate,
+    author: AUTHOR_PERSON_SCHEMA,
+    publisher: { '@type': 'Organization', name: BRAND_NAME, url: SITE_URL },
+    mainEntityOfPage: loc,
+  };
+
   const compHtml = renderStaticShell({
     title: `${a.code} vs ${b.code} (2026) — ${a.title} vs ${b.title} + Free Practice | ${BRAND_NAME}`,
     description: `Side-by-side comparison of ${a.code} vs ${b.code}: exam questions, duration, pass mark, domain weights, and 100% free 500-question mock exams.`,
     canonicalUrl: loc,
+    extraHead: `    <script type="application/ld+json">${JSON.stringify(stdCompArticleSchema)}</script>\n`,
     mainHtml: `
       <article class="card">
         <h1>${a.code} vs ${b.code}: Which Certification Should You Take?</h1>
+        ${renderQuickVerdict(slug)}
         <p>Compare <strong>${a.title} (${a.code})</strong> and <strong>${b.title} (${b.code})</strong> side by side.</p>
+        <div style="width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;">
         <table>
           <thead><tr><th>Metric</th><th>${a.code}</th><th>${b.code}</th></tr></thead>
           <tbody>
@@ -1237,12 +1304,14 @@ for (const [idA, idB] of COMPARE_PAIRS) {
             <tr><td>Top Domain</td><td>${a.domains?.[0]?.name || ''} (${a.domains?.[0]?.weight || 0}%)</td><td>${b.domains?.[0]?.name || ''} (${b.domains?.[0]?.weight || 0}%)</td></tr>
           </tbody>
         </table>
+        </div>
         <div class="actions">
           <a class="btn-primary" href="${SITE_URL}/exams/${a.id}/">Practice ${a.code} Mock Exam →</a>
           <a class="btn-secondary" href="${SITE_URL}/cheatsheets/${a.id}/">${a.code} Cheat Sheet</a>
           <a class="btn-primary" href="${SITE_URL}/exams/${b.id}/">Practice ${b.code} Mock Exam →</a>
           <a class="btn-secondary" href="${SITE_URL}/cheatsheets/${b.id}/">${b.code} Cheat Sheet</a>
         </div>
+        ${renderMaintainerCard()}
       </article>
     `,
   });
@@ -1265,6 +1334,7 @@ fs.writeFileSync(
         <h1>Compare ${catalog.length} Cloud, AI &amp; Security Certifications (2026)</h1>
         <p>Side-by-side comparisons grouped by ecosystem—covering exam format, costs, key domains, decision rules, and direct links to 100% free mock exams and interactive cheat sheets.</p>
         ${groupedCompareHtml}
+        ${renderMaintainerCard()}
       </article>
     `,
   }),
@@ -1288,6 +1358,7 @@ fs.writeFileSync(
         <ul>
           ${catalog.map((c) => `<li><a href="${SITE_URL}/exams/${encodeURIComponent(c.id)}/"><strong>${escapeHtml(c.code)}</strong> — ${escapeHtml(c.title)} (${escapeHtml(c.provider)})</a></li>`).join('\n          ')}
         </ul>
+        ${renderMaintainerCard()}
       </article>
     `,
   }),
@@ -1366,7 +1437,7 @@ for (const cert of catalog) {
     headline: `${cert.code} Interactive CLI Cheat Sheet & Interview Prep (2026)`,
     description: `CLI commands, config snippets, exam traps, and real-world production interview scenarios for ${cert.title} (${cert.code}).`,
     dateModified: latestSiteDate,
-    author: { '@type': 'Organization', name: BRAND_NAME, url: SITE_URL },
+    author: AUTHOR_PERSON_SCHEMA,
     mainEntityOfPage: csUrl,
   };
   const itemsHtml = (track?.interactiveItems || [])
