@@ -755,8 +755,23 @@ const policyPages = [
 
         <h2>Community Calibration (Growing Signal)</h2>
         <ul>
-          <li>Because the platform is open-access and recently launched, score benchmarks are built organically through user readiness badges and optional pass/fail feedback rather than legacy paid-user pools.</li>
+          <li>Because the platform is open-access and recently launched, score benchmarks are built organically through user readiness badges and optional anonymous pass/fail check-ins rather than legacy paid-user pools.</li>
         </ul>
+        <div id="calibration-pulse-summary" style="display:none;margin:10px 0 18px;padding:10px 14px;border:1px solid #d1fae5;border-radius:10px;background:#ecfdf5;color:#065f46;font-size:13px;font-weight:600;"></div>
+        <script>
+          (function () {
+            fetch('/api/calibration')
+              .then(function (r) { return r.ok ? r.json() : null; })
+              .then(function (d) {
+                if (!d || typeof d.total !== 'number' || d.total < (d.minDisplayThreshold || 5)) return;
+                var el = document.getElementById('calibration-pulse-summary');
+                if (!el) return;
+                el.textContent = 'Community calibration is growing — ' + d.total + ' anonymous check-ins logged.';
+                el.style.display = 'block';
+              })
+              .catch(function () {});
+          })();
+        </script>
 
         <h2>Frequently Asked Questions</h2>
         <div style="display: grid; gap: 14px; margin-top: 12px;">

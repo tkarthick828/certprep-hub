@@ -42,7 +42,8 @@ export default {
     const { pathname } = url;
 
     if (pathname === '/api/badge.svg') {
-      const cert = (url.searchParams.get('cert') || 'CERT').replace(/[^a-zA-Z0-9\-_+ ]/g, '').slice(0, 18);
+      const rawCert = url.searchParams.get('cert') || url.searchParams.get('exam') || 'CERT';
+      const cert = rawCert.replace(/[^a-zA-Z0-9\-_+ ]/g, '').slice(0, 18);
       const status = (url.searchParams.get('status') || 'Exam Ready').replace(/[^a-zA-Z0-9 %\-+]/g, '').slice(0, 20);
       const scoreRaw = Number(url.searchParams.get('score'));
       const rightText = Number.isFinite(scoreRaw) && scoreRaw > 0 && scoreRaw <= 100
@@ -71,6 +72,171 @@ export default {
           'Content-Type': 'image/svg+xml; charset=utf-8',
           'Cache-Control': 'public, max-age=3600, s-maxage=86400',
           'Access-Control-Allow-Origin': '*',
+        },
+      });
+    }
+
+    if (pathname === '/api/calibration' || pathname === '/api/calibration/') {
+      if (request.method === 'OPTIONS') {
+        return new Response(null, { status: 204, headers: API_CORS_HEADERS });
+      }
+      if (request.method === 'HEAD') {
+        return new Response(null, { status: 200, headers: API_CORS_HEADERS });
+      }
+
+      const kv = env && env.CALIBRATION_KV ? env.CALIBRATION_KV : null;
+      const KV_KEY = 'calibration:stats:v1';
+
+      if (request.method === 'GET') {
+        let stats = { total: 0, passed: 0, studying: 0, byExam: {} };
+        if (kv) {
+          try {
+            const raw = await kv.get(KV_KEY, 'json');
+            if (raw && typeof raw === 'object') {
+              stats = {
+                total: Number(raw.total) || 0,
+                passed: Number(raw.passed) || 0,
+                studying: Number(raw.studying) || 0,
+                byExam: raw.byExam && typeof raw.byExam === 'object' ? raw.byExam : {},
+              };
+            }
+          } catch {
+            // Fall back to empty stats
+          }
+        }
+        return new Response(
+          JSON.stringify({
+            ok: true,
+            minDisplayThreshold: 5,
+            kvConfigured: Boolean(kv),
+            ...stats,
+          }),
+          {
+            status: 200,
+            headers: { ...API_CORS_HEADERS, 'Content-Type': 'application/json' },
+          }
+        );
+      }
+
+      if (request.method === 'POST') {
+        // Basic Origin check to reduce cross-site spam
+        const origin = request.headers.get('Origin') || '';
+        if (origin) {
+          try {
+            const host = new URL(origin).hostname;
+            const allowed =
+              host === 'aimockcerts.com' ||
+              host.endsWith('.aimockcerts.com') ||
+              host.endsWith('.pages.dev') ||
+              host === 'localhost' ||
+              host === '127.0.0.1';
+            if (!allowed) {
+              return new Response(JSON.stringify({ error: 'Forbidden origin' }), {
+                status: 403,
+                headers: { ...API_CORS_HEADERS, 'Content-Type': 'application/json' },
+              });
+            }
+          } catch {
+            return new Response(JSON.stringify({ error: 'Invalid origin' }), {
+              status: 403,
+              headers: { ...API_CORS_HEADERS, 'Content-Type': 'application/json' },
+            });
+          }
+        }
+
+        // Lightweight per-isolate rate limit (no raw IP stored anywhere)
+        if (!globalThis.__calRateMap) globalThis.__calRateMap = new Map();
+        const ip = request.headers.get('CF-Connecting-IP') || 'anon';
+        const ipKey = ip.slice(0, 12);
+        const now = Date.now();
+        const last = globalThis.__calRateMap.get(ipKey) || 0;
+        if (now - last < 5000) {
+          return new Response(JSON.stringify({ error: 'Too many requests' }), {
+            status: 429,
+            headers: { ...API_CORS_HEADERS, 'Content-Type': 'application/json' },
+          });
+        }
+        globalThis.__calRateMap.set(ipKey, now);
+        if (globalThis.__calRateMap.size > 500) {
+          globalThis.__calRateMap.clear();
+        }
+
+        let body;
+        try {
+          body = await request.json();
+        } catch {
+          return new Response(JSON.stringify({ error: 'Invalid JSON' }), {
+            status: 400,
+            headers: { ...API_CORS_HEADERS, 'Content-Type': 'application/json' },
+          });
+        }
+
+        const exam = String(body?.exam || '').trim().toLowerCase();
+        const outcome = String(body?.outcome || '').trim().toLowerCase();
+        const scoreBucket = String(body?.scoreBucket || 'none').trim();
+
+        const validExam = /^[a-z0-9-]{2,32}$/.test(exam);
+        const validOutcome = outcome === 'passed' || outcome === 'studying';
+        const validBucket = ['<60%', '60-74%', '75-84%', '85%+', 'none'].includes(scoreBucket);
+
+        if (!validExam || !validOutcome || !validBucket) {
+          return new Response(JSON.stringify({ error: 'Invalid payload' }), {
+            status: 400,
+            headers: { ...API_CORS_HEADERS, 'Content-Type': 'application/json' },
+          });
+        }
+
+        let stats = { total: 0, passed: 0, studying: 0, byExam: {} };
+        if (kv) {
+          try {
+            const existing = await kv.get(KV_KEY, 'json');
+            if (existing && typeof existing === 'object') {
+              stats = {
+                total: Number(existing.total) || 0,
+                passed: Number(existing.passed) || 0,
+                studying: Number(existing.studying) || 0,
+                byExam: existing.byExam && typeof existing.byExam === 'object' ? existing.byExam : {},
+              };
+            }
+          } catch {
+            // start fresh
+          }
+
+          stats.total += 1;
+          stats[outcome] += 1;
+          if (!stats.byExam[exam]) {
+            stats.byExam[exam] = { total: 0, passed: 0, studying: 0, buckets: {} };
+          }
+          stats.byExam[exam].total += 1;
+          stats.byExam[exam][outcome] += 1;
+          if (scoreBucket !== 'none') {
+            stats.byExam[exam].buckets[scoreBucket] =
+              (Number(stats.byExam[exam].buckets[scoreBucket]) || 0) + 1;
+          }
+
+          await kv.put(KV_KEY, JSON.stringify(stats));
+        }
+
+        return new Response(
+          JSON.stringify({
+            ok: true,
+            storedInKv: Boolean(kv),
+            total: stats.total,
+            examTotal: stats.byExam[exam]?.total || 0,
+          }),
+          {
+            status: 200,
+            headers: { ...API_CORS_HEADERS, 'Content-Type': 'application/json' },
+          }
+        );
+      }
+
+      return new Response(JSON.stringify({ error: 'Method Not Allowed' }), {
+        status: 405,
+        headers: {
+          ...API_CORS_HEADERS,
+          Allow: 'GET, POST, HEAD, OPTIONS',
+          'Content-Type': 'application/json',
         },
       });
     }

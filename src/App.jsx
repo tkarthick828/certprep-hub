@@ -39,6 +39,8 @@ import PreMockModal from './PreMockModal';
 import RequestCertModal from './RequestCertModal';
 import FooterPolicies from './FooterPolicies';
 import HomeFaqStrip from './components/HomeFaqStrip';
+import ReadmeBadgeWidget from './components/ReadmeBadgeWidget';
+import CalibrationPulse from './components/CalibrationPulse';
 import GlobalLearnersGlobe from './GlobalLearnersGlobe';
 import { useStudyProgress, getQuestionKey } from './useStudyProgress';
 
@@ -2711,6 +2713,11 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                     </div>
                   </div>
 
+                  <ReadmeBadgeWidget
+                    examSlug={selectedCert.id}
+                    certCode={selectedCert.code}
+                  />
+
                   {loadingQs ? (
                     <p className="text-center text-xs text-slate-500 dark:text-emerald-200 py-3">Loading question bank...</p>
                   ) : allQuestions.length > 0 ? (
@@ -3507,6 +3514,21 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                           {currentStats.missedIds.length})
                         </button>
                       )}
+                    </div>
+
+                    <div className="space-y-3 pt-2">
+                      <ReadmeBadgeWidget
+                        examSlug={selectedCert.id}
+                        certCode={selectedCert.code}
+                        scorePct={report.pct}
+                        passed={report.passed}
+                        defaultOpen
+                      />
+                      <CalibrationPulse
+                        catalog={catalog}
+                        defaultExamSlug={selectedCert.id}
+                        defaultScorePct={report.pct}
+                      />
                     </div>
                   </div>
                 );
