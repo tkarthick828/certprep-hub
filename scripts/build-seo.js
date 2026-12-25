@@ -702,8 +702,8 @@ const policyPages = [
         <h2>What AI Mock Certs Is Not (Honest Scope)</h2>
         <ul>
           <li><code>aimockcerts.com</code> <strong>does not sell full video courses or host live browser cloud sandboxes/labs</strong>.</li>
-          <li>To stay 100% free with zero paywall, the platform focuses purely on rapid scenario-based exam drills, psychometric anti-guessing checks, interactive CLI cheat sheets, and interview prep.</li>
-          <li>It is designed to pair cleanly with free vendor hands-on tiers—such as <strong>AWS Free Tier</strong>, <strong>Azure Free Account</strong>, or local <strong><code>kind</code> / <code>minikube</code></strong> clusters for CKA.</li>
+          <li>To stay 100% free with zero paywall, the platform focuses purely on rapid scenario-based exam drills, psychometric anti-guessing checks, interactive CLI cheat sheets, and interview prep—plus lightweight <strong>client-side simulated <a href="${SITE_URL}/labs/">Interactive CLI Labs</a></strong> (<code>kubectl</code>, <code>aws</code>, <code>gcloud</code>) that run entirely in the browser with zero backend cost.</li>
+          <li>For real cloud consoles, it is designed to pair cleanly with free vendor hands-on tiers—such as <strong>AWS Free Tier</strong>, <strong>Azure Free Account</strong>, or local <strong><code>kind</code> / <code>minikube</code></strong> clusters for CKA.</li>
         </ul>
 
         <h2>Community Calibration (Growing Signal)</h2>
@@ -763,6 +763,7 @@ const policyPages = [
           <li>Published <strong>21 side-by-side comparison guides</strong> plus the <code>/compare/</code> index (22 compare pages total) with structured <code>FAQPage</code> schema and direct links to matching mock exams and cheat sheets.</li>
           <li>Prerendered static SEO HTML pages across all routes (<code>/exams/*</code>, <code>/ecosystems/*</code>, <code>/cheatsheets/*</code>, <code>/guides/*</code>, <code>/compare/*</code>, <code>/methodology/</code>, and <code>/changelog/</code>) and updated <code>sitemap.xml</code> and <code>llms.txt</code>.</li>
           <li>Fixed shared mobile horizontal clipping across Study Guides and Comparison tables (375px–390px viewports) with dedicated <code>overflow-x-auto</code> scroll wrappers and <code>min-w-0</code> flex/grid guards.</li>
+          <li>Launched <strong><a href="${SITE_URL}/labs/">Interactive CLI Labs</a> (<code>/labs/</code>)</strong> — 100% client-side simulated terminal labs for CKA (<code>kubectl</code>), AWS S3 (<code>aws</code>), and GCP IAM (<code>gcloud</code>) with flag-order-independent validation, live checklists, hints, and mobile quick-insert chips.</li>
         </ul>
 
         <h2>December 2026 — Claude Blueprint Sync &amp; Exam-Day Utilities</h2>
