@@ -1,12 +1,18 @@
 # AI Mock Certs (aimockcerts.com)
 
-> Free, independent certification practice platform offering 8,000+ original scenario-based questions, domain-weighted timed mock exams, per-option distractor explanations, 373 study flashcards, and 60-second exam-day cheat sheets across 53 AI, Cloud, Data & Security certifications — no paywalls.
+> Free, independent certification practice platform offering 26,500+ original scenario-based questions, domain-weighted timed mock exams, per-option distractor explanations, 373 study flashcards, client-side Interactive CLI Labs, and 60-second exam-day cheat sheets across 53 certifications in 14 ecosystems — no paywalls.
 
 ## Core Platform Capabilities
 - Free 10-question baseline pre-mock diagnostic without signup
 - Stratified timed mock exams weighted to official vendor blueprint percentages (~500 scenarios per track)
-- Practice Mode with immediate answer explanations and wrong-option rationales for all distractors
-- Interactive Study Guides (373 flashcards + 1-minute exam-day cheat sheets)
+- Strike-Out option elimination (desktop right-click + mobile × toggle) and Live Pacing Coach during timed exams
+- Practice Mode with immediate answer explanations, wrong-option rationales for all distractors, and Official Vendor Docs links
+- Spaced-Repetition Mistake Vault (1-day / 3-day / 7-day weak-spot resurfacing in localStorage)
+- 100% client-side Interactive CLI Sandbox Labs (/labs/) for kubectl, aws, and gcloud with zero backend cost
+- Interactive CLI/config cheat sheets & real-world interview scenarios (/cheatsheets/)
+- Interactive Study Guides (373 flashcards, 1-minute cheat sheets, Printable 1-Page Cram Sheets & 7-day .ics study plans)
+- Side-by-side certification comparisons & Exam ROI / Retake Cost Calculator (/compare/)
+- Embeddable GitHub README Readiness Badges (/api/badge.svg)
 - Automated bank quality audits (~25% A/B/C/D answer distribution and option-length parity checks)
 - Web app (https://aimockcerts.com/) and Android companion APK with live data sync
 

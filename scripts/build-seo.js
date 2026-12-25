@@ -433,10 +433,12 @@ const policyPages = [
         </p>
         <h2>What We Provide</h2>
         <ul>
-          <li><strong>Blueprint-Weighted Timed Mock Exams:</strong> Realistic full-length simulations weighted proportionally to official vendor exam domains.</li>
-          <li><strong>Scenario Practice Mode &amp; Traps &amp; Tricks:</strong> Instant explanations covering why the right architecture works, why plausible distractors fall short, and common exam-day traps.</li>
-          <li><strong>Interactive Study Postcards &amp; 3-Step Visual Decision Flows:</strong> Concise high-yield revision slides, 60-second exam-day cheat sheets, and 7/14/30-Day Study Plans mapped to exam objectives.</li>
-          <li><strong>10-Question Pre-Mock Baseline:</strong> Fast diagnostic quizzes without login friction to gauge starting readiness.</li>
+          <li><strong>Blueprint-Weighted Timed Mock Exams:</strong> Realistic full-length simulations weighted proportionally to official vendor exam domains—complete with <strong>Strike-Out Elimination</strong> (desktop right-click + mobile <code>×</code> toggle) and a <strong>Live Pacing Coach</strong> showing per-question target pace.</li>
+          <li><strong>Scenario Practice Mode, Traps &amp; Official Docs Links:</strong> Instant explanations covering why the right architecture works, why each of the three distractors fails, common exam-day traps, and direct <strong>Official Vendor Docs Reference</strong> links.</li>
+          <li><strong>Spaced-Repetition Mistake Vault:</strong> Missed questions are automatically saved locally and resurfaced on a <strong>1-day / 3-day / 7-day</strong> spaced-repetition schedule until mastered.</li>
+          <li><strong>Interactive CLI Labs &amp; Cheat Sheets:</strong> Browser-side simulated <a href="${SITE_URL}/labs/">Interactive CLI Labs</a> (<code>kubectl</code>, <code>aws</code>, <code>gcloud</code>) plus <a href="${SITE_URL}/cheatsheets/">clickable CLI/config cheat sheets &amp; interview scenarios</a>.</li>
+          <li><strong>Interactive Study Postcards, Cram Sheets &amp; Study Plans:</strong> 530+ high-yield flashcards, 60-second exam-day cheat sheets, <strong>Printable 1-Page Cram Sheets</strong> (<code>@media print</code>), and 7/14/30-Day Study Plans with <strong><code>.ics</code> calendar export</strong>.</li>
+          <li><strong>10-Question Pre-Mock, ROI Calculator &amp; Readiness Badges:</strong> Fast login-free diagnostic quizzes, an <a href="${SITE_URL}/compare/">Exam ROI &amp; Retake Cost Calculator</a>, and embeddable GitHub README Readiness Badges (<code>/api/badge.svg</code>).</li>
         </ul>
         <h2>Editorial &amp; Accuracy Audit</h2>
         <p>
@@ -447,13 +449,13 @@ const policyPages = [
         </p>
         <h2>${catalog.length} Supported Certification Tracks</h2>
         <p>
-          Our library spans 15,000+ original scenario questions across Anthropic Claude, Salesforce, Amazon Web Services (AWS),
-          Microsoft Azure, Google Cloud (GCP), Oracle Cloud Infrastructure (OCI), PMI (PMI-CPMAI), Databricks, GitHub, and CompTIA.
+          Our library spans 26,500+ original scenario questions across ${ECOSYSTEMS.length} ecosystems: Anthropic Claude, Salesforce, Amazon Web Services (AWS),
+          Microsoft Azure, Google Cloud (GCP), Oracle Cloud Infrastructure (OCI), PMI (PMP &amp; PMI-CPMAI), Databricks, GitHub, CompTIA, CNCF (CKA), ISC2 (CISSP), Cisco (CCNA), and ISACA (CISA &amp; CISM).
         </p>
         <h2>Independence &amp; Trademark Disclaimer</h2>
         <p>
           ${BRAND_NAME} is an independent educational study platform and is not affiliated with, endorsed by, or sponsored by Anthropic, Salesforce, Amazon Web Services,
-          Databricks, Google, Microsoft, Oracle, PMI, GitHub, or CompTIA. All certification titles, exam codes, and trademarks belong to their respective owners.
+          Databricks, Google, Microsoft, Oracle, PMI, GitHub, CompTIA, CNCF, ISC2, Cisco, or ISACA. All certification titles, exam codes, and trademarks belong to their respective owners.
         </p>
         <div class="actions">
           <a class="btn-primary" href="${SITE_URL}/">Browse All ${catalog.length} Certifications</a>
@@ -471,7 +473,7 @@ const policyPages = [
     mainHtml: `
       <article class="card">
         <h1>Disclaimer &amp; Trademark Notice</h1>
-        <p><strong>${BRAND_NAME}</strong> (<a href="${SITE_URL}/">${SITE_URL}</a>) is an independent educational study platform and is <strong>not affiliated with, endorsed by, or sponsored by</strong> Anthropic, Amazon Web Services (AWS), Microsoft, Google, Salesforce, Oracle, PMI, CompTIA, Databricks, or GitHub.</p>
+        <p><strong>${BRAND_NAME}</strong> (<a href="${SITE_URL}/">${SITE_URL}</a>) is an independent educational study platform and is <strong>not affiliated with, endorsed by, or sponsored by</strong> Anthropic, Amazon Web Services (AWS), Microsoft, Google, Salesforce, Oracle, PMI, CompTIA, Databricks, GitHub, CNCF, ISC2, Cisco, or ISACA.</p>
         <p>All certification titles, exam codes, and trademarks belong to their respective owners. All practice questions are original scenario-based simulations designed to align with official 2026 exam blueprints.</p>
       </article>
     `,
@@ -707,6 +709,13 @@ const policyPages = [
           <li>For real cloud consoles, it is designed to pair cleanly with free vendor hands-on tiers—such as <strong>AWS Free Tier</strong>, <strong>Azure Free Account</strong>, or local <strong><code>kind</code> / <code>minikube</code></strong> clusters for CKA.</li>
         </ul>
 
+        <h2>Exam-Day Realism &amp; Active Recall Tools</h2>
+        <ul>
+          <li><strong>Strike-Out Elimination &amp; Live Pacing Coach:</strong> Right-click (desktop) or tap <code>×</code> (mobile) to cross out eliminated distractors while tracking your live per-question target pace during timed simulations.</li>
+          <li><strong>Spaced-Repetition Mistake Vault:</strong> Missed questions are automatically resurfaced locally on a <strong>1-day / 3-day / 7-day</strong> schedule until answered correctly twice.</li>
+          <li><strong>Official Vendor Docs References &amp; Cram Sheets:</strong> Quiz explanations link straight to official vendor docs, paired with <strong>Printable 1-Page Cram Sheets</strong> (<code>@media print</code>), 7-day <code>.ics</code> study plans, an <a href="${SITE_URL}/compare/">Exam ROI Calculator</a>, and embeddable GitHub README Readiness Badges (<code>/api/badge.svg</code>).</li>
+        </ul>
+
         <h2>Community Calibration (Growing Signal)</h2>
         <ul>
           <li>Because the platform is open-access and recently launched, score benchmarks are built organically through user readiness badges and optional pass/fail feedback rather than legacy paid-user pools.</li>
@@ -840,6 +849,14 @@ const policyPages = [
             text: 'No account is required to browse blueprints, take the 10-question baseline diagnostic, flip flashcards, use Interactive CLI Labs, or read cheat sheets. Optional sign-in syncs your quiz history and Mistake Vault progress across devices.',
           },
         },
+        {
+          '@type': 'Question',
+          name: 'What exam-day tools and study utilities are included?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Every track includes Strike-Out option elimination (desktop right-click and mobile × toggle), a Live Pacing Coach for timed mocks, a Spaced-Repetition Mistake Vault (1d/3d/7d intervals), Printable 1-Page Cram Sheets, 7-day .ics calendar study plans, Official Vendor Docs links, an Exam ROI Calculator (/compare/), and embeddable GitHub README Readiness Badges (/api/badge.svg).',
+          },
+        },
       ],
     })}</script>`,
     mainHtml: `
@@ -875,6 +892,10 @@ const policyPages = [
           <div>
             <h2>Do I need to create an account to practice?</h2>
             <p>No account is required to browse blueprints, take the 10-question baseline diagnostic, flip flashcards, use Interactive CLI Labs, or read cheat sheets. Optional sign-in syncs your quiz history and Mistake Vault progress across devices.</p>
+          </div>
+          <div>
+            <h2>What exam-day tools and study utilities are included?</h2>
+            <p>Every track includes <strong>Strike-Out option elimination</strong> (desktop right-click and mobile <code>×</code> toggle), a <strong>Live Pacing Coach</strong> for timed mocks, a <strong>Spaced-Repetition Mistake Vault</strong> (1d/3d/7d intervals), <strong>Printable 1-Page Cram Sheets</strong>, 7-day <code>.ics</code> calendar study plans, <strong>Official Vendor Docs</strong> links, an <a href="${SITE_URL}/compare/">Exam ROI Calculator</a>, and embeddable GitHub README Readiness Badges (<code>/api/badge.svg</code>).</p>
           </div>
         </div>
 
@@ -1002,13 +1023,19 @@ fs.writeFileSync(path.join(guideDir, 'index.html'), guideHtml, 'utf-8');
 const llmsTxt = [
   `# ${BRAND_NAME} (aimockcerts.com)`,
   ``,
-  `> Free, independent certification practice platform offering 8,000+ original scenario-based questions, domain-weighted timed mock exams, per-option distractor explanations, ${totalStudyCards} study flashcards, and 60-second exam-day cheat sheets across ${catalog.length} AI, Cloud, Data & Security certifications — no paywalls.`,
+  `> Free, independent certification practice platform offering 26,500+ original scenario-based questions, domain-weighted timed mock exams, per-option distractor explanations, ${totalStudyCards} study flashcards, client-side Interactive CLI Labs, and 60-second exam-day cheat sheets across ${catalog.length} certifications in ${ECOSYSTEMS.length} ecosystems — no paywalls.`,
   ``,
   `## Core Platform Capabilities`,
   `- Free 10-question baseline pre-mock diagnostic without signup`,
   `- Stratified timed mock exams weighted to official vendor blueprint percentages (~500 scenarios per track)`,
-  `- Practice Mode with immediate answer explanations and wrong-option rationales for all distractors`,
-  `- Interactive Study Guides (${totalStudyCards} flashcards + 1-minute exam-day cheat sheets)`,
+  `- Strike-Out option elimination (desktop right-click + mobile × toggle) and Live Pacing Coach during timed exams`,
+  `- Practice Mode with immediate answer explanations, wrong-option rationales for all distractors, and Official Vendor Docs links`,
+  `- Spaced-Repetition Mistake Vault (1-day / 3-day / 7-day weak-spot resurfacing in localStorage)`,
+  `- 100% client-side Interactive CLI Sandbox Labs (/labs/) for kubectl, aws, and gcloud with zero backend cost`,
+  `- Interactive CLI/config cheat sheets & real-world interview scenarios (/cheatsheets/)`,
+  `- Interactive Study Guides (${totalStudyCards} flashcards, 1-minute cheat sheets, Printable 1-Page Cram Sheets & 7-day .ics study plans)`,
+  `- Side-by-side certification comparisons & Exam ROI / Retake Cost Calculator (/compare/)`,
+  `- Embeddable GitHub README Readiness Badges (/api/badge.svg)`,
   `- Automated bank quality audits (~25% A/B/C/D answer distribution and option-length parity checks)`,
   `- Web app (${SITE_URL}/) and Android companion APK with live data sync`,
   ``,
