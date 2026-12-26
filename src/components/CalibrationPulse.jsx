@@ -66,10 +66,10 @@ export default function CalibrationPulse({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 font-bold text-stone-800 dark:text-emerald-100">
           <BarChart3 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
-          Did You Pass? (Anonymous Calibration Pulse)
+          Did you pass?
         </span>
         <span className="text-[10px] font-mono text-stone-500 dark:text-emerald-300/70">
-          Optional • Zero PII
+          Anonymous · No PII
         </span>
       </div>
 
@@ -97,7 +97,7 @@ export default function CalibrationPulse({
           aria-label="Optional mock score range"
           className="w-full min-w-0 rounded-lg border border-stone-300 dark:border-emerald-800 bg-stone-50 dark:bg-[#0B1F17] px-2.5 py-1.5 text-xs text-stone-800 dark:text-emerald-50"
         >
-          <option value="">Mock score range (optional)</option>
+          <option value="">Score range</option>
           {SCORE_BUCKETS.map((b) => (
             <option key={b} value={b}>
               {b.replace('-', '–')}

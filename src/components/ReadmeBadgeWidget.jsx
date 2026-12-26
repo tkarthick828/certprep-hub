@@ -79,9 +79,6 @@ export default function ReadmeBadgeWidget({
             className="h-5 max-w-full rounded"
             loading="lazy"
           />
-          <span className="text-[11px] text-stone-500 dark:text-emerald-200/75">
-            Live SVG preview
-          </span>
         </div>
 
         <div className="flex flex-wrap gap-2">

@@ -5,7 +5,6 @@ import {
   Lightbulb,
   CheckCircle2,
   Circle,
-  Sparkles,
   HelpCircle,
 } from 'lucide-react';
 import { evaluateCommand, type LabSpec, type LabState } from '../lib/cliEngine';
@@ -278,7 +277,7 @@ export default function CliSandbox({ lab, onComplete }: CliSandboxProps) {
 
         {allComplete && (
           <div className="rounded-xl border border-emerald-400 dark:border-emerald-600 bg-emerald-50 dark:bg-emerald-950/80 p-3.5 flex items-start gap-2.5">
-            <Sparkles className="w-4 h-4 text-emerald-700 dark:text-amber-300 shrink-0 mt-0.5" />
+            <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
             <div className="text-xs space-y-1 min-w-0">
               <div className="font-extrabold text-emerald-900 dark:text-emerald-200">
                 Lab Complete!
@@ -306,7 +305,7 @@ export default function CliSandbox({ lab, onComplete }: CliSandboxProps) {
             </span>
             <Terminal className="w-3.5 h-3.5 text-emerald-400 shrink-0 hidden sm:inline" />
             <span className="font-mono text-xs text-emerald-100 truncate">
-              {lab.slug} — client-side sandbox ($0 backend)
+              {lab.slug}
             </span>
           </div>
 

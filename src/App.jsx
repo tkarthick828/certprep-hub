@@ -1464,37 +1464,10 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
         {!showPuzzlesPage && activeTab === 'certs' && !selectedCert && (
           <div className="space-y-6">
             {/* Editorial Midnight-Forest Hero Banner with Angled Study Deck Backdrop & Global Radar */}
-            <section className="relative bg-gradient-to-br from-[#05140E] via-[#09241A] to-[#061B15] text-white rounded-3xl p-6 sm:p-9 shadow-xl border border-emerald-800/80">
-              {/* Isolated Overflow-Hidden Backdrop Layer (so floating search dropdown is never clipped) */}
-              <div className="pointer-events-none absolute inset-0 rounded-3xl overflow-hidden" aria-hidden="true">
-                <div className="hidden lg:grid grid-cols-3 gap-4 absolute inset-0 px-12 py-6 opacity-[0.07] -rotate-3 scale-105 select-none">
-                  <div className="border border-emerald-300 rounded-2xl p-4 space-y-2 bg-emerald-950">
-                    <div className="text-[10px] font-mono text-amber-300">CCDV-F • PROMPT CACHING</div>
-                    <div className="text-xs font-bold">Static Tools → System → Documents → History</div>
-                    <div className="text-[11px]">Minimum 1,024 tokens for Sonnet/Opus cache breakpoints.</div>
-                  </div>
-                  <div className="border border-emerald-300 rounded-2xl p-4 space-y-2 bg-emerald-950 translate-y-6">
-                    <div className="text-[10px] font-mono text-amber-300">SAA-C03 • VPC ENDPOINTS</div>
-                    <div className="text-xs font-bold">Gateway Endpoint for S3 & DynamoDB</div>
-                    <div className="text-[11px]">Eliminates NAT Gateway per-GB charges for private subnets.</div>
-                  </div>
-                  <div className="border border-emerald-300 rounded-2xl p-4 space-y-2 bg-emerald-950">
-                    <div className="text-[10px] font-mono text-amber-300">SY0-701 • ZERO TRUST</div>
-                    <div className="text-xs font-bold">Control Plane (PE/PA) vs Data Plane (PEP)</div>
-                    <div className="text-[11px]">Verify identity, device posture, and least privilege per session.</div>
-                  </div>
-                </div>
-                <div className="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-emerald-400/15 blur-3xl" />
-                <div className="absolute -bottom-28 right-1/4 w-80 h-80 rounded-full bg-amber-400/10 blur-3xl" />
-              </div>
-
+            <section className="relative bg-gradient-to-br from-[#05140E] via-[#09241A] to-[#061B15] text-white rounded-3xl p-6 sm:p-9 shadow-md border border-emerald-800/80">
               <div className="relative z-10 grid lg:grid-cols-12 gap-7 items-center">
                 {/* Left Editorial Typography & Actions (7 cols) */}
                 <div className="lg:col-span-7 min-w-0 space-y-4">
-                  <div className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-widest px-3 py-1 rounded-md bg-emerald-950/90 text-emerald-300 border border-emerald-800">
-                    <span>SCENARIO EXAM SIMULATOR • STUDY POSTCARDS • {catalog.length || 16} TRACKS</span>
-                  </div>
-
                   <div className="space-y-1.5">
                     <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-[1.05]">
                       Practice until{' '}
@@ -1639,21 +1612,16 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                     </div>
                   </div>
 
-                  {/* Monospace Exam Code Pill Bar */}
-                  <div className="pt-1 inline-flex flex-wrap items-center gap-3 bg-emerald-950/90 border border-emerald-800/90 rounded-2xl px-4 py-2.5 text-xs">
-                    <div className="pr-3 border-r border-emerald-800">
-                      <span className="font-extrabold text-sm text-white block leading-none">
-                        {catalog.length || 19} Tracks
-                      </span>
-                      <span className="text-[9px] font-mono uppercase tracking-wider text-emerald-400">
-                        2026 Blueprints
-                      </span>
-                    </div>
-                    <div className="font-mono text-[11px] text-emerald-200/90 tracking-wide">
-                      {catalog.length > 0
-                        ? catalog.map((c) => c.code).join(' • ')
-                        : 'CCAO-F • CCDV-F • CCDV-P • CCAR-F • CCAR-P • SF-AGENT • SF-ADMIN • SF-APP • SF-PD1 • SF-SALES • SF-SERVICE • SF-DATA • CLF-C02 • SAP-C02 • DOP-C02 • SCS-C02 • AZ-305 • AZ-500 • AZ-400 • GCP-PCA • GCP-DEVOPS • OCI-FOUND • OCI-GENAI • PMP • PMI-CPMAI • AZ-104 • AI-103 • DB-GENAI • AIP-C01 • SAA-C03 • DVA-C03 • AZ-900 • GCP-ACE • GCP-GAL • AIF-C01 • GH-300 • SY0-701'}
-                    </div>
+                  {/* Compact Catalog Summary Link */}
+                  <div className="pt-1">
+                    <button
+                      type="button"
+                      onClick={() => document.getElementById('ecosystems-grid')?.scrollIntoView({ behavior: 'smooth' })}
+                      className="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-300 hover:text-white transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded cursor-pointer"
+                    >
+                      <span>{catalog.length || 53} tracks · 14 ecosystems · 26,500+ scenarios</span>
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
                   </div>
                 </div>
 
@@ -1671,8 +1639,8 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-900/90 border border-emerald-700 px-2.5 py-0.5 text-[10px] font-mono font-semibold text-emerald-200">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-                        Synced Dec 2026 • All {catalog.length || 53} Exams
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
+                        Synced Dec 2026 · {catalog.length || 53} Exams
                       </span>
                     )}
                   </div>
@@ -2641,13 +2609,12 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                       </span>
                     </div>
 
-                    <div className="mt-4 mb-4 flex flex-wrap items-center gap-2 border-b border-slate-200 pb-4 text-xs font-semibold">
+                    <div className="mt-4 mb-4 flex flex-wrap items-center gap-2 border-b border-stone-200 dark:border-emerald-900 pb-4 text-xs font-semibold">
                       <button type="button" onClick={() => startSession('practice')} className="rounded-full bg-emerald-700 px-3 py-1.5 text-white hover:bg-emerald-800">Start Mock Exam</button>
-                      <button type="button" onClick={() => { setActiveTab('cheatsheets'); window.history.pushState({}, '', `/cheatsheets/${selectedCert.id}/`); }} className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-slate-700 hover:bg-slate-50">Interactive Cheat Sheet</button>
-                      <button type="button" onClick={() => { setActiveTab('cheatsheets'); window.history.pushState({}, '', `/cheatsheets/${selectedCert.id}/#interview-scenarios`); }} className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-slate-700 hover:bg-slate-50">Interview Scenarios</button>
-                      <button type="button" onMouseEnter={() => import('./data/guides/index.js').then((m) => m.loadGuideBySlug(selectedCert.id))} onClick={() => openStudyGuideForCert(selectedCert.id)} className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-slate-700 hover:bg-slate-50">Study Guide</button>
-                      <button type="button" onClick={() => openStudyGuideForCert(selectedCert.id, 'plan')} className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-slate-700 hover:bg-slate-50">7-Day Plan (.ics)</button>
-                      <button type="button" onClick={() => { setActiveTab('cheatsheets'); window.history.pushState({}, '', `/cheatsheets/${selectedCert.id}/`); }} className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-emerald-800 hover:bg-emerald-100">Printable Cram Sheet</button>
+                      <button type="button" onClick={() => { setActiveTab('cheatsheets'); window.history.pushState({}, '', `/cheatsheets/${selectedCert.id}/`); }} className="rounded-full border border-stone-300 dark:border-emerald-800 bg-white dark:bg-[#0B1F17] px-3 py-1.5 text-stone-700 dark:text-emerald-100 hover:bg-stone-50 dark:hover:bg-emerald-950">Interactive Cheat Sheet</button>
+                      <button type="button" onClick={() => { setActiveTab('cheatsheets'); window.history.pushState({}, '', `/cheatsheets/${selectedCert.id}/#interview-scenarios`); }} className="rounded-full border border-stone-300 dark:border-emerald-800 bg-white dark:bg-[#0B1F17] px-3 py-1.5 text-stone-700 dark:text-emerald-100 hover:bg-stone-50 dark:hover:bg-emerald-950">Interview Scenarios</button>
+                      <button type="button" onMouseEnter={() => import('./data/guides/index.js').then((m) => m.loadGuideBySlug(selectedCert.id))} onClick={() => openStudyGuideForCert(selectedCert.id)} className="rounded-full border border-stone-300 dark:border-emerald-800 bg-white dark:bg-[#0B1F17] px-3 py-1.5 text-stone-700 dark:text-emerald-100 hover:bg-stone-50 dark:hover:bg-emerald-950">Study Guide</button>
+                      <button type="button" onClick={() => openStudyGuideForCert(selectedCert.id, 'plan')} className="rounded-full border border-stone-300 dark:border-emerald-800 bg-white dark:bg-[#0B1F17] px-3 py-1.5 text-stone-700 dark:text-emerald-100 hover:bg-stone-50 dark:hover:bg-emerald-950">7-Day Plan (.ics)</button>
                     </div>
 
                     <ExamNotesBox certId={selectedCert.id} certCode={selectedCert.code} />
@@ -3522,7 +3489,6 @@ function CertPrepWorkspace({ user, requireAuth, signOut }) {
                         certCode={selectedCert.code}
                         scorePct={report.pct}
                         passed={report.passed}
-                        defaultOpen
                       />
                       <CalibrationPulse
                         catalog={catalog}
