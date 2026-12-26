@@ -1,1 +1,0 @@
-if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/pdf-redactor/sw.js', { scope: '/pdf-redactor/' })})}
