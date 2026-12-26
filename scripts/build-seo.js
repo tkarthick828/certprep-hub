@@ -1423,63 +1423,6 @@ fs.writeFileSync(
   'utf-8'
 );
 
-// 3b-2. Generate static HTML for /labs/ and /labs/:slug/
-const labsIndexPath = path.join(publicDir, 'data', 'labs', 'index.json');
-if (fs.existsSync(labsIndexPath)) {
-  const labsList = JSON.parse(fs.readFileSync(labsIndexPath, 'utf-8'));
-  const labsOutDir = path.join(publicDir, 'labs');
-  fs.mkdirSync(labsOutDir, { recursive: true });
-  fs.writeFileSync(
-    path.join(labsOutDir, 'index.html'),
-    renderStaticShell({
-      title: `Interactive CLI Sandbox Labs (kubectl, aws, gcloud) | ${BRAND_NAME}`,
-      description: `Practice real kubectl, aws, and gcloud certification exam commands right in your browser—100% client-side, zero backend cost, free forever.`,
-      canonicalUrl: `${SITE_URL}/labs/`,
-      mainHtml: `
-        <article class="card">
-          <span class="meta-badge">100% Client-Side • Zero Backend</span>
-          <h1>Interactive CLI Sandbox Labs</h1>
-          <p>Run simulated <code>kubectl</code>, <code>aws</code>, and <code>gcloud</code> commands in your browser with live task checklists, flag-order-independent validation, and built-in hints.</p>
-          <ul>
-            ${labsList.map((l) => `<li><a href="${SITE_URL}/labs/${encodeURIComponent(l.slug)}/"><strong>${escapeHtml(l.examCode)}: ${escapeHtml(l.title)}</strong></a> — ${escapeHtml(l.summary)}</li>`).join('\n            ')}
-          </ul>
-          ${renderMaintainerCard()}
-        </article>
-      `,
-    }),
-    'utf-8'
-  );
-
-  for (const lab of labsList) {
-    const labDir = path.join(labsOutDir, lab.slug);
-    fs.mkdirSync(labDir, { recursive: true });
-    const matchCert = catalog.find((c) => c.code.toLowerCase() === lab.examCode.toLowerCase());
-    fs.writeFileSync(
-      path.join(labDir, 'index.html'),
-      renderStaticShell({
-        title: `${lab.examCode} CLI Lab: ${lab.title} | ${BRAND_NAME}`,
-        description: lab.summary,
-        canonicalUrl: `${SITE_URL}/labs/${lab.slug}/`,
-        mainHtml: `
-          <article class="card">
-            <span class="meta-badge">${escapeHtml(lab.vendor)} · ${escapeHtml(lab.examCode)}</span>
-            <h1>${escapeHtml(lab.title)}</h1>
-            <p>${escapeHtml(lab.summary)}</p>
-            <p><strong>Commands practiced:</strong> ${(lab.commandsPreview || []).map((c) => `<code>${escapeHtml(c)}</code>`).join(' · ')}</p>
-            <div class="actions">
-              <a class="btn-primary" href="${SITE_URL}/labs/${encodeURIComponent(lab.slug)}/">Open Interactive Terminal →</a>
-              ${matchCert ? `<a class="btn-secondary" href="${SITE_URL}/exams/${encodeURIComponent(matchCert.id)}/">Practice ${escapeHtml(matchCert.code)} Free →</a>` : ''}
-              <a class="btn-secondary" href="${SITE_URL}/labs/">All CLI Labs</a>
-            </div>
-            ${renderMaintainerCard()}
-          </article>
-        `,
-      }),
-      'utf-8'
-    );
-  }
-}
-
 // 3c. Generate static HTML for /guides/, /ecosystems/:slug/, /cheatsheets/, and /cheatsheets/:slug/
 const guidesIndexDir = path.join(publicDir, 'guides');
 fs.mkdirSync(guidesIndexDir, { recursive: true });
