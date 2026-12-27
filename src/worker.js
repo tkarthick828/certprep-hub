@@ -76,6 +76,105 @@ export default {
       });
     }
 
+    if (pathname === '/api/pdf-stats' || pathname === '/api/pdf-stats/') {
+      if (request.method === 'OPTIONS') {
+        return new Response(null, { status: 204, headers: API_CORS_HEADERS });
+      }
+      if (request.method === 'HEAD') {
+        return new Response(null, { status: 200, headers: API_CORS_HEADERS });
+      }
+
+      const kv = env && env.PDF_STATS ? env.PDF_STATS : null;
+      const KEYS = [
+        'total_exports',
+        'total_pages',
+        'scanner_exports',
+        'scanner_pages',
+        'redactor_exports',
+        'redactor_pages',
+        'stamper_exports',
+        'stamper_pages',
+      ];
+
+      if (request.method === 'GET') {
+        const counts = {};
+        for (const k of KEYS) {
+          if (kv) {
+            try {
+              counts[k] = Number(await kv.get(k)) || 0;
+            } catch {
+              counts[k] = 0;
+            }
+          } else {
+            counts[k] = 0;
+          }
+        }
+        return new Response(
+          JSON.stringify({ ok: true, kvConfigured: Boolean(kv), ...counts }),
+          {
+            status: 200,
+            headers: { ...API_CORS_HEADERS, 'Content-Type': 'application/json' },
+          }
+        );
+      }
+
+      if (request.method === 'POST') {
+        let body;
+        try {
+          body = await request.json();
+        } catch {
+          return new Response(JSON.stringify({ error: 'Invalid JSON' }), {
+            status: 400,
+            headers: { ...API_CORS_HEADERS, 'Content-Type': 'application/json' },
+          });
+        }
+
+        const tab = String(body?.tab || '').trim().toLowerCase();
+        const pagesRaw = Number(body?.pages);
+        const validTab = tab === 'scanner' || tab === 'redactor' || tab === 'stamper';
+        const validPages = Number.isInteger(pagesRaw) && pagesRaw >= 1 && pagesRaw <= 500;
+
+        if (!validTab || !validPages) {
+          return new Response(
+            JSON.stringify({ error: 'Invalid payload: tab must be scanner|redactor|stamper and pages an integer 1..500' }),
+            {
+              status: 400,
+              headers: { ...API_CORS_HEADERS, 'Content-Type': 'application/json' },
+            }
+          );
+        }
+
+        if (kv) {
+          const updates = [
+            ['total_exports', 1],
+            ['total_pages', pagesRaw],
+            [`${tab}_exports`, 1],
+            [`${tab}_pages`, pagesRaw],
+          ];
+          await Promise.all(
+            updates.map(async ([key, delta]) => {
+              const cur = Number(await kv.get(key)) || 0;
+              await kv.put(key, String(cur + delta));
+            })
+          );
+        }
+
+        return new Response(JSON.stringify({ ok: true }), {
+          status: 200,
+          headers: { ...API_CORS_HEADERS, 'Content-Type': 'application/json' },
+        });
+      }
+
+      return new Response(JSON.stringify({ error: 'Method Not Allowed' }), {
+        status: 405,
+        headers: {
+          ...API_CORS_HEADERS,
+          Allow: 'GET, POST, HEAD, OPTIONS',
+          'Content-Type': 'application/json',
+        },
+      });
+    }
+
     if (pathname === '/api/calibration' || pathname === '/api/calibration/') {
       if (request.method === 'OPTIONS') {
         return new Response(null, { status: 204, headers: API_CORS_HEADERS });
