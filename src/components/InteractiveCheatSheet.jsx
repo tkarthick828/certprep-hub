@@ -119,15 +119,17 @@ export default function InteractiveCheatSheet({ examSlug, onQuizMe }) {
               className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
             >
               <div>
-                <div className="mb-2 flex items-start justify-between gap-2">
-                  <div>
-                    <span className="inline-block rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
-                      {item.category}
-                    </span>
-                    {item.relatedDomain && (
-                      <span className="ml-2 text-xs text-slate-500">{item.relatedDomain}</span>
-                    )}
-                    <h3 className="mt-1 text-base font-bold text-slate-900">{item.title}</h3>
+                <div className="mb-2 flex items-start justify-between gap-2 min-w-0">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                      <span className="inline-block rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800 max-w-full whitespace-normal">
+                        {item.category}
+                      </span>
+                      {item.relatedDomain && (
+                        <span className="text-xs text-slate-500 break-words">{item.relatedDomain}</span>
+                      )}
+                    </div>
+                    <h3 className="mt-1 text-base font-bold text-slate-900 break-words">{item.title}</h3>
                   </div>
                   <button
                     type="button"

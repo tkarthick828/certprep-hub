@@ -913,11 +913,11 @@ export default function StudyGuidesTab({
                       key={topic.id}
                       className="rounded-xl border border-stone-200 dark:border-emerald-800/80 bg-stone-50/70 dark:bg-[#081711] p-4 space-y-3 min-w-0 w-full max-w-full break-words whitespace-normal"
                     >
-                      <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
+                      <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between min-w-0">
                         <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/70 text-emerald-900 dark:text-emerald-200 break-words whitespace-normal max-w-full">
                           {topic.domain}
                         </span>
-                        <h4 className="text-sm font-bold text-stone-900 dark:text-white flex-1 min-w-0 break-words whitespace-normal">
+                        <h4 className="text-sm font-bold text-stone-900 dark:text-white w-full sm:w-auto sm:flex-1 min-w-0 break-words whitespace-normal">
                           {topic.title}
                         </h4>
                       </div>
